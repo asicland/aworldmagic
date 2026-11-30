@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Install App (Windows) — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css?v=202609223">
+  <link rel="alternate" hreflang="ko" href="install-app-windows.html">
+  <link rel="alternate" hreflang="en" href="install-app-windows.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Getting Started &rsaquo; Install &rsaquo; Install App (Windows)</nav>
+    <article>
+      <h1>Install App (Windows)</h1>
+      <p class="error-toc">
+        <a href="#overview">Overview</a>
+        <a href="#download">Download and run</a>
+        <a href="#smartscreen">SmartScreen</a>
+        <a href="#dotnet">.NET 8</a>
+        <a href="#confirm">Confirm install</a>
+        <a href="#progress">Install progress</a>
+        <a href="#launcher">Launcher</a>
+        <a href="#app">Run app</a>
+        <a href="#troubleshoot">Troubleshooting</a>
+        <a href="#summary">Summary</a>
+      </p>
+
+      <h2 id="overview">Overview</h2>
+      <p>This guide installs AWorldMagic on a Windows PC. Download the setup package (zip), extract it, and run <strong>setup.exe</strong>. The installer may prompt for prerequisites (.NET 8, etc.), then <strong>AWorldMagic Launcher</strong> downloads app and data packages and starts AWorldMagic.</p>
+
+      <h2 id="download">Download and run the installer</h2>
+      <p>Download the setup package from the link below.</p>
+      <ul>
+        <li>
+          Setup package:
+          <a href="../data/asicland-aworldmagic-setup.zip"><strong>asicland-aworldmagic-setup.zip</strong></a>
+        </li>
+        <li>Extract example: <code>Downloads\asicland-aworldmagic-setup\</code></li>
+        <li>Executable: <strong>setup.exe</strong> in the extracted folder</li>
+      </ul>
+      <ol>
+        <li>Extract the zip to a folder of your choice.</li>
+        <li>Double-click <strong>setup.exe</strong>.</li>
+      </ol>
+      <p>Use a writable user folder so you usually do not need administrator rights. If antivirus or security software blocks the run, allow an exception per your company policy and try again.</p>
+
+      <h2 id="smartscreen">SmartScreen — allow Run</h2>
+      <p>On first launch, Windows Defender SmartScreen may show <strong>“Can’t connect to SmartScreen right now”</strong> or <strong>“Unknown publisher”</strong>. This is common for internal or offline distribution packages.</p>
+      <p>Click <strong>Run</strong> to continue. (<strong>Don’t run</strong> cancels setup.)</p>
+
+      <figure class="manual-figure">
+        <img src="../picture/Install-Window-Step1-SmartScreen-Cannot-Connect.jpg"
+             alt="SmartScreen warning — Cannot connect to SmartScreen, setup.exe Run">
+        <figcaption>SmartScreen warning — click <strong>Run</strong> to proceed with setup.exe.</figcaption>
+      </figure>
+
+      <h2 id="dotnet">.NET 8 runtime (if required)</h2>
+      <p>If <strong>.NET Desktop Runtime 8.x (x64)</strong> is not installed, <strong>AppAwmLauncher Setup</strong> appears first. The Launcher requires this component.</p>
+      <p>When <code>.NET Desktop Runtime 8.0.x (x64)</code> is listed, click <strong>Install</strong>. If it is already installed, this step is <strong>skipped</strong>.</p>
+      <p><strong>Cancel</strong> exits the entire setup.</p>
+
+      <figure class="manual-figure">
+        <img src="../picture/Install-Window-Step2-DotNet8-Install.jpg"
+             alt="AppAwmLauncher Setup — install .NET Desktop Runtime 8.0.16 x64">
+        <figcaption>Prerequisite .NET 8 Desktop Runtime — click <strong>Install</strong>.</figcaption>
+      </figure>
+
+      <h2 id="confirm">Confirm AWorldMagic installation</h2>
+      <p>In the <strong>Application Install — Security Warning</strong> dialog, verify the name <strong>Asicland AWorldMagic</strong> and the source (internal server address, etc.). The publisher may appear as <strong>Unknown publisher</strong>.</p>
+      <p>Click <strong>Install</strong> to start the main AWorldMagic installation.</p>
+
+      <figure class="manual-figure">
+        <img src="../picture/Install-Window-Step3-AppProgram-Install.jpg"
+             alt="Application install security warning — Asicland AWorldMagic">
+        <figcaption>Install confirmation — click <strong>Install</strong>.</figcaption>
+      </figure>
+
+      <h2 id="progress">Installation progress</h2>
+      <p>The <strong>Installing Asicland AWorldMagic</strong> window shows download and install progress. Wait until it reaches <strong>100%</strong> while files are fetched from the internal server. You may use the PC for other tasks during installation.</p>
+      <p>Do not click <strong>Cancel</strong>; interrupting may leave Launcher or app files incomplete.</p>
+      <p><strong>How to verify:</strong> Progress reaches 100% and the window closes or Launcher opens.</p>
+
+      <figure class="manual-figure">
+        <img src="../picture/Install-Window-Step4-AppProgram-Progress.jpg"
+             alt="Asicland AWorldMagic install progress — download percentage">
+        <figcaption>Install in progress — wait until download and install reach <strong>100%</strong>.</figcaption>
+      </figure>
+
+      <h2 id="launcher">AWorldMagic Launcher</h2>
+      <p>When setup finishes, <strong>AWorldMagic Launcher</strong> opens. It compares and downloads or updates packages such as App, AMagic Core, Global Library, and Project.</p>
+      <ul>
+        <li><strong>Run AWorldMagic at start time</strong> — when checked, the app starts automatically after preparation (default).</li>
+        <li><strong>Run</strong> — download selected packages and launch AWorldMagic.</li>
+        <li><strong>Only Download</strong> — download files without launching the app.</li>
+      </ul>
+      <p><strong>How to verify:</strong> The log shows <code>AWorldMagic Launch completed successfully!</code>.</p>
+
+      <figure class="manual-figure">
+        <img src="../picture/Install-Window-Step5-View-Launcher.jpg"
+             alt="AWorldMagic Launcher — package list and Run button">
+        <figcaption>AWorldMagic Launcher — use <strong>Run</strong> to sync packages and start the app.</figcaption>
+      </figure>
+
+      <h2 id="app">AWorldMagic is running</h2>
+      <p>After the Launcher finishes, the <strong>AWorldMagic</strong> main window opens. If you see the <strong>Welcome</strong> tab, the project tree on the left, and the Designer Shell and Log panes at the bottom, installation and first launch succeeded.</p>
+      <p>For opening or creating a project next, see <a href="quick-start.en.html">Quick Start</a>.</p>
+
+      <figure class="manual-figure">
+        <img src="../picture/Install-Window-Step6-View-Program.jpg"
+             alt="AWorldMagic main window — Welcome tab and Designer Shell">
+        <figcaption>AWorldMagic running — Welcome screen and Designer Shell are visible.</figcaption>
+      </figure>
+
+      <h2 id="troubleshoot">Troubleshooting</h2>
+      <table>
+        <thead>
+          <tr><th>Symptom</th><th>What to check</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Blocked by SmartScreen</td><td>Choose <strong>Run</strong>; on corporate PCs, check IT policy or allowlisting</td></tr>
+          <tr><td>.NET install dialog repeats</td><td>Install .NET Desktop Runtime 8.x (x64) manually, then rerun setup.exe</td></tr>
+          <tr><td>Install progress stalls</td><td>Internal network, VPN, firewall; reachability of source server (e.g. 10.10.10.x)</td></tr>
+          <tr><td>Launcher errors</td><td>Read log messages; retry <strong>Run</strong> or use <strong>Only Download</strong> then Run again</td></tr>
+          <tr><td>App exits immediately</td><td>Check Log pane; ensure App and AMagic Core packages show 100% in Launcher</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="summary">Summary</h2>
+      <ol>
+        <li>Download <a href="../data/asicland-aworldmagic-setup.zip">asicland-aworldmagic-setup.zip</a> → extract → run <strong>setup.exe</strong></li>
+        <li>On SmartScreen, click <strong>Run</strong></li>
+        <li>If prompted, <strong>Install</strong> .NET Desktop Runtime 8.x</li>
+        <li>On security warning, click <strong>Install</strong></li>
+        <li>Wait until progress reaches <strong>100%</strong></li>
+        <li>In Launcher, click <strong>Run</strong> to sync packages</li>
+        <li>Confirm the AWorldMagic Welcome screen</li>
+      </ol>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-09-22</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

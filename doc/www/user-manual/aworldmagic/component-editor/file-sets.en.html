@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File sets — Component Editor — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="file-sets.html">
+  <link rel="alternate" hreflang="en" href="file-sets.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Component Editor &rsaquo; File sets</nav>
+    <article>
+      <h1>Component Editor — File sets</h1>
+
+      <p>
+        The <strong>File sets</strong> panel manages IP-XACT <code>fileSet</code> entries, the HDL/constraint/document
+        files attached to a component, and <strong>file dependencies</strong> between them.
+        Select <strong>File sets</strong> in the Component Editor left tree to show
+        <strong>File sets summary</strong> and <strong>File dependencies</strong> on the right.
+      </p>
+
+      <p class="error-toc">
+        <a href="#summary">1. File sets summary</a> ·
+        <a href="#dependencies">2. File dependencies</a>
+        (<a href="#dep-filters">2.1 Filter toolbar</a>,
+        <a href="#dep-table">2.2 File dependency table</a>) ·
+        <a href="#source-dirs">3. File set source directories</a> ·
+        <a href="#dep-info">4. Dependency information</a> ·
+        <a href="#tree">5. Left tree — file set nodes</a>
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../picture/component-editor-fileset-screenshot.jpg" alt="Component Editor File sets — CORTEXM3INTEGRATION (roa) example">
+        <figcaption>
+          Component Editor — File sets. Example: Project Library <code>arm.com:cpu:CORTEXM3INTEGRATION:roa</code>.
+          Summary table on top; File dependencies in the center; source directories and Dependency information at the bottom.
+        </figcaption>
+      </figure>
+
+      <p>
+        When the left tree lists file set nodes under <strong>File sets</strong> (e.g. <code>rtlSource</code>),
+        selecting a node opens a dedicated file-set editor for names, file lists, and build options (section 5).
+        This page documents the <strong>File sets</strong> root panel (summary + dependency UI).
+      </p>
+
+      <h2 id="summary"><span class="section-num">1.</span> File sets summary</h2>
+      <p>
+        Top area: a table of every <strong>file set</strong> on the component.
+        Each IP-XACT <code>fileSet</code> element maps to one row.
+        Use the context menu to add/remove rows and import/export CSV.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Column</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Name</strong></td>
+            <td>
+              Required file set identifier, unique within the component XML.
+              Screenshot example: <code>rtlSource</code> — RTL Verilog sources.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Group identifiers</strong></td>
+            <td>
+              Optional tags describing purpose (multiple allowed).
+              The editor may suggest <code>sourceFiles</code>, <code>simulation</code>, <code>documentation</code>, etc.
+              Used by synthesis/simulation flows to classify file sets.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Description</strong></td>
+            <td>
+              Optional free-text description for catalogs or team notes.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Changes apply to the in-memory model immediately and are written to IP-XACT XML on save.
+        Default CSV import/export path: <code>fileSetList.csv</code> under the component directory.
+      </p>
+
+      <h2 id="dependencies"><span class="section-num">2.</span> File dependencies</h2>
+      <p>
+        Central area listing files from <strong>all file sets</strong> in a tree/table and visualizing
+        <strong>dependencies</strong> from includes, instantiations, etc.
+        Type-specific plugins analyze Verilog, VHDL, C, and other sources.
+        A dependency scan runs when the panel is first shown.
+      </p>
+
+      <h3 id="dep-filters"><span class="section-num">2.1</span> Filter toolbar</h3>
+      <p>
+        Toggle buttons above the table filter what appears in the dependency graph/list.
+        Multiple filters can be active. <strong>Rescan</strong> on the right re-runs dependency analysis.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Filter</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Show Unchanged Files</strong></td>
+            <td>Files unchanged since the last analysis (green status).</td>
+          </tr>
+          <tr>
+            <td><strong>Show Changed Files (Only Contents Changed)</strong></td>
+            <td>Files whose contents changed (yellow).</td>
+          </tr>
+          <tr>
+            <td><strong>Show Changed Files (Dependencies Changed)</strong></td>
+            <td>Files whose dependencies changed (red).</td>
+          </tr>
+          <tr>
+            <td><strong>Show Bidirectional Dependencies</strong></td>
+            <td>Bidirectional (↔) dependency arrows.</td>
+          </tr>
+          <tr>
+            <td><strong>Show Unidirectional Dependencies</strong></td>
+            <td>Unidirectional (→) dependency arrows.</td>
+          </tr>
+          <tr>
+            <td><strong>Show Manual Dependencies</strong></td>
+            <td>User-created dependencies (e.g. magenta).</td>
+          </tr>
+          <tr>
+            <td><strong>Show Analyzed Dependencies</strong></td>
+            <td>Automatically analyzed dependencies (e.g. black).</td>
+          </tr>
+          <tr>
+            <td><strong>Show External</strong></td>
+            <td>References outside the component/file sets.</td>
+          </tr>
+          <tr>
+            <td><strong>Show Differences</strong></td>
+            <td>Highlights differences between analysis and stored dependencies.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="dep-table"><span class="section-num">2.2</span> File dependency table</h3>
+      <p>
+        Hierarchical tree of folders and files with file-set membership and dependency arrows.
+        The Path column may use project macros such as <code>$(REPO_DESIGN)</code>.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Column</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Status</strong></td>
+            <td>
+              Change state since last analysis (green/yellow/red icons).
+              Use before/after Rescan to spot drift.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Path</strong></td>
+            <td>
+              File path on disk. Folder nodes contain child <code>.v</code>, <code>.vhd</code>, etc.
+              Screenshot example: <code>$(REPO_DESIGN)/ROA_TOP/rtl/.../cm3_bus_matrix/verilog/cm3_bus_matrix.v</code>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Filesets</strong></td>
+            <td>
+              File set name(s) containing the file. Screenshot: all Verilog files map to <code>rtlSource</code>.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>#</strong> (Create dependency)</td>
+            <td>
+              Create a manual dependency: first click = dependent file, second click = prerequisite file.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Dependencies</strong></td>
+            <td>
+              Dependency arrows for the file. Dependent end is rounded; prerequisite end is an arrowhead.
+              Click an arrow to show details in <strong>Dependency information</strong> below.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="source-dirs"><span class="section-num">3.</span> File set source directories</h2>
+      <p>
+        List at the <strong>bottom left</strong> of File dependencies.
+        Maps to component XML <code>sourceDirectory</code> entries — roots scanned when the tool
+        automatically discovers files for file sets.
+      </p>
+      <ul>
+        <li>When empty, the hint <em>Double click to add new item.</em> is shown.</li>
+        <li>Double-click or edit to add paths relative or absolute to the component.</li>
+        <li>Changes refresh the dependency model; Rescan picks up files under new roots.</li>
+      </ul>
+
+      <h2 id="dep-info"><span class="section-num">4.</span> Dependency information</h2>
+      <p>
+        When you select a dependency arrow, the <strong>bottom right</strong> panel shows its properties.
+        The title becomes e.g. <code>Dependency information: fileA ---&gt; fileB</code>.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Field</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Description</strong></td>
+            <td>Free-text note for the dependency (include/instantiation context).</td>
+          </tr>
+          <tr>
+            <td><strong>Bidirectional</strong></td>
+            <td>Both files depend on each other (↔). Editable for manual dependencies only.</td>
+          </tr>
+          <tr>
+            <td><strong>Locked</strong></td>
+            <td>Protects the dependency from Rescan/edits. Manual, non-bidirectional only.</td>
+          </tr>
+          <tr>
+            <td><strong>Reverse direction</strong></td>
+            <td>Swaps dependent and prerequisite files. Manual dependencies only.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="tree"><span class="section-num">5.</span> Left tree — file set nodes</h2>
+      <p>
+        Selecting a file set under <strong>File sets</strong> in the left tree (e.g. <code>rtlSource</code>)
+        switches to the per-file-set editor:
+      </p>
+      <ul>
+        <li><strong>File set name and description</strong></li>
+        <li><strong>Group identifiers</strong> — same concept as the summary table</li>
+        <li><strong>Files</strong> — individual files, types, build commands</li>
+        <li><strong>Dependent directories</strong> — extra search paths at file-set scope</li>
+      </ul>
+      <p>
+        The File sets root (this page) handles <em>all file sets + cross-file dependencies</em>;
+        child nodes handle <em>one file set’s files and attributes</em>.
+      </p>
+
+      <h2><span class="section-num">6.</span> Related topics</h2>
+      <p>
+        <a href="general.en.html">General</a> — component VLNV and Kactus attributes.
+        <a href="parameters.en.html">Parameters</a> — component parameter editing.
+        <a href="views.en.html">Views</a> — component view definitions.
+        <a href="ports.en.html">Ports</a> — wire and transactional port editing.
+        Bus interfaces and other Component Editor panels will be documented separately.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-08-28</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

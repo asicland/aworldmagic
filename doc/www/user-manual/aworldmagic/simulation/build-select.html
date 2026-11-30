@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select — Build TestCase — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="build-select.html">
+  <link rel="alternate" hreflang="en" href="build-select.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Simulation &rsaquo; Build TestCase &rsaquo; Select</nav>
+    <article>
+      <h1>Select/Build TestCase</h1>
+
+      <p>
+        Simulation 메뉴와 Synthesis 메뉴, 그리고 그 단축키는 열린 프로젝트 버전이 <strong>Ver1</strong>일 때만 켜집니다.
+        Ver0이거나 프로젝트가 없으면 메뉴가 회색이고 단축키도 동작하지 않습니다.
+      </p>
+
+      <p>
+        Simulation 메뉴의 <strong>Select/Build TestCase</strong> (Shift+F7)는
+        <strong>TestCase Select</strong> 대화상자를 엽니다.
+        고른 테스트케이스만 빌드합니다. All, Current는 이 대화상자를 열지 않습니다.
+      </p>
+      <p>
+        목록의 각 줄은 굵은 테스트케이스 이름, 그 아래 인자, 그 아래 절대 경로입니다.
+        체크하거나 줄을 클릭하면 선택됩니다. 여러 개를 고를 수 있습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>버튼</th><th>결과</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>OK</strong></td><td>하나 이상 선택됐으면 그 테스트케이스를 빌드하고 대화상자를 닫습니다.</td></tr>
+          <tr><td><strong>Cancel</strong></td><td>빌드하지 않고 닫습니다.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        아무것도 고르지 않고 OK를 누르면 <strong>Please select at least one test case.</strong> 가 뜨고 대화상자는 그대로입니다.
+      </p>
+      <p>
+        빌드 로그 문구는 <a href="build-all.html">Build All TestCase</a>와 같습니다.
+        오른쪽 툴바 <strong>Build TestCase</strong>는 이 대화상자를 열지 않습니다.
+        오른쪽 독 <strong>Simulation TestCase Build</strong>를 열고 닫습니다.
+        독의 <strong>TestCase</strong> 콤보로 이미 빌드된 로그를 고릅니다.
+        오류 위치로 읽히는 줄을 더블클릭하거나 Enter를 누르면 그 소스 파일을 편집기로 엽니다. 위치가 아니면 열리지 않습니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

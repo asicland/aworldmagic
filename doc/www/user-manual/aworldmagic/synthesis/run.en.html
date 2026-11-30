@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Run Synthesis — Synthesis — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="run.html">
+  <link rel="alternate" hreflang="en" href="run.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Synthesis &rsaquo; Run Synthesis</nav>
+    <article>
+      <h1>Run Synthesis</h1>
+
+      <p>
+        The Simulation menu, the Synthesis menu, and their shortcuts turn on only when the open project version is <strong>Ver1</strong>.
+        On Ver0, or with no project open, the menus are gray and the shortcuts do nothing.
+      </p>
+
+      <p>
+        Synthesis &rsaquo; <strong>Run Synthesis</strong> (F6) starts synthesis.
+        It first rewrites <code>synthesis/analyze/system_rtl.f</code>.
+        If the chip cannot be found, the log shows <strong>make_syn: cannot regenerate system_rtl.f (invalid Chip).</strong>
+        The synthesis command still continues after that line.
+      </p>
+      <p>
+        That list is a different file from <code>synthesis/f_list/system_rtl.f</code>, which
+        <a href="generate-verilog-list.en.html">Generate Verilog List</a> writes.
+      </p>
+      <p>
+        The run deletes the local <code>synthesis/output</code> folder and synthesizes from scratch.
+        A successful delete logs <strong>Removed local synthesis output for full re-synthesis:</strong> plus the path.
+        A failed delete logs <strong>Failed to remove local synthesis output:</strong>.
+        On Windows, <strong>Waiting for file sync</strong> can appear.
+        If another job is running, the log repeats <strong>Applicaton is busy now.</strong>
+      </p>
+      <p>
+        When synthesis ends, the log shows <strong>======== Synthesish Done ========</strong>. That spelling is what the log shows.
+        The next line is <strong>Summary: N error(s) in total.</strong>
+        A log file may open in the editor. On Linux the Console text is saved to <code>compile.log</code> and that file is opened.
+        If the save fails, the log shows <strong>Cannot write compile.log:</strong>.
+      </p>
+      <p>
+        To stop it early, use <a href="break.en.html">Break</a> (Shift+F10).
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

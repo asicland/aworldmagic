@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BusAbsDef — Project — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="new-busabsdef.html">
+  <link rel="alternate" hreflang="en" href="new-busabsdef.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Main Menu &rsaquo; Project &rsaquo; New &rsaquo; BusAbsDef</nav>
+    <article>
+      <h1>Project — New BusAbsDef</h1>
+
+      <p><strong>Project &gt; New &gt; BusAbsDef</strong> creates a Bus Abstraction Definition for a Bus that is already in the Project Library. The shortcut is <strong>Ctrl+Shift+A</strong>. The title is <strong>New BusAbsDef</strong>. The buttons are <strong>Create</strong> and <strong>Cancel</strong>.</p>
+      <p>With no project, an error titled <strong>New BusAbsDef</strong> says <strong>No project is open.</strong> The dialog does not open.</p>
+      <p><a href="new-io.en.html">New IO</a> creates a new Bus and a paired Abstraction Definition in the Bus folder. BusAbsDef does not create a Bus. It creates only an Abstraction Definition that points at the chosen Bus, and stores the file in the new VLNV folder rather than beside the Bus XML.</p>
+
+      <p class="error-toc"><a href="#fields">1. Fields</a> · <a href="#errors">2. Errors</a> · <a href="#after">3. After create</a></p>
+
+      <h2 id="fields"><span class="section-num">1.</span> Fields</h2>
+      <p>The subtitle says the dialog creates a Bus Abstraction Definition for an existing Bus in the Project Library. The left column is <strong>Bus</strong>. The right column is <strong>BusAbsDef</strong>. Each column has Vendor, Library, Name, and Version. The preview under a column is <code>VLNV: vendor:library:name:version</code>. An empty part is an em dash (—).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Meaning</th>
+            <th>Autocomplete</th>
+            <th>Version</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bus</td>
+            <td>An existing Bus VLNV</td>
+            <td>Buses in the Project Library</td>
+            <td>Empty</td>
+          </tr>
+          <tr>
+            <td>BusAbsDef</td>
+            <td>The new Abstraction Definition VLNV</td>
+            <td>BusAbs documents in the Project Library</td>
+            <td>Default <code>1.0</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>The red error line sits directly above Create. The dialog stays open when there is an error.</p>
+
+      <h2 id="errors"><span class="section-num">2.</span> Errors</h2>
+      <ul>
+        <li><strong>No project is open.</strong></li>
+        <li><strong>Bus Vendor field must be filled</strong>, and the same for an empty Bus Library, Name, or Version</li>
+        <li><strong>BusAbsDef Vendor field must be filled</strong>, and the same for an empty BusAbsDef Library, Name, or Version</li>
+        <li><strong>The Project Library does not contain this Bus.</strong> — the Bus VLNV is not a Bus in the Project Library</li>
+        <li><strong>The Project Library already contains this BusAbsDef VLNV.</strong> — that VLNV is already present</li>
+      </ul>
+
+      <h2 id="after"><span class="section-num">3.</span> After create</h2>
+      <p>The XML is saved under the project library in <code>vendor/library/name/version</code>. Vendor <code>a</code>, Library <code>b</code>, Name <code>c</code>, and Version <code>d</code> become the folders <code>a/b/c/d</code>. The folder does not have to be the folder that holds the Bus XML.</p>
+      <p>The editor opens on the new VLNV. The <a href="../../bottom-panel/output.en.html">Log Window</a> records that the Abstraction Definition XML was created, with the VLNV, the Bus, and the path.</p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

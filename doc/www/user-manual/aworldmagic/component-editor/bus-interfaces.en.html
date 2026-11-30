@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus interfaces — Component Editor — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="bus-interfaces.html">
+  <link rel="alternate" hreflang="en" href="bus-interfaces.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Component Editor &rsaquo; Bus interfaces</nav>
+    <article>
+      <h1>Component Editor — Bus interfaces</h1>
+
+      <p>
+        <strong>Bus interfaces</strong> edits the bus interfaces of a hardware component:
+        which bus definition and abstraction definition each interface uses,
+        and how logical signals connect to the physical ports edited in <a href="ports.en.html">Ports</a>.
+        In the Component Editor left tree, select <strong>Bus interfaces</strong> to open the
+        <strong>Bus Interfaces Summary</strong> table.
+        Select an interface name in the tree to open that interface on the <strong>General</strong> and <strong>Port maps</strong> tabs.
+      </p>
+      <p>
+        The tree item is present only for a hardware component.
+        The last tab you viewed (General or Port maps) opens again the next time.
+      </p>
+
+      <p class="error-toc">
+        <a href="#summary">1. Bus Interfaces Summary</a> ·
+        <a href="#editor">2. One bus interface</a> ·
+        <a href="#general">3. General</a>
+        (<a href="#name-bus">3.1 Name and bus definition</a>,
+        <a href="#details">3.2 General</a>,
+        <a href="#abstraction">3.3 Abstraction definition</a>,
+        <a href="#mode">3.4 Interface mode</a>) ·
+        <a href="#port-maps">4. Port maps</a>
+        (<a href="#physical">4.1 Physical ports</a>,
+        <a href="#maps">4.2 Port Maps</a>)
+      </p>
+
+      <h2 id="summary"><span class="section-num">1.</span> Bus Interfaces Summary</h2>
+      <p>
+        Use the summary table to add, remove, and reorder interfaces.
+        Drag a row to change its order. Drop a library VLNV onto the
+        <strong>Bus definition</strong> or <strong>Abstraction definition</strong> cell.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Column</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>Name that identifies this bus interface inside the component.</td></tr>
+          <tr><td><strong>Bus definition</strong></td><td>VLNV of the bus definition this interface follows.</td></tr>
+          <tr><td><strong>Abstraction definition</strong></td><td>VLNV of the abstraction definition that supplies the logical signals.</td></tr>
+          <tr><td><strong>Interface mode</strong></td><td><code>master</code>, <code>slave</code>, <code>system</code>, <code>mirroredMaster</code>, <code>mirroredSlave</code>, <code>mirroredSystem</code>, or <code>monitor</code>.</td></tr>
+          <tr><td><strong>Description</strong></td><td>Description of the interface.</td></tr>
+        </tbody>
+      </table>
+      <p>Right-click the table for:</p>
+      <ul>
+        <li><strong>Add row</strong> / <strong>Remove row</strong> / <strong>Remove all rows</strong></li>
+        <li><strong>Copy</strong> / <strong>Paste</strong>, and <strong>Copy element</strong> / <strong>Paste element</strong></li>
+        <li><strong>Import from CSV</strong> / <strong>Export to CSV</strong> — default file <code>busIfListing.csv</code> in the component folder</li>
+        <li><strong>Import from Excel</strong> / <strong>Export to Excel</strong> — <code>Export.xlsx</code> in the component folder, sheet <code>Bus_interfaces</code></li>
+      </ul>
+
+      <h2 id="editor"><span class="section-num">2.</span> One bus interface</h2>
+      <p>Opening one interface shows only these two tabs.</p>
+      <table>
+        <thead>
+          <tr><th>Tab</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>General</strong></td>
+            <td>Name, bus definition, interface mode, abstraction definitions, mode-specific options, and parameters.</td>
+          </tr>
+          <tr>
+            <td><strong>Port maps</strong></td>
+            <td>Connects the abstraction’s logical signals to the component’s physical ports. Edit the ports themselves in <a href="ports.en.html">Ports</a>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="general"><span class="section-num">3.</span> General</h2>
+
+      <h3 id="name-bus"><span class="section-num">3.1</span> Name and bus definition</h3>
+      <p>
+        <strong>Name and description</strong> contains <strong>Name</strong>, <strong>Display Name</strong>, and <strong>Description</strong>.
+        Renaming the interface also renames the target of the Port maps tab.
+      </p>
+      <p>
+        <strong>Bus definition</strong> sets the bus-definition VLNV with Vendor, Library, Name, and Version.
+        If that definition has a default abstraction and the abstraction list is empty, one abstraction row can be added for it.
+      </p>
+
+      <h3 id="details"><span class="section-num">3.2</span> General</h3>
+      <p>The group title is <strong>General</strong>.</p>
+      <table>
+        <thead>
+          <tr><th>Field</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Interface mode</strong></td>
+            <td>
+              <code>master</code>, <code>slave</code>, <code>system</code>,
+              <code>mirroredMaster</code>, <code>mirroredSlave</code>, <code>mirroredSystem</code>, or <code>monitor</code>.
+              Changing the mode changes the mode-specific group below.
+            </td>
+          </tr>
+          <tr><td><strong>Addressable unit size</strong></td><td>Number of bits in one addressable unit.</td></tr>
+          <tr><td><strong>Endianness</strong></td><td><code>little</code>, <code>big</code>, or empty.</td></tr>
+          <tr>
+            <td><strong>Bit steering</strong></td>
+            <td>
+              <code>on</code>, <code>off</code>, or empty.
+              A non-empty value is shown in the error color for <code>mirroredMaster</code>, <code>system</code>, and <code>mirroredSystem</code>.
+            </td>
+          </tr>
+          <tr><td><strong>Connection required</strong></td><td>Whether a connection to this interface is required.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="abstraction"><span class="section-num">3.3</span> Abstraction definition</h3>
+      <p>
+        The group title is <strong>Abstraction definition</strong>.
+        One interface can list more than one abstraction.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Column</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Abstraction definition</strong></td><td>Abstraction-definition VLNV. You can drop a library VLNV here.</td></tr>
+          <tr><td><strong>View references</strong></td><td>View names that use this abstraction. Several names are separated by <code>; </code>.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        The <strong>Abstraction definition</strong> combo box on the Port maps tab chooses which of these abstractions you are editing.
+      </p>
+
+      <h3 id="mode"><span class="section-num">3.4</span> Interface mode</h3>
+      <p>The group beside General changes with the mode. This page does not describe a Memory maps editor or an Address spaces editor. The fields below only store a reference to a name that is already on the component.</p>
+      <table>
+        <thead>
+          <tr><th>Mode</th><th>What the group shows</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>master</strong></td>
+            <td><strong>Address space</strong> and <strong>Base address, f(x)</strong>. Base address accepts a parameter expression.</td>
+          </tr>
+          <tr>
+            <td><strong>slave</strong></td>
+            <td>
+              A checkable <strong>Memory map</strong> group (a memory-map name) and a checkable
+              <strong>Transparent bridge(s)</strong> group (column <strong>Master bus interface</strong>).
+              They are not both on at once. A memory-map reference blocks the bridge, and existing bridges block the memory map.
+              <strong>File set references</strong> separately lists file-set names tied to this slave.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>system</strong> / <strong>mirroredSystem</strong></td>
+            <td><strong>System group</strong>. The list comes from the groups allowed by the current bus definition. The group title is <strong>System</strong> or <strong>Mirrored system</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>mirroredMaster</strong></td>
+            <td>The group title is <strong>Mirrored Master</strong> and the only text is <em>No mode specific options.</em></td>
+          </tr>
+          <tr>
+            <td><strong>mirroredSlave</strong></td>
+            <td><strong>Remap address, f(x)</strong> and <strong>Range, f(x)</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>monitor</strong></td>
+            <td>
+              <strong>Interface mode</strong> of the interface being monitored, and <strong>Group</strong> when that mode is a system mode.
+              An empty mode makes this group invalid. System and mirrored system also require a group.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The <strong>Parameters</strong> group at the bottom holds parameters that belong only to this bus interface.
+        Column meanings match <a href="parameters.en.html">Parameters</a>.
+      </p>
+
+      <h2 id="port-maps"><span class="section-num">4.</span> Port maps</h2>
+      <p>
+        The upper area lists the component’s physical ports. The lower area lists logical signals and port maps for the selected abstraction.
+        Change port names, directions, and widths in <a href="ports.en.html">Ports</a>.
+      </p>
+
+      <h3 id="physical"><span class="section-num">4.1</span> Physical ports</h3>
+      <p>Columns in <strong>Physical ports</strong>:</p>
+      <table>
+        <thead>
+          <tr><th>Column</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>Physical port name.</td></tr>
+          <tr><td><strong>Direction</strong></td><td>Port direction.</td></tr>
+          <tr><td><strong>Initiative</strong></td><td>Initiative of a transactional port.</td></tr>
+          <tr><td><strong>Left bound</strong></td><td>Left (higher) bound.</td></tr>
+          <tr><td><strong>Right bound</strong></td><td>Right (lower) bound.</td></tr>
+          <tr><td><strong>Size</strong></td><td>Bit width.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Physical port filters</strong></p>
+      <ul>
+        <li><strong>Name</strong> — show ports whose names contain this text. The filter is kept the next time you open Port maps.</li>
+        <li><strong>Type</strong> — <code>Wire</code> or <code>Transactional</code>.</li>
+        <li><strong>Direction</strong> — empty, <code>In</code>, <code>Out</code>, or <code>InOut</code>.</li>
+        <li><strong>Hide connected</strong> — hide ports that already appear in a map. This starts checked.</li>
+      </ul>
+      <p>
+        <strong>Physical port prefix</strong> under <strong>Auto connect options</strong> is the prefix added to physical port names during automatic connection.
+        <strong>Auto connect all</strong> connects the current abstraction’s logical signals to physical ports that match the naming rule.
+      </p>
+
+      <h3 id="maps"><span class="section-num">4.2</span> Port Maps</h3>
+      <p>
+        Choose the abstraction in the <strong>Abstraction definition</strong> combo box.
+        The <strong>Add</strong> menu creates missing map rows with <strong>All signals</strong>, <strong>Required signals</strong>, or <strong>Optional signals</strong>.
+        <strong>Remove all</strong> clears every port map of the current abstraction.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Column</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Logical signal</strong></td><td>Logical signal name from the abstraction.</td></tr>
+          <tr><td><strong>Requirement</strong></td><td>Whether that signal is required or optional.</td></tr>
+          <tr><td><strong>Logical Width</strong></td><td>Width of the logical signal.</td></tr>
+          <tr><td><strong>Logical left f(x)</strong> / <strong>Logical right f(x)</strong></td><td>Bit range on the logical side. An expression is allowed.</td></tr>
+          <tr><td><strong>Physical port</strong></td><td>Physical port name from <a href="ports.en.html">Ports</a>.</td></tr>
+          <tr><td><strong>Physical Width</strong></td><td>Width of the physical port.</td></tr>
+          <tr><td><strong>Physical left f(x)</strong> / <strong>Physical right f(x)</strong></td><td>Bit range on the physical side.</td></tr>
+          <tr><td><strong>Invert</strong></td><td>Whether the connection is inverted.</td></tr>
+          <tr><td><strong>Informative</strong></td><td>Whether the map is informative only.</td></tr>
+          <tr><td><strong>Tie Off f(x)</strong></td><td>Constant used when the signal is tied off instead of connected to a port.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        The port-map table context menu includes <strong>Auto connect</strong>, <strong>All</strong>, <strong>Required</strong>, and <strong>Optional</strong>.
+        The table can be imported and exported as CSV or Excel.
+        The default Excel file is <code>Export.xlsx</code> in the component folder. The sheet name is <code>Port_maps_</code> plus the bus interface name.
+      </p>
+
+      <h2><span class="section-num">5.</span> Related pages</h2>
+      <p>
+        <a href="ports.en.html">Ports</a> — physical ports that port maps refer to.
+        <a href="parameters.en.html">Parameters</a> — parameter columns.
+        <a href="file-sets.en.html">File sets</a> — file-set references on a slave.
+        <a href="views.en.html">Views</a> — view references on an abstraction.
+        <a href="general.en.html">General</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

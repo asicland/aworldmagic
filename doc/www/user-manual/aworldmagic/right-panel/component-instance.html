@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Component Instance Details — 오른쪽 패널 — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="component-instance.html">
+  <link rel="alternate" hreflang="en" href="component-instance.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 오른쪽 패널 &rsaquo; Component Instance Details</nav>
+    <article>
+      <h1>Component Instance Details</h1>
+      <p>
+        HW Design에서 컴포넌트 인스턴스를 선택하면 <strong>Component Instance Details</strong>에
+        그 인스턴스의 VLNV, 이름, active view, configurable element가 표시됩니다.
+        오른쪽 툴바 버튼 이름은 <strong>Component Instance Detail</strong>입니다.
+      </p>
+      <p>
+        다른 오른쪽 독이 이미 열려 있으면, 인스턴스를 선택하는 즉시 이 독으로 바뀝니다.
+        오른쪽 독이 하나도 열려 있지 않으면 툴바 아이콘만 켜지고, 버튼을 눌러야 독이 보입니다.
+        HW Design이 아닌 탭에서는 내용이 비워집니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#vlnv">1. Component VLNV</a> ·
+        <a href="#name">2. Component instance name</a> ·
+        <a href="#view">3. Configuration</a> ·
+        <a href="#elements">4. Configurable element values</a>
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/ComponentInstanceDetails/RightToolBar-ComponentInstanceDetails.jpg"
+             alt="Component Instance Details — u_cmu_top, asicland platform CMU_TOP roa">
+        <figcaption>
+          Component Instance Details. 예: 인스턴스 <code>u_cmu_top</code>,
+          컴포넌트 <code>asicland:platform:CMU_TOP:roa</code>.
+          Active view와 configurable element가 없으면 해당 칸은 비어 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="vlnv"><span class="section-num">1.</span> Component VLNV</h2>
+      <p>
+        인스턴스가 가리키는 컴포넌트의 VLNV입니다. 예: <code>asicland:platform:CMU_TOP:roa</code>.
+        이 화면에서는 바꿀 수 없습니다.
+      </p>
+
+      <h2 id="name"><span class="section-num">2.</span> Component instance name</h2>
+      <table>
+        <thead>
+          <tr><th>필드</th><th>동작</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Name</strong></td>
+            <td>디자인 안의 인스턴스 이름입니다. 예: <code>u_cmu_top</code>. 바꾸면 캔버스의 인스턴스 이름도 바뀝니다.</td>
+          </tr>
+          <tr>
+            <td><strong>Display Name</strong></td>
+            <td>표시용 이름입니다. 비어 있을 수 있습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>Description</strong></td>
+            <td>인스턴스 설명입니다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>design가 잠겨 있으면 Name, Display Name, Description을 고칠 수 없습니다.</p>
+
+      <h2 id="view"><span class="section-num">3.</span> Configuration</h2>
+      <p>
+        <strong>Active view</strong>는 이 인스턴스에 지정된 view 이름을 보여 주기만 합니다.
+        design configuration이 없거나 그 인스턴스에 view가 없으면 비어 있습니다.
+        view를 고르거나 지우는 곳은
+        <a href="design-configuration-details.html">Design Configuration Details</a>의 View Configuration 표입니다.
+      </p>
+
+      <h2 id="elements"><span class="section-num">4.</span> Configurable element values</h2>
+      <p>
+        선택한 view의 configurable element가 표로 나옵니다. 요소가 없으면 표는 비어 있습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>열</th><th>의미</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>파라미터 이름입니다.</td></tr>
+          <tr><td><strong>Value, f(x)</strong></td><td>이 인스턴스에 준 값 또는 식입니다. design가 잠겨 있지 않으면 고칠 수 있습니다.</td></tr>
+          <tr><td><strong>Default value</strong></td><td>컴포넌트에 정의된 기본값입니다.</td></tr>
+          <tr><td><strong>Type</strong></td><td>값의 형식입니다.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Show immediate values</strong>를 켜면, 이 인스턴스에서 고칠 수 없는 immediate 값도 표에 나옵니다.
+        끄면 고칠 수 있는 값만 보입니다.
+      </p>
+      <p>
+        소프트웨어 인스턴스는 이 표 대신 <strong>File set reference</strong>를 보여 줍니다.
+        시스템 매핑 인스턴스는 configurable element 대신 property value를 보여 줍니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

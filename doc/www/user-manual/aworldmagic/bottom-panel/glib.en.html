@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>glib — Designer Shell — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="glib.html">
+  <link rel="alternate" hreflang="en" href="glib.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Bottom Panel &rsaquo; Console &rsaquo; glib</nav>
+    <article>
+      <h1>Designer Shell — glib</h1>
+
+      <p>
+        <strong>Designer Shell</strong> is the Tcl-style command console in the main window
+        bottom <strong>Console</strong> dock. The prompt is <code>[Designer Shell]$</code>.
+        This page documents the <code>glib</code> command set — Global Library list, create,
+        remove, and Component Wizard.
+      </p>
+      <p>
+        Help: <code>help glib</code> or <code>help glib SUBCOMMAND</code>
+        (for example <code>help glib create</code>, <code>help glib component</code>).
+        Create, remove, and Component Wizard use <code>-key=value</code> arguments.
+      </p>
+
+      <nav class="page-toc" aria-label="On this page">
+        <ol>
+          <li><a href="#overview">1. Overview</a></li>
+          <li><a href="#summary">2. Command summary</a></li>
+          <li><a href="#list">3. glib list</a></li>
+          <li><a href="#create">4. glib create</a></li>
+          <li><a href="#remove">5. glib remove</a></li>
+          <li>
+            <a href="#component-wizard">6. glib component wizard</a>
+            <ol>
+              <li><a href="#cw-usage">6.1 Usage</a></li>
+              <li><a href="#cw-prereq">6.2 Prerequisites</a></li>
+              <li><a href="#cw-behavior">6.3 Behavior</a></li>
+              <li><a href="#cw-errors">6.4 Errors</a></li>
+              <li><a href="#cw-example">6.5 Example</a></li>
+            </ol>
+          </li>
+          <li><a href="#related">7. Related</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="overview"><span class="section-num">1.</span> Overview</h2>
+      <p>
+        <code>glib</code> is the Designer Shell root for Global Library commands.
+        With no subcommand, the shell reports an error and prints usage.
+      </p>
+      <p>
+        The command that changes the library is <code>glib component wizard</code>.
+        <code>glib list</code>, <code>glib create</code>, and <code>glib remove</code>
+        validate their arguments and then print
+        <code>[ SYSTEM ] | glib - … | Done.</code>
+        They do not print a library listing, and they do not create or delete files in the Global Library.
+      </p>
+      <p>
+        The <code>help glib</code> summary shows positional VLNV tokens
+        (<code>glib create VENDOR LIBRARY NAME VERSION</code>).
+        The form that runs is <code>io</code> or <code>ip</code> plus
+        <code>-vendor=</code> <code>-library=</code> <code>-name=</code> <code>-version=</code>.
+      </p>
+
+      <h2 id="summary"><span class="section-num">2.</span> Command summary</h2>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>Summary</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>glib list</code></td>
+            <td>Accepts the command. Does not print the Global Library list</td>
+          </tr>
+          <tr>
+            <td><code>glib create io|ip …</code></td>
+            <td>Checks VLNV options, then prints Done. Does not create a file</td>
+          </tr>
+          <tr>
+            <td><code>glib remove io|ip …</code></td>
+            <td>Checks VLNV options, then prints Done. Does not delete a file</td>
+          </tr>
+          <tr>
+            <td><code>glib component wizard …</code></td>
+            <td>Opens Component Wizard for a Component that is already in the Global Library</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="list"><span class="section-num">3.</span> glib list</h2>
+      <pre>glib list</pre>
+      <p>
+        The help text says the command shows the available Global Library list.
+        The current command prints only <code>[ SYSTEM ] | glib - List | Done.</code>
+      </p>
+
+      <h2 id="create"><span class="section-num">4.</span> glib create</h2>
+      <pre>glib create io -vendor=V -library=L -name=N -version=Ver
+glib create ip -vendor=V -library=L -name=N -version=Ver</pre>
+      <p>
+        <code>io</code> or <code>ip</code> and all four VLNV keys are required.
+        After the check, the console prints
+        <code>[ SYSTEM ] | glib - Create | Done (I/O).</code> or
+        <code>Done (IP).</code>
+        The command does not write a Component file into the Global Library.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Situation</th><th>Message (summary)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Missing <code>io</code> / <code>ip</code></td>
+            <td>Argument error — <code>help glib create</code></td>
+          </tr>
+          <tr>
+            <td>Word other than <code>io</code> / <code>ip</code></td>
+            <td>Unknown command — <code>help glib create</code></td>
+          </tr>
+          <tr>
+            <td>Missing VLNV key</td>
+            <td><code>-vendor/-library/-name/-version are required.</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="remove"><span class="section-num">5.</span> glib remove</h2>
+      <pre>glib remove io -vendor=V -library=L -name=N -version=Ver
+glib remove ip -vendor=V -library=L -name=N -version=Ver</pre>
+      <p>
+        Arguments match <code>glib create</code>.
+        After the check, the console prints
+        <code>[ SYSTEM ] | glib - Remove | Done (I/O).</code> or
+        <code>Done (IP).</code>
+        The command does not remove the VLNV from the Global Library.
+        To delete from the tree, use <strong>Delete this VLNV</strong> on the Global Library tree.
+      </p>
+
+      <h2 id="component-wizard"><span class="section-num">6.</span> glib component wizard</h2>
+      <p>
+        Opens <strong>Component Wizard</strong> for a Component that is
+        <strong>already in</strong> the Global Library.
+        This is the same dialog as Component Wizard on a version leaf in the G-Lib tree.
+      </p>
+
+      <h3 id="cw-usage"><span class="section-num">6.1</span> Usage</h3>
+      <pre>glib component wizard -vendor=V -library=L -name=N -version=Ver</pre>
+      <p>
+        Help: <code>help glib component</code>
+      </p>
+
+      <h3 id="cw-prereq"><span class="section-num">6.2</span> Prerequisites</h3>
+      <ul>
+        <li>The VLNV must already exist as a Component in the <strong>Global Library</strong>.</li>
+        <li><code>-vendor</code>, <code>-library</code>, <code>-name</code>, and <code>-version</code> are all required.</li>
+      </ul>
+
+      <h3 id="cw-behavior"><span class="section-num">6.3</span> Behavior</h3>
+      <ol>
+        <li>When the VLNV is in the Global Library, Component Wizard opens.</li>
+        <li>The console prints <code>[ SYSTEM ] | glib - Component Wizard | Done.</code> when the wizard is requested. That line can appear before you finish the dialog.</li>
+        <li>Finish (Accepted) writes the Component back to the Global Library on disk. Verilog Import and the other wizard steps are available in the dialog.</li>
+        <li>An editor tab already open for the same VLNV is refreshed.</li>
+      </ol>
+
+      <h3 id="cw-errors"><span class="section-num">6.4</span> Errors</h3>
+      <p>Console errors:</p>
+      <table>
+        <thead>
+          <tr><th>Situation</th><th>Message (summary)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Words are not <code>component wizard</code></td>
+            <td>Command error — usage text</td>
+          </tr>
+          <tr>
+            <td>Missing or invalid VLNV keys</td>
+            <td><code>-vendor/-library/-name/-version are required.</code></td>
+          </tr>
+          <tr>
+            <td>VLNV missing from the Global Library</td>
+            <td><code>Component not found in Global Library.</code> plus the VLNV string</td>
+          </tr>
+          <tr>
+            <td>Global Library unavailable</td>
+            <td><code>Global Library model is not available.</code> or <code>handler is not available.</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Problems after the dialog opens appear in a <strong>Component Wizard</strong> message box:
+        an invalid VLNV, a component that cannot be loaded, a missing directory, or a failed save to disk.
+      </p>
+
+      <h3 id="cw-example"><span class="section-num">6.5</span> Example</h3>
+      <pre>glib component wizard -vendor=asicland -library=bit_helpers \
+                      -name=bit_cast_32_to_1 -version=1.0</pre>
+
+      <h2 id="related"><span class="section-num">7.</span> Related</h2>
+      <p>
+        <a href="../designer-shell/project.en.html">Designer Shell — project</a>
+        (<code>project component wizard</code>, <code>project get</code>) ·
+        <a href="../trees/global-library/component-wizard.en.html">Global Library Tree — Component Wizard</a> ·
+        <a href="../trees/global-library/delete-vlnv.en.html">Delete this VLNV</a> ·
+        <a href="componenteditor.en.html">Designer Shell — componenteditor</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

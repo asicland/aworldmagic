@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build Verilator v5.052 — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="build-verilator-v5.052.html">
+  <link rel="alternate" hreflang="en" href="build-verilator-v5.052.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 빌드 &rsaquo; Ubuntu 26.04 &rsaquo; Build Verilator v5.052</nav>
+    <article>
+      <h1>Build Verilator v5.052</h1>
+      <p class="error-toc">
+        <a href="#overview">개요</a>
+        <a href="#packages">준비 패키지</a>
+        <a href="#download">GitHub에서 ZIP 받기</a>
+        <a href="#scp">Windows에서 scp로 복사</a>
+        <a href="#extract">압축 해제</a>
+        <a href="#build">Configure·빌드·설치</a>
+        <a href="#verify">확인</a>
+        <a href="#summary">요약</a>
+      </p>
+
+      <h2 id="overview">개요</h2>
+      <p>Ubuntu <strong>26.04.1 LTS</strong> (x86_64)에서 <strong>Verilator v5.052</strong>를 GitHub 소스(ZIP)로 받아 빌드·설치하는 절차입니다. 공식 설치 가이드의 <code>autoconf</code> / <code>configure</code> / <code>make</code> 흐름을 따릅니다.</p>
+      <ul>
+        <li>태그·소스: <a href="https://github.com/verilator/verilator/tree/v5.052" rel="noopener noreferrer" target="_blank">https://github.com/verilator/verilator/tree/v5.052</a></li>
+        <li>공식 설치 문서: <a href="https://verilator.org/guide/latest/install.html" rel="noopener noreferrer" target="_blank">verilator.org — Installation</a></li>
+      </ul>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>이 문서 기본값</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Version</td><td>Verilator 5.052</td></tr>
+          <tr><td>Host</td><td>Ubuntu 26.04.1 LTS, <code>x86_64</code></td></tr>
+          <tr><td>소스 작업 경로</td><td><code>$HOME/OpenSource/Verilator/5.052</code></td></tr>
+          <tr><td>소스 트리 (압축 해제 후)</td><td><code>$HOME/OpenSource/Verilator/5.052/verilator-5.052</code></td></tr>
+          <tr><td>Install prefix</td><td><code>$HOME/bin/local/verilator/5.052</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="packages">준비 패키지</h2>
+      <p>빌드에 필요한 패키지를 설치합니다.</p>
+      <pre><code>sudo apt update
+
+sudo apt install -y \
+    build-essential \
+    git \
+    help2man \
+    perl \
+    python3 \
+    make \
+    autoconf \
+    flex \
+    bison \
+    ccache \
+    libfl-dev \
+    zlib1g-dev \
+    unzip</code></pre>
+      <p><code>libfl2</code> 등은 배포판에 따라 이름이 다르거나 이미 <code>libfl-dev</code>에 포함될 수 있습니다. 없어도 진행해 보고, <code>configure</code>/<code>make</code> 오류 시에만 추가 설치합니다.</p>
+
+      <h2 id="download">GitHub에서 ZIP 받기</h2>
+      <ol>
+        <li>브라우저에서 <a href="https://github.com/verilator/verilator/tree/v5.052" rel="noopener noreferrer" target="_blank">verilator / v5.052</a>를 엽니다.</li>
+        <li>왼쪽에서 태그 <strong>v5.052</strong>가 선택되어 있는지 확인합니다.</li>
+        <li>초록색 <strong>Code</strong> 버튼을 누릅니다.</li>
+        <li><strong>Download ZIP</strong>을 클릭합니다.</li>
+      </ol>
+      <figure class="manual-figure">
+        <img src="../picture/GitHub-Verilator-Download-zip.jpg"
+             alt="GitHub Code 메뉴 — Download ZIP (verilator v5.052)">
+        <figcaption>GitHub — tag <strong>v5.052</strong> → Code → <strong>Download ZIP</strong></figcaption>
+      </figure>
+      <p>다운로드 파일명은 보통 <code>verilator-5.052.zip</code>입니다 (브라우저·OS에 따라 다를 수 있음). 이 문서에서는 Windows 다운로드 폴더를 <code>D:\install_program\Verilator</code>로 둡니다.</p>
+
+      <h2 id="scp">Windows에서 scp로 복사</h2>
+      <p>Windows 호스트 <code>D:\install_program\Verilator</code>에 받은 ZIP을 VirtualBox Ubuntu 게스트로 보낼 때는 PowerShell에서 <code>scp</code>를 사용합니다. VirtualBox NAT에서 SSH가 호스트 포트 <strong>2222</strong>로 포워딩된 경우 예:</p>
+      <p>게스트에서 받을 디렉터리를 먼저 만듭니다.</p>
+      <pre><code>mkdir -p "$HOME/OpenSource/Verilator/5.052"</code></pre>
+      <p>호스트(Windows) PowerShell — ZIP이 있는 폴더에서 (사용자·포트·경로는 환경에 맞게 바꿉니다):</p>
+      <pre><code>PS D:\install_program\Verilator&gt; scp -P 2222 .\verilator-5.052.zip hthwang@127.0.0.1:/home/hthwang/OpenSource/Verilator/5.052
+hthwang@127.0.0.1's password:
+verilator-5.052.zip                                                                                          100%  ...
+PS D:\install_program\Verilator&gt;</code></pre>
+      <ul>
+        <li><code>-P 2222</code> — VirtualBox NAT SSH 포트 포워드 (게스트 22 → 호스트 2222).</li>
+        <li><code>hthwang@127.0.0.1</code> — 게스트 Linux 계정과 호스트에서 보이는 주소.</li>
+        <li>원격 경로는 이 문서 기본 소스 작업 경로 <code>$HOME/OpenSource/Verilator/5.052</code>입니다.</li>
+      </ul>
+      <p>게스트 브라우저에서 GitHub ZIP을 직접 받아도 됩니다.</p>
+
+      <h2 id="extract">압축 해제</h2>
+      <pre><code>cd "$HOME/OpenSource/Verilator/5.052"
+unzip -o verilator-5.052.zip
+cd verilator-5.052</code></pre>
+      <p>GitHub ZIP은 보통 최상위 폴더 <code>verilator-5.052/</code>를 만듭니다. 이후 명령은 그 디렉터리(소스 루트)에서 실행합니다. <code>configure.ac</code>, <code>Makefile.in</code> 등이 보여야 합니다.</p>
+
+      <h2 id="build">Configure·빌드·설치</h2>
+      <p>환경에 이전 Verilator 루트가 잡혀 있으면 빌드에 방해가 될 수 있으므로 지웁니다.</p>
+      <pre><code>unset VERILATOR_ROOT
+
+cd "$HOME/OpenSource/Verilator/5.052/verilator-5.052"
+
+autoconf
+./configure --prefix="$HOME/bin/local/verilator/5.052"
+make -j"$(nproc)"
+make install</code></pre>
+      <p><code>make install</code>은 prefix가 홈 아래이면 <code>sudo</code> 없이 됩니다. <code>/usr/local</code> 등 시스템 경로를 쓰면 <code>sudo make install</code>이 필요합니다.</p>
+      <p><code>make</code>가 실패하면 병렬을 줄여 다시 시도합니다: <code>make -j1</code>.</p>
+
+      <h2 id="verify">확인</h2>
+      <pre><code>export PATH="$HOME/bin/local/verilator/5.052/bin:$PATH"
+verilator --version</code></pre>
+      <p>예상 출력에 <code>5.052</code>가 포함되어야 합니다 (예: <code>Verilator 5.052 …</code>).</p>
+      <p>세션마다 쓰려면 <code>~/.bashrc</code> 등에 <code>PATH</code> export를 추가합니다.</p>
+
+      <h2 id="summary">요약</h2>
+      <ol>
+        <li><code>apt</code>로 autoconf / flex / bison 등 설치</li>
+        <li>GitHub <code>v5.052</code> → Code → Download ZIP</li>
+        <li>(필요 시) Windows에서 <code>scp -P 2222</code>로 <code>$HOME/OpenSource/Verilator/5.052</code>에 전송</li>
+        <li><code>unzip</code> 후 <code>verilator-5.052</code>에서 <code>autoconf</code> → <code>configure --prefix=…</code> → <code>make</code> → <code>make install</code></li>
+        <li><code>verilator --version</code>으로 5.052 확인</li>
+      </ol>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-14</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

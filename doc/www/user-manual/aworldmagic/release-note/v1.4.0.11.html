@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>v1.4.0.11 — 릴리스 노트 — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="v1.4.0.11.html">
+  <link rel="alternate" hreflang="en" href="v1.4.0.11.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 릴리스 노트 &rsaquo; v1.4.0.11</nav>
+    <article>
+      <h1>v1.4.0.11</h1>
+      <p><code>v1.4.0.8</code> (2026-09-23) 다음 변경부터 <code>v1.4.0.11</code> (2026-10-05)까지입니다.</p>
+      <p class="error-toc">
+        <a href="#features">새 기능</a>
+        · <a href="#changes">동작 변경</a>
+        · <a href="#build">빌드</a>
+        · <a href="#upgrade">업그레이드 시 참고</a>
+      </p>
+
+      <h2 id="features"><span class="section-num">1.</span> 새 기능</h2>
+      <ul>
+        <li>Project Library에서 Component Wizard를 열 수 있습니다. Designer Shell <code>project component wizard</code>와 Prj-Lib 리프 우클릭 메뉴가 같은 경로를 사용합니다. 쓰기가 끝나면 같은 VLNV의 열린 Component Editor를 다시 읽습니다.</li>
+        <li>Global Library에서도 Component Wizard를 열 수 있습니다. Designer Shell <code>glib component wizard</code>와 G-Lib 메뉴가 같은 경로를 사용하고, 열린 에디터도 같은 방식으로 갱신합니다.</li>
+        <li>Designer Shell 콘솔 우클릭 <strong>Paste</strong>가 클립보드 내용을 현재 입력줄에만 넣습니다. 이전 출력 HTML은 바꾸지 않습니다. 클립보드가 비어 있으면 메뉴가 비활성입니다.</li>
+        <li>Designer Shell <code>settings file_types -gui</code>와 <code>settings all -gui</code>가 Settings 대화상자를 엽니다. 창은 마지막으로 쓴 크기와 위치를 기억합니다.</li>
+        <li>Help는 명령 이름 앞에 둡니다. <code>help glib</code>, <code>help glib list</code>처럼 입력합니다. 기존 <code>glib help</code>도 동작합니다. <code>help help</code>는 거부합니다.</li>
+        <li><strong>Open Containing Folder</strong>가 한 경로로 폴더를 엽니다. Verilog를 포함한 텍스트 탭, Global Library의 vendor·library·name 노드, Design 컴포넌트 탭, Bus·AbsDef 탭에서 해당 폴더를 엽니다. Project File은 파일의 바로 위 폴더를 엽니다.</li>
+      </ul>
+
+      <h2 id="changes"><span class="section-num">2.</span> 동작 변경</h2>
+      <ul>
+        <li>Designer Shell 글로벌 라이브러리 명령 이름이 <code>library</code>에서 <code>glib</code>로 바뀌었습니다. VLNV <code>-library</code> 옵션 키는 그대로입니다.</li>
+        <li><code>design log -connection=on</code>과 <code>design log -connection=off</code>는 옵션을 받아들이고 임시 메시지만 반환합니다. 연결을 선택해도 아직 로그를 쓰지 않습니다.</li>
+      </ul>
+
+      <h2 id="build"><span class="section-num">3.</span> 빌드</h2>
+      <ul>
+        <li>CentOS 7은 시스템 Tcl 대신 패키지에 포함한 Tcl 8.6(<code>libtcl8.6.so</code>, RPATH)을 사용합니다. 호스트 Tcl 버전이 달라도 같은 바이너리가 동작합니다.</li>
+      </ul>
+
+      <h2 id="upgrade"><span class="section-num">4.</span> 업그레이드 시 참고</h2>
+      <ul>
+        <li>셸 스크립트의 <code>library</code> 명령은 <code>glib</code>로 바꿉니다.</li>
+        <li>Help는 <code>help &lt;명령&gt;</code>으로 입력합니다. <code>&lt;명령&gt; help</code>도 그대로 동작합니다.</li>
+        <li>CentOS 7 배포본에는 패키지에 포함한 Tcl 8.6이 있어야 합니다.</li>
+      </ul>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-08</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>class AL_UI::ActiveViewDelegate — AWorldMagic Develop Manual</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css?v=202610141">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; 코드 플로우 &rsaquo; 우측 툴바 &rsaquo; Design Configuration Detail &rsaquo; class AL_UI::ActiveViewDelegate</nav>
+    <article>
+      <h1>class AL_UI::ActiveViewDelegate</h1>
+      <p class="error-toc">
+        <a href="#role">역할</a>
+        <a href="#base">class QStyledItemDelegate</a>
+        <a href="#host">생성 위치</a>
+        <a href="#api">공개 API</a>
+        <a href="#column">열별 동작</a>
+        <a href="#candidates">Views 후보</a>
+        <a href="#combo">콤보 데이터</a>
+        <a href="#summary">요약</a>
+      </p>
+
+      <h2 id="role">역할</h2>
+      <p><code>AL_UI::ActiveViewDelegate</code>는 View Configuration 표에서 component instance의 <strong>active view</strong>를 고르는 셀 에디터를 만드는 <code>QStyledItemDelegate</code>입니다. 헤더 설명은 “Delegate the provides editors to edit the active view of a component instance”입니다.</p>
+      <ul>
+        <li>선언: <code>src_qt/UI/Common/ConfigurationEditor/ActiveViewDelegate.h</code></li>
+        <li>구현: <code>src_qt/UI/Common/ConfigurationEditor/ActiveViewDelegate.cpp</code></li>
+        <li>네임스페이스 <code>AL_UI</code>. <code>Q_OBJECT</code>가 있고, 이 클래스가 선언한 signal·slot은 없습니다.</li>
+        <li>복사 생성자와 대입 연산자는 private입니다. 멤버 변수는 없습니다.</li>
+      </ul>
+      <p>표의 행과 Active view 문자열은 <code>ActiveViewModel</code>이 갖습니다. 이 델리게이트는 1열 편집이 시작될 때 <code>QComboBox</code>를 만들고, 편집이 끝나면 고른 문자열을 모델에 넘깁니다. 표를 소유하는 위젯은 <a href="active-view-editor.html">class AL_UI::ActiveViewEditor</a>입니다.</p>
+
+      <h2 id="base">class QStyledItemDelegate</h2>
+      <p><code>QStyledItemDelegate</code>는 Qt Widgets의 모델/뷰 델리게이트입니다. 베이스는 <code>QAbstractItemDelegate</code>이고, <code>QTableView</code>를 포함한 Qt item view가 생성될 때 기본으로 붙습니다. 뷰는 셀을 직접 그리지 않고, 각 칸의 그리기와 편집 위젯을 이 객체에 맡깁니다.</p>
+      <ul>
+        <li>선언: <code>C:\QT\6.9.3\src\qtbase\src\widgets\itemviews\qstyleditemdelegate.h</code></li>
+        <li>구현: <code>C:\QT\6.9.3\src\qtbase\src\widgets\itemviews\qstyleditemdelegate.cpp</code></li>
+        <li>클래스 설명은 “provides display and editing facilities for data items from a model”입니다 (cpp 80–81행).</li>
+      </ul>
+      <p><code>QTableView</code>가 생길 때 기본 <code>QStyledItemDelegate</code>가 붙습니다. <code>ActiveViewEditor</code> 생성자의 <code>view_.setItemDelegate(new ActiveViewDelegate(this))</code>가 그 포인터를 <code>ActiveViewDelegate</code>로 바꿉니다. 뷰는 델리게이트의 소유권을 가져가지 않습니다. 이 객체의 부모는 <code>ActiveViewEditor</code>입니다.</p>
+      <p>Qt 4.4부터 델리게이트는 <code>QItemDelegate</code>와 <code>QStyledItemDelegate</code> 두 클래스입니다. 뷰의 기본값은 <code>QStyledItemDelegate</code>입니다. 차이는 그리기입니다. <code>QStyledItemDelegate::paint()</code> (366–377행)는 <code>initStyleOption()</code>으로 <code>QStyleOptionViewItem</code>을 채운 뒤, 뷰 위젯의 <code>QStyle::drawControl(QStyle::CE_ItemViewItem)</code>으로 칸을 그립니다. 그래서 현재 스타일과 스타일시트 모양을 따릅니다. <code>ActiveViewDelegate</code>는 <code>paint()</code>와 <code>sizeHint()</code>를 재정의하지 않으므로, 편집 중이 아닌 Instance name과 Active view 글자는 이 베이스 그리기입니다. <code>sizeHint()</code> (389–401행)는 모델 <code>Qt::SizeHintRole</code>이 있으면 그 크기를 쓰고, 없으면 <code>QStyle::CT_ItemViewItem</code>입니다.</p>
+      <p>편집은 뷰가 델리게이트에 요청할 때 시작됩니다. Qt 문서가 서브클래스에 요구하는 가상 함수는 네 개입니다.</p>
+      <table>
+        <thead>
+          <tr><th>함수</th><th><code>QStyledItemDelegate</code> 기본 구현</th><th><code>ActiveViewDelegate</code></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>createEditor()</code> (410–419행)</td>
+            <td><code>QItemEditorFactory</code>가 <code>index.data(Qt::EditRole).userType()</code>에 맞는 위젯을 만듭니다. 기본 팩토리에서 <code>QString</code>은 라인 에디트입니다. 등록되지 않은 타입이면 <code>nullptr</code>입니다.</td>
+            <td>1열만 <code>QComboBox</code>. 그 외 열은 이 기본 구현을 호출합니다.</td>
+          </tr>
+          <tr>
+            <td><code>setEditorData()</code> (430–440행)</td>
+            <td><code>Qt::EditRole</code> 값을 에디터의 user property에 <code>setProperty</code>합니다.</td>
+            <td>1열은 <code>Qt::UserRole</code>로 콤보 항목을 채우고 <code>Qt::DisplayRole</code>로 현재 선택을 맞춥니다.</td>
+          </tr>
+          <tr>
+            <td><code>setModelData()</code> (452–465행)</td>
+            <td>에디터 user property를 읽어 <code>model-&gt;setData(..., Qt::EditRole)</code>합니다.</td>
+            <td>1열은 콤보 <code>currentText()</code>를 <code>Qt::EditRole</code>로 <code>setData</code>합니다.</td>
+          </tr>
+          <tr>
+            <td><code>updateEditorGeometry()</code> (471–487행)</td>
+            <td>스타일의 <code>QStyle::SE_ItemViewItemText</code> 사각형으로 에디터를 칸 안에 놓습니다.</td>
+            <td>재정의하지 않습니다. 콤보 위치는 이 기본 구현입니다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>기본 구현이 읽고 쓰는 역할은 <code>Qt::EditRole</code>입니다. <code>ActiveViewModel::data()</code>는 <code>Qt::DisplayRole</code>과 <code>Qt::UserRole</code>만 반환하므로, 1열이 베이스 <code>createEditor()</code>로 가면 <code>EditRole</code>이 빈 <code>QVariant</code>이고 팩토리는 에디터를 만들지 않습니다. Active view 콤보는 서브클래스의 1열 분기가 만듭니다. <code>Qt::UserRole</code>은 <code>QStyledItemDelegate</code>가 쓰지 않고, <code>ActiveViewDelegate::setEditorData()</code>만 읽습니다.</p>
+      <p>표시에 쓰는 역할은 <code>initStyleOption()</code>이 모읍니다. 이 표에서 글자가 되는 값은 <code>Qt::DisplayRole</code>입니다. 스타일은 그 밖에 <code>FontRole</code>, <code>TextAlignmentRole</code>, <code>ForegroundRole</code>, <code>BackgroundRole</code>, <code>DecorationRole</code>, <code>CheckStateRole</code>을 볼 수 있습니다. <code>ActiveViewModel</code>은 그 역할에 값을 넣지 않습니다.</p>
+
+      <h2 id="host">생성 위치</h2>
+      <p>현재 트리에서 이 클래스를 만드는 곳은 <code>ActiveViewEditor</code> 생성자뿐입니다.</p>
+      <p><code>src_qt/UI/Common/ConfigurationEditor/ActiveViewEditor.cpp</code> 41행이 <code>view_.setItemDelegate(new ActiveViewDelegate(this))</code>를 호출합니다. 부모는 <code>ActiveViewEditor</code> 그룹박스이고, 델리게이트는 <code>view_</code>(<code>QTableView</code>)에 붙습니다.</p>
+      <p>그 표의 편집 트리거는 DoubleClicked, SelectedClicked, EditKeyPressed입니다. 사용자가 Active view 칸에서 그 중 하나를 하면 Qt가 이 델리게이트의 <code>createEditor()</code>, <code>setEditorData()</code>를 호출하고, 편집이 끝나면 <code>setModelData()</code>를 호출합니다.</p>
+
+      <h2 id="api">공개 API</h2>
+      <table>
+        <thead>
+          <tr><th>함수</th><th>동작</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ActiveViewDelegate(QObject* parent)</code> (14–16행)</td>
+            <td><code>QStyledItemDelegate(parent)</code>만 호출합니다.</td>
+          </tr>
+          <tr>
+            <td><code>~ActiveViewDelegate()</code> (18–20행)</td>
+            <td>본문이 비어 있습니다.</td>
+          </tr>
+          <tr>
+            <td><code>createEditor(...)</code> (22–32행)</td>
+            <td>편집 위젯을 만듭니다. <code>index.column() == 1</code>이면 <code>new QComboBox(parent)</code>를 반환합니다. 그 외 열은 <code>QStyledItemDelegate::createEditor</code>에 맡깁니다.</td>
+          </tr>
+          <tr>
+            <td><code>setEditorData(...)</code> (34–52행)</td>
+            <td>모델 값을 에디터에 넣습니다. 1열이면 콤보 항목과 현재 선택을 채웁니다. 그 외 열은 베이스 구현입니다.</td>
+          </tr>
+          <tr>
+            <td><code>setModelData(...)</code> (54–66행)</td>
+            <td>에디터 값을 모델에 저장합니다. 1열이면 콤보의 <code>currentText()</code>를 <code>Qt::EditRole</code>로 <code>model-&gt;setData()</code>에 넘깁니다. 그 외 열은 베이스 구현입니다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>세 함수 모두 <code>const</code>입니다. <code>paint()</code>, <code>sizeHint()</code>, <code>updateEditorGeometry()</code>는 재정의하지 않고 <a href="#base">QStyledItemDelegate</a> 구현을 씁니다.</p>
+
+      <h2 id="column">열별 동작</h2>
+      <p>열 번호 <code>1</code>은 <code>ActiveViewModel</code>의 Active view 열입니다. 델리게이트는 <code>ActiveViewColumns</code>를 include하지 않고 숫자 <code>1</code>을 직접 비교합니다. 0열은 Instance name입니다.</p>
+      <table>
+        <thead>
+          <tr><th>열</th><th>헤더</th><th>이 델리게이트</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0</td>
+            <td>Instance name</td>
+            <td>베이스 <code>QStyledItemDelegate</code>. 모델 <code>flags()</code>가 이 열에서 <code>ItemIsEditable</code>을 빼므로, 표는 보통 이 열의 에디터를 열지 않습니다.</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Active view</td>
+            <td><code>QComboBox</code>. 후보와 현재 값은 같은 <code>QModelIndex</code>의 <code>Qt::UserRole</code>, <code>Qt::DisplayRole</code>입니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="candidates">Views 후보</h2>
+      <p>콤보의 Views 후보 목록은 <code>ActiveViewDelegate</code> 멤버로 저장되지 않습니다. Active view 칸 편집이 시작될 때 <code>setEditorData()</code>가 <code>Qt::UserRole</code>을 한 번 읽고, 그 <code>QStringList</code>를 <code>QComboBox::addItems()</code>로 넣습니다. 목록을 만드는 코드는 <code>ActiveViewModel::data()</code> (190–206행)입니다.</p>
+      <pre><code>ActiveViewDelegate::setEditorData          (ActiveViewDelegate.cpp 41행)
+  index.model()-&gt;data(index, Qt::UserRole)
+  QSortFilterProxyModel::data              (표 모델은 filter_)
+    → ActiveViewModel::data                (190–206행)
+         instances_ 에서 행의 instanceName_ 과 ComponentItem::name() 이 같은 항목
+         diaComp-&gt;componentModel()-&gt;getViewNames()
+           Component::getViewNames          (Component.cpp 1051–1054행)
+             Model::getViewNames            (Model.cpp 230–238행)
+               views_ 각 View::name()</code></pre>
+      <p>표에 붙은 모델은 <code>ActiveViewEditor</code>의 <code>filter_</code>(<code>QSortFilterProxyModel</code>)입니다. 델리게이트가 받는 <code>QModelIndex</code>는 프록시 인덱스이고, <code>data()</code>가 소스 모델 <code>ActiveViewModel</code>로 넘깁니다. 열 번호 1은 그대로 Active view입니다.</p>
+      <p><code>instances_</code>는 <code>ActiveViewModel::setDesign()</code> (84행)이 <code>designWidget-&gt;getInstances()</code>로 채웁니다. <code>DesignWidget::getInstances()</code> (531–533행)는 <code>DesignDiagram::getInstances()</code> (516–534행)이고, 씬의 <code>QGraphicsItem</code> 중 <code>ComponentItem</code>으로 캐스트되는 항목을 모두 담습니다.</p>
+      <p>이름 비교에 쓰는 문자열은 표 행의 <code>InstanceViewPair::instanceName_</code>과 <code>ComponentItem::name()</code>입니다. 같은 인스턴스가 <code>instances_</code>에 없으면 <code>UserRole</code>은 빈 <code>QVariant</code>이고, 콤보 항목은 없습니다.</p>
+
+      <h3>인스턴스가 가리키는 컴포넌트</h3>
+      <p><code>ComponentItem::componentModel()</code> (218–221행)은 생성자가 받은 <code>component_</code>를 반환합니다. HW Design에서 그 포인터를 넣는 곳은 <code>HWDesignDiagram::createComponentItem()</code> (2198–2222행)입니다.</p>
+      <ol>
+        <li>인스턴스가 draft가 아니면 <code>getInterface(componentRef)</code>로 고른 <code>LibraryInterface::getModel(componentRef)</code>가 라이브러리의 <code>Component</code>를 돌려줍니다. <code>componentRef</code>는 design 인스턴스의 VLNV입니다.</li>
+        <li>라이브러리에 없으면 <code>new Component(*componentRef)</code>로 빈 컴포넌트를 만듭니다. 이 컴포넌트의 <code>views_</code>는 비어 있으므로 콤보 후보도 없습니다.</li>
+        <li><code>new HWComponentItem(..., instance, component)</code>가 <code>ComponentItem</code> 생성자(35–45행)의 <code>component_</code>에 그 포인터를 저장합니다.</li>
+      </ol>
+      <p>드래프트로 캔버스에 놓는 경로는 <code>addDraftComponentInstance()</code> (2111–2119행)입니다. <code>new Component()</code>만 넘기므로 view 이름이 없습니다. <code>ComponentItem::getViews()</code>도 <code>getViewNames()</code>를 호출하지만, 이 표는 그 함수를 쓰지 않고 <code>componentModel()-&gt;getViewNames()</code>를 직접 호출합니다.</p>
+
+      <h3>view 이름이 컴포넌트에 들어가는 곳</h3>
+      <p><code>Model::getViewNames()</code> (230–238행)는 <code>views_</code>를 돌며 <code>view-&gt;name()</code>만 모읍니다. hierarchical 여부로 거르지 않습니다. <code>getHierViews()</code>, <code>getFlatViews()</code>는 이 콤보가 호출하지 않습니다.</p>
+      <p><code>views_</code>를 채우는 읽기는 <code>ComponentReader::parseViews()</code> (<code>src_qt/IPXACTmodels/Component/ComponentReader.cpp</code> 271–288행)입니다. 컴포넌트 XML의 <code>ipxact:model</code> / <code>ipxact:views</code> / <code>ipxact:view</code>마다 <code>ViewReader::createViewFrom()</code>을 호출하고 <code>newModel-&gt;getViews()-&gt;append(newView)</code>합니다. view 이름은 <code>ViewReader::parseNameGroup()</code> (58–61행)이 <code>NameGroupReader</code>로 읽은 <code>ipxact:name</code>입니다. <code>parseModel()</code> (251–265행)이 이 모델을 <code>Component::setModel()</code>로 넣습니다.</p>
+      <p>콤보에 보이는 현재 선택(<code>Qt::DisplayRole</code>, <code>InstanceViewPair::viewName_</code>)은 이 후보 목록과 다른 값입니다. 그 값은 design configuration의 <code>viewConfiguration</code>이고, <code>ActiveViewModel::setDesign()</code>이 <code>hasActiveView</code> / <code>getActiveView</code>로 행에 넣습니다. 후보 목록은 인스턴스 컴포넌트 XML의 view 이름 전체입니다.</p>
+      <p>같은 <code>getViewNames()</code>를 후보가 아니라 기본 Active view로 쓰는 곳이 한 군데 더 있습니다. <code>ActiveViewModel::addInstance()</code> (431–438행)는 이름이 하나뿐이면 그 이름을 행의 <code>viewName_</code>과 <code>desConf_-&gt;addViewConfiguration</code>에 넣습니다. 콤보를 채우는 코드는 아닙니다.</p>
+
+      <h2 id="combo">콤보 데이터</h2>
+      <p><code>setEditorData()</code> (34–48행), 1열:</p>
+      <ol>
+        <li><code>qobject_cast&lt;QComboBox*&gt;</code>로 에디터를 콤보로 봅니다. 실패하면 <code>Q_ASSERT</code>입니다.</li>
+        <li><code>index.model()-&gt;data(index, Qt::UserRole).toStringList()</code>로 후보를 받아 <code>clear()</code> 후 <code>addItems()</code>합니다. 이 문자열이 만들어지는 경로는 <a href="#candidates">Views 후보</a>입니다.</li>
+        <li><code>Qt::DisplayRole</code> 문자열을 <code>findText()</code>로 찾아 <code>setCurrentIndex()</code>합니다. 그 문자열이 후보에 없으면 <code>findText</code>는 -1이고, 콤보의 현재 선택이 비습니다. Active view가 아직 없는 행이 이 경우입니다.</li>
+      </ol>
+      <p><code>setModelData()</code> (54–63행), 1열:</p>
+      <ol>
+        <li>같은 <code>qobject_cast</code>와 <code>Q_ASSERT</code>입니다.</li>
+        <li><code>comboBox-&gt;currentText()</code>를 <code>model-&gt;setData(index, text, Qt::EditRole)</code>로 넘깁니다. 여기서 끝나는 일은 델리게이트의 범위입니다. <code>ActiveViewModel::setData()</code>가 undo 명령과 design configuration의 viewConfiguration을 고치고, <code>dataChanged</code>가 <code>ActiveViewEditor::contentChanged</code>로 이어집니다. 그 이후는 <a href="active-view-editor.html#edit">ActiveViewEditor 편집</a>에 있습니다.</li>
+      </ol>
+
+      <h2 id="summary">요약</h2>
+      <ul>
+        <li><code>ActiveViewDelegate</code>는 View Configuration 표의 셀 에디터입니다. <code>ActiveViewEditor</code> 생성자가 <code>QTableView</code>에 하나 붙입니다.</li>
+        <li>Active view 열(1)만 <code>QComboBox</code>입니다. Instance name 열은 베이스 델리게이트이고, 모델 flags상 편집되지 않습니다.</li>
+        <li>콤보 후보는 모델 <code>Qt::UserRole</code>(컴포넌트 view 이름)이고, 현재 선택은 <code>Qt::DisplayRole</code>입니다.</li>
+        <li>고른 문자열은 <code>Qt::EditRole</code>로 <code>setData()</code>에 넘어갑니다. design configuration 저장과 undo는 이 클래스가 하지 않습니다.</li>
+      </ul>
+
+      <footer class="page-footer">AWorldMagic Develop Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202610154"></script>
+</body>
+</html>

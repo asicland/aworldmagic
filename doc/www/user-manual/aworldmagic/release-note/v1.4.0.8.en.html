@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>v1.4.0.8 — Release Note — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="v1.4.0.8.html">
+  <link rel="alternate" hreflang="en" href="v1.4.0.8.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Release Note &rsaquo; v1.4.0.8</nav>
+    <article>
+      <h1>v1.4.0.8</h1>
+      <p>Changes after <code>v1.4.0.5</code> (2026-09-17) through <code>v1.4.0.8</code> (2026-09-23).</p>
+      <p class="error-toc">
+        <a href="#features">New features</a>
+        · <a href="#changes">Behavior changes</a>
+        · <a href="#build">Build</a>
+        · <a href="#upgrade">Upgrade notes</a>
+      </p>
+
+      <h2 id="features"><span class="section-num">1.</span> New features</h2>
+      <ul>
+        <li>You can create a Design from a Metro dialog, the Design tree, or Designer Shell <code>design create</code>. Validation is shared. Create shows Busy and runs in the background. The tree adds the new leaf without a full reload.</li>
+        <li>A Design leaf can <strong>Delete this Design</strong>. Open tabs close, and after confirmation the VLNV folder is removed.</li>
+        <li>Project Design Excel <strong>Export All Data</strong> adds Design and DesignCfg sheets: instances, interconnections, ad-hoc connections, DesignCfg metadata, and view configurations.</li>
+        <li>Excel Import restores layout as well as components: headers, TOP_IO order, instances, and connections. Off-page connections stay connected without a visible line. When import finishes, open HW-Design tabs for the same VLNV are redrawn.</li>
+        <li>Custom CPU can choose Project Version <strong>Ver0</strong> or <strong>Ver1</strong>. Seeds are <code>template_custom_v0</code> and <code>template_custom_v1</code>. If the shell omits the version, Custom defaults to Ver0.</li>
+        <li>The Metro dialog and Designer Shell <code>project create</code> share New Project validation. Designer Shell arguments use <code>-key=value</code>. Help text is Usage/Options.</li>
+        <li>Welcome behaves like a normal tab. <strong>View / Show Welcome Screen</strong> (<code>Ctrl+Shift+W</code>) reopens it, or activates the tab if it is already open. <strong>View / Close All Tabs</strong> (<code>Ctrl+Shift+F4</code>) closes every document, including Welcome.</li>
+        <li>Enter opens the focused leaf in the Project Design, Library, File, and Global Library trees, the same way a double-click does.</li>
+        <li>On Windows, <strong>Help / User Manual</strong> opens this HTTP manual in the browser. The action is disabled on Linux.</li>
+        <li>The Schematic Editor is renamed Asicland, and the editor implementation is updated.</li>
+      </ul>
+
+      <h2 id="changes"><span class="section-num">2.</span> Behavior changes</h2>
+      <ul>
+        <li><strong>CA53 is removed</strong> from the New Project CPU list. The choices are CM0, CM3, RISC-V, and Custom. CA53-only simulation and synthesis branches are removed. The SDC name <code>ROA_TOP.sdc</code> stays.</li>
+        <li>Make TestBench log scanning does not count a VCS <code>cfs_ident_exec</code> Segmentation fault or core dumped as a failure. That is a known case after <code>simv</code> has linked. Other segfaults and <code>Error-[</code> lines still fail the run.</li>
+      </ul>
+
+      <h2 id="build"><span class="section-num">3.</span> Build</h2>
+      <ul>
+        <li>CentOS 7 links Tcl with unversioned <code>-ltcl</code>, so both Tcl 8.5 and 8.6 hosts use <code>libtcl.so</code>. Rocky 8 and Ubuntu 22 are unchanged.</li>
+        <li>On CentOS 7, Schematic undo commands and AutoConnector are part of the Linux UI build, which fixes the <code>libUI.so</code> link error.</li>
+        <li>Windows <code>build/win11</code> matches the Visual Studio 2026 solution for Visual Studio 2022, and the QXlsx MSVC <code>stdext</code> compile error is fixed.</li>
+      </ul>
+
+      <h2 id="upgrade"><span class="section-num">4.</span> Upgrade notes</h2>
+      <ul>
+        <li>If an existing project used the CA53 CPU type, New Project and the related branches no longer handle that type.</li>
+        <li>Designer Shell data options that were positional arguments must be written as <code>-key=value</code>.</li>
+      </ul>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-05</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas — HW Design — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="canvas.html">
+  <link rel="alternate" hreflang="en" href="canvas.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; HW Design &rsaquo; Canvas</nav>
+    <article>
+      <h1>Canvas</h1>
+
+      <p>
+        The HW schematic shows the open Design's instances and wires, arranged in columns.
+        Open a Design from the Project Design tree, then use <a href="../trees/project-design/open-hw-design.en.html">Open HW Design</a>.
+      </p>
+      <p>
+        While that tab is active, the design tools on the top toolbar are available.
+        Opening the tab, or returning to it, starts in <a href="tool-select.en.html">Tool Select</a>.
+      </p>
+
+      <p class="error-toc">
+        <a href="#view">1. Moving around</a> ·
+        <a href="#select">2. Selection</a> ·
+        <a href="#tools">3. Tools on this tab</a>
+      </p>
+
+      <h2 id="view"><span class="section-num">1.</span> Moving around</h2>
+      <p>
+        Use the scroll bars when the schematic is larger than the window.
+        Hold Ctrl and roll the mouse wheel to change the zoom. The step matches <a href="zoom.en.html">Zoom</a>:
+        10% at a time, from 30% to 300%.
+      </p>
+
+      <h2 id="select"><span class="section-num">2.</span> Selection</h2>
+      <p>
+        In <a href="tool-select.en.html">Tool Select</a>, click an instance, a bus interface, or a wire to select it.
+        Drag a single selected item to move it.
+        A right-click returns to Tool Select even if another drawing tool was active.
+      </p>
+      <p>
+        A locked document allows Tool Select only.
+        Verilog Generator and Add Column are also off while the document is locked.
+      </p>
+
+      <h2 id="tools"><span class="section-num">3.</span> Tools on this tab</h2>
+      <p>
+        Design-toolbar buttons show icons only. Hover an icon to read its tooltip.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Tooltip</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Verlilg Generator</strong></td><td><a href="verilog-generator.en.html">Generate Verilog</a>. The tooltip is spelled this way.</td></tr>
+          <tr><td><strong>Tool Select</strong></td><td><a href="tool-select.en.html">Select and move</a></td></tr>
+          <tr><td><strong>Interconnection Tool</strong></td><td><a href="interconnection.en.html">Draw a wire</a></td></tr>
+          <tr><td><strong>Interface Tool</strong></td><td><a href="interface-tool.en.html">Top-level interface</a></td></tr>
+          <tr><td><strong>Drafting Tool</strong></td><td><a href="drafting.en.html">Draft instance or port</a></td></tr>
+          <tr><td><strong>Toggle Off-Page Tool</strong></td><td><a href="off-page.en.html">Off-page style</a></td></tr>
+          <tr><td><strong>Label</strong></td><td><a href="label.en.html">Sticky note</a></td></tr>
+          <tr><td><strong>Add Column</strong></td><td><a href="add-column.en.html">Add a column</a></td></tr>
+          <tr><td><strong>Zoom In / Zoom Out / Original 1:1 Zoom / Fit Document to View</strong></td><td><a href="zoom.en.html">Zoom</a></td></tr>
+        </tbody>
+      </table>
+      <p>
+        Only one drawing tool is on at a time. Clicking the active tool again returns to Tool Select.
+        Detaching a tab is on <a href="tabs.en.html">Detach / Close</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

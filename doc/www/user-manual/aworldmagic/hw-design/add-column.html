@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Column — HW Design — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="add-column.html">
+  <link rel="alternate" hreflang="en" href="add-column.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; HW Design &rsaquo; 디자인 툴바 &rsaquo; Add Column</nav>
+    <article>
+      <h1>Add Column</h1>
+
+      <p>
+        <strong>Add Column</strong>은 HW 회로도에 열을 하나 추가합니다.
+        HW 회로도 탭이 아니면 아무 일도 하지 않습니다.
+        문서가 잠겨 있으면 버튼이 꺼집니다.
+      </p>
+      <p>
+        대화상자 제목은 <strong>Add Column</strong>입니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>칸</th><th>의미</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>열 이름</td></tr>
+          <tr><td><strong>Type</strong></td><td>IO, Components, Buses, Memory, Custom</td></tr>
+          <tr><td><strong>Allowed Items</strong></td><td>Interfaces, Components, Channels, Bridges. Custom이 아니면 종류에 맞춰 고정됩니다.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        새 열의 Type 기본값은 <strong>IO</strong>입니다.
+        IO가 아닌 Custom에서는 Allowed Items 체크를 직접 바꿉니다.
+        OK는 열을 추가합니다. Cancel은 닫습니다.
+      </p>
+      <p>
+        IO 열은 인터페이스 폭으로, 그 밖은 컴포넌트 열 폭으로 놓입니다.
+        인터페이스를 놓는 도구는 <a href="interface-tool.html">Interface Tool</a>과 <a href="drafting.html">Drafting Tool</a>입니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

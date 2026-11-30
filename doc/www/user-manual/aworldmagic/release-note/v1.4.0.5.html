@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>v1.4.0.5 — 릴리스 노트 — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="v1.4.0.5.html">
+  <link rel="alternate" hreflang="en" href="v1.4.0.5.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 릴리스 노트 &rsaquo; v1.4.0.5</nav>
+    <article>
+      <h1>v1.4.0.5</h1>
+      <p><code>v1.3.0.9</code> (2026-07-01) 다음 변경부터 <code>v1.4.0.5</code> (2026-09-17)까지입니다.</p>
+      <p class="error-toc">
+        <a href="#features">새 기능</a>
+        · <a href="#changes">동작 변경</a>
+        · <a href="#fixes">수정</a>
+      </p>
+
+      <h2 id="features"><span class="section-num">1.</span> 새 기능</h2>
+      <ul>
+        <li>Schematic Editor를 처음 통합했습니다. 이후 화면 중심과 마지막 상태를 저장합니다.</li>
+        <li>Dark Theme와 Windows/Linux 타이틀 바를 적용했습니다. New Project는 QML 대신 Metro 대화상자를 사용합니다. 디렉터리 선택, SOC Name, Custom(<code>template_empty</code>) Ver1, CA53 Ver1 템플릿을 지원합니다. 생성 시 템플릿 출처를 <code>awm.project.json</code>에 기록하고, Open과 Reload에서 읽습니다.</li>
+        <li>메인 메뉴를 다시 구성하고 New 메뉴에 아이콘과 단축키를 넣었습니다. 기본 Accent는 Olive입니다.</li>
+        <li>Project &gt; New IP/IO는 Project Library에만 항목을 만듭니다. Project Library에서 VLNV 이름을 바꿀 수 있고, New IP/IO와 Metro 대화상자를 사용합니다.</li>
+        <li>Global Library에서 버스를 포함해 복사하거나, 버스 없이 Copy to Global Library를 할 수 있습니다. ZIP 내보내기와 가져오기(비밀번호, 이후 tar+JSON)를 지원합니다. 가져올 때 이미 있는 VLNV는 건너뛰고 경고합니다. 트리 빈 공간에서 New IP/IO를 할 수 있고, New IP는 트리에 보이며 Component Wizard는 건너뜁니다. 프로젝트가 없으면 Copy To Project를 막습니다.</li>
+        <li>Component Editor에서 Parameters, Bus interface, Port map, Physical Ports를 Excel로 가져오고 내보냅니다. 여러 시트 <code>Export.xlsx</code>를 사용합니다. Global Library 컴포넌트 Excel도 같습니다. Import from RTL은 Metro 대화상자와 Busy를 사용합니다. Remove all rows는 일괄 삭제와 Busy를 사용합니다.</li>
+        <li>Project Design 리프 메뉴에서 Excel을 내보내고 가져옵니다.</li>
+        <li>Synthesis 메뉴를 다시 구성했습니다. demo Generate Verilog List는 <code>synthesis/f_list</code>에 두고 Run Synthesis와 분리합니다. demo Generate SDC는 <code>ROA_TOP</code> / <code>CMU_TOP</code> 시드를 사용합니다. Linux와 Windows에서 Synthesis Break를 지원합니다.</li>
+        <li>Welcome Screen에 1.3 / 1.4 Update Log를 표시합니다.</li>
+      </ul>
+
+      <h2 id="changes"><span class="section-num">2.</span> 동작 변경</h2>
+      <ul>
+        <li>Open, Close, Import, New Project 전에 열린 문서를 모두 닫습니다. Linux에서 Close Project는 <code>DefaultLocation</code>만 기록합니다.</li>
+        <li>System Manual Reload 전에 열린 design 탭을 닫습니다.</li>
+        <li>Yes/No, Warning, TOP IO 포트맵 선택을 Metro 대화상자로 통일했습니다. Global Library의 <strong>delete this vlnv</strong>는 메뉴 맨 아래에 있습니다. Project Library 리프 메뉴 순서를 조정했습니다.</li>
+        <li>draft Add Component는 Design가 아니라 Project Library에 기록합니다. draft TOP IO에는 BusDef 드롭을 거부하고 Abstraction Definition만 받습니다.</li>
+        <li>HW Design 그리기 모드 툴바 아이콘은 한 번에 하나만 선택됩니다. Right ToolBar 도크는 사용자가 아이콘을 열기 전까지 닫혀 있고, 다이어그램을 선택하면 도크가 전환됩니다. Welcome은 모두 닫기에서 유지됩니다. 이 동작은 v1.4.0.8에서 다시 바뀝니다. Config Detail은 숨깁니다.</li>
+        <li>시뮬레이션 메뉴 전체에 아이콘이 있습니다. <code>make_tb</code>, <code>make_tc</code>, <code>make_run</code>, <code>make_syn</code>은 Script done에서 끝납니다. 단독 <code>PASS</code>도 <code>make_run</code> 성공으로 봅니다. CA53 Make TestBench와 합성 파일 목록을 CM3 demo에 맞춥니다. 이 CPU는 v1.4.0.8에서 제거됩니다.</li>
+      </ul>
+
+      <h2 id="fixes"><span class="section-num">3.</span> 수정</h2>
+      <ul>
+        <li>참조 버스가 없을 때 AbstractionDef/GLib 로그 더블클릭, 멀티 윈도우, design 탭을 떼어 낸 뒤 드래그한 페이지를 따라가지 않던 문제를 고쳤습니다.</li>
+        <li>File Sets 스캔이 대기 커서에 멈추던 문제, AutoConnect 뒤 Connect 대화상자를 다시 열 때 크래시, AutoConnect All의 1:1 매칭과 library가 없을 때 중단을 고쳤습니다.</li>
+        <li>라이브러리 노드를 우클릭하면 컨텍스트 메뉴가 두 번 나오던 문제를 고쳤습니다. 프로젝트를 닫으면 트리를 비우고, 닫힌 프로젝트에서는 Project 메뉴를 숨깁니다.</li>
+        <li>Interface mode 콤보 너비, Import 컴포넌트 콤보, New IP 카드 크기, New Project 경로 검증과 Create 스타일·탭 순서를 다듬었습니다.</li>
+      </ul>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-05</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

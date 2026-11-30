@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parameters — Component Editor — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="parameters.html">
+  <link rel="alternate" hreflang="en" href="parameters.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Component Editor &rsaquo; Parameters</nav>
+    <article>
+      <h1>Component Editor — Parameters</h1>
+
+      <p>
+        <strong>Parameters</strong> 패널은 IP-XACT component의 <code>parameter</code> 목록을 편집합니다.
+        parameter는 component 설정·메타데이터를 담는 이름-값 쌍이며, design instance에서
+        override할 수 있는 configurable element입니다.
+        Component Editor 좌측 트리에서 <strong>Parameters</strong>를 선택하면 우측에
+        <strong>Parameters</strong> 표가 표시됩니다.
+      </p>
+      <p>
+        IP-XACT parameter는 VHDL generic·Verilog parameter와 <strong>동일 개념이 아닙니다</strong>.
+        HDL 생성 시 매핑될 수 있으나, 이 패널은 component XML의 parameter 정의를 편집합니다.
+        열 제목의 <strong>f(x)</strong>는 SystemVerilog 식(expression)으로 값을 줄 수 있음을 뜻합니다.
+      </p>
+
+      <nav class="page-toc" aria-label="이 페이지 목차">
+        <ol>
+          <li><a href="#table">1. Parameters table</a></li>
+          <li>
+            <a href="#columns">2. Column reference</a>
+            <ol>
+              <li><a href="#col-identity">2.1 Identity and documentation</a></li>
+              <li><a href="#col-value">2.2 Type and value</a></li>
+              <li><a href="#col-resolve">2.3 Resolve and vectors</a></li>
+              <li><a href="#col-usage">2.4 Usage count</a></li>
+            </ol>
+          </li>
+          <li><a href="#types">3. Parameter types</a></li>
+          <li><a href="#resolve">4. Resolve policy</a></li>
+          <li>
+            <a href="#menu">5. Context menu and CSV</a>
+            <ol>
+              <li><a href="#csv-export">5.1 Export CSV</a></li>
+              <li><a href="#csv-format">5.2 File format</a></li>
+              <li><a href="#csv-columns">5.3 CSV column reference</a></li>
+              <li><a href="#csv-id">5.4 Parameter id and expressions</a></li>
+              <li><a href="#csv-import">5.5 Import CSV</a></li>
+            </ol>
+          </li>
+        </ol>
+      </nav>
+
+      <figure class="manual-figure">
+        <img src="../picture/component-editor-paramters-screenshot.jpg" alt="Component Editor Parameters — CORTEXM3INTEGRATION (roa) 예시">
+        <figcaption>
+          Component Editor — Parameters. 예: Project Library <code>arm.com:cpu:CORTEXM3INTEGRATION:roa</code>.
+          <code>BB_PRESENT</code>, <code>DEBUG_LVL</code>, <code>MPU_PRESENT</code> 등 HW configuration parameter.
+        </figcaption>
+      </figure>
+
+      <h2 id="table"><span class="section-num">1.</span> Parameters table</h2>
+      <p>
+        상단 <strong>Parameters</strong> 제목 아래 스프레드시트 형태의 편집 표입니다.
+        각 행은 component XML의 <code>parameter</code> 하나에 대응합니다.
+      </p>
+      <ul>
+        <li><strong>행 헤더(왼쪽)</strong> — parameter <strong>Name</strong>이 표시됩니다. Name 열과 같은 식별자입니다.</li>
+        <li><strong>열 헤더</strong> — Name, Display name, Type, Value f(x), Resolve 등 IP-XACT 속성.</li>
+        <li><strong>Value f(x)</strong> 셀 — 편집 가능 값은 노란색 배경으로 강조됩니다(스크린샷).</li>
+        <li><strong>정렬</strong> — 열 헤더 클릭으로 정렬할 수 있습니다. 기본은 Name 오름차순입니다.</li>
+        <li><strong>저장</strong> — 변경은 component 모델에 즉시 반영되며, Component Editor 저장 시 XML에 기록됩니다.</li>
+      </ul>
+      <p>
+        스크린샷 예: Cortex-M3 integration IP의 <code>BB_PRESENT</code>(bit, 1), <code>DEBUG_LVL</code>(byte, 3),
+        <code>NUM_IRQ</code>(byte, 16) 등 — Resolve가 모두 <code>user</code>이면 design configuration에서
+        사용자가 기본값을 override할 수 있습니다.
+      </p>
+
+      <h2 id="columns"><span class="section-num">2.</span> Column reference</h2>
+
+      <h3 id="col-identity"><span class="section-num">2.1</span> Identity and documentation</h3>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Name</strong></td>
+            <td>
+              parameter 식별자(필수). component 내에서 고유해야 하며, expression·reference에서 참조하는 키입니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Display name</strong></td>
+            <td>
+              UI·문서용 표시 이름(선택). Name보다 읽기 쉬운 라벨을 줄 때 사용합니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Description</strong></td>
+            <td>
+              parameter 용도·의미에 대한 자유 형식 설명(선택).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="col-value"><span class="section-num">2.2</span> Type and value</h3>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Type</strong></td>
+            <td>
+              값이 resolve될 SystemVerilog 타입 제약(선택).
+              <code>bit</code>, <code>byte</code>, <code>int</code>, <code>string</code> 등 — 3절 참고.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Value f(x)</strong></td>
+            <td>
+              parameter <strong>기본값</strong>(필수). SystemVerilog 형식 literal 또는 expression.
+              문자열은 따옴표로 감쌉니다(예: <code>"Any text"</code>).
+              design instance에서 override 가능 여부는 Resolve에 따릅니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Choice</strong></td>
+            <td>
+              component <code>choices</code>에 정의된 값 집합 중 하나로 값을 제한할 때 선택합니다.
+              드롭다운으로 허용값을 고릅니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Min</strong> / <strong>Max</strong></td>
+            <td>
+              값의 하한·상한(선택). Type이 <code>bit</code> 또는 <code>string</code>이면 효과가 없습니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="col-resolve"><span class="section-num">2.3</span> Resolve and vectors</h3>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Resolve</strong></td>
+            <td>
+              parameter 설정 정책 — <code>immediate</code>, <code>user</code>, <code>generated</code>(4절).
+              스크린샷 예는 <code>user</code>.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Bit vector left f(x)</strong> / <strong>Bit vector right f(x)</strong></td>
+            <td>
+              Type이 <code>bit</code>일 때 bit vector 범위. expression 가능, 10진수로 resolve되어야 합니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Array left f(x)</strong> / <strong>Array right f(x)</strong></td>
+            <td>
+              Verilog 등 출력 언어의 array 차원 범위(vendor attribute). 둘 다 지정해야 유효한 array가 됩니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="col-usage"><span class="section-num">2.4</span> Usage count</h3>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Usage count</strong></td>
+            <td>
+              component 내부에서 이 parameter를 참조하는 횟수. 스크린샷 예는 모두 <code>0</code>.
+              셀을 선택하면 reference analysis(참조 트리)를 열 수 있으며, 이름 변경·삭제 시 영향 범위 확인에 사용합니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        내부 ID 열(<strong>Parameter id</strong>)은 UI에서 숨겨져 있지만,
+        <a href="#csv-export">CSV export</a>에는 포함됩니다.
+        기본 CSV 경로: component 디렉터리 아래 <code>parameterList.csv</code>.
+      </p>
+
+      <h2 id="types"><span class="section-num">3.</span> Parameter types</h2>
+      <p>Type 열에서 선택할 수 있는 주요 타입과 resolve 결과입니다.</p>
+      <table>
+        <thead>
+          <tr><th>Type</th><th>설명</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>bit</strong></td><td>SystemVerilog bit. 기본 1-bit; bit vector left/right로 범위 지정 가능.</td></tr>
+          <tr><td><strong>byte</strong></td><td>8-bit 정수.</td></tr>
+          <tr><td><strong>shortint</strong></td><td>16-bit 정수.</td></tr>
+          <tr><td><strong>int</strong></td><td>32-bit 정수.</td></tr>
+          <tr><td><strong>longint</strong></td><td>64-bit 정수.</td></tr>
+          <tr><td><strong>shortreal</strong></td><td>32-bit 부동소수. Min/Max에도 적용.</td></tr>
+          <tr><td><strong>real</strong></td><td>64-bit 부동소수. Min/Max에도 적용.</td></tr>
+          <tr><td><strong>string</strong></td><td>임의 텍스트. Value는 따옴표 문자열.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="resolve"><span class="section-num">4.</span> Resolve policy</h2>
+      <table>
+        <thead>
+          <tr><th>값</th><th>의미</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>immediate</strong></td>
+            <td>
+              component 내부에서 값이 고정. design configuration·generator가 override할 수 없음.
+              Resolve를 지정하지 않으면 기본값.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>user</strong></td>
+            <td>
+              사용자가 design configuration에서 기본값을 override 가능. generator는 변경 불가.
+              스크린샷의 Cortex-M3 parameter 예.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>generated</strong></td>
+            <td>
+              generator가 design configuration에서 값을 override할 수 있음.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="menu"><span class="section-num">5.</span> Context menu and CSV</h2>
+      <p>Parameters 표에서 우클릭하면 다음 작업을 사용할 수 있습니다.</p>
+      <ul>
+        <li><strong>Add row</strong> — 새 parameter 추가</li>
+        <li><strong>Remove row</strong> — 선택 parameter 삭제(참조 중이면 제한될 수 있음)</li>
+        <li>선택 셀 Clear, Copy, Paste</li>
+        <li><strong>Copy element</strong> / <strong>Paste element</strong> — 행 단위 복사·붙여넣기</li>
+        <li><strong>Recalculate references</strong> — Usage count 열을 선택한 경우에만 표시</li>
+        <li><strong>Import csv-file</strong> / <strong>Export csv-file</strong> — 대량 편집·백업</li>
+      </ul>
+
+      <h3 id="csv-export"><span class="section-num">5.1</span> Export CSV</h3>
+      <p>
+        Parameters 표를 스프레드시트·텍스트 편집기로 검토하거나 백업할 때
+        <strong>Export csv-file</strong>을 사용합니다.
+      </p>
+      <ol>
+        <li>Component Editor 좌측 트리에서 <strong>Parameters</strong>를 선택합니다.</li>
+        <li>우측 Parameters 표에서 <strong>우클릭</strong>합니다.</li>
+        <li>메뉴에서 <strong>Export csv-file</strong>을 선택합니다.</li>
+        <li>
+          저장 대화상자에서 파일 이름과 위치를 지정합니다.
+          기본 제안 경로는 해당 component 디렉터리의
+          <code>parameterList.csv</code>입니다.
+        </li>
+      </ol>
+      <p>
+        현재 표에 보이는 모든 행이 저장됩니다(정렬 순서 그대로).
+        UI에서 숨긴 <strong>Parameter id</strong> 열도 파일에 포함됩니다.
+        아래 예는 Project Library <code>arm.com:cpu:CORTEXM3INTEGRATION:roa</code>를
+        export한 <code>parameterList.csv</code>입니다.
+      </p>
+
+      <h3 id="csv-format"><span class="section-num">5.2</span> File format</h3>
+      <ul>
+        <li>
+          확장자는 <code>.csv</code>이지만 <strong>필드 구분자는 쉼표가 아니라 세미콜론(<code>;</code>)</strong>입니다.
+          Excel에서 열 때 열이 한 칸에 몰리면, 텍스트 가져오기에서 구분자를 세미콜론으로 지정하십시오.
+        </li>
+        <li>1행은 헤더, 2행부터 각 parameter 한 줄입니다.</li>
+        <li>빈 값은 필드만 비워 두고 세미콜론을 유지합니다. 예: <code>BB_PRESENT;;;;1;...</code></li>
+        <li>셀 값에 줄바꿈이 있으면 해당 필드를 큰따옴표(<code>"</code>)로 감쌉니다.</li>
+        <li>헤더의 줄바꿈은 공백으로 접혀 한 줄이 됩니다. UI의 <code>Display name</code>, <code>Usage count</code>가 CSV에서는 <code>Display name</code>, <code>Usage count</code>로 나갑니다.</li>
+        <li>열 제목의 <strong>ƒ(x)</strong>는 해당 필드가 SystemVerilog expression일 수 있음을 뜻합니다.</li>
+      </ul>
+      <p>헤더 행(15열):</p>
+<pre><code>Name;Display name;Description;Type;Value, ƒ(x);Choice;Min;Max;Resolve;Bit vector left, ƒ(x);Bit vector right, ƒ(x);Array left, ƒ(x);Array right, ƒ(x);Usage count;Parameter id;</code></pre>
+      <p>데이터 행 예 (CORTEXM3INTEGRATION):</p>
+<pre><code>BB_PRESENT;;;;1;;;;;;;;;0;uuid_e5e6a2d2_af38_4813_8abf_fe79de7e34a3
+BIT_MISC_CDBGPWRUPREQ_LSB;;;;4096;;;;;;;;;2;uuid_517ca9c4_48e6_4da7_a541_5c72f5440765
+BIT_MISC_CDBGPWRUPREQ_MSB;;;;uuid_517ca9c4_48e6_4da7_a541_5c72f5440765;;;;;;;;;1;uuid_5f37b3e4_3195_4607_824c_6a71e93f402e
+IRQ_WIDTH;;;;uuid_42032a0d_c4ed_469e_8557_efdf3dc10b5a * uuid_6f3d5b3a_9296_4f0b_a6c9_3b17a67652bf;;;;;;;;;0;uuid_1fccf70e_87d8_45b6_adbb_2cbe1da197b9
+NUM_IRQ;;;;16;;;;;;;;;2;uuid_42032a0d_c4ed_469e_8557_efdf3dc10b5a</code></pre>
+
+      <h3 id="csv-columns"><span class="section-num">5.3</span> CSV column reference</h3>
+      <p>
+        열 순서는 Parameters 표와 같습니다. CSV 헤더 이름은 export 파일에 기록되는 문자열입니다.
+        의미는 <a href="#columns">2. Column reference</a>와 대응합니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>CSV 헤더</th><th>의미</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Name</code></td>
+            <td>
+              parameter 식별자(필수). component 내에서 고유해야 합니다.
+              예: <code>BB_PRESENT</code>, <code>NUM_IRQ</code>, <code>IRQ_WIDTH</code>.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Display name</code></td>
+            <td>
+              UI·문서용 표시 이름(선택). 비어 있으면 Name만 사용합니다.
+              첨부 예에서는 모두 비어 있습니다.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Description</code></td>
+            <td>
+              용도 설명(선택). 첨부 예에서는 모두 비어 있습니다.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Type</code></td>
+            <td>
+              SystemVerilog 타입 제약(선택). <code>bit</code>, <code>byte</code>, <code>int</code>, <code>string</code> 등
+              (<a href="#types">3절</a>).
+              비어 있으면 타입을 지정하지 않은 상태입니다. 첨부 예는 모두 비어 있습니다.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Value, ƒ(x)</code></td>
+            <td>
+              parameter 기본값(필수). 숫자 리터럴(<code>1</code>, <code>4096</code>, <code>16</code>)이거나
+              다른 parameter를 참조하는 expression입니다.
+              UI에서는 참조가 이름으로 보이지만, <strong>CSV에는 Parameter id(uuid)로 기록</strong>됩니다
+              (<a href="#csv-id">5.4절</a>).
+            </td>
+          </tr>
+          <tr>
+            <td><code>Choice</code></td>
+            <td>
+              component <code>choices</code>에 정의된 값 집합 이름. 비어 있으면 제한 없음.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Min</code> / <code>Max</code></td>
+            <td>
+              값의 하한·상한(선택). Type이 <code>bit</code> 또는 <code>string</code>이면 효과가 없습니다.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Resolve</code></td>
+            <td>
+              설정 정책 — <code>immediate</code>, <code>user</code>, <code>generated</code>
+              (<a href="#resolve">4절</a>).
+              비어 있으면 IP-XACT 기본(<code>immediate</code>)입니다. 첨부 예는 모두 비어 있습니다.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Bit vector left, ƒ(x)</code> / <code>Bit vector right, ƒ(x)</code></td>
+            <td>
+              Type이 <code>bit</code>일 때 bit vector 범위. expression 가능.
+              첨부 예에서는 사용하지 않아 비어 있습니다.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Array left, ƒ(x)</code> / <code>Array right, ƒ(x)</code></td>
+            <td>
+              출력 언어(Verilog 등)의 array 차원 범위. 둘 다 지정해야 유효합니다.
+              첨부 예에서는 사용하지 않아 비어 있습니다.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Usage count</code></td>
+            <td>
+              이 component 안에서 해당 parameter를 참조하는 횟수(읽기 전용에 가깝습니다).
+              예: <code>NUM_IRQ</code>는 <code>2</code> — <code>IRQ_WIDTH</code>와 <code>NUM_INTS</code>가 참조합니다.
+              <code>BB_PRESENT</code>처럼 참조가 없으면 <code>0</code>입니다.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Parameter id</code></td>
+            <td>
+              내부 고유 ID. 형식은 <code>uuid_</code> + 하이픈을 밑줄로 바꾼 UUID입니다.
+              UI에서는 숨겨져 있고, expression이 다른 parameter를 가리킬 때 이 값을 사용합니다.
+              예: <code>NUM_IRQ</code>의 id는
+              <code>uuid_42032a0d_c4ed_469e_8557_efdf3dc10b5a</code>입니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="csv-id"><span class="section-num">5.4</span> Parameter id and expressions</h3>
+      <p>
+        Parameters 표의 Value 열에서는 다른 parameter를 <strong>이름</strong>으로 참조합니다.
+        Export한 CSV의 <code>Value, ƒ(x)</code>에는 그 참조가 <strong>Parameter id</strong>로 바뀌어 들어갑니다.
+        Bit vector·Array 열도 동일합니다.
+      </p>
+      <p>CORTEXM3INTEGRATION export 예:</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>CSV <code>Value, ƒ(x)</code></th><th>UI에서 보이는 의미</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>BB_PRESENT</code></td>
+            <td><code>1</code></td>
+            <td>상수 리터럴. 다른 parameter를 참조하지 않음.</td>
+          </tr>
+          <tr>
+            <td><code>BIT_MISC_CDBGPWRUPREQ_LSB</code></td>
+            <td><code>4096</code></td>
+            <td>상수. Usage count <code>2</code> — MSB 등이 이 값을 참조합니다.</td>
+          </tr>
+          <tr>
+            <td><code>BIT_MISC_CDBGPWRUPREQ_MSB</code></td>
+            <td><code>uuid_517ca9c4_48e6_4da7_a541_5c72f5440765</code></td>
+            <td>
+              LSB의 Parameter id. UI에서는 <code>BIT_MISC_CDBGPWRUPREQ_LSB</code>와 같이 이름이 보입니다.
+              MSB가 LSB와 같은 값을 쓰도록 연결한 것입니다.
+            </td>
+          </tr>
+          <tr>
+            <td><code>NUM_IRQ</code></td>
+            <td><code>16</code></td>
+            <td>IRQ 개수. id <code>uuid_42032a0d_c4ed_469e_8557_efdf3dc10b5a</code>. Usage count <code>2</code>.</td>
+          </tr>
+          <tr>
+            <td><code>LVL_WIDTH</code></td>
+            <td><code>3</code></td>
+            <td>id <code>uuid_6f3d5b3a_9296_4f0b_a6c9_3b17a67652bf</code>.</td>
+          </tr>
+          <tr>
+            <td><code>IRQ_WIDTH</code></td>
+            <td><code>uuid_42032a0d_… * uuid_6f3d5b3a_…</code></td>
+            <td>UI: <code>NUM_IRQ * LVL_WIDTH</code> (16 × 3).</td>
+          </tr>
+          <tr>
+            <td><code>NUM_INTS</code></td>
+            <td><code>9 + uuid_42032a0d_c4ed_469e_8557_efdf3dc10b5a</code></td>
+            <td>UI: <code>9 + NUM_IRQ</code>.</td>
+          </tr>
+          <tr>
+            <td><code>SPARE</code></td>
+            <td><code>256 - uuid_6975e311_… - 7</code></td>
+            <td>UI: <code>256 - NUM_INTS - 7</code>. <code>uuid_6975e311_…</code>는 <code>NUM_INTS</code>의 id입니다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        CSV를 텍스트로 편집할 때 Value expression의 <code>uuid_…</code>를 parameter 이름으로 바꾸지 마십시오.
+        앱은 참조를 Parameter id로 해석합니다. 이름을 넣으면 참조가 깨집니다.
+      </blockquote>
+
+      <h3 id="csv-import"><span class="section-num">5.5</span> Import CSV</h3>
+      <p>
+        같은 컨텍스트 메뉴의 <strong>Import csv-file</strong>은 파일을 읽어
+        <strong>기존 행을 덮어쓰지 않고 새 행을 추가</strong>합니다.
+      </p>
+      <ul>
+        <li>구분자는 export와 같이 세미콜론(<code>;</code>)이어야 합니다.</li>
+        <li>데이터 행의 열 개수는 15개여야 합니다. 다르면 <em>invalid formatting</em> 오류가 납니다.</li>
+        <li>1행(헤더)은 건너뜁니다. 헤더 문자열을 맞춰 둘 필요는 없지만, 열 순서는 Parameters 표와 같아야 합니다.</li>
+        <li><code>Usage count</code>와 <code>Parameter id</code>는 import 시 적용되지 않습니다. 새 행에는 새 id가 부여됩니다.</li>
+        <li>따라서 다른 component로 옮기거나 행을 복제할 목적으로 uuid 참조가 있는 CSV를 import하면, 원래 Parameter id와 맞지 않아 expression이 깨질 수 있습니다.</li>
+      </ul>
+
+      <h2><span class="section-num">6.</span> 관련 항목</h2>
+      <p>
+        <a href="general.html">General</a> ·
+        <a href="file-sets.html">File sets</a> ·
+        <a href="views.html">Views</a>.
+        <a href="ports.html">Ports</a>.
+        Bus interfaces 등 다른 Component Editor 패널은 별도 페이지로 추가 예정입니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-09-02</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export to ZIP — Global Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="zip.html">
+  <link rel="alternate" hreflang="en" href="zip.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Left Trees &rsaquo; Global Library Tree &rsaquo; Component &rsaquo; Export to ZIP</nav>
+    <article>
+      <h1>Global Library Tree — Export to ZIP</h1>
+
+      <p>
+        <strong>Export to ZIP</strong> on <strong>G-Lib</strong> writes a Component version leaf to a ZIP.
+        Bus Definition and Abstraction Definition folders used by that Component are included.
+        Import is <a href="import-zip.en.html">Import from ZIP</a>.
+      </p>
+
+      <p class="error-toc">
+        <a href="#leaf">1. Right-click a leaf</a> ·
+        <a href="#save-dialog">2. Save file dialog</a> ·
+        <a href="#password">3. Export to ZIP options</a> ·
+        <a href="#result">4. After Apply</a>
+      </p>
+
+      <h2 id="leaf"><span class="section-num">1.</span> Right-click a leaf</h2>
+      <p>
+        <strong>Export to ZIP</strong> is on a Component version leaf only.
+        Example: <code>1.0</code> under <code>uart_test</code>.
+        Vendor, library, and name folders, and Bus leaves, do not show this item.
+      </p>
+      <p>
+        The item sits under <strong>Export All Data to Excel</strong> and <strong>Import All Data from Excel</strong>,
+        and above the separator and <strong>Delete this VLNV</strong>.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/GlobalLibrary/GlobalLibrary-Tree-RightClick-ExportToZip.jpg" alt="G-Lib leaf right-click Export to ZIP">
+        <figcaption>
+          G-Lib leaf right-click. <strong>Export to ZIP</strong>.
+        </figcaption>
+      </figure>
+
+      <h2 id="save-dialog"><span class="section-num">2.</span> Save file dialog</h2>
+      <p>
+        <strong>Export to ZIP</strong> opens a save dialog titled <strong>Export to ZIP</strong>.
+        On Windows this is the system save dialog.
+        The filter is <strong>ZIP files (*.zip)</strong>. A name without an extension gets <code>.zip</code>.
+      </p>
+      <p>
+        The default file name is <code>name_version.zip</code>. Example: <code>uart_test_1.0.zip</code>.
+        The dialog opens in the folder last used by Import from ZIP or Export to ZIP.
+        If that folder is gone, it opens the Component folder, then the Global Library default path.
+        The folder chosen here is shared with the next Import from ZIP and Export to ZIP.
+      </p>
+      <p>
+        <strong>Cancel</strong> closes the dialog and does not open the password card or write a ZIP.
+        If the Component is not in the Global Library, the error
+        <code>Component not found in Global Library</code> appears before the file dialog.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/GlobalLibrary/GlobalLibrary-Tree-ExportToZip-SelectFileNameDLG.jpg" alt="Export to ZIP save dialog">
+        <figcaption>
+          Save dialog. Example: <code>uart_test_1.0.zip</code>, filter ZIP files (*.zip).
+        </figcaption>
+      </figure>
+
+      <h2 id="password"><span class="section-num">3.</span> Export to ZIP options</h2>
+      <p>
+        After the file name is chosen, the <strong>Export to ZIP</strong> options dialog opens.
+        The fields are <strong>Password</strong> and <strong>Confirm password</strong>.
+        Both are masked with <code>*</code>, and focus starts on Password.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/GlobalLibrary/GlobalLibrary-Tree-ExportToZip-ExportToZIP_DLG.jpg" alt="Export to ZIP password dialog">
+        <figcaption>
+          Export to ZIP. Password, Confirm password, Show password characters, Skip password, Apply, Cancel.
+        </figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Behavior</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Password</strong></td>
+            <td>ZIP password. Masked with <code>*</code> by default</td>
+          </tr>
+          <tr>
+            <td><strong>Confirm password</strong></td>
+            <td>The same password again. Masked with <code>*</code> by default</td>
+          </tr>
+          <tr>
+            <td><strong>Show password characters</strong></td>
+            <td>Shows the typed characters in both fields. Off by default</td>
+          </tr>
+          <tr>
+            <td><strong>Skip password</strong></td>
+            <td>Disables both fields and writes a ZIP with no password. <strong>Apply</strong> continues</td>
+          </tr>
+          <tr>
+            <td><strong>Apply</strong></td>
+            <td>Starts the archive when the rules pass</td>
+          </tr>
+          <tr>
+            <td><strong>Cancel</strong></td>
+            <td>Closes the dialog and does not write a ZIP</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        Tab order is Password, Confirm password, Show password characters, Skip password, Apply, Cancel.
+      </p>
+      <p>
+        When a password is used and <strong>Apply</strong> rejects it, red text stays in the dialog and the dialog stays open.
+      </p>
+
+      <table>
+        <thead>
+          <tr><th>Condition</th><th>Message</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Shorter than 4 characters</td>
+            <td><code>Password must be at least 4 characters.</code></td>
+          </tr>
+          <tr>
+            <td>Missing an English letter or a digit</td>
+            <td><code>Password must contain both letters and digits.</code></td>
+          </tr>
+          <tr>
+            <td>The two fields differ</td>
+            <td><code>Password and confirmation do not match.</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="result"><span class="section-num">4.</span> After Apply</h2>
+      <p>
+        The ZIP contains the whole <code>vendor/library/name/version</code> folder of the chosen Component.
+        It also contains each Bus Definition referenced by that Component's bus interfaces,
+        and the Abstraction Definitions of those buses (children of the bus and Abstraction Refs), in the same folder layout.
+      </p>
+      <p>
+        The ZIP holds only <code>{name}.tar</code> and <code>{name}.json</code>, using the ZIP file name.
+        Example: <code>uart_test_1.0.tar</code> and <code>uart_test_1.0.json</code>.
+        The tar holds the VLNV folders.
+        The JSON lists each item's type, vendor, library, name, version, folder, and XML file name.
+        The format is <code>awm-glib-tarzip</code> and the kind is <code>globalLibrary</code>.
+      </p>
+      <p>
+        A password writes a ZipCrypto ZIP. <strong>Skip password</strong> writes a ZIP with no password.
+        While the archive is written, a dialog titled <strong>Export to ZIP</strong> shows <code>Creating ZIP archive...</code>.
+      </p>
+      <p>
+        When it finishes, <a href="../../bottom-panel/output.en.html">Log Window</a> shows
+        <code>Export to ZIP done: … N file(s) → path</code>,
+        and the folder that contains the ZIP opens in the file explorer.
+        The start line is <code>Export to ZIP start: VLNV → path (no password)</code> or
+        <code>(password set)</code>.
+        Each packed folder logs <code>Export to ZIP folder: vendor/library/name/version</code>.
+      </p>
+      <p>
+        An item missing from the Global Library, a missing folder, or a missing XML is a warning. The rest of the archive is still written.
+        The warning lines are
+        <code>Export to ZIP skipped (not in Global Library)</code>,
+        <code>Export to ZIP skipped (folder missing)</code>, and
+        <code>Export to ZIP skipped XML (missing)</code>.
+        If no XML can be listed, an error dialog shows
+        <code>No IP-XACT XML files found to list in the ZIP spec.</code>
+        The error dialog title is <strong>Export to ZIP</strong>.
+      </p>
+      <p>
+        While another Export to ZIP, Import from ZIP, Copy to Global Library, or a vendor Copy to Project Library is running,
+        choosing this menu does not open a dialog.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-12</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

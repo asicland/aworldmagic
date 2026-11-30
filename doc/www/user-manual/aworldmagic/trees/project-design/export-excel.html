@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export All Data to Excel — Project Design Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="export-excel.html">
+  <link rel="alternate" hreflang="en" href="export-excel.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; 왼쪽 트리 &rsaquo; Project Design Tree &rsaquo; Excel &rsaquo; Export All Data to Excel</nav>
+    <article>
+      <h1>Project Design Tree — Export All Data to Excel</h1>
+
+      <p>
+        Design 버전 리프의 파라미터, 포트, 버스, 포트 맵을 <code>Export.xlsx</code>로 내보냅니다.
+        저장 위치를 묻는 대화상자는 없습니다. 파일은 그 Design 폴더에 생깁니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#open">1. 여는 방법</a> ·
+        <a href="#progress">2. 진행과 완료</a> ·
+        <a href="#file">3. 파일</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
+      <p>
+        버전 리프를 우클릭하고 <strong>Export All Data to Excel</strong>을 고릅니다.
+        <a href="delete-design.html">Delete this Design</a> 다음 구분선 아래이고,
+        <a href="import-excel.html">Import All Data from Excel</a>보다 위입니다.
+        폴더 항목에는 이 메뉴가 없습니다.
+      </p>
+
+      <h2 id="progress"><span class="section-num">2.</span> 진행과 완료</h2>
+      <p>
+        진행 대화상자 제목은 <strong>Export to Excel</strong>이고, 처음 문장은 <code>Preparing export...</code>입니다.
+        버튼은 <strong>Close now</strong>입니다. 진행 중에는 취소할 수 없습니다.
+      </p>
+      <p>
+        끝나면 제목 <strong>Export to Excel</strong>, 버튼 <strong>OK</strong>입니다.
+        본문은 <code>Export completed successfully.</code>, 빈 줄, VLNV, <code>Export.xlsx</code> 절대 경로, 쓴 시트 이름 순입니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>상황</th><th>제목</th><th>본문</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Design을 찾지 못함</td>
+            <td>Export to Excel</td>
+            <td><code>Component not found in Project Design:</code>와 VLNV</td>
+          </tr>
+          <tr>
+            <td>내보내기 실패</td>
+            <td>Export to Excel</td>
+            <td><code>Export failed.</code> 또는 이유</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        가져오기, 복사, New Design, 삭제가 진행 중이면 내보내기는 시작하지 않습니다.
+        Global Library의 같은 명령은 <a href="../global-library/excel.html">G-Lib — Excel</a>입니다.
+      </p>
+
+      <h2 id="file"><span class="section-num">3.</span> 파일</h2>
+      <p>
+        파일 이름은 <code>Export.xlsx</code>입니다.
+        시트에는 Parameters, 물리 포트, Bus interfaces, Port maps가 들어갑니다.
+        완료 메시지의 시트 목록이 이번에 쓴 시트입니다.
+        같은 파일을 다시 넣는 방법은 <a href="import-excel.html">Import All Data from Excel</a>입니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

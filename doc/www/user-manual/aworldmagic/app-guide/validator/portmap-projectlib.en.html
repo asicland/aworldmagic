@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PortMap/ProjectLib — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="portmap-projectlib.html">
+  <link rel="alternate" hreflang="en" href="portmap-projectlib.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Validation &rsaquo; PortMap/ProjectLib</nav>
+    <article>
+      <h1>PortMap/ProjectLib</h1>
+      <p class="error-toc">
+        <a href="#e2001">E2001. Tie-off value must be a Verilog sized hex literal (e.g. 32'h1, 16'h10).</a>
+      </p>
+
+      <p>Describes errors emitted when AWorldMagic validates <strong>port maps</strong> on bus interfaces of Components in the project library. Log tag: <code>[Validator/PortMap/PrjLib]</code>. (Global Library uses <code>[Validator/PortMap/GLib]</code>.)</p>
+
+      <h2>Log format</h2>
+      <pre><code>&lt;description&gt;  comp=[&lt;compVlnv&gt;] busIF=[&lt;busName&gt;,&lt;absDefVlnv&gt;,&lt;logicalPort&gt;]</code></pre>
+      <ul>
+        <li><code>compVlnv</code> — VLNV of the Component being validated</li>
+        <li><code>busName</code> — bus interface name</li>
+        <li><code>absDefVlnv</code> — AbstractionDefinition VLNV referenced by that bus interface</li>
+        <li><code>logicalPort</code> — logical port name at the error</li>
+      </ul>
+
+      <h2 id="e2001">E2001. Tie-off value must be a Verilog sized hex literal (e.g. 32'h1, 16'h10).</h2>
+      <p>Occurs on a <strong>tie-off-only</strong> port map (no physical port) when the tie-off is not a Verilog sized hex literal (<code>{width}'h{hex}</code>).</p>
+      <ul>
+        <li>Accepted: <code>32'h1</code>, <code>16'h10</code>, <code>8'hFF</code></li>
+        <li>Rejected: <code>1</code>, <code>32'd1</code>, <code>0x1</code>, <code>'h1</code></li>
+      </ul>
+      <p>If a physical port is already mapped and tie-off is not empty, a different message is used (<code>Tie-off value must be cleared when a physical port is mapped.</code>). If both physical and tie-off are empty, the message is <code>Tie-off value is empty.</code></p>
+
+      <h2>Example: cmsdk_apb_subsystem_bus / HBURST</h2>
+      <p>When LogFast shows:</p>
+      <pre><code>[26/08/24 10:00:14.620] [Validator/PortMap/PrjLib] [ERROR] Tie-off value must be a Verilog sized hex literal (e.g. 32'h1, 16'h10).  comp=[arm.com:ip:cmsdk_apb_subsystem_bus:r1p1] busIF=[AHB_Slave,amba.com:AMBA3:AHBLiteTarget_rtl:r2p0_0,HBURST]</code></pre>
+
+      <table>
+        <thead>
+          <tr><th>Item</th><th>VLNV / meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Validated Component</td><td><code>arm.com:ip:cmsdk_apb_subsystem_bus:r1p1</code></td></tr>
+          <tr><td>Bus interface</td><td><code>AHB_Slave</code></td></tr>
+          <tr><td>AbstractionDefinition</td><td><code>amba.com:AMBA3:AHBLiteTarget_rtl:r2p0_0</code></td></tr>
+          <tr><td>Logical port</td><td><code>HBURST</code> — tie-off only, invalid format</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Root cause</h2>
+      <p>The <code>HBURST</code> port map on <code>AHB_Slave</code> uses a tie-off instead of a physical port, but the value is not a Verilog sized hex literal such as <code>32'h1</code>. Check <code>logicalTieOff</code> in the project-library Component XML (or the Tie-off field in the editor).</p>
+
+      <h2>How to fix</h2>
+      <ol>
+        <li><strong>Fix the tie-off format</strong> — In Component Editor, set the <code>HBURST</code> tie-off to <code>{width}'h{hex}</code>. Examples: <code>3'h0</code>, <code>32'h1</code>.</li>
+        <li><strong>Map a physical port</strong> — If a tie-off is not needed, connect a real Component port and clear the tie-off.</li>
+        <li><strong>Save and re-validate</strong> — Save the Component, then re-run project library validation.</li>
+      </ol>
+
+      <h2>Developer reference</h2>
+      <p>Port-map validation and log format: <code>doc/work-history/260616-PortMapValidator-Code-Update.md</code>. Implementation: <code>PortMapValidator::hasValidTieOff</code>, <code>isValidVerilogSizedHexTieOff</code>.</p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-08-24</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

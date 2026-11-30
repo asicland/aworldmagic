@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>v1.4.0.5 — Release Note — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="v1.4.0.5.html">
+  <link rel="alternate" hreflang="en" href="v1.4.0.5.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Release Note &rsaquo; v1.4.0.5</nav>
+    <article>
+      <h1>v1.4.0.5</h1>
+      <p>Changes after <code>v1.3.0.9</code> (2026-07-01) through <code>v1.4.0.5</code> (2026-09-17).</p>
+      <p class="error-toc">
+        <a href="#features">New features</a>
+        · <a href="#changes">Behavior changes</a>
+        · <a href="#fixes">Fixes</a>
+      </p>
+
+      <h2 id="features"><span class="section-num">1.</span> New features</h2>
+      <ul>
+        <li>The Schematic Editor is integrated for the first time. Later updates remember the view center and the last editor state.</li>
+        <li>Dark Theme and a Windows/Linux title bar are applied. New Project uses a Metro dialog instead of QML. Directory browse, SOC Name, Custom (<code>template_empty</code>) Ver1, and the CA53 Ver1 template are supported. The template origin is stored in <code>awm.project.json</code> and read on Open and Reload.</li>
+        <li>The main menu is reorganized. The New menu has icons and shortcuts. The default Accent is Olive.</li>
+        <li>Project &gt; New IP/IO creates entries in the Project Library only. Project Library supports VLNV rename, New IP/IO, and Metro dialogs.</li>
+        <li>Global Library can copy a component with its buses, or Copy to Global Library without buses. ZIP export and import support a password, later tar+JSON. Import skips VLNVs that already exist and shows a warning. Empty tree space offers New IP/IO. New IP appears in the tree and skips the Component Wizard. Copy To Project is blocked when no project is loaded.</li>
+        <li>Component Editor imports and exports Parameters, Bus interfaces, Port maps, and Physical Ports through Excel, using a multi-sheet <code>Export.xlsx</code>. Global Library component Excel uses the same workbook. Import from RTL uses a Metro dialog and a Busy indicator. Remove all rows clears the table in bulk and shows Busy.</li>
+        <li>The Project Design leaf menu exports and imports Excel.</li>
+        <li>The Synthesis menu is restructured. Demo Generate Verilog List writes <code>synthesis/f_list</code> and stays separate from Run Synthesis. Demo Generate SDC uses the <code>ROA_TOP</code> / <code>CMU_TOP</code> seeds. Synthesis Break works on Linux and Windows.</li>
+        <li>The Welcome screen shows the 1.3 / 1.4 Update Log.</li>
+      </ul>
+
+      <h2 id="changes"><span class="section-num">2.</span> Behavior changes</h2>
+      <ul>
+        <li>Open, Close, Import, and New Project close every open document first. On Linux, Close Project records <code>DefaultLocation</code> only.</li>
+        <li>System Manual Reload closes open design tabs first.</li>
+        <li>Yes/No, Warning, and TOP IO port-map selection use Metro dialogs. Global Library <strong>delete this vlnv</strong> is the last menu item. Project Library leaf menu order is adjusted.</li>
+        <li>A draft Add Component is written to the Project Library, not to Design. A draft TOP IO rejects a Bus Definition drop and accepts an Abstraction Definition only.</li>
+        <li>HW Design draw-mode toolbar icons are mutually exclusive. Right ToolBar docks stay closed until the user opens an icon, and the dock switches when a diagram is selected. Welcome stays open on close-all. That behavior changes again in v1.4.0.8. Config Detail is hidden.</li>
+        <li>Every Simulation menu action has an icon. <code>make_tb</code>, <code>make_tc</code>, <code>make_run</code>, and <code>make_syn</code> finish on Script done. A lone <code>PASS</code> line counts as <code>make_run</code> success. CA53 Make TestBench and synthesis file lists follow the CM3 demo. That CPU is removed in v1.4.0.8.</li>
+      </ul>
+
+      <h2 id="fixes"><span class="section-num">3.</span> Fixes</h2>
+      <ul>
+        <li>AbstractionDef/GLib log double-click when the referenced bus is missing, multi-window behavior, and design-tab tear-off so the window follows the dragged page.</li>
+        <li>File Sets scan no longer leaves a stuck wait cursor. Reopening the Connect dialog after AutoConnect no longer crashes. AutoConnect All 1:1 matching and abort when the library is missing are fixed.</li>
+        <li>A library-node right-click no longer opens two context menus. Closing a project clears the trees and hides the Project menu.</li>
+        <li>Interface mode combo width, the Import component combo, New IP card size, New Project path checks, and Create styling and tab order are tightened.</li>
+      </ul>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-05</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

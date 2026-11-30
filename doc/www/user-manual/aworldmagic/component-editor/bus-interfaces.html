@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus interfaces — Component Editor — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="bus-interfaces.html">
+  <link rel="alternate" hreflang="en" href="bus-interfaces.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Component Editor &rsaquo; Bus interfaces</nav>
+    <article>
+      <h1>Component Editor — Bus interfaces</h1>
+
+      <p>
+        <strong>Bus interfaces</strong>는 하드웨어 component의 버스 인터페이스 목록과,
+        각 인터페이스가 어떤 bus definition·abstraction definition을 쓰는지,
+        그리고 논리 신호를 <a href="ports.html">Ports</a>의 물리 포트에 어떻게 연결하는지를 편집합니다.
+        Component Editor 좌측 트리에서 <strong>Bus interfaces</strong>를 선택하면
+        <strong>Bus Interfaces Summary</strong> 표가 열립니다.
+        트리에서 인터페이스 이름을 선택하면 그 인터페이스의 <strong>General</strong> 탭과 <strong>Port maps</strong> 탭이 열립니다.
+      </p>
+      <p>
+        이 항목은 하드웨어 component에만 있습니다.
+        마지막으로 본 탭(General 또는 Port maps)은 다음에도 같은 탭으로 열립니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#summary">1. Bus Interfaces Summary</a> ·
+        <a href="#editor">2. One bus interface</a> ·
+        <a href="#general">3. General</a>
+        (<a href="#name-bus">3.1 Name and bus definition</a>,
+        <a href="#details">3.2 General</a>,
+        <a href="#abstraction">3.3 Abstraction definition</a>,
+        <a href="#mode">3.4 Interface mode</a>) ·
+        <a href="#port-maps">4. Port maps</a>
+        (<a href="#physical">4.1 Physical ports</a>,
+        <a href="#maps">4.2 Port Maps</a>)
+      </p>
+
+      <h2 id="summary"><span class="section-num">1.</span> Bus Interfaces Summary</h2>
+      <p>
+        요약 표에서 인터페이스를 추가·삭제·순서 변경합니다.
+        행을 끌어 순서를 바꿀 수 있고, 라이브러리의 VLNV를
+        <strong>Bus definition</strong> 또는 <strong>Abstraction definition</strong> 칸에 놓을 수 있습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>component 안에서 이 버스 인터페이스를 구분하는 이름.</td></tr>
+          <tr><td><strong>Bus definition</strong></td><td>이 인터페이스가 따르는 bus definition의 VLNV.</td></tr>
+          <tr><td><strong>Abstraction definition</strong></td><td>논리 신호 집합을 주는 abstraction definition의 VLNV.</td></tr>
+          <tr><td><strong>Interface mode</strong></td><td><code>master</code>, <code>slave</code>, <code>system</code>, <code>mirroredMaster</code>, <code>mirroredSlave</code>, <code>mirroredSystem</code>, <code>monitor</code>.</td></tr>
+          <tr><td><strong>Description</strong></td><td>인터페이스 설명.</td></tr>
+        </tbody>
+      </table>
+      <p>표에서 우클릭하면 다음을 사용할 수 있습니다.</p>
+      <ul>
+        <li><strong>Add row</strong> / <strong>Remove row</strong> / <strong>Remove all rows</strong></li>
+        <li><strong>Copy</strong> / <strong>Paste</strong>, <strong>Copy element</strong> / <strong>Paste element</strong></li>
+        <li><strong>Import from CSV</strong> / <strong>Export to CSV</strong> — 기본 파일 이름은 component 폴더의 <code>busIfListing.csv</code></li>
+        <li><strong>Import from Excel</strong> / <strong>Export to Excel</strong> — component 폴더의 <code>Export.xlsx</code>, 시트 이름 <code>Bus_interfaces</code></li>
+      </ul>
+
+      <h2 id="editor"><span class="section-num">2.</span> One bus interface</h2>
+      <p>인터페이스 하나를 열면 탭은 두 개뿐입니다.</p>
+      <table>
+        <thead>
+          <tr><th>탭</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>General</strong></td>
+            <td>이름, bus definition, 인터페이스 모드, abstraction definition, 모드별 옵션, parameter.</td>
+          </tr>
+          <tr>
+            <td><strong>Port maps</strong></td>
+            <td>abstraction의 논리 신호를 component의 물리 포트에 연결합니다. 포트 목록 자체는 <a href="ports.html">Ports</a>에서 편집합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="general"><span class="section-num">3.</span> General</h2>
+
+      <h3 id="name-bus"><span class="section-num">3.1</span> Name and bus definition</h3>
+      <p>
+        <strong>Name and description</strong>에는 <strong>Name</strong>, <strong>Display Name</strong>, <strong>Description</strong>이 있습니다.
+        이름을 바꾸면 Port maps 탭의 대상 인터페이스 이름도 함께 바뀝니다.
+      </p>
+      <p>
+        <strong>Bus definition</strong>은 Vendor, Library, Name, Version으로 bus definition VLNV를 지정합니다.
+        정의에 기본 abstraction이 있으면, abstraction 목록이 비어 있을 때 그 abstraction이 하나 추가될 수 있습니다.
+      </p>
+
+      <h3 id="details"><span class="section-num">3.2</span> General</h3>
+      <p>그룹 제목은 <strong>General</strong>입니다.</p>
+      <table>
+        <thead>
+          <tr><th>필드</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Interface mode</strong></td>
+            <td>
+              <code>master</code>, <code>slave</code>, <code>system</code>,
+              <code>mirroredMaster</code>, <code>mirroredSlave</code>, <code>mirroredSystem</code>, <code>monitor</code>.
+              모드를 바꾸면 아래 모드별 그룹이 바뀝니다.
+            </td>
+          </tr>
+          <tr><td><strong>Addressable unit size</strong></td><td>주소 지정 단위의 비트 수.</td></tr>
+          <tr><td><strong>Endianness</strong></td><td><code>little</code>, <code>big</code>, 또는 비움.</td></tr>
+          <tr>
+            <td><strong>Bit steering</strong></td>
+            <td>
+              <code>on</code>, <code>off</code>, 또는 비움.
+              <code>mirroredMaster</code>, <code>system</code>, <code>mirroredSystem</code>에서 값을 넣으면 글자가 오류 색으로 표시됩니다.
+            </td>
+          </tr>
+          <tr><td><strong>Connection required</strong></td><td>이 인터페이스에 연결이 필요한지 여부.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="abstraction"><span class="section-num">3.3</span> Abstraction definition</h3>
+      <p>
+        그룹 제목은 <strong>Abstraction definition</strong>입니다.
+        한 인터페이스가 여러 abstraction을 가질 수 있습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Abstraction definition</strong></td><td>abstraction definition VLNV. 라이브러리에서 끌어 놓을 수 있습니다.</td></tr>
+          <tr><td><strong>View references</strong></td><td>이 abstraction을 쓰는 view 이름. 여러 개면 <code>; </code>로 구분합니다.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Port maps 탭의 <strong>Abstraction definition</strong> 콤보 상자는 여기 있는 abstraction 중에서 지금 편집할 대상을 고릅니다.
+      </p>
+
+      <h3 id="mode"><span class="section-num">3.4</span> Interface mode</h3>
+      <p>모드에 따라 옆에 다른 그룹이 나타납니다. 이 페이지는 Memory maps나 Address spaces 편집 화면을 설명하지 않습니다. 아래 필드는 버스 인터페이스가 이미 있는 이름을 가리키는 참조입니다.</p>
+      <table>
+        <thead>
+          <tr><th>모드</th><th>화면에 나오는 항목</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>master</strong></td>
+            <td><strong>Address space</strong>, <strong>Base address, f(x)</strong>. Base address는 parameter 식을 쓸 수 있습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>slave</strong></td>
+            <td>
+              체크할 수 있는 <strong>Memory map</strong>(memory map 이름)과
+              체크할 수 있는 <strong>Transparent bridge(s)</strong>(열 <strong>Master bus interface</strong>).
+              둘은 함께 켜지지 않습니다. memory map 참조가 있으면 bridge를 켤 수 없고, bridge가 있으면 memory map을 켤 수 없습니다.
+              별도로 <strong>File set references</strong>에서 이 slave에 연결할 file set 이름을 고릅니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>system</strong> / <strong>mirroredSystem</strong></td>
+            <td><strong>System group</strong>. 선택 목록은 현재 bus definition이 허용하는 그룹입니다. 그룹 제목은 <strong>System</strong> 또는 <strong>Mirrored system</strong>입니다.</td>
+          </tr>
+          <tr>
+            <td><strong>mirroredMaster</strong></td>
+            <td>그룹 제목은 <strong>Mirrored Master</strong>이고, <em>No mode specific options.</em> 만 표시됩니다.</td>
+          </tr>
+          <tr>
+            <td><strong>mirroredSlave</strong></td>
+            <td><strong>Remap address, f(x)</strong>, <strong>Range, f(x)</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>monitor</strong></td>
+            <td>
+              감시 대상의 <strong>Interface mode</strong>와, system 계열일 때의 <strong>Group</strong>.
+              모드가 비어 있으면 이 그룹은 유효하지 않습니다. system 또는 mirrored system이면 그룹도 필요합니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        아래 <strong>Parameters</strong> 그룹은 이 버스 인터페이스에만 속하는 parameter입니다.
+        열의 의미는 <a href="parameters.html">Parameters</a>와 같습니다.
+      </p>
+
+      <h2 id="port-maps"><span class="section-num">4.</span> Port maps</h2>
+      <p>
+        위쪽은 component의 물리 포트, 아래쪽은 선택한 abstraction의 논리 신호와 포트 맵입니다.
+        물리 포트의 이름·방향·폭은 <a href="ports.html">Ports</a>에서 바꿉니다.
+      </p>
+
+      <h3 id="physical"><span class="section-num">4.1</span> Physical ports</h3>
+      <p><strong>Physical ports</strong> 표의 열은 다음과 같습니다.</p>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>물리 포트 이름.</td></tr>
+          <tr><td><strong>Direction</strong></td><td>포트 방향.</td></tr>
+          <tr><td><strong>Initiative</strong></td><td>transactional 포트의 initiative.</td></tr>
+          <tr><td><strong>Left bound</strong></td><td>왼쪽(상위) 경계.</td></tr>
+          <tr><td><strong>Right bound</strong></td><td>오른쪽(하위) 경계.</td></tr>
+          <tr><td><strong>Size</strong></td><td>비트 폭.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Physical port filters</strong></p>
+      <ul>
+        <li><strong>Name</strong> — 이름에 이 문자열이 포함된 포트만 표시합니다. 입력한 필터는 다음에 Port maps를 열 때도 유지됩니다.</li>
+        <li><strong>Type</strong> — <code>Wire</code> 또는 <code>Transactional</code>.</li>
+        <li><strong>Direction</strong> — 비움, <code>In</code>, <code>Out</code>, <code>InOut</code>.</li>
+        <li><strong>Hide connected</strong> — 이미 맵에 들어간 포트를 숨깁니다. 기본값은 켜짐입니다.</li>
+      </ul>
+      <p>
+        <strong>Auto connect options</strong>의 <strong>Physical port prefix</strong>는 자동 연결할 때 물리 포트 이름 앞에 붙는 접두입니다.
+        <strong>Auto connect all</strong>은 현재 abstraction의 논리 신호를 이름 규칙에 맞는 물리 포트에 연결합니다.
+      </p>
+
+      <h3 id="maps"><span class="section-num">4.2</span> Port Maps</h3>
+      <p>
+        <strong>Abstraction definition</strong> 콤보 상자에서 편집할 abstraction을 고릅니다.
+        <strong>Add</strong> 메뉴는 <strong>All signals</strong>, <strong>Required signals</strong>, <strong>Optional signals</strong>로
+        아직 없는 논리 신호의 맵 행을 만듭니다.
+        <strong>Remove all</strong>은 현재 abstraction의 포트 맵을 모두 지웁니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Logical signal</strong></td><td>abstraction의 논리 신호 이름.</td></tr>
+          <tr><td><strong>Requirement</strong></td><td>그 신호가 required인지 optional인지.</td></tr>
+          <tr><td><strong>Logical Width</strong></td><td>논리 신호 폭.</td></tr>
+          <tr><td><strong>Logical left f(x)</strong> / <strong>Logical right f(x)</strong></td><td>논리 쪽에서 연결하는 비트 범위. 식을 쓸 수 있습니다.</td></tr>
+          <tr><td><strong>Physical port</strong></td><td><a href="ports.html">Ports</a>에 있는 물리 포트 이름.</td></tr>
+          <tr><td><strong>Physical Width</strong></td><td>물리 포트 폭.</td></tr>
+          <tr><td><strong>Physical left f(x)</strong> / <strong>Physical right f(x)</strong></td><td>물리 쪽에서 연결하는 비트 범위.</td></tr>
+          <tr><td><strong>Invert</strong></td><td>연결 값을 반전할지.</td></tr>
+          <tr><td><strong>Informative</strong></td><td>정보용 맵인지.</td></tr>
+          <tr><td><strong>Tie Off f(x)</strong></td><td>포트를 연결하지 않고 상수로 묶을 때의 값.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        포트 맵 표의 우클릭 메뉴에는 <strong>Auto connect</strong>, <strong>All</strong>, <strong>Required</strong>, <strong>Optional</strong>이 있습니다.
+        표는 CSV·Excel로 가져오고 내보낼 수 있습니다.
+        Excel 기본 파일은 component 폴더의 <code>Export.xlsx</code>이고, 시트 이름은 <code>Port_maps_</code> 뒤에 버스 인터페이스 이름을 붙인 것입니다.
+      </p>
+
+      <h2><span class="section-num">5.</span> 관련 항목</h2>
+      <p>
+        <a href="ports.html">Ports</a> — 포트 맵이 가리키는 물리 포트.
+        <a href="parameters.html">Parameters</a> — parameter 열.
+        <a href="file-sets.html">File sets</a> — slave의 file set 참조.
+        <a href="views.html">Views</a> — abstraction의 view 참조.
+        <a href="general.html">General</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

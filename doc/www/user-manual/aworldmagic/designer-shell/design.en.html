@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>design — Designer Shell — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="design.html">
+  <link rel="alternate" hreflang="en" href="design.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Bottom Panel &rsaquo; Console &rsaquo; design</nav>
+    <article>
+      <h1>Designer Shell — design</h1>
+
+      <p>
+        <strong>Designer Shell</strong> is the command console in the main window bottom <strong>Console</strong> dock.
+        The prompt is <code>[Designer Shell]$</code>.
+        This page documents the <code>design</code> commands: create a Design in the open project, request connection logging, and print views and files.
+      </p>
+      <p>
+        Help: <code>help design</code> or <code>help design SUBCOMMAND</code>
+        (for example <code>help design create</code>, <code>help design views display</code>, <code>help design views files</code>).
+        Arguments use <code>-key=value</code>.
+        A project must be open. <code>design</code> with no arguments prints the usage text.
+      </p>
+
+      <p class="error-toc">
+        <a href="#summary">1. Command summary</a> ·
+        <a href="#create">2. design create</a> ·
+        <a href="#log">3. design log</a> ·
+        <a href="#views-display">4. design views display</a> ·
+        <a href="#views-files">5. design views files</a>
+      </p>
+
+      <h2 id="summary"><span class="section-num">1.</span> Command summary</h2>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>Summary</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>design create</code></td>
+            <td>Open New Design, or create a Design in the current project from a VLNV</td>
+          </tr>
+          <tr>
+            <td><code>design log -connection=on|off</code></td>
+            <td>Request a log when a connection is selected. Today it only prints a message</td>
+          </tr>
+          <tr>
+            <td><code>design views display …</code></td>
+            <td>Print view names of a Project Design component. <code>-recursive</code> includes hierarchical instances</td>
+          </tr>
+          <tr>
+            <td><code>design views files …</code></td>
+            <td>Print file names of one view. <code>-view_name=</code> is required</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="create"><span class="section-num">2.</span> design create</h2>
+      <pre>design create
+design create -vendor=VENDOR -library=LIB -name=NAME -version=VER</pre>
+      <p>
+        A project must be open. If it is not, the shell prints <code>Design Create: no project is open.</code> and does not open New Design.
+      </p>
+      <p>
+        With no options, the New Design dialog opens.
+        With options, the same checks as New Design run, then the shell asks the application to create that Design VLNV.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Option</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>-vendor=</code></td><td>Vendor. Required. Characters that are illegal in a folder name are rejected.</td></tr>
+          <tr>
+            <td><code>-library=</code></td>
+            <td>
+              One of <code>system</code>, <code>chip</code>, <code>platform</code>, <code>subplat0</code>, or <code>subplat1</code>. Case does not matter.
+              This is the same rule as New Design. Any other value prints <code>Library must be one of: system, chip, platform, subplat0, subplat1.</code>
+            </td>
+          </tr>
+          <tr><td><code>-name=</code></td><td>Design name. Characters that are illegal in a folder name are rejected.</td></tr>
+          <tr><td><code>-version=</code></td><td>Version. Characters that are illegal in a folder name are rejected.</td></tr>
+        </tbody>
+      </table>
+      <p>If that VLNV is already in Project Design, the message is <code>Project Design already contains this VLNV.</code></p>
+      <pre>design create
+design create -vendor=asicland -library=platform -name=my_design -version=1.0</pre>
+
+      <h2 id="log"><span class="section-num">3.</span> design log</h2>
+      <pre>design log -connection=on
+design log -connection=off</pre>
+      <p>
+        Asks the application to log design-connection information when a connection is selected.
+        <code>-connection</code> accepts only <code>on</code> or <code>off</code>. Case does not matter.
+      </p>
+      <p>
+        The command only confirms the request.
+        Selecting a connection on the canvas still does not write design connection information.
+      </p>
+
+      <h2 id="views-display"><span class="section-num">4.</span> design views display</h2>
+      <pre>design views display -vendor=VENDOR -library=LIB -name=NAME -version=VER
+design views display -vendor=VENDOR -library=LIB -name=NAME -version=VER -recursive</pre>
+      <p>
+        Prints the view names of a component that is already in the open project’s Project Design.
+        A missing project, or a VLNV that is not in Project Design, is an error.
+        <code>-vendor</code>, <code>-library</code>, <code>-name</code>, and <code>-version</code> are all required.
+      </p>
+      <p>
+        <code>-recursive</code> is a flag and does not take a value. <code>-recursive=true</code> is an error.
+        With the flag, each hierarchical view is followed by the component instances in that design and the view name selected for each instance.
+      </p>
+      <p>The text is shaped like this:</p>
+      <ul>
+        <li>The first line is the component VLNV.</li>
+        <li>Each following line is a view name, indented once.</li>
+        <li>
+          With <code>-recursive</code> on a hierarchical view, further lines look like
+          <code>instanceName  VLNV  view=activeView</code>.
+          A draft instance is marked <code>(draft)</code>. A missing component is marked <code>(not found)</code>.
+          A design that cannot be resolved prints <code>unresolved</code>. Meeting the same hierarchy again prints <code>cycle</code>.
+        </li>
+      </ul>
+      <pre>design views display -vendor=asicland -library=system -name=soc -version=1.0
+design views display -vendor=asicland -library=system -name=soc -version=1.0 -recursive</pre>
+      <p><code>design views</code> or <code>help design views</code> with no further word prints the usage of both display and files.</p>
+
+      <h2 id="views-files"><span class="section-num">5.</span> design views files</h2>
+      <pre>design views files -vendor=VENDOR -library=LIB -name=NAME -version=VER -view_name=VIEW
+design views files -vendor=VENDOR -library=LIB -name=NAME -version=VER -view_name=VIEW -recursive</pre>
+      <p>
+        Prints the file names of one view, one name per line.
+        The files come from the file sets of that view’s component instantiation.
+        <code>-view_name=</code> is required.
+        <code>-recursive</code> is a flag with no value. It also prints files of component instances under that view.
+      </p>
+      <p>An empty file list still succeeds and prints nothing. A missing view name or VLNV is an error.</p>
+      <pre>design views files -vendor=asicland -library=system -name=soc -version=1.0 -view_name=rtl
+design views files -vendor=asicland -library=system -name=soc -version=1.0 -view_name=rtl -recursive</pre>
+
+      <h2><span class="section-num">6.</span> Related pages</h2>
+      <p>
+        <a href="project.en.html">project</a> ·
+        <a href="settings.en.html">settings</a> ·
+        <a href="../component-editor/views.en.html">Component Editor — Views</a> ·
+        <a href="../component-editor/instantiations.en.html">Component Editor — Instantiations</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-22</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

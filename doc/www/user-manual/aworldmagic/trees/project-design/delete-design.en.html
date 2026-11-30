@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete this Design — Project Design Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="delete-design.html">
+  <link rel="alternate" hreflang="en" href="delete-design.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Left Trees &rsaquo; Project Design Tree &rsaquo; Edit &rsaquo; Delete this Design</nav>
+    <article>
+      <h1>Project Design Tree — Delete this Design</h1>
+
+      <p>
+        Removes one Design and the contents of its folder from Project Design.
+        The delete cannot be undone.
+      </p>
+
+      <p class="error-toc">
+        <a href="#open">1. How to open</a> ·
+        <a href="#warning">2. Warning</a> ·
+        <a href="#after">3. After delete</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> How to open</h2>
+      <p>
+        Right-click a version leaf and choose <strong>Delete this Design</strong>.
+        It follows <a href="copy-to-design.en.html">Copy to Design</a>.
+        Folder rows do not have this item.
+      </p>
+
+      <h2 id="warning"><span class="section-num">2.</span> Warning</h2>
+      <p>
+        The title is <strong>Warning : Delete this Design</strong>.
+        The body says all content of this Design will be deleted and cannot be restored, then the VLNV, then <code>Do you want to continue?</code>
+      </p>
+      <table>
+        <thead>
+          <tr><th>Button</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Continue</strong></td>
+            <td>Starts the delete</td>
+          </tr>
+          <tr>
+            <td><strong>Cancel</strong></td>
+            <td>Closes the warning. The Design stays</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Deleting a Project Library VLNV uses the title <strong>Warning : Delete this VLNV</strong> and Yes/No.
+        See <a href="../project-library/delete-vlnv.en.html">Prj-Lib — Delete this VLNV</a>.
+      </p>
+
+      <h2 id="after"><span class="section-num">3.</span> After delete</h2>
+      <p>
+        Open tabs for that Component, Design, and Design Configuration close.
+        The progress title is <strong>Delete this Design</strong> and the text is <code>Deleting</code> plus the VLNV.
+        When it finishes, the same title shows <code>Deleted successfully.</code> and the VLNV.
+        The row disappears from the tree.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Situation</th><th>Title</th><th>Body</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Design not found</td>
+            <td>Delete this Design</td>
+            <td><code>Component not found in Project Design:</code> plus the VLNV</td>
+          </tr>
+          <tr>
+            <td>Could not drop it from the library</td>
+            <td>Delete this Design</td>
+            <td><code>Failed to remove Design from the library.</code> or the reason</td>
+          </tr>
+          <tr>
+            <td>Folder delete failed</td>
+            <td>Delete this Design</td>
+            <td><code>Delete this Design failed.</code> or the reason</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Delete does not start while Excel, copy, or New Design is already running.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

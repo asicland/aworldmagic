@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Double Click — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="double-click.html">
+  <link rel="alternate" hreflang="en" href="double-click.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; 검증 &rsaquo; Double Click</nav>
+    <article>
+      <h1>Double Click</h1>
+      <p>Log 창에 표시된 <strong>Validator ERROR</strong> 줄을 <strong>더블 클릭</strong>하면, 그 로그가 가리키는 <strong>AbstractionDefinition</strong> 에디터가 열립니다.</p>
+      <p>예: 태그 <code>[Validator/AbstractionDef/GLib]</code> 오류를 더블 클릭하면 해당 Global Library AbstractionDefinition 탭이 활성화됩니다.</p>
+
+      <h2 id="before">더블 클릭 전</h2>
+      <p>Log 창(우측 하단)에 빨간 Validator ERROR가 나열됩니다. 이동하려는 줄을 선택한 뒤 더블 클릭합니다.</p>
+      <figure class="manual-figure">
+        <img src="../../picture/Validator_AbstractonDef_Glib_DoubleClick_Before.jpg" alt="Log 창에서 Validator AbstractionDef/GLib ERROR를 선택한 화면">
+        <figcaption>더블 클릭 전 — Log 창에서 <code>[Validator/AbstractionDef/GLib] [ERROR]</code> 줄이 선택되어 있습니다.</figcaption>
+      </figure>
+
+      <h2 id="after">더블 클릭 후</h2>
+      <p>해당 AbstractionDefinition 문서가 메인 작업 영역에 탭으로 열립니다. 예: <code>arm.com:CoreSight:EVENT_rtl:r0p0_0</code>.</p>
+      <figure class="manual-figure">
+        <img src="../../picture/Validator_AbstractonDef_Glib_DoubleClick_After.jpg" alt="더블 클릭 후 AbstractionDefinition 에디터가 열린 화면">
+        <figcaption>더블 클릭 후 — AbstractionDefinition 에디터 탭이 열립니다 (예: <code>EVENT_rtl</code>).</figcaption>
+      </figure>
+
+      <p>오류 메시지 자체에 대한 설명은 <a href="abstractiondef-glib.html">AbstractionDef/GLib</a>을 참고하세요.</p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-08-20</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

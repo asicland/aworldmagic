@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Review — Cursor.AI — AWorldMagic Develop Manual</title>
+  <link rel="stylesheet" href="../assets/css/manual.css?v=202610141">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Cursor.AI &rsaquo; Code Review</nav>
+    <article>
+      <h1>Code Review</h1>
+      <p class="error-toc">
+        <a href="#opinion">의견</a>
+        <a href="#steps">보는 순서</a>
+        <a href="#after">통과한 뒤</a>
+      </p>
+
+      <h2 id="opinion">의견</h2>
+      <p>
+        Code Review는 <a href="working-flow.html">계획 실행</a> 다음, git commit 전에 한다.
+        사람이 <code>git diff</code>를 계획과 나란히 본다.
+        에이전트에게 다시 고치라고 하기 전에, 계획에 없는 변경이 있는지를 먼저 가른다.
+        빌드는 이 단계에서 사람이 한다.
+      </p>
+
+      <h2 id="steps">보는 순서</h2>
+      <ol>
+        <li>
+          계획 파일과 diff를 연다. 계획에 적힌 파일만 바뀌었는지 본다.
+          무관한 식별자 변경, 다른 주제 plan, <code>doc/work-history/</code>,
+          <code>build/vs2026</code> 산출물은 커밋에 넣지 않는다.
+        </li>
+        <li>
+          요청한 동작만 따라가 본다.
+          옆 기능은 이번 diff가 건드린 곳만 회귀로 확인한다.
+        </li>
+        <li>
+          diff에 실제로 있는 규칙만 본다.
+          C++이면 멤버 <code>_Name</code>, 지역 변수 camelCase, <code>signal</code>/<code>slot</code> 접두,
+          영어 <code>Added:</code>/<code>Changed:</code> 주석을 본다.
+          Qt include는 <code>inc/AwmQT/BuildOptions_Include.h</code>에만 둔다.
+          매뉴얼이면 <code>nav.json</code>과 breadcrumb이 본문과 같은지 본다.
+        </li>
+        <li>
+          C++ 변경이면 사람이 <code>build/vs2026/AWorldMagic.slnx</code> 또는 Linux qmake로 빌드한다.
+          에이전트는 빌드하지 않는다.
+          오류가 있으면 그 로그만 받아 그 오류만 고친다.
+        </li>
+        <li>
+          어긋나면 그 차이만 말하고 다시 고치게 한다.
+          계획에 있는 변경과 없는 변경을 한 번에 섞어 되돌리지 않는다.
+        </li>
+      </ol>
+
+      <h2 id="after">통과한 뒤</h2>
+      <p>
+        위 순서를 통과하면 git commit을 요청한다.
+        커밋에 넣는 파일과 메시지 형식은
+        <a href="working-flow.html">Working Flow</a>의 git commit 단계를 따른다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic Develop Manual · 2026-10-14</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202610154"></script>
+</body>
+</html>

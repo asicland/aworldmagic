@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>prjlib — Designer Shell — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="prjlib.html">
+  <link rel="alternate" hreflang="en" href="prjlib.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 아래 패널 &rsaquo; Console &rsaquo; prjlib</nav>
+    <article>
+      <h1>Designer Shell — prjlib</h1>
+
+      <p>
+        <strong>Designer Shell</strong>은 메인 윈도우 하단 <strong>Console</strong>에서 Tcl 스타일 명령을 입력하는 셸입니다.
+        프롬프트는 <code>[Designer Shell]$</code> 입니다.
+        <code>prjlib</code>는 Project Library VLNV 이름을 바꾸거나 새 VLNV로 복사합니다.
+        명령 이름 앞에 <code>#</code>을 붙이면 Tcl 주석이 됩니다.
+      </p>
+      <p>
+        도움말: <code>help prjlib</code>, <code>help prjlib rename</code>, <code>help prjlib copy</code>.
+      </p>
+
+      <nav class="page-toc" aria-label="이 페이지 목차">
+        <ol>
+          <li><a href="#rename">1. prjlib rename</a></li>
+          <li><a href="#copy">2. prjlib copy</a></li>
+          <li><a href="#errors">3. 오류</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="rename"><span class="section-num">1.</span> prjlib rename</h2>
+      <pre><code>prjlib rename -cur-vlnv=vendor:library:name:version -new-vlnv=vendor:library:name:version</code></pre>
+      <p>
+        따옴표로 값을 감싸도 됩니다. 예:
+        <code>prjlib rename -cur-vlnv="acme:ip:uart:1.0" -new-vlnv="acme:ip:uart:2.0"</code>
+      </p>
+      <p>
+        표시 문자열에는 IP-XACT 타입이 없습니다. Project Library에서 vendor, library, name, version이 같은 문서가 하나이면 그 타입을 씁니다.
+        트리의 <a href="../trees/project-library/rename-vlnv.html">Rename this VLNV</a>와 같은 검사를 한 뒤 같은 신호를 보냅니다.
+        Design 갱신은 모두 켜진 상태입니다. 명령은 작업이 끝났다는 뜻이 아니라 이름 바꾸기를 시작했다는 뜻으로 돌아옵니다.
+        진행 중에는 Busy 카드에 <code>Renaming...</code>이 표시됩니다.
+      </p>
+
+      <h2 id="copy"><span class="section-num">2.</span> prjlib copy</h2>
+      <pre><code>prjlib copy -cur-vlnv=vendor:library:name:version -new-vlnv=vendor:library:name:version</code></pre>
+      <p>
+        따옴표로 값을 감싸도 됩니다. 예:
+        <code>prjlib copy -cur-vlnv="acme:ip:uart:1.0" -new-vlnv="acme:ip:uart:1.0_copy"</code>
+      </p>
+      <p>
+        표시 문자열에는 IP-XACT 타입이 없습니다. Project Library에서 vendor, library, name, version이 같은 문서가 하나이면 그 타입을 씁니다.
+        트리의 <a href="../trees/project-library/copy-vlnv.html">Copy this VLNV</a>와 같은 검사를 한 뒤 같은 신호를 보냅니다.
+        원본은 남고, Design과 Project Library 참조는 바뀌지 않습니다.
+        Bus Definition이면 자식 Abstraction Definition도 함께 복사됩니다.
+        명령은 복사가 끝났다는 뜻이 아니라 복사를 시작했다는 뜻으로 돌아옵니다.
+        진행 중에는 Busy 카드에 <code>Copying...</code>이 표시됩니다.
+      </p>
+
+      <h2 id="errors"><span class="section-num">3.</span> 오류</h2>
+      <p>rename이 실패하면 <code>[ ERROR ] | prjlib rename |</code> 뒤에 아래 문장이 옵니다. 성공하면 <code>[ SYSTEM ] | prjlib rename | Rename started.</code> 입니다.</p>
+      <table>
+        <thead>
+          <tr><th>상황</th><th>문장</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>-cur-vlnv</code>가 없음</td><td><code>Option -cur-vlnv is required.</code></td></tr>
+          <tr><td><code>-new-vlnv</code>가 없음</td><td><code>Option -new-vlnv is required.</code></td></tr>
+          <tr><td>콜론 네 칸이 아님</td><td><code>VLNV must be vendor:library:name:version.</code></td></tr>
+          <tr><td>칸이 비어 있음</td><td><code>Vendor field must be filled</code> 등</td></tr>
+          <tr><td>현재와 같음</td><td><code>VLNV is unchanged. Edit at least one field.</code></td></tr>
+          <tr><td>대상이 이미 있음</td><td><code>The Project Library already contains this VLNV.</code></td></tr>
+          <tr><td>원본이 없음</td><td><code>The Project Library does not contain this VLNV.</code></td></tr>
+          <tr><td>타입이 둘 이상</td><td><code>More than one Project Library document matches this VLNV.</code></td></tr>
+          <tr><td>핸들러가 없음</td><td><code>Project Library handler is not available.</code></td></tr>
+        </tbody>
+      </table>
+      <p>copy가 실패하면 <code>[ ERROR ] | prjlib copy |</code> 뒤에 아래 문장이 옵니다. 성공하면 <code>[ SYSTEM ] | prjlib copy | Copy started.</code> 입니다.</p>
+      <table>
+        <thead>
+          <tr><th>상황</th><th>문장</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>-cur-vlnv</code>가 없음</td><td><code>Missing -cur-vlnv.</code></td></tr>
+          <tr><td><code>-new-vlnv</code>가 없음</td><td><code>Missing -new-vlnv.</code></td></tr>
+          <tr><td>콜론 네 칸이 아님</td><td><code>VLNV must be vendor:library:name:version.</code></td></tr>
+          <tr><td>칸이 비어 있음</td><td><code>Vendor field must be filled</code> 등</td></tr>
+          <tr><td>현재와 같음</td><td><code>The new VLNV is the same as the original.</code></td></tr>
+          <tr><td>대상이 이미 있음</td><td><code>The Project Library already contains this VLNV.</code></td></tr>
+          <tr><td>원본이 없음</td><td><code>This document is no longer in the Project Library.</code></td></tr>
+          <tr><td>타입이 둘 이상</td><td><code>More than one Project Library document matches this VLNV.</code></td></tr>
+          <tr><td>핸들러가 없음</td><td><code>Library handler is not available.</code></td></tr>
+          <tr><td>지원하지 않는 타입</td><td><code>This document type cannot be copied in the Project Library.</code></td></tr>
+          <tr><td>Bus에 Abstraction Definition이 없음</td><td><code>This bus definition has no abstraction definition to copy.</code></td></tr>
+          <tr><td>새 Abstraction Definition이 이미 있음</td><td><code>The Project Library already contains this abstraction definition: </code> 뒤에 대상 VLNV</td></tr>
+        </tbody>
+      </table>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-11-05</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

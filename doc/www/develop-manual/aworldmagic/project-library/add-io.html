@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IO 추가 — AWorldMagic Develop Manual</title>
+  <link rel="stylesheet" href="../assets/css/manual.css?v=202610141">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 코드 플로우 &rsaquo; Project Library &rsaquo; IO 추가</nav>
+    <article>
+      <h1>IO 추가</h1>
+      <p class="error-toc">
+        <a href="#overview">개요</a>
+        <a href="#layers">레이어 흐름</a>
+        <a href="#steps">단계별 코드</a>
+        <a href="#vs-global">Global과의 차이</a>
+        <a href="#summary">요약</a>
+      </p>
+
+      <h2 id="overview">개요</h2>
+      <p>메뉴 <strong>Project › New › IO</strong>로 Project Library에 새 Bus Definition(IO)과 Abstraction Definition을 만들 때의 <strong>개발자용 코드 플로우</strong>입니다. UI 다이얼로그 → 시그널 → Provider/Library → ProjectLibraryHandler 순으로 이어지며, 결과는 Project Library에만 기록됩니다. 프로젝트가 열려 있지 않으면 다이얼로그를 띄우지 않습니다.</p>
+
+      <h2 id="layers">레이어 흐름</h2>
+      <pre><code>View (MenuBar)
+  → ViewModel (MainMenuBar)
+  → AwmSignal2::signalWindowDialogProjectNewIO
+  → Window::slotWindowDialogProjectNewIO
+  → NewIODialog(ELibraryTarget::Project)
+  → AwmSignal2::signalProjectLibraryNewBusAddRequest
+  → Provider::Library::slotProjectLibraryNewBusAddRequest
+  → ProjectLibraryHandler::writeModelToFile (BusDef + AbsDef)
+  → AwmSignal2::signalProjectLibraryRequestOpenVlnv
+  → onEditItem</code></pre>
+
+      <h2 id="steps">단계별 코드</h2>
+
+      <h3>1. 메뉴 등록 (View)</h3>
+      <p><code>src_mvvm/AL_View/Main/MenuBar.cpp</code>의 <code>Setup_SubMenu_Prject_New</code>에서 Design·IP 다음에 <strong>IO</strong> 항목을 만들고 <code>EMainMenu::Project_New_IO</code>를 붙입니다.</p>
+
+      <h3>2. 메뉴 클릭 → 다이얼로그 시그널 (ViewModel)</h3>
+      <p><code>src_mvvm/AL_ViewModel/MenuBar/MainMenuBar.cpp</code>:</p>
+      <ul>
+        <li><code>SetupSignal</code>이 <code>Project_New_IO</code>를 <code>slotProjectNewIO</code>에 연결</li>
+        <li>슬롯에서 <code>signalWindowDialogProjectNewIO</code> emit</li>
+      </ul>
+
+      <h3>3. New IO 다이얼로그 (Window)</h3>
+      <p><code>src_mvvm/AL_Model/Window.cpp</code> — <code>slotWindowDialogProjectNewIO()</code>:</p>
+      <ul>
+        <li>게이트: <code>AwmProperties::Inst()-&gt;Project_Default()-&gt;Dir()</code>가 비어 있으면 <code>signalWindowsMessageBoxPopUpError("New I/O", "No project is open.")</code> 후 return</li>
+        <li><code>NewIODialog(ELibraryTarget::Project)</code> 생성 후 <code>exec()</code></li>
+      </ul>
+
+      <h3>4. 다이얼로그 OK (UI)</h3>
+      <p><code>src_qt/UI/Dialogs/NewIODialog/newiodialog.cpp</code> — <code>accept()</code>:</p>
+      <ol>
+        <li>Vendor / Library / Name / Version 검증</li>
+        <li>VLNV 타입 <code>BUSDEFINITION</code> (경로 문자열은 Dialog에서 만들지 않음)</li>
+        <li><code>signalProjectLibraryNewBusAddRequest(vlnv)</code> emit</li>
+      </ol>
+
+      <h3>5. Project Library에 Bus + AbsDef 생성 (Provider)</h3>
+      <p><code>src_mvvm/AL_Model/Project/Provider/Library.cpp</code> — <code>slotProjectLibraryNewBusAddRequest()</code>:</p>
+      <ol>
+        <li>중복 검사: <code>ProjectLibraryHandler::contains(busVlnv)</code></li>
+        <li>경로: <code>AwmProperties::Inst()-&gt;Project_Default_awm()-&gt;library_vlnv(busVlnv)</code></li>
+        <li><code>BusDefinition</code> 생성 후 <code>writeModelToFile(dirVlnv, busDef)</code></li>
+        <li>AbsDef VLNV: 이름에서 <code>.busDef</code> 제거 후 <code>.absDef</code> 붙이고 타입 <code>ABSTRACTIONDEFINITION</code></li>
+        <li><code>AbstractionDefinition</code> 생성(<code>setBusType(busVlnv)</code>) 후 같은 폴더에 write</li>
+        <li>로그: <code>EWorkType::ProjectLibrary_NewBus</code></li>
+        <li><code>signalProjectLibraryRequestOpenVlnv(busVlnv)</code> emit</li>
+      </ol>
+
+      <h3>6. 후처리</h3>
+      <table>
+        <thead>
+          <tr><th>경로</th><th>동작</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>에디터 열기</td>
+            <td><code>Library::slotRequestOpenVlnv</code> → <code>ProjectLibraryHandler::onEditItem(busVlnv)</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="vs-global">Global과의 차이</h2>
+      <ul>
+        <li>메뉴·시그널: <code>Project_New_IO</code> / <code>signalWindowDialogProjectNewIO</code></li>
+        <li>다이얼로그 타깃: <code>ELibraryTarget::Project</code></li>
+        <li>저장: <code>ProjectLibraryHandler</code> + <code>library_vlnv(...)</code> (Global Handler·경로 미사용)</li>
+        <li>프로젝트 미오픈 시 차단</li>
+        <li>생성물: BusDef + AbsDef (Global New Bus와 동일 패턴, Handler만 Project)</li>
+      </ul>
+
+      <h2 id="summary">요약</h2>
+      <ol>
+        <li>메뉴 → <code>signalWindowDialogProjectNewIO</code></li>
+        <li>프로젝트 오픈 확인 후 <code>NewIODialog(Project)</code></li>
+        <li><code>signalProjectLibraryNewBusAddRequest</code> → BusDef·AbsDef <code>writeModelToFile</code></li>
+        <li><code>signalProjectLibraryRequestOpenVlnv</code> → <code>onEditItem</code></li>
+      </ol>
+
+      <footer class="page-footer">AWorldMagic Develop Manual · 2026-08-26</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202610154"></script>
+</body>
+</html>

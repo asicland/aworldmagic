@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copy to Project Library — Global Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="copy-to-project.html">
+  <link rel="alternate" hreflang="en" href="copy-to-project.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; 왼쪽 트리 &rsaquo; Global Library Tree &rsaquo; Component &rsaquo; Copy to Project Library</nav>
+    <article>
+      <h1>Global Library Tree — Copy to Project Library</h1>
+
+      <p>
+        Global Library의 Component, Bus, 또는 vendor 폴더를 열린 프로젝트의 Project Library로 복사합니다.
+        프로젝트가 없으면 오류가 나고 복사는 시작하지 않습니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#where">1. 메뉴가 있는 항목</a> ·
+        <a href="#component">2. Component</a> ·
+        <a href="#bus">3. Bus</a> ·
+        <a href="#vendor">4. Vendor 폴더</a> ·
+        <a href="#noproject">5. 프로젝트가 없을 때</a>
+      </p>
+
+      <h2 id="where"><span class="section-num">1.</span> 메뉴가 있는 항목</h2>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>메뉴</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Component 버전 리프</td>
+            <td><strong>Copy to Project Library</strong>. <a href="copy-to-global.html">Copy to Global Library</a> 위</td>
+          </tr>
+          <tr>
+            <td>Bus 버전 리프</td>
+            <td>같은 이름. <a href="bus.html">Bus</a></td>
+          </tr>
+          <tr>
+            <td>vendor 폴더 (맨 위)</td>
+            <td><a href="open-folder.html">Open Containing Folder</a> 다음</td>
+          </tr>
+          <tr>
+            <td>library, name 폴더</td>
+            <td>이 항목 없음</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="component"><span class="section-num">2.</span> Component</h2>
+      <p>
+        제목은 <strong>Copy Component to Project Library</strong>입니다.
+        왼쪽 열 머리글은 <strong>Global Library</strong>이고 읽기 전용입니다.
+        오른쪽 열 머리글은 <strong>Project Library</strong>이고 Vendor, Library, Name, Version을 고칠 수 있습니다.
+        처음 값은 원본과 같습니다.
+      </p>
+      <p>
+        체크 상자는 <code>Also copy buses used by this component (including extended parents)</code>이고 기본으로 켜져 있습니다.
+        대상이 Project Library에 있으면 빨간 글 <code>The Project Library already contains this VLNV.</code>이고 대화상자는 열린 채입니다.
+        빈 칸도 같은 방식으로 막습니다.
+        <strong>Copy</strong>가 복사를 시작합니다. <strong>Cancel</strong>은 닫습니다.
+      </p>
+
+      <h2 id="bus"><span class="section-num">3.</span> Bus</h2>
+      <p>
+        제목은 <strong>Copy Bus to Project Library</strong>입니다.
+        두 열은 Component와 같고, 버스 복사 체크 상자는 없습니다.
+        중복 문장도 <code>The Project Library already contains this VLNV.</code>입니다.
+      </p>
+
+      <h2 id="vendor"><span class="section-num">4.</span> Vendor 폴더</h2>
+      <p>
+        그 vendor 아래 Component와 Bus를 같은 VLNV로 Project Library에 복사합니다.
+        확인 대화상자는 없습니다. 진행 제목은 <strong>Copy Vendor to Project Library</strong>이고 문장은 <code>Copying vendor items to Project Library...</code>입니다.
+        Project Library에 이미 있는 VLNV는 건너뜁니다.
+        그 vendor 아래 Component와 Bus가 없으면 복사는 시작하지 않고 <a href="../../bottom-panel/output.html">Log Window</a>에 없다는 기록이 남습니다.
+        끝나면 로그에 복사한 개수, 건너뛴 개수, 실패한 개수가 남습니다.
+      </p>
+
+      <h2 id="noproject"><span class="section-num">5.</span> 프로젝트가 없을 때</h2>
+      <p>
+        리프 복사와 vendor 복사 모두 제목 <strong>Error</strong>입니다.
+        본문은 두 줄입니다.
+      </p>
+      <p>
+        <code>No project is loaded.</code><br>
+        <code>Open or create a project before copying from Global Library to the Project Library.</code>
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

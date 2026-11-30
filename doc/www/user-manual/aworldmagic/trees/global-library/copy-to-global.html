@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copy to Global Library — Global Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="copy-to-global.html">
+  <link rel="alternate" hreflang="en" href="copy-to-global.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; 왼쪽 트리 &rsaquo; Global Library Tree &rsaquo; Component &rsaquo; Copy to Global Library</nav>
+    <article>
+      <h1>Global Library Tree — Copy to Global Library</h1>
+
+      <p>
+        Global Library 안에서 Component 또는 Bus를 다른 VLNV로 복사합니다.
+        프로젝트가 없어도 됩니다. 원본은 남습니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#open">1. 여는 방법</a> ·
+        <a href="#dialog">2. 두 열 대화상자</a> ·
+        <a href="#after">3. 복사 뒤</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>제목</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Component 버전 리프</td>
+            <td><strong>Copy Component to Global Library</strong></td>
+          </tr>
+          <tr>
+            <td>Bus 버전 리프</td>
+            <td><strong>Copy Bus to Global Library</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        메뉴 이름은 둘 다 <strong>Copy to Global Library</strong>입니다.
+        <a href="copy-to-project.html">Copy to Project Library</a> 다음입니다.
+        폴더에는 이 항목이 없습니다.
+        Component 복사는 그 Component만 복사합니다. 그 Component가 쓰는 Bus는 따라가지 않습니다.
+      </p>
+
+      <h2 id="dialog"><span class="section-num">2.</span> 두 열 대화상자</h2>
+      <p>
+        왼쪽과 오른쪽 열 머리글은 둘 다 <strong>Global Library</strong>입니다.
+        왼쪽은 읽기 전용 원본입니다.
+        오른쪽 Vendor, Library, Name, Version은 고칠 수 있고, Global Library에 있는 값으로 자동 완성됩니다.
+        Version 기본값은 원본 Version 뒤에 <code>_0</code>입니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>상황</th><th>문장</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>칸이 비어 있음</td>
+            <td><code>Vendor</code>, <code>Library</code>, <code>Name</code>, <code>Version field must be filled</code></td>
+          </tr>
+          <tr>
+            <td>대상이 이미 있음</td>
+            <td><code>The Global Library already contains this VLNV.</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        오류는 빨간 글이고 대화상자는 열린 채입니다.
+        <strong>Copy</strong>가 복사를 시작합니다. <strong>Cancel</strong>은 닫습니다.
+      </p>
+
+      <h2 id="after"><span class="section-num">3.</span> 복사 뒤</h2>
+      <p>
+        진행이 끝나면 대상 VLNV가 G-Lib에 나타납니다.
+        성공은 <a href="../../bottom-panel/output.html">Log Window</a>에 제목과 <code>was successful:</code>, 대상 VLNV로 남습니다.
+        실패하면 대화상자 제목이 그 복사 제목이고 본문은 <code>Copy to Global Library failed.</code> 또는 이유입니다.
+        원본이 없으면 Component는 <code>Component not found in Global Library:</code>, Bus는 <code>Bus not found in Global Library:</code>입니다.
+        Excel, ZIP, 다른 복사가 진행 중이면 이 명령은 시작하지 않습니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instantiations — Component Editor — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="instantiations.html">
+  <link rel="alternate" hreflang="en" href="instantiations.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Component Editor &rsaquo; Instantiations</nav>
+    <article>
+      <h1>Component Editor — Instantiations</h1>
+
+      <p>
+        <strong>Instantiations</strong>는 component를 어떤 구현으로 여는지 적습니다.
+        <a href="views.html">Views</a>가 이 이름을 가리켜, HDL로 컴파일하는 방법이나
+        계층 design / design configuration을 고릅니다.
+        Component Editor 좌측 트리에 <strong>Instantiations</strong>가 항상 있습니다.
+        하드웨어 component에서는 <strong>Parameters</strong> 바로 다음에 있습니다.
+      </p>
+      <p>
+        트리 라벨은 <strong>Instantiations</strong>입니다. 그 아래 자식은 항상 세 개이며, 종류를 더 추가할 수는 없습니다.
+      </p>
+      <ul>
+        <li><strong>Component instantiations</strong></li>
+        <li><strong>Design configuration instantiations</strong></li>
+        <li><strong>Design instantiations</strong></li>
+      </ul>
+      <p>
+        <strong>Instantiations</strong>를 선택하면 세 요약 표가 위에서 아래로 한 화면에 쌓입니다.
+        각 자식을 선택하면 그 종류만 있는 요약 표가 열립니다.
+        요약 표에서 행을 추가하면 그 이름이 트리 자식으로 생깁니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#component">1. Component instantiations</a>
+        (<a href="#component-table">1.1 Summary</a>,
+        <a href="#component-detail">1.2 One instantiation</a>) ·
+        <a href="#design-config">2. Design configuration instantiations</a>
+        (<a href="#dci-table">2.1 Summary</a>,
+        <a href="#dci-detail">2.2 One instantiation</a>) ·
+        <a href="#design">3. Design instantiations</a>
+      </p>
+
+      <h2 id="component"><span class="section-num">1.</span> Component instantiations</h2>
+      <p>
+        HDL로 이 component를 어떻게 만드는지 적습니다. 예: Verilog module, VHDL entity와 architecture.
+        요약 제목은 <strong>Component instantiations summary</strong>입니다.
+      </p>
+
+      <h3 id="component-table"><span class="section-num">1.1</span> Summary</h3>
+      <p>표는 <strong>Name</strong>으로 정렬됩니다. 우클릭으로 행을 추가하거나 삭제합니다.</p>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>instantiation 이름. view가 이 이름을 참조합니다. 비우면 안 됩니다.</td></tr>
+          <tr><td><strong>Display name</strong></td><td>화면에 보일 이름.</td></tr>
+          <tr><td><strong>Language</strong></td><td>구현 언어. 예: <code>verilog</code>, <code>vhdl</code>.</td></tr>
+          <tr><td><strong>Description</strong></td><td>설명. 여러 줄일 수 있습니다.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="component-detail"><span class="section-num">1.2</span> One instantiation</h3>
+      <p>트리에서 이름을 선택하면 그 instantiation의 상세 화면이 열립니다.</p>
+      <p><strong>Component instance name and description</strong> — <strong>Name</strong>, <strong>Display Name</strong>, <strong>Description</strong>.</p>
+      <p><strong>Implementation details</strong></p>
+      <table>
+        <thead>
+          <tr><th>필드</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Language</strong></td><td>HDL 이름. 옆 <strong>strict</strong>를 켜면 그 언어를 엄격히 적용합니다.</td></tr>
+          <tr><td><strong>Library</strong></td><td>모델을 컴파일할 라이브러리 이름.</td></tr>
+          <tr><td><strong>Package</strong></td><td>인터페이스가 들어 있는 패키지 이름. VHDL에서 주로 씁니다.</td></tr>
+          <tr><td><strong>Module name</strong></td><td>Verilog / SystemVerilog module 이름, 또는 VHDL entity 이름.</td></tr>
+          <tr><td><strong>Architecture</strong></td><td>VHDL architecture 이름.</td></tr>
+          <tr><td><strong>Configuration</strong></td><td>Verilog, SystemVerilog, VHDL configuration 이름.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>File set references</strong>는 이 instantiation이 쓰는 <a href="file-sets.html">file set</a> 이름 목록입니다.
+        빈 칸을 두 번 클릭하면 행이 생기고, component에 있는 file set 중에서 고릅니다.
+      </p>
+      <p>
+        <strong>Default file build commands</strong>는 그 file set의 기본 빌드 방법입니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>File type</strong></td><td>이 명령이 빌드하는 파일 종류.</td></tr>
+          <tr><td><strong>Command</strong></td><td>빌드 명령. 예: VHDL이면 <code>vcom</code>.</td></tr>
+          <tr><td><strong>Flags</strong></td><td>명령 줄 옵션.</td></tr>
+          <tr><td><strong>Replace default flags f(x)</strong></td><td>파일에 적힌 기본 플래그를 바꿀지. 식은 1 또는 0으로 평가되어야 합니다.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Module parameters</strong>는 HDL generic·parameter입니다.
+        <strong>Data type</strong>과 <strong>OO usage</strong>(<code>typed</code> 또는 <code>nontyped</code>) 열이
+        component <a href="parameters.html">Parameters</a>보다 더 있습니다.
+        그 밖의 이름·값·choice·범위·resolve·벡터·usage count는 Parameters와 같은 의미입니다.
+      </p>
+      <p>
+        아래 <strong>Parameters</strong>는 이 instantiation에만 두는 IP-XACT parameter입니다.
+        HDL generic과 같지 않습니다. 열은 <a href="parameters.html">Parameters</a>를 보십시오.
+      </p>
+
+      <h2 id="design-config"><span class="section-num">2.</span> Design configuration instantiations</h2>
+      <p>
+        view가 어떤 design configuration을 쓸지 적습니다.
+        요약 제목은 <strong>Design configuration instantiations summary</strong>입니다.
+      </p>
+
+      <h3 id="dci-table"><span class="section-num">2.1</span> Summary</h3>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>instantiation 이름.</td></tr>
+          <tr><td><strong>Display name</strong></td><td>화면에 보일 이름.</td></tr>
+          <tr>
+            <td><strong>Design configuration reference</strong></td>
+            <td>
+              design configuration VLNV. <code>vendor:library:name:version</code>으로 입력하거나,
+              라이브러리의 design configuration VLNV를 이 칸에 놓습니다.
+            </td>
+          </tr>
+          <tr><td><strong>Description</strong></td><td>설명.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="dci-detail"><span class="section-num">2.2</span> One instantiation</h3>
+      <p>트리에서 이름을 선택하면 상세 화면이 열립니다.</p>
+      <ul>
+        <li><strong>Design configuration instance name and description</strong> — Name, Display Name, Description.</li>
+        <li>
+          <strong>Design configuration reference</strong> — Vendor, Library, Name, Version.
+          이 VLNV는 필수입니다. 라이브러리에 있는 configuration을 가리키면 그 parameter가 아래 configurable element로 채워집니다.
+        </li>
+        <li>
+          <strong>Configurable element values</strong> — 가리키는 design configuration의 parameter 값을 덮어씁니다.
+          보이는 열은 <strong>Name</strong>, <strong>Value f(x)</strong>, <strong>Default value</strong>입니다.
+        </li>
+        <li><strong>Parameters</strong> — 이 instantiation 자신의 parameter. <a href="parameters.html">Parameters</a>와 같은 열입니다.</li>
+      </ul>
+
+      <h2 id="design"><span class="section-num">3.</span> Design instantiations</h2>
+      <p>
+        view가 어떤 design을 직접 쓸지 적습니다. design configuration을 거치지 않을 때 사용합니다.
+        요약 제목은 <strong>Design instantiations summary</strong>입니다.
+        표는 <strong>Name</strong>으로 정렬되며, 우클릭으로 행을 추가하거나 삭제합니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>instantiation 이름.</td></tr>
+          <tr><td><strong>Display name</strong></td><td>화면에 보일 이름.</td></tr>
+          <tr>
+            <td><strong>Design reference</strong></td>
+            <td>
+              design VLNV. <code>vendor:library:name:version</code>으로 입력하거나,
+              라이브러리의 design VLNV를 이 칸에 놓습니다. design configuration VLNV는 받아 주지 않습니다.
+            </td>
+          </tr>
+          <tr><td><strong>Description</strong></td><td>설명.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        트리에서 design instantiation 이름을 선택해도 상세 편집 화면은 열리지 않습니다.
+        이름, 표시 이름, design 참조, 설명은 이 요약 표에서 편집합니다.
+      </p>
+
+      <h2><span class="section-num">4.</span> 관련 항목</h2>
+      <p>
+        <a href="views.html">Views</a> — instantiation 이름을 고르는 곳.
+        <a href="file-sets.html">File sets</a> — component instantiation의 file set 참조.
+        <a href="parameters.html">Parameters</a> — parameter·module parameter 열.
+        <a href="general.html">General</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

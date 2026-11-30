@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Verilog List — Synthesis — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="generate-verilog-list.html">
+  <link rel="alternate" hreflang="en" href="generate-verilog-list.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Synthesis &rsaquo; Generate Verilog List</nav>
+    <article>
+      <h1>Generate Verilog List</h1>
+
+      <p>
+        The Simulation menu, the Synthesis menu, and their shortcuts turn on only when the open project version is <strong>Ver1</strong>.
+        On Ver0, or with no project open, the menus are gray and the shortcuts do nothing.
+      </p>
+
+      <p>
+        Synthesis &rsaquo; <strong>Generate Verilog List</strong> (Ctrl+F6) writes a demo file list.
+        The path is the project's <code>synthesis/f_list/system_rtl.f</code>.
+        That file is separate from the <code>synthesis/analyze/system_rtl.f</code> used by <a href="run.en.html">Run Synthesis</a>.
+        The log says <strong>does not affect Run Synthesis / analyze/system_rtl.f</strong>.
+      </p>
+      <p>
+        While it runs, a progress card titled <strong>Generate Verilog List</strong> says
+        <strong>Building demo flist (synthesis/f_list)...</strong>.
+        If it is already running, there is no second card. The log shows <strong>Generate Verilog List is already running.</strong>
+      </p>
+      <p>
+        If the folder cannot be created, the progress card closes and the log shows <strong>Cannot create demo flist folder:</strong>.
+        If the chip is missing or no file is written, the log shows
+        <strong>Demo Generate Verilog List failed: invalid Chip component.</strong> or
+        <strong>Demo Generate Verilog List did not produce a file.</strong>
+      </p>
+      <p>
+        When the file exists, the progress card closes and the log shows <strong>Demo flist ready:</strong> plus the path.
+        The Prj-File tab reveals that file, and the built-in text editor opens it.
+        The same run also logs the Project Design and Project Library VLNV lists.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

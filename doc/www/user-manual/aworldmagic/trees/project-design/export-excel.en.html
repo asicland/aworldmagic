@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export All Data to Excel — Project Design Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="export-excel.html">
+  <link rel="alternate" hreflang="en" href="export-excel.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Left Trees &rsaquo; Project Design Tree &rsaquo; Excel &rsaquo; Export All Data to Excel</nav>
+    <article>
+      <h1>Project Design Tree — Export All Data to Excel</h1>
+
+      <p>
+        Exports a Design version leaf's parameters, ports, buses, and port maps to <code>Export.xlsx</code>.
+        There is no save dialog. The file is written in that Design's folder.
+      </p>
+
+      <p class="error-toc">
+        <a href="#open">1. How to open</a> ·
+        <a href="#progress">2. Progress and completion</a> ·
+        <a href="#file">3. The file</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> How to open</h2>
+      <p>
+        Right-click a version leaf and choose <strong>Export All Data to Excel</strong>.
+        It is under the separator after <a href="delete-design.en.html">Delete this Design</a>,
+        and above <a href="import-excel.en.html">Import All Data from Excel</a>.
+        Folder rows do not have this item.
+      </p>
+
+      <h2 id="progress"><span class="section-num">2.</span> Progress and completion</h2>
+      <p>
+        The progress dialog title is <strong>Export to Excel</strong>, and the first text is <code>Preparing export...</code>.
+        The button is <strong>Close now</strong>. You cannot cancel while it runs.
+      </p>
+      <p>
+        When it finishes, the title is <strong>Export to Excel</strong> and the button is <strong>OK</strong>.
+        The body is <code>Export completed successfully.</code>, a blank line, the VLNV, the absolute path of <code>Export.xlsx</code>, then the sheet names that were written.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Situation</th><th>Title</th><th>Body</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Design not found</td>
+            <td>Export to Excel</td>
+            <td><code>Component not found in Project Design:</code> plus the VLNV</td>
+          </tr>
+          <tr>
+            <td>Export failed</td>
+            <td>Export to Excel</td>
+            <td><code>Export failed.</code> or the reason</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Export does not start while import, copy, New Design, or delete is already running.
+        The Global Library command is <a href="../global-library/excel.en.html">G-Lib — Excel</a>.
+      </p>
+
+      <h2 id="file"><span class="section-num">3.</span> The file</h2>
+      <p>
+        The file name is <code>Export.xlsx</code>.
+        The sheets hold Parameters, physical ports, bus interfaces, and port maps.
+        The sheet list in the completion message is what this export wrote.
+        Putting that file back is <a href="import-excel.en.html">Import All Data from Excel</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

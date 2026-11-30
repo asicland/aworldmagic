@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project — Designer Shell — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="project.html">
+  <link rel="alternate" hreflang="en" href="project.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Bottom Panel &rsaquo; Console &rsaquo; project</nav>
+    <article>
+      <h1>Designer Shell — Project</h1>
+
+      <p>
+        <strong>Designer Shell</strong> is the Tcl-style command console in the main window
+        bottom <strong>Console</strong> dock. The prompt is <code>[Designer Shell]$</code>.
+        This page documents the <code>project</code> command set — listing and opening projects,
+        create, Design / Component Wizard, and related actions.
+      </p>
+      <p>
+        Help: <code>help project</code> or <code>help project SUBCOMMAND</code>
+        (for example <code>help project create</code>, <code>help project component</code>).
+        Many subcommands use <code>-key=value</code> arguments (ArgParse).
+      </p>
+
+      <nav class="page-toc" aria-label="On this page">
+        <ol>
+          <li><a href="#overview">1. Overview</a></li>
+          <li><a href="#summary">2. Command summary</a></li>
+          <li><a href="#list">3. project list</a></li>
+          <li>
+            <a href="#open-close">4. project open / close</a>
+            <ol>
+              <li><a href="#open">4.1 project open</a></li>
+              <li><a href="#close">4.2 project close</a></li>
+            </ol>
+          </li>
+          <li>
+            <a href="#import-export">5. project import / export</a>
+            <ol>
+              <li><a href="#import">5.1 project import</a></li>
+              <li><a href="#export">5.2 project export</a></li>
+            </ol>
+          </li>
+          <li><a href="#create">6. project create</a></li>
+          <li><a href="#design-new">7. project design new</a></li>
+          <li>
+            <a href="#component-wizard">8. project component wizard</a>
+            <ol>
+              <li><a href="#cw-usage">8.1 Usage</a></li>
+              <li><a href="#cw-prereq">8.2 Prerequisites</a></li>
+              <li><a href="#cw-behavior">8.3 Behavior</a></li>
+              <li><a href="#cw-errors">8.4 Errors</a></li>
+              <li><a href="#cw-example">8.5 Example</a></li>
+            </ol>
+          </li>
+          <li><a href="#remove">9. project remove</a></li>
+          <li><a href="#get">10. project get</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="overview"><span class="section-num">1.</span> Overview</h2>
+      <p>
+        <code>project</code> is the root for Designer Shell commands related to the project folder,
+        Project Library, and Design. With no subcommand, the shell reports an argument error and points to help.
+        Some commands open the same dialogs as the GUI via signals (open/close);
+        others run immediately from dash arguments (create, design new, component wizard).
+      </p>
+
+      <h2 id="summary"><span class="section-num">2.</span> Command summary</h2>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>Summary</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>project list</code></td>
+            <td>List available projects. Optional <code>-filter=</code></td>
+          </tr>
+          <tr>
+            <td><code>project open</code> / <code>close</code></td>
+            <td>Open-project dialog or close the current project</td>
+          </tr>
+          <tr>
+            <td><code>project import</code> / <code>export</code></td>
+            <td>Import / export project dialogs</td>
+          </tr>
+          <tr>
+            <td><code>project create</code></td>
+            <td>New Project dialog, or create with <code>-prjname=</code> and related options</td>
+          </tr>
+          <tr>
+            <td><code>project design new</code></td>
+            <td>Create a new Design IP-XACT in the current project</td>
+          </tr>
+          <tr>
+            <td><code>project component wizard</code></td>
+            <td>Run Component Wizard for a Project Library component</td>
+          </tr>
+          <tr>
+            <td><code>project remove</code></td>
+            <td>Remove dialog, or remove io/ip/design/project targets</td>
+          </tr>
+          <tr>
+            <td><code>project get</code></td>
+            <td>Copy Global Library io/ip into the Project Library</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="list"><span class="section-num">3.</span> project list</h2>
+      <pre>project list
+project list -filter=PATTERN</pre>
+      <p>
+        Prints available projects.
+        With <code>-filter=</code>, only names matching the wildcard (case-insensitive) are shown.
+      </p>
+      <pre># All projects
+project list
+
+# Name filter example
+project list -filter=roa*</pre>
+
+      <h2 id="open-close"><span class="section-num">4.</span> project open / close</h2>
+
+      <h3 id="open"><span class="section-num">4.1</span> project open</h3>
+      <pre>project open</pre>
+      <p>
+        Requests the open-project dialog.
+        The shell path uses the dialog flow rather than a positional project name.
+      </p>
+
+      <h3 id="close"><span class="section-num">4.2</span> project close</h3>
+      <pre>project close</pre>
+      <p>
+        Closes the currently open project. Does not delete the project folder on disk.
+      </p>
+
+      <h2 id="import-export"><span class="section-num">5.</span> project import / export</h2>
+
+      <h3 id="import"><span class="section-num">5.1</span> project import</h3>
+      <pre>project import</pre>
+      <p>Opens the project import dialog.</p>
+
+      <h3 id="export"><span class="section-num">5.2</span> project export</h3>
+      <pre>project export</pre>
+      <p>Opens the export dialog for the currently open project.</p>
+
+      <h2 id="create"><span class="section-num">6.</span> project create</h2>
+      <pre>project create
+project create -prjname=NAME -vendor=VENDOR -version=VER -cputype=CPU
+               [-soc=SOC] [-parent=DIR] [-prjver=0|1]</pre>
+      <p>
+        With no options, opens the New Project dialog.
+        With options, validates using the same rules as the dialog and runs project creation.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Option</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>-prjname=NAME</code></td>
+            <td>Project folder name (required when using options)</td>
+          </tr>
+          <tr>
+            <td><code>-vendor=VENDOR</code></td>
+            <td>Design vendor (required when using options)</td>
+          </tr>
+          <tr>
+            <td><code>-version=VER</code></td>
+            <td>Design version (required when using options)</td>
+          </tr>
+          <tr>
+            <td><code>-cputype=CPU</code></td>
+            <td><code>cm0</code> | <code>cm3</code> | <code>riscv</code> | <code>custom</code> (aliases allowed)</td>
+          </tr>
+          <tr>
+            <td><code>-soc=SOC</code></td>
+            <td>SOC name when project version is Ver1 (required)</td>
+          </tr>
+          <tr>
+            <td><code>-prjver=N</code></td>
+            <td>Project version <code>0</code>|<code>1</code> (or ver0|ver1); may be forced by CPU type</td>
+          </tr>
+          <tr>
+            <td><code>-parent=DIR</code></td>
+            <td>Parent directory (default: AMagic/project)</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre>project create
+project create -prjname=MyPrj -vendor=asicland -version=1.0 \
+               -cputype=cm3 -prjver=1 -soc=soc</pre>
+
+      <h2 id="design-new"><span class="section-num">7.</span> project design new</h2>
+      <pre>project design new -vendor=V -library=L -name=N -version=Ver</pre>
+      <p>
+        Creates a new <strong>Design</strong> IP-XACT file in the current project.
+        Saves as an HW design with IO and Components columns.
+      </p>
+      <ul>
+        <li>A project must be open (empty project path is an error).</li>
+        <li>Duplicate VLNV is an error.</li>
+        <li><code>-vendor</code> / <code>-library</code> / <code>-name</code> / <code>-version</code> are all required.</li>
+      </ul>
+      <pre>project design new -vendor=asicland -library=chip -name=my_soc -version=1.0</pre>
+
+      <h2 id="component-wizard"><span class="section-num">8.</span> project component wizard</h2>
+      <p>
+        Runs the <strong>Component Wizard</strong> for a Component that
+        <strong>already exists</strong> in the Project Library.
+        This is not the New IP path that creates an empty component; use it to run the wizard
+        (for example Verilog Import) on an existing VLNV.
+      </p>
+
+      <h3 id="cw-usage"><span class="section-num">8.1</span> Usage</h3>
+      <pre>project component wizard -vendor=V -library=L -name=N -version=Ver</pre>
+      <p>
+        Help: <code>help project component</code>
+      </p>
+
+      <h3 id="cw-prereq"><span class="section-num">8.2</span> Prerequisites</h3>
+      <ul>
+        <li>A project must be open.</li>
+        <li>The VLNV must exist as a Component in the <strong>Project Library</strong>.</li>
+        <li><code>-vendor</code> / <code>-library</code> / <code>-name</code> / <code>-version</code> are all required.</li>
+      </ul>
+
+      <h3 id="cw-behavior"><span class="section-num">8.3</span> Behavior</h3>
+      <ol>
+        <li>Opens Component Wizard with the current project Design and Library handlers.</li>
+        <li>You can set Physical Ports, Views, and related data (for example via Verilog Import).</li>
+        <li>On Finish (Accepted), the Component is written to the Project Library.</li>
+        <li>
+          If a Component Editor tab for the same VLNV is already open, that tab is
+          <strong>refreshed</strong> so Physical Ports and related UI show the wizard result.
+        </li>
+      </ol>
+
+      <h3 id="cw-errors"><span class="section-num">8.4</span> Errors</h3>
+      <table>
+        <thead>
+          <tr><th>Condition</th><th>Message (summary)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>No open project</td>
+            <td><code>No project is open.</code></td>
+          </tr>
+          <tr>
+            <td>VLNV missing from Project Library</td>
+            <td><code>Component not found in Project Library.</code> plus the VLNV string</td>
+          </tr>
+          <tr>
+            <td>Missing or invalid arguments</td>
+            <td>Argument / Command error — see <code>help project component</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="cw-example"><span class="section-num">8.5</span> Example</h3>
+      <pre># Run the wizard on an existing Project Library component
+project component wizard -vendor=asicland -library=bit_helpers \
+                         -name=bit_cast_32_to_1 -version=1.0</pre>
+      <p>
+        With Physical Ports open in Component Editor, run the command above,
+        import Verilog in the wizard, then Finish. The open editor refreshes so
+        the Wire ports list reflects the imported ports.
+      </p>
+
+      <h2 id="remove"><span class="section-num">9.</span> project remove</h2>
+      <pre>project remove
+project remove io|ip|design -vendor=V -library=L -name=N -version=Ver
+project remove project -prjname=NAME</pre>
+      <p>
+        With no arguments, opens the remove dialog.
+        Use <code>io</code> / <code>ip</code> / <code>design</code> with VLNV options,
+        or <code>project</code> with <code>-prjname=</code>.
+        Removal may permanently delete files on disk.
+      </p>
+
+      <h2 id="get"><span class="section-num">10.</span> project get</h2>
+      <pre>project get io -vendor=V -library=L -name=N -version=Ver
+project get ip -vendor=V -library=L -name=N -version=Ver</pre>
+      <p>
+        Copies an IO or IP (Component) from the Global Library into the current Project Library.
+        Requires <code>io</code> or <code>ip</code> and the VLNV options.
+      </p>
+
+      <h2><span class="section-num">11.</span> Related</h2>
+      <p>
+        <a href="settings.en.html">Designer Shell — Settings</a> ·
+        <a href="../component-editor/ports.en.html">Component Editor — Ports</a> ·
+        <a href="../component-editor/general.en.html">Component Editor — General</a>.
+        Other Designer Shell command groups (HDL, library, and so on) may be documented on separate pages later.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-02</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

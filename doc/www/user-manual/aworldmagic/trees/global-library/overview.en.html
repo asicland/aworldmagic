@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — Global Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="overview.html">
+  <link rel="alternate" hreflang="en" href="overview.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Left Trees &rsaquo; Global Library Tree &rsaquo; Overview</nav>
+    <article>
+      <h1>Global Library Tree — Overview</h1>
+
+      <p>
+        <strong>G-Lib</strong> lists Global Library VLNVs as vendor, library, name, then version.
+        The tree is available when no project is open. Double-click a version leaf, or select it and press Enter, to open that document's editor.
+      </p>
+
+      <p class="error-toc">
+        <a href="#component">1. Component leaf</a> ·
+        <a href="#bus">2. Bus and other documents</a> ·
+        <a href="#folder">3. Folders and empty space</a>
+      </p>
+
+      <h2 id="component"><span class="section-num">1.</span> Component leaf</h2>
+      <p>
+        The first item is <strong>Open Component</strong>. Double-click and Enter open that editor too.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Menu</th><th>Page</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Open XML</strong> / <strong>Open XML Externally</strong></td>
+            <td><a href="open-xml.en.html">Open XML</a></td>
+          </tr>
+          <tr>
+            <td><strong>Open Containing Folder</strong></td>
+            <td><a href="open-folder.en.html">That VLNV's folder</a></td>
+          </tr>
+          <tr>
+            <td><strong>Component Wizard</strong></td>
+            <td><a href="component-wizard.en.html">Component Wizard</a></td>
+          </tr>
+          <tr>
+            <td><strong>Copy to Project Library</strong></td>
+            <td><a href="copy-to-project.en.html">Copy into the project</a></td>
+          </tr>
+          <tr>
+            <td><strong>Copy to Global Library</strong></td>
+            <td><a href="copy-to-global.en.html">Copy inside the Global Library</a></td>
+          </tr>
+          <tr>
+            <td><strong>Export All Data to Excel</strong></td>
+            <td><a href="excel.en.html">Excel</a></td>
+          </tr>
+          <tr>
+            <td><strong>Import All Data from Excel</strong></td>
+            <td><a href="import-excel.en.html">Import from Excel</a></td>
+          </tr>
+          <tr>
+            <td><strong>Export to ZIP</strong></td>
+            <td><a href="zip.en.html">Export to ZIP</a></td>
+          </tr>
+          <tr>
+            <td><strong>Delete this VLNV</strong></td>
+            <td><a href="delete-vlnv.en.html">Delete</a></td>
+          </tr>
+          <tr>
+            <td><strong>Copy to Clipboard</strong></td>
+            <td>Copies VLNV, Name, XML Path, or Folder Path. Copy to Project Library and Copy to Global Library duplicate the document.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="bus"><span class="section-num">2.</span> Bus and other documents</h2>
+      <p>
+        A bus leaf is the <a href="bus.en.html">Bus</a> page.
+        Its first item is <strong>Open Bus Interface</strong>.
+        Component Wizard, Excel, and ZIP are not on a bus.
+        Copy to Project Library, Copy to Global Library, Delete this VLNV, and Copy to Clipboard are.
+      </p>
+      <p>
+        For a document that is neither a Component nor a Bus, the first item name follows the document kind.
+        Examples: Open Design, Open Abstraction Definition, Open Catalog.
+        Document copy, Excel, ZIP, and the wizard stay on Components. Copy to Clipboard and Delete are on every leaf.
+      </p>
+
+      <h2 id="folder"><span class="section-num">3.</span> Folders and empty space</h2>
+      <p>
+        Vendor, library, and name folders have <a href="open-folder.en.html">Open Containing Folder</a>.
+        Only a vendor folder also has <a href="copy-to-project.en.html">Copy to Project Library</a>.
+      </p>
+      <p>
+        Right-click empty space that is not a node for <a href="new-ip.en.html">New IP</a>, <a href="new-io.en.html">New IO</a>, and <a href="import-zip.en.html">Import from ZIP</a>.
+        The selected node's values are not filled into New IP.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-19</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

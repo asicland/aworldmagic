@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Start — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css?v=202609223">
+  <link rel="alternate" hreflang="ko" href="quick-start.html">
+  <link rel="alternate" hreflang="en" href="quick-start.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 시작하기 &rsaquo; Quick Start</nav>
+    <article>
+      <h1>Quick Start</h1>
+      <p class="error-toc">
+        <a href="#overview">개요</a>
+        <a href="#install">App 설치</a>
+        <a href="#create-project">CM3 프로젝트 생성</a>
+        <a href="#hw-design">HW Design 보기</a>
+        <a href="#summary">요약</a>
+      </p>
+
+      <h2 id="overview">개요</h2>
+      <p>
+        AWorldMagic을 처음 쓰는 경우의 <strong>최소 경로</strong>입니다.
+        App을 설치한 뒤 <strong>CM3 Ver1</strong> 템플릿 프로젝트를 만들고,
+        Prj Design 트리에서 HW Design을 열어 화면이 뜨는지 확인합니다.
+      </p>
+
+      <h2 id="install">App 설치</h2>
+      <p>사용 환경에 맞는 설치 문서를 먼저 따릅니다. Welcome 화면이 보이면 다음 단계로 진행합니다.</p>
+      <ul>
+        <li>Windows: <a href="install-app-windows.html">App 설치하기 (Windows)</a></li>
+        <li>Linux (Dark Server): <a href="install-app-linux.html">App 설치하기 (Linux)</a></li>
+      </ul>
+
+      <h2 id="create-project">CM3 Template Project 생성</h2>
+      <p>메뉴 <strong>Project → New Project</strong>를 선택합니다. (툴바에 New Project가 있으면 동일합니다.)</p>
+      <p>New Project 다이얼로그에서 아래처럼 설정한 뒤 <strong>Create</strong>를 클릭합니다. Quick Start에서는 <strong>CPU Type = CM3</strong>, <strong>Project Version = Ver1</strong>을 사용합니다.</p>
+      <table>
+        <thead>
+          <tr><th>필드</th><th>예 / 선택</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Project Directory</td><td>예: <code>C:/AWorldMagicWin/AMagic/project</code> (환경에 맞게)</td></tr>
+          <tr><td>Project Name</td><td>예: <code>CM3_V1_0922_1136</code></td></tr>
+          <tr><td>SOC Name</td><td><code>soc</code></td></tr>
+          <tr><td>Vendor</td><td><code>asicland</code></td></tr>
+          <tr><td>Design Version</td><td><code>1.0</code></td></tr>
+          <tr><td>CPU Type</td><td><strong>CM3</strong></td></tr>
+          <tr><td>Project Version</td><td><strong>Ver1</strong></td></tr>
+        </tbody>
+      </table>
+
+      <figure class="manual-figure">
+        <img src="../picture/Create-Project-DLG-CM3-V1.jpg"
+             alt="New Project 다이얼로그 — CM3, Ver1 선택">
+        <figcaption>New Project — CPU Type <strong>CM3</strong>, Project Version <strong>Ver1</strong> 후 Create</figcaption>
+      </figure>
+
+      <p>
+        Create 후 <strong>Creating project…</strong> 진행 창이 뜹니다.
+        Log 창에 <code>[PRJ Create]</code>와 진행률(%)이 표시됩니다. 완료될 때까지 기다립니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../picture/Create-Project-DLG-CM3-V1-Progress.jpg"
+             alt="New Project Creating project 진행 표시">
+        <figcaption>프로젝트 생성 진행 — Creating project… 와 Log의 [PRJ Create]</figcaption>
+      </figure>
+
+      <p>
+        <strong>확인방법:</strong> 창 타이틀바에 Project 경로가 표시되고,
+        좌측 <strong>Prj Design</strong> 트리에 프로젝트 루트(예: <code>CM3_V1_…</code>)가 보이면 성공입니다.
+      </p>
+
+      <h2 id="hw-design">HW Design 보기</h2>
+      <p>좌측 <strong>Prj Design</strong> 탭에서 트리를 펼칩니다. 예:</p>
+      <pre><code>CM3_V1_…
+  └ asicland
+      └ platform
+          └ cpuss
+              └ roa</code></pre>
+      <p>Design 항목(예: <code>roa</code>)을 <strong>우클릭</strong>한 뒤 컨텍스트 메뉴에서 열기(Open)를 선택합니다.</p>
+
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign-RightClick-Menu.jpg"
+             alt="Prj Design 트리에서 HW Design 우클릭 메뉴">
+        <figcaption>Prj Design — Design 항목 우클릭 메뉴</figcaption>
+      </figure>
+
+      <p>
+        메인 작업 영역에 <code>[HW Design]</code> 탭이 열립니다.
+        예: <code>cpuss.design (roa) [HW Design]</code>.
+        잎 노드를 <strong>더블클릭</strong>하거나 Enter로도 열 수 있습니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign-Open.jpg"
+             alt="cpuss roa HW Design 탭이 열린 화면">
+        <figcaption>HW Design 열림 — cpuss / roa 설계 화면</figcaption>
+      </figure>
+
+      <p><strong>확인방법:</strong> HW Design 탭과 블록 다이어그램이 보이면 Quick Start를 마친 것입니다.</p>
+
+      <h2 id="summary">요약</h2>
+      <ol>
+        <li>OS에 맞게 App 설치 (Windows / Linux 문서)</li>
+        <li>Project → New Project → CPU <strong>CM3</strong>, Version <strong>Ver1</strong> → Create 완료</li>
+        <li>Prj Design에서 Design 우클릭(또는 더블클릭) → HW Design 탭 확인</li>
+      </ol>
+      <p>이후 기능은 <a href="../app-guide/usage-1.html">앱 사용법</a>, <a href="../component-editor/general.html">Component Editor</a> 등을 참고하세요.</p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-09-22</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

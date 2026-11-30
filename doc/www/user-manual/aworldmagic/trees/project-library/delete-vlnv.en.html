@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete this VLNV — Project Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="delete-vlnv.html">
+  <link rel="alternate" hreflang="en" href="delete-vlnv.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Left Trees &rsaquo; Project Library Tree &rsaquo; Component &rsaquo; Delete this VLNV</nav>
+    <article>
+      <h1>Project Library Tree — Delete this VLNV</h1>
+
+      <p>
+        Deletes a Component or Bus VLNV from the Project Library.
+        This action cannot be undone.
+      </p>
+
+      <p class="error-toc">
+        <a href="#open">1. How to open</a> ·
+        <a href="#warning">2. Warning</a> ·
+        <a href="#after">3. After delete</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> How to open</h2>
+      <p>
+        Right-click a Component version leaf. <strong>Delete this VLNV</strong> is the last item,
+        under the separator after <a href="rename-vlnv.en.html">Rename this VLNV</a>.
+        A Bus version leaf has the same item at the bottom.
+        Folders do not.
+      </p>
+
+      <h2 id="warning"><span class="section-num">2.</span> Warning</h2>
+      <p>
+        The title is <strong>Warning : Delete this VLNV</strong>.
+        The body asks whether to delete that VLNV, then says the action cannot be undone.
+        Example: <code>Are you sure you want to delete 'vendor:library:name:version'?</code>
+        The next line is <code>This action cannot be undone.</code>
+      </p>
+      <table>
+        <thead>
+          <tr><th>Button</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Yes</strong></td>
+            <td>Deletes that VLNV from the Project Library</td>
+          </tr>
+          <tr>
+            <td><strong>No</strong></td>
+            <td>Closes the warning. The VLNV stays</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Deleting a Project Design uses the title <strong>Warning : Delete this Design</strong> and Continue/Cancel.
+        See <a href="../project-design/delete-design.en.html">Prj-Design — Delete this Design</a>.
+        Global Library delete is <a href="../global-library/delete-vlnv.en.html">G-Lib — Delete this VLNV</a>.
+      </p>
+
+      <h2 id="after"><span class="section-num">3.</span> After delete</h2>
+      <p>
+        Yes continues the delete without another confirm dialog.
+        That version leaf disappears from the tree.
+        Other versions under the same name are not deleted.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

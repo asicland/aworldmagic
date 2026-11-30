@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Design — Project Design Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="new-design.html">
+  <link rel="alternate" hreflang="en" href="new-design.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; 왼쪽 트리 &rsaquo; Project Design Tree &rsaquo; 편집 &rsaquo; New Design</nav>
+    <article>
+      <h1>Project Design Tree — New Design</h1>
+
+      <p>
+        Project Design 아래에 Component, Design, Design Configuration을 한 VLNV로 만듭니다.
+        Library는 <code>system</code>, <code>chip</code>, <code>platform</code>, <code>subplat0</code>, <code>subplat1</code> 중 하나여야 합니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#open">1. 여는 방법</a> ·
+        <a href="#prefill">2. 칸이 채워지는 방식</a> ·
+        <a href="#dialog">3. 대화상자</a> ·
+        <a href="#errors">4. 오류</a> ·
+        <a href="#after">5. 만든 뒤</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
+      <p>
+        vendor, library, name 폴더를 우클릭하고 <strong>New Design</strong>을 고릅니다.
+        버전 리프에는 이 메뉴가 없습니다.
+        메인 메뉴의 New Design도 같은 대화상자이며, 칸은 비어 있습니다.
+      </p>
+
+      <h2 id="prefill"><span class="section-num">2.</span> 칸이 채워지는 방식</h2>
+      <p>
+        제목은 <strong>New Design</strong>입니다.
+        설명은 <code>Create a new Design (Component + Design + DesignCfg) under Project Design.</code>입니다.
+        포커스는 첫 번째 빈 칸에 있습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>우클릭한 깊이</th><th>채워지는 칸</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>메인 메뉴 (빈 VLNV)</td>
+            <td>네 칸 모두 비움. Version도 <code>1.0</code>이 아님</td>
+          </tr>
+          <tr>
+            <td>vendor 폴더</td>
+            <td>Vendor만</td>
+          </tr>
+          <tr>
+            <td>library 폴더</td>
+            <td>Vendor와 Library. Library가 system, chip, platform, subplat0, subplat1일 때만</td>
+          </tr>
+          <tr>
+            <td>name 폴더</td>
+            <td>Vendor, Library, Name, Version <code>1.0</code></td>
+          </tr>
+          <tr>
+            <td>버전 리프에서 연 경우</td>
+            <td>네 칸 모두 그 VLNV. 트리 메뉴에는 이 항목이 없음</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="dialog"><span class="section-num">3.</span> 대화상자</h2>
+      <table>
+        <thead>
+          <tr><th>칸</th><th>의미</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vendor</strong></td>
+            <td>Project Design에 있는 vendor로 자동 완성</td>
+          </tr>
+          <tr>
+            <td><strong>Library</strong></td>
+            <td>제안은 <code>system</code>, <code>chip</code>, <code>platform</code>, <code>subplat0</code>, <code>subplat1</code></td>
+          </tr>
+          <tr>
+            <td><strong>Name</strong></td>
+            <td>Project Design Component 이름으로 자동 완성</td>
+          </tr>
+          <tr>
+            <td><strong>Version</strong></td>
+            <td>name 폴더에서만 기본값 <code>1.0</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        칸 아래 <code>VLNV: vendor:library:name:version</code>이 바로 바뀝니다. 빈 칸은 대시(—)입니다.
+        <strong>Create</strong>는 검사를 통과하면 만들기 시작합니다. <strong>Cancel</strong>은 만들지 않고 닫습니다.
+      </p>
+
+      <h2 id="errors"><span class="section-num">4.</span> 오류</h2>
+      <p>
+        오류는 미리보기 아래 빨간 글입니다. 대화상자는 열린 채이고, 해당 칸으로 포커스가 갑니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>상황</th><th>문장</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>프로젝트가 없음</td>
+            <td><code>No project is open.</code></td>
+          </tr>
+          <tr>
+            <td>Vendor가 비어 있음</td>
+            <td><code>Vendor field must be filled</code></td>
+          </tr>
+          <tr>
+            <td>Library가 비어 있음</td>
+            <td><code>Library field must be filled</code></td>
+          </tr>
+          <tr>
+            <td>Library가 허용 목록이 아님</td>
+            <td><code>Library must be one of: system, chip, platform, subplat0, subplat1.</code></td>
+          </tr>
+          <tr>
+            <td>Name이 비어 있음</td>
+            <td><code>Name field must be filled</code></td>
+          </tr>
+          <tr>
+            <td>Version이 비어 있음</td>
+            <td><code>Version field must be filled</code></td>
+          </tr>
+          <tr>
+            <td>폴더 이름에 쓸 수 없는 문자</td>
+            <td><code>Vendor</code>, <code>Name</code>, 또는 <code>Version contains characters that are not allowed in a folder name</code></td>
+          </tr>
+          <tr>
+            <td>같은 VLNV가 이미 있음</td>
+            <td><code>Project Design already contains this VLNV.</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="after"><span class="section-num">5.</span> 만든 뒤</h2>
+      <p>
+        진행 대화상자 제목은 <strong>New Design</strong>이고, 문장은 <code>Creating</code>과 VLNV입니다.
+        끝나면 제목 <strong>New Design</strong>, 본문 <code>Created successfully.</code>와 VLNV가 나옵니다.
+        트리가 그 Design을 보여 줍니다. Component Editor는 자동으로 열리지 않습니다.
+        실패하면 제목 <strong>New Design</strong>과 <code>New Design failed.</code> 또는 실패 이유가 나옵니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-22</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

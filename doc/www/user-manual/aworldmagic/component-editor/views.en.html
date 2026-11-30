@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Views — Component Editor — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="views.html">
+  <link rel="alternate" hreflang="en" href="views.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Component Editor &rsaquo; Views</nav>
+    <article>
+      <h1>Component Editor — Views</h1>
+
+      <p>
+        The <strong>Views</strong> panel manages IP-XACT <code>view</code> entries on a component.
+        A <strong>view</strong> defines a representation level of the component;
+        you may define separate views for simulation, synthesis, and other flows.
+        When the component is instantiated in a design, one view is selected as the <strong>active view</strong>.
+      </p>
+      <p>
+        Select <strong>Views</strong> in the Component Editor left tree to show the
+        <strong>Views summary</strong> table on the right.
+        If no views exist yet, the table is empty with Name / View type / Description headers only (screenshot).
+      </p>
+
+      <p class="error-toc">
+        <a href="#summary">1. Views summary</a> ·
+        <a href="#columns">2. Column reference</a> ·
+        <a href="#view-types">3. View types</a> ·
+        <a href="#tree">4. Left tree — view nodes</a> ·
+        <a href="#menu">5. Context menu and CSV</a>
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../picture/component-editor-views-screenshot.jpg" alt="Component Editor Views — CORTEXM3INTEGRATION (roa) example">
+        <figcaption>
+          Component Editor — Views. Example: Project Library <code>arm.com:cpu:CORTEXM3INTEGRATION:roa</code>.
+          Empty Views summary when no views are defined.
+        </figcaption>
+      </figure>
+
+      <h2 id="summary"><span class="section-num">1.</span> Views summary</h2>
+      <p>
+        Table under the <strong>Views summary</strong> title listing every view on the component.
+        Each IP-XACT <code>view</code> element maps to one row.
+      </p>
+      <ul>
+        <li>Adding a row creates a matching view node in the left tree.</li>
+        <li>Removing a row deletes the view definition and tree node.</li>
+        <li>Changes apply to the in-memory model and are written to XML on save.</li>
+        <li>Default CSV path: <code>viewListing.csv</code> under the component directory.</li>
+      </ul>
+      <p>
+        A view combines component instantiation, design instantiation, and design configuration instantiation
+        to describe how the component is implemented and hierarchically structured.
+        Details are configured in the per-view editor (section 4).
+      </p>
+
+      <h2 id="columns"><span class="section-num">2.</span> Column reference</h2>
+      <table>
+        <thead>
+          <tr><th>Column</th><th>Editable</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Name</strong></td>
+            <td>Yes</td>
+            <td>
+              Required view identifier, unique within the component.
+              Mandatory-field background; invalid names may be highlighted as errors.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>View type</strong></td>
+            <td>No</td>
+            <td>
+              Read-only, <strong>derived automatically</strong> from the view definition:
+              <code>hierarchical</code> or <code>non-hierarchical</code> (section 3).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Description</strong></td>
+            <td>Yes</td>
+            <td>Optional description; multi-line text may be truncated in the summary cell.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="view-types"><span class="section-num">3.</span> View types</h2>
+      <table>
+        <thead>
+          <tr><th>Display value</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>non-hierarchical</strong></td>
+            <td>Flat, single-level representation without an internal sub-component design hierarchy.</td>
+          </tr>
+          <tr>
+            <td><strong>hierarchical</strong></td>
+            <td>Hierarchical view backed by a <code>design</code>; set when design/design-configuration instantiations are linked.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        View type cannot be edited directly in the summary table;
+        it updates when you configure instantiation references in the per-view editor.
+      </p>
+
+      <h2 id="tree"><span class="section-num">4.</span> Left tree — view nodes</h2>
+      <p>
+        Adding a view in the summary table, or selecting a node under <strong>Views</strong> in the left tree,
+        opens the per-view editor with groups such as:
+      </p>
+      <ul>
+        <li><strong>View name and description</strong></li>
+        <li><strong>Environment identifiers</strong> — simulation/synthesis environment tags</li>
+        <li><strong>Component instantiation</strong> — file sets, module parameters, HW implementation link</li>
+        <li><strong>Design and configuration</strong> — design and design-configuration instantiation selectors and VLNV display</li>
+        <li><strong>Module parameters</strong> — module parameters for the selected component instantiation (read-only table)</li>
+      </ul>
+      <p>
+        The Views summary (this page) is the <em>list and type overview</em>;
+        child view nodes handle <em>instantiation and design wiring</em> for each view.
+      </p>
+
+      <h2 id="menu"><span class="section-num">5.</span> Context menu and CSV</h2>
+      <ul>
+        <li><strong>Add row</strong> — new view</li>
+        <li><strong>Remove row</strong> — delete selected view</li>
+        <li>Clear, Copy, Paste selected cells</li>
+        <li>CSV <strong>Import</strong> / <strong>Export</strong></li>
+      </ul>
+
+      <h2><span class="section-num">6.</span> Related topics</h2>
+      <p>
+        <a href="general.en.html">General</a> ·
+        <a href="file-sets.en.html">File sets</a> ·
+        <a href="parameters.en.html">Parameters</a> ·
+        <a href="ports.en.html">Ports</a>.
+        Bus interfaces and other Component Editor panels will be documented separately.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-08-28</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

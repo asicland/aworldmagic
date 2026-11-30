@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Component Wizard — Project Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="component-wizard.html">
+  <link rel="alternate" hreflang="en" href="component-wizard.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Left Trees &rsaquo; Project Library Tree &rsaquo; Component &rsaquo; Component Wizard</nav>
+    <article>
+      <h1>Project Library Tree — Component Wizard</h1>
+
+      <p>
+        Runs the Component Wizard on a Component that is <strong>already</strong> in the Project Library.
+        The wizard does not open by itself after <a href="new-ip.en.html">New IP</a>.
+      </p>
+
+      <p class="error-toc">
+        <a href="#menu">1. Tree menu</a> ·
+        <a href="#wizard">2. Wizard</a> ·
+        <a href="#errors">3. Errors</a>
+      </p>
+
+      <h2 id="menu"><span class="section-num">1.</span> Tree menu</h2>
+      <p>
+        Right-click a Component version leaf.
+        <strong>Component Wizard</strong> is directly under <a href="open-folder.en.html">Open Containing Folder</a>.
+        Bus leaves and folders do not have this item.
+      </p>
+      <p>
+        The console command <code>project component wizard</code> opens the same wizard.
+        Arguments are on <a href="../../designer-shell/project.en.html#component-wizard">Designer Shell — project component wizard</a>.
+      </p>
+
+      <h2 id="wizard"><span class="section-num">2.</span> Wizard</h2>
+      <p>
+        The window title is <strong>Component Wizard for</strong> followed by that VLNV.
+        You can import Verilog and fill physical ports and views.
+        Required fields have a light yellow background.
+      </p>
+      <p>
+        Finish saves the Component into the Project Library.
+        If a Component Editor for the same VLNV is open, that tab refreshes so the port list shows the result.
+        Cancel does not save.
+      </p>
+
+      <h2 id="errors"><span class="section-num">3.</span> Errors</h2>
+      <p>
+        The error title is <strong>Component Wizard</strong>.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Situation</th><th>Body</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Not a Component</td>
+            <td><code>Invalid component VLNV:</code> plus the VLNV</td>
+          </tr>
+          <tr>
+            <td>Not in the Project Library</td>
+            <td><code>Component not found in Project Library.</code> plus the VLNV</td>
+          </tr>
+          <tr>
+            <td>The Component cannot be read</td>
+            <td><code>Failed to load component:</code> plus the VLNV</td>
+          </tr>
+          <tr>
+            <td>The folder is missing</td>
+            <td><code>Component directory is missing:</code> plus the path</td>
+          </tr>
+          <tr>
+            <td>Save failed</td>
+            <td><code>Error saving file to disk.</code> plus the VLNV</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The Global Library menu is <a href="../global-library/component-wizard.en.html">G-Lib — Component Wizard</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

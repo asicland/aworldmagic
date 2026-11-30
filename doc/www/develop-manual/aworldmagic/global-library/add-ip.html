@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IP 추가 — AWorldMagic Develop Manual</title>
+  <link rel="stylesheet" href="../assets/css/manual.css?v=202610141">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 코드 플로우 &rsaquo; Global Library &rsaquo; IP 추가</nav>
+    <article>
+      <h1>IP 추가</h1>
+      <p class="error-toc">
+        <a href="#overview">개요</a>
+        <a href="#layers">레이어 흐름</a>
+        <a href="#steps">단계별 코드</a>
+        <a href="#summary">요약</a>
+      </p>
+
+      <h2 id="overview">개요</h2>
+      <p>메뉴 <strong>Main › Global-Library › New › IP</strong>로 Global Library에 새 Component(IP)를 만들 때의 <strong>개발자용 코드 플로우</strong>입니다. UI 다이얼로그 → 시그널 → Model → Handler 순으로 이어지며, 결과는 Global Library에만 기록됩니다.</p>
+
+      <h2 id="layers">레이어 흐름</h2>
+      <pre><code>View (MenuBar)
+  → ViewModel (MainMenuBar)
+  → AwmSignal2::signalWindowDialogGlobalLibraryNewIP
+  → Window::slotWindowDialogGlobalLibraryNewIP
+  → NewIPDialog(ELibraryTarget::Global)
+  → AwmSignal2::signalGlobalLibraryNewComponentAddRequest
+  → GlobalLibrary::slotGlobalLibraryNewComponentAddRequest
+  → GlobalLibraryHandler::writeModelToFile
+  → tree reset + reveal VLNV
+  → AwmSignal2::signalGlobalLibraryRequestOpenVlnv
+  → onEditItem (Component Editor)</code></pre>
+
+      <h2 id="steps">단계별 코드</h2>
+
+      <h3>1. 메뉴 등록 (View)</h3>
+      <p><code>src_mvvm/AL_View/Main/MenuBar.cpp</code>의 <code>Setup_SubMenu_GlobalLibrary_New</code>에서 <strong>IP</strong> 항목을 만들고 <code>EMainMenu::GlobalLibrary_New_IP</code>를 붙입니다.</p>
+
+      <h3>2. 메뉴 클릭 → 다이얼로그 시그널 (ViewModel)</h3>
+      <p><code>src_mvvm/AL_ViewModel/MenuBar/MainMenuBar.cpp</code>:</p>
+      <ul>
+        <li><code>SetupSignal</code>이 <code>GlobalLibrary_New_IP</code>를 <code>slotGlobalLibraryNewComponentAddRequest</code>에 연결</li>
+        <li>슬롯에서 <code>signalWindowDialogGlobalLibraryNewIP</code> emit</li>
+      </ul>
+
+      <h3>3. New IP 다이얼로그 (Window)</h3>
+      <p><code>src_mvvm/AL_Model/Window.cpp</code> — <code>slotWindowDialogGlobalLibraryNewIP()</code>:</p>
+      <ul>
+        <li><code>NewIPDialog(ELibraryTarget::Global)</code> 생성 후 <code>exec()</code></li>
+        <li>(레거시) <code>createComponent</code> → <code>slotCreateNewIP</code> connect는 남아 있으나, 현재 OK 경로는 아래 AwmSignal2를 사용</li>
+      </ul>
+
+      <h3>4. 다이얼로그 OK (UI)</h3>
+      <p><code>src_qt/UI/Dialogs/NewIPDialog/newipdialog.cpp</code> — <code>accept()</code>:</p>
+      <ol>
+        <li>Vendor / Library / Name / Version 검증</li>
+        <li>Global 경로: <code>AwmProperties::Inst()-&gt;getDir_AMagic_library()</code></li>
+        <li>저장 디렉터리: <code>{globalRoot}/{vendor}/{library}/{name}/{version}</code></li>
+        <li>VLNV 타입 <code>COMPONENT</code>, 기본 hierarchy <code>FLAT</code>, firmness <code>MUTABLE</code></li>
+        <li><code>signalGlobalLibraryNewComponentAddRequest(...)</code> emit</li>
+      </ol>
+
+      <h3>5. Global Library에 Component 생성 (Model)</h3>
+      <p><code>src_mvvm/AL_Model/GlobalLibrary.cpp</code> — <code>slotGlobalLibraryNewComponentAddRequest()</code>:</p>
+      <ol>
+        <li>중복 검사: <code>_GlobalLibraryHandler-&gt;contains(compVlnv)</code></li>
+        <li><code>Component</code> 생성 후 hierarchy / firmness / tags / HW implementation / version 설정</li>
+        <li><code>_GlobalLibraryHandler-&gt;writeModelToFile(directory, component)</code></li>
+        <li>트리 reset: <code>getTreeModel()-&gt;onResetModel()</code> 후 <code>signalGlobalLibraryRequestRevealVlnv</code></li>
+        <li><code>signalGlobalLibraryRequestOpenVlnv(compVlnv)</code> — Component Editor만 오픈. New IP 직후 Component Wizard는 띄우지 않음</li>
+      </ol>
+
+      <h3>6. 후처리</h3>
+      <table>
+        <thead>
+          <tr><th>경로</th><th>동작</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>트리 표시</td>
+            <td><code>onResetModel</code> + <code>signalGlobalLibraryRequestRevealVlnv</code> → QML <code>selectItemWithVLNV</code></td>
+          </tr>
+          <tr>
+            <td>에디터 열기</td>
+            <td><code>GlobalLibrary::slotGlobalLibraryRequestOpenVlnv</code> → <code>_GlobalLibraryHandler-&gt;onEditItem(vlnv)</code></td>
+          </tr>
+          <tr>
+            <td>Component Wizard (우클릭)</td>
+            <td>트리 컨텍스트 메뉴 <code>signalGlobalLibraryComponentWizardRequest</code> → <code>GlobalLibrary::slotGlobalLibraryComponentWizardRequest</code>. New IP 자동 실행 아님</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="summary">요약</h2>
+      <ol>
+        <li>메뉴 → <code>signalWindowDialogGlobalLibraryNewIP</code></li>
+        <li><code>NewIPDialog(Global)</code>에서 VLNV·경로 수집</li>
+        <li><code>signalGlobalLibraryNewComponentAddRequest</code> → <code>writeModelToFile</code></li>
+        <li>트리 reset/reveal 후 <code>onEditItem</code>으로 Component Editor 오픈 (Wizard 자동 실행 없음)</li>
+      </ol>
+      <p>Project › New › IP와 동일하게 New IP 직후 Wizard는 띄우지 않습니다. 저장은 <strong>GlobalLibraryHandler</strong>만 사용합니다 (Project Library에 쓰지 않음). Wizard는 G-Lib 트리 우클릭 <strong>Open Component Wizard</strong>로만 엽니다.</p>
+
+      <footer class="page-footer">AWorldMagic Develop Manual · 2026-09-14</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202610154"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>system — Designer Shell — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="system.html">
+  <link rel="alternate" hreflang="en" href="system.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Bottom Panel &rsaquo; Console &rsaquo; system</nav>
+    <article>
+      <h1>Designer Shell — system</h1>
+
+      <p>
+        <strong>Designer Shell</strong> is the command console in the main window bottom <strong>Console</strong> dock.
+        The prompt is <code>[Designer Shell]$</code>.
+        This page documents the <code>system</code> commands: the current user ID and the running environment.
+      </p>
+      <p>
+        Help: <code>help system</code> or <code>help system SUBCOMMAND</code>
+        (for example <code>help system userid</code>, <code>help system info</code>).
+        <code>system</code> with no subcommand is an error and prints the usage text.
+      </p>
+
+      <p class="error-toc">
+        <a href="#summary">1. Command summary</a> ·
+        <a href="#userid">2. system userid</a> ·
+        <a href="#info">3. system info</a>
+      </p>
+
+      <h2 id="summary"><span class="section-num">1.</span> Command summary</h2>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>Summary</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>system userid</code></td><td>Print only the current user ID</td></tr>
+          <tr><td><code>system info</code></td><td>Layout, data paths, user, machine, OS, and whether this is a debug build</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="userid"><span class="section-num">2.</span> system userid</h2>
+      <pre>system userid</pre>
+      <p>There are no extra arguments. The console prints the current user ID.</p>
+
+      <h2 id="info"><span class="section-num">3.</span> system info</h2>
+      <pre>system info</pre>
+      <p>There are no extra arguments. It prints the environment of the running AWorldMagic session under these labels:</p>
+      <table>
+        <thead>
+          <tr><th>Label</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>BaseLayOutName</code></td><td>Name of the data layout.</td></tr>
+          <tr><td><code>AwmDataRootPath</code></td><td>Data root path in use now.</td></tr>
+          <tr><td><code>AwmDataRootPath_ini</code></td><td>Data root path stored in the settings file.</td></tr>
+          <tr><td><code>OrganizationName</code></td><td>Organization name.</td></tr>
+          <tr><td><code>UserID</code></td><td>Same user ID as <code>system userid</code>.</td></tr>
+          <tr><td><code>MachineName</code></td><td>This computer’s name.</td></tr>
+          <tr><td><code>OsPlatformName</code></td><td>Operating-system platform name.</td></tr>
+          <tr><td><code>IsDebug</code></td><td><code>true</code> for a debug build, otherwise <code>false</code>.</td></tr>
+        </tbody>
+      </table>
+
+      <h2><span class="section-num">4.</span> Related pages</h2>
+      <p>
+        <a href="project.en.html">project</a> ·
+        <a href="settings.en.html">settings</a> ·
+        <a href="design.en.html">design</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

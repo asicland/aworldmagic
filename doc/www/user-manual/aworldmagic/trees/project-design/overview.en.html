@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — Project Design Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="overview.html">
+  <link rel="alternate" hreflang="en" href="overview.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Left Trees &rsaquo; Project Design Tree &rsaquo; Overview</nav>
+    <article>
+      <h1>Project Design Tree — Overview</h1>
+
+      <p>
+        <strong>Prj-Design</strong> lists the open project's Designs as vendor, library, name, then version.
+        The version row is one Design. Vendor, library, and name rows above it are folders.
+      </p>
+      <p>
+        Double-click a version row, or select it and press Enter, to open the Component Editor.
+        The same row's right-click menu opens the HW schematic, Verilog, Excel, copy, and delete commands.
+      </p>
+
+      <p class="error-toc">
+        <a href="#leaf">1. Version row</a> ·
+        <a href="#folder">2. Folder rows</a> ·
+        <a href="#pages">3. Pages in this section</a>
+      </p>
+
+      <h2 id="leaf"><span class="section-num">1.</span> Version row</h2>
+      <p>
+        Right-click a version row for the menu below.
+        Opening the XML files is on <a href="open-xml.en.html">Open XML</a>.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Menu</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Open Component</strong></td>
+            <td><a href="open-component.en.html">Component Editor</a></td>
+          </tr>
+          <tr>
+            <td><strong>Open HW Design</strong></td>
+            <td><a href="open-hw-design.en.html">HW schematic</a></td>
+          </tr>
+          <tr>
+            <td><strong>Open XML</strong></td>
+            <td>Component, Design, and Design Configuration XML</td>
+          </tr>
+          <tr>
+            <td><strong>Verilog</strong></td>
+            <td><a href="generate-verilog.en.html">Generate</a>, Open in AWM, Open Externally</td>
+          </tr>
+          <tr>
+            <td><strong>Open Containing Folder</strong></td>
+            <td><a href="open-folder.en.html">The folder that holds that Design's files</a></td>
+          </tr>
+          <tr>
+            <td><strong>Copy to Design</strong></td>
+            <td><a href="copy-to-design.en.html">Copy to another VLNV</a></td>
+          </tr>
+          <tr>
+            <td><strong>Delete this Design</strong></td>
+            <td><a href="delete-design.en.html">Delete the Design</a></td>
+          </tr>
+          <tr>
+            <td><strong>Export All Data to Excel</strong></td>
+            <td><a href="export-excel.en.html">Export.xlsx</a></td>
+          </tr>
+          <tr>
+            <td><strong>Import All Data from Excel</strong></td>
+            <td><a href="import-excel.en.html">Replace data from Excel</a></td>
+          </tr>
+          <tr>
+            <td><strong>Copy to Clipboard</strong></td>
+            <td>Copies VLNV, Name, XML Path, or Folder Path. <a href="copy-to-design.en.html">Copy to Design</a> duplicates the document.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="folder"><span class="section-num">2.</span> Folder rows</h2>
+      <p>
+        Right-click a vendor, library, or name folder. The menu has two items.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Menu</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Open Containing Folder</strong></td>
+            <td>Opens that folder's parent in the file manager. <a href="open-folder.en.html">Open Containing Folder</a></td>
+          </tr>
+          <tr>
+            <td><strong>New Design</strong></td>
+            <td><a href="new-design.en.html">New Design</a> dialog, prefilled from the row you clicked</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Right-clicking empty space does not open a menu.
+        A New Design dialog with empty fields is opened from the main menu.
+      </p>
+
+      <h2 id="pages"><span class="section-num">3.</span> Pages in this section</h2>
+      <p>
+        A project must be open before the tree lists Designs.
+        Dialogs, limits, and results for each command are on the pages linked above.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-19</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

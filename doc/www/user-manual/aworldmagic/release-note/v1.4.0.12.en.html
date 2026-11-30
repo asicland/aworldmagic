@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>v1.4.0.12 — Release Note — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="v1.4.0.12.html">
+  <link rel="alternate" hreflang="en" href="v1.4.0.12.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Release Note &rsaquo; v1.4.0.12</nav>
+    <article>
+      <h1>v1.4.0.12</h1>
+      <p>Changes after <code>v1.4.0.11</code> (2026-10-05) through <code>v1.4.0.12</code> (2026-10-08).</p>
+      <p class="error-toc">
+        <a href="#features">New features</a>
+        · <a href="#changes">Behavior changes</a>
+        · <a href="#upgrade">Upgrade notes</a>
+      </p>
+
+      <h2 id="features"><span class="section-num">1.</span> New features</h2>
+      <ul>
+        <li>The Component Editor navigation tree shows <strong>Instantiations</strong>. Project Library and Project Design list component, design configuration, and design instantiations.</li>
+        <li>Existing Prj-Design <strong>Open XML</strong> items open the internal text editor. <strong>Externally</strong> items below the separator open the OS default application. A missing file shows an error instead of an empty tab. A component XML file no longer opens twice.</li>
+        <li>Prj-Lib and G-Lib <strong>Open XML</strong> work the same way. A missing abstraction file reports an error. <code>name_rtl.xml</code> is used only when that AMBA file exists. The G-Lib bus abstraction item is connected.</li>
+      </ul>
+
+      <h2 id="changes"><span class="section-num">2.</span> Behavior changes</h2>
+      <ul>
+        <li>The user manual sidebar follows the main window: Getting Started, Main Menu, Left Trees, HW Design, Component Editor, Right Panel, Bottom Panel, Simulation, Synthesis, Validation, IP-XACT, and Release Note.</li>
+      </ul>
+
+      <h2 id="upgrade"><span class="section-num">3.</span> Upgrade notes</h2>
+      <ul>
+        <li><strong>Open XML</strong> now opens the internal editor by default. Use <strong>Externally</strong> to open the file in the OS application, which was the previous behavior.</li>
+      </ul>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-08</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

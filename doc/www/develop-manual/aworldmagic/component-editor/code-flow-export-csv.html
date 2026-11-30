@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code flow of export csv — AWorldMagic Develop Manual</title>
+  <link rel="stylesheet" href="../assets/css/manual.css?v=202610141">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 코드 플로우 &rsaquo; Component Editor &rsaquo; Code flow of export csv</nav>
+    <article>
+      <h1>Code flow of export csv</h1>
+      <p class="error-toc">
+        <a href="#overview">개요</a>
+        <a href="#ui-entry">UI 진입</a>
+        <a href="#layers">레이어 흐름</a>
+        <a href="#steps">단계별 코드</a>
+        <a href="#source-snippets">소스 발췌</a>
+        <a href="#csv-format">CSV 포맷</a>
+        <a href="#summary">요약</a>
+      </p>
+
+      <h2 id="overview">개요</h2>
+      <p>Component Editor의 <strong>Parameters</strong> 탭에서 테이블을 우클릭하고 <strong>Export csv-file</strong>을 선택했을 때, 화면에 표시된 파라미터 테이블이 CSV 파일로 저장되는 <strong>개발자용 코드 플로우</strong>입니다.</p>
+      <ul>
+        <li>Export는 <strong>테이블 스냅샷 → CSV 파일</strong>만 수행합니다. IP-XACT Component XML을 직접 저장하지 않습니다.</li>
+        <li>구현의 공통 본체는 <code>EditableTableView::onCSVExport()</code> (<code>editabletableview.cpp</code> 768–883행)이며, Ports·Views·Bus interfaces 등 다른 Component Editor 테이블도 동일 함수를 사용합니다.</li>
+        <li>Parameters 전용 경로: <code>ParametersView</code> → <code>ParametersEditor</code> → <code>ParametersModel</code> → <code>ParametersInterface</code>.</li>
+      </ul>
+
+      <h2 id="ui-entry">UI 진입</h2>
+      <figure class="manual-figure">
+        <img src="../pictures/ComponentEditor_Parameters_ExportCsv-Popup.jpg"
+             alt="Component Editor Parameters — Export csv-file context menu">
+        <figcaption>Parameters 테이블 우클릭 → Export csv-file</figcaption>
+      </figure>
+      <p>컨텍스트 메뉴는 <code>ParametersView::contextMenuEvent()</code> (<code>ParametersView.cpp</code> 44–60행)에서 구성됩니다. 55행에서 <code>addImportExportActionsForContextMenu()</code>를 호출하고, 부모 <code>EditableTableView::importExportAllowed()</code> (<code>editabletableview.cpp</code> 111–114행)가 true일 때 Import/Export 항목이 추가됩니다 (<code>editabletableview.cpp</code> 392–400행).</p>
+
+      <h2 id="layers">레이어 흐름</h2>
+      <pre><code>User (Export csv-file)
+  → ParametersView::contextMenuEvent          [ParametersView.cpp:44-60]
+  → EditableTableView::addImportExportActionsForContextMenu  [editabletableview.cpp:392-400]
+  → exportAction_ (QAction "Export csv-file")   [editabletableview.cpp:53, 1112-1115]
+  → EditableTableView::onCSVExport            [editabletableview.cpp:768-883]
+  → QFileDialog::getSaveFileName              [editabletableview.cpp:774-775]
+  → QFile + QTextStream                       [editabletableview.cpp:783-880]
+  → CSV file on disk
+
+Data read path (no model write):
+  QSortFilterProxyModel (view model)          [parameterseditor.cpp:110-115]
+    → ParametersModel                         [parametersmodel.cpp:39-46]
+      → AbstractParameterModel::data          [AbstractParameterModel.cpp:58-114]
+      → AbstractParameterModel::headerData    [AbstractParameterModel.cpp:119-192]
+        → ParametersInterface
+          → Component parameters (in-memory IP-XACT)  [componenteditorparametersitem.cpp:30]</code></pre>
+
+      <h2 id="steps">단계별 코드</h2>
+
+      <h3>0. 사전 구성 (Parameters 에디터 오픈 시)</h3>
+      <p><code>src_qt/UI/ComponentEditor/treeStructure/componenteditorparametersitem.cpp</code></p>
+      <table>
+        <thead>
+          <tr><th>행</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>30</td><td><code>parameterInterface_-&gt;setParameters(component-&gt;getParameters())</code> — IP-XACT parameters 래핑</td></tr>
+          <tr><td>67–81</td><td><code>ComponentEditorParametersItem::editor()</code> — 최초 호출 시 <code>ParametersEditor</code> 생성</td></tr>
+        </tbody>
+      </table>
+      <p><code>src_qt/UI/ComponentEditor/parameters/parameterseditor.cpp</code> — <code>ParametersEditor</code> 생성자 (41–121행):</p>
+      <table>
+        <thead>
+          <tr><th>행</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>46</td><td><code>view_(new ParametersView(this))</code></td></tr>
+          <tr><td>59</td><td><code>model_ = new ParametersModel(...)</code></td></tr>
+          <tr><td>80–81</td><td><code>defPath = "{compPath}/parameterList.csv"</code></td></tr>
+          <tr><td>89</td><td><code>view_-&gt;setDefaultImportExportPath(defPath)</code></td></tr>
+          <tr><td>90</td><td><code>view_-&gt;setAllowImportExport(true)</code> → <code>importExportEnabled_</code> (<code>editabletableview.cpp</code> 103–106행)</td></tr>
+          <tr><td>110–115</td><td><code>QSortFilterProxyModel</code> 생성 후 <code>view_-&gt;setModel(sortingProxy)</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>1. 컨텍스트 메뉴 표시</h3>
+      <p><code>src_qt/UI/ComponentEditor/parameters/ParametersView.cpp</code> — <code>contextMenuEvent()</code> (44–60행):</p>
+      <table>
+        <thead>
+          <tr><th>행</th><th>호출</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>52</td><td><code>addBasicActionsForContextMenu(menu, index)</code></td></tr>
+          <tr><td>53</td><td><code>addElementCopyActionForContextMenu(menu, index)</code></td></tr>
+          <tr><td>54</td><td><code>addRecalculateReferencesActionForContextMenu(menu)</code></td></tr>
+          <tr><td>55</td><td><code>addImportExportActionsForContextMenu(menu)</code></td></tr>
+          <tr><td>57</td><td><code>menu.exec(event-&gt;globalPos())</code></td></tr>
+        </tbody>
+      </table>
+      <p><code>src_qt/UI/Views/EditableTableView/editabletableview.cpp</code> — <code>addImportExportActionsForContextMenu()</code> (392–400행): 394행 <code>importExportAllowed()</code> 검사 후 397–398행에 Import/Export 액션 추가.</p>
+
+      <h3>2. Export 액션 연결</h3>
+      <p><code>editabletableview.cpp</code></p>
+      <table>
+        <thead>
+          <tr><th>행</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>53</td><td>멤버 초기화: <code>exportAction_(tr("Export csv-file"), this)</code></td></tr>
+          <tr><td>95</td><td>생성자에서 <code>setupActions()</code> 호출</td></tr>
+          <tr><td>1112–1115</td><td><code>setupActions()</code> — <code>addAction(&amp;exportAction_)</code>, <code>connect(..., SLOT(onCSVExport()))</code></td></tr>
+          <tr><td>85</td><td><code>ParametersView::setupActions()</code> (83–85행)이 부모 <code>EditableTableView::setupActions()</code> 호출</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3. CSV보내기 — <code>onCSVExport()</code></h3>
+      <p><code>src_qt/UI/Views/EditableTableView/editabletableview.cpp</code> — <code>EditableTableView::onCSVExport()</code> (768–883행):</p>
+      <table>
+        <thead>
+          <tr><th>행</th><th>동작</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>772–776</td>
+            <td><code>filePath</code> 비어 있으면 <code>QFileDialog::getSaveFileName</code>, 기본값 <code>defImportExportPath_</code></td>
+          </tr>
+          <tr>
+            <td>778–781</td>
+            <td>취소 시 return</td>
+          </tr>
+          <tr>
+            <td>783–790</td>
+            <td><code>QFile::Truncate | QIODevice::WriteOnly</code> — 실패 시 <code>QMessageBox::critical</code></td>
+          </tr>
+          <tr>
+            <td>792</td>
+            <td><code>QApplication::setOverrideCursor(Qt::WaitCursor)</code></td>
+          </tr>
+          <tr>
+            <td>794–795</td>
+            <td><code>columnCount</code>, <code>rowCount</code> (view의 proxy model 기준)</td>
+          </tr>
+          <tr>
+            <td>801–804</td>
+            <td>헤더 행: <code>headerData(i, Horizontal, DisplayRole)</code> + <code>;</code></td>
+          </tr>
+          <tr>
+            <td>812–879</td>
+            <td>데이터 행 루프: <code>index.data(EditRole)</code> → 비면 <code>DisplayRole</code> (817–823행)</td>
+          </tr>
+          <tr>
+            <td>827–858</td>
+            <td><code>__AL_AWM_MODIFY__</code>: 마지막 컬럼 뒤 <code>;</code> 생략, 멀티라인은 따옴표 처리</td>
+          </tr>
+          <tr>
+            <td>880–882</td>
+            <td><code>file.close()</code>, wait cursor 복원</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>참고:</strong> 794행 <code>model()</code>은 <code>QSortFilterProxyModel</code> (<code>parameterseditor.cpp</code> 115행)이므로 화면 <strong>정렬 순서</strong>대로 export됩니다.</p>
+
+      <h3>4. Model 데이터 소스 (읽기 전용)</h3>
+      <p>Export는 Model을 <strong>읽기만</strong> 합니다. <code>setData</code>나 <code>ParametersInterface</code> 쓰기는 호출되지 않습니다.</p>
+      <table>
+        <thead>
+          <tr><th>파일</th><th>행</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ParameterColumns.h</code></td>
+            <td>18–36</td>
+            <td>15컬럼 enum (<code>NAME</code> … <code>ID</code>, <code>COLUMN_COUNT</code>)</td>
+          </tr>
+          <tr>
+            <td><code>parametersmodel.cpp</code></td>
+            <td>39–46</td>
+            <td><code>columnCount()</code> → <code>ParameterColumns::COLUMN_COUNT</code></td>
+          </tr>
+          <tr>
+            <td><code>AbstractParameterModel.cpp</code></td>
+            <td>58–114</td>
+            <td><code>data()</code> — Value/Bit vector는 <code>formattedExpressionForIndex</code> / <code>expressionForIndex</code> (67–92행)</td>
+          </tr>
+          <tr>
+            <td><code>AbstractParameterModel.cpp</code></td>
+            <td>119–192</td>
+            <td><code>headerData()</code> — 가로: Name, Type, Value… / 세로: <code>getIndexedItemName</code> (121–123행)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="source-snippets">소스 발췌</h2>
+
+      <h3>ParametersView — 컨텍스트 메뉴 (<code>ParametersView.cpp</code> 44–60)</h3>
+      <pre><code>void ParametersView::contextMenuEvent(QContextMenuEvent* event)
+{
+    ...
+    addBasicActionsForContextMenu(menu, index);
+    addElementCopyActionForContextMenu(menu, index);
+    addRecalculateReferencesActionForContextMenu(menu);
+    addImportExportActionsForContextMenu(menu);   // L55
+
+    menu.exec(event->globalPos());                // L57
+    ...
+}</code></pre>
+
+      <h3>Import/Export 메뉴 추가 (<code>editabletableview.cpp</code> 392–400)</h3>
+      <pre><code>void EditableTableView::addImportExportActionsForContextMenu(QMenu& menu)
+{
+    if (importExportAllowed())                    // L394
+    {
+        menu.addSeparator();
+        menu.addAction(&importAction_);
+        menu.addAction(&exportAction_);           // L398 — "Export csv-file"
+    }
+}</code></pre>
+
+      <h3>Export 액션 connect (<code>editabletableview.cpp</code> 1112–1115)</h3>
+      <pre><code>addAction(&exportAction_);
+exportAction_.setToolTip(tr("Export table to a csv-file"));
+exportAction_.setStatusTip(tr("Export table to a csv-file"));
+connect(&exportAction_, SIGNAL(triggered()), this, SLOT(onCSVExport()), Qt::UniqueConnection);</code></pre>
+
+      <h3>CSV 경로·기본값 설정 (<code>parameterseditor.cpp</code> 80–90)</h3>
+      <pre><code>const QString compPath = ItemEditor::handler()->getDirectoryPath(ItemEditor::component()->getVlnv());
+QString defPath = QString("%1/parameterList.csv").arg(compPath);
+
+view_->setDefaultImportExportPath(defPath);     // L89
+view_->setAllowImportExport(true);              // L90</code></pre>
+
+      <h3>onCSVExport 핵심 (<code>editabletableview.cpp</code> 768–823)</h3>
+      <pre><code>void EditableTableView::onCSVExport(const QString& filePath)
+{
+    ...
+    target = QFileDialog::getSaveFileName(this, tr("Set name and location for csv-file"),
+        defImportExportPath_, tr("csv-files (*.csv)"));   // L774-775
+
+    if (!file.open(QIODevice::Truncate | QIODevice::WriteOnly))  // L786
+        ...
+
+    for (int i = 0; i &lt; columnCount; i++)               // L801-804 — header row
+        stream &lt;&lt; model()->headerData(i, Qt::Horizontal, Qt::DisplayRole)... &lt;&lt; ";";
+
+    for (int row = 0; row &lt; rowCount; row++)            // L812+
+        for (int column = 0; column &lt; columnCount; column++)
+        {
+            QModelIndex index = model()->index(row, column, QModelIndex());
+            QString data = index.data(Qt::EditRole).toString();    // L818
+            if (data.isEmpty())
+                data = index.data(Qt::DisplayRole).toString();     // L822
+            ...
+        }
+}</code></pre>
+
+      <h2 id="csv-format">CSV 포맷</h2>
+      <ul>
+        <li>구분자: <strong>세미콜론 (<code>;</code>)</strong> — <code>editabletableview.cpp</code> 803, 856행</li>
+        <li>첫 행: 가로 헤더 (801–806행)</li>
+        <li>이후 행: 각 파라미터(행) × 컬럼 값 (812–879행)</li>
+        <li>값에 줄바꿈(<code>\n</code>)이 있으면 큰따옴표로 감쌈 (825–857행)</li>
+        <li><code>__AL_AWM_MODIFY__</code> 빌드: 839–858행 — 마지막 컬럼 뒤 <code>;</code> 생략</li>
+      </ul>
+      <p>기본 저장 경로: <code>{componentDirectory}/parameterList.csv</code> (<code>parameterseditor.cpp</code> 80–81행, <code>getDirectoryPath(component VLNV)</code>).</p>
+
+      <h2 id="summary">요약</h2>
+      <table>
+        <thead>
+          <tr><th>파일</th><th>행</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ParametersView.cpp</code></td>
+            <td>44–60</td>
+            <td>우클릭 메뉴 구성, Export 항목 포함 (55행)</td>
+          </tr>
+          <tr>
+            <td><code>parameterseditor.cpp</code></td>
+            <td>80–90, 110–115</td>
+            <td>기본 CSV 경로, import/export 활성화, proxy model</td>
+          </tr>
+          <tr>
+            <td><code>editabletableview.cpp</code></td>
+            <td>392–400, 768–883</td>
+            <td>메뉴 추가, <code>onCSVExport()</code> — QFileDialog, QTextStream</td>
+          </tr>
+          <tr>
+            <td><code>AbstractParameterModel.cpp</code></td>
+            <td>58–114, 119–192</td>
+            <td>셀·헤더 데이터 (<code>data</code>, <code>headerData</code>)</td>
+          </tr>
+          <tr>
+            <td><code>componenteditorparametersitem.cpp</code></td>
+            <td>30, 67–81</td>
+            <td>Parameters 탭, <code>ParametersEditor</code> 생성</td>
+          </tr>
+          <tr>
+            <td><code>ParameterColumns.h</code></td>
+            <td>18–36</td>
+            <td>컬럼 정의 (15컬럼)</td>
+          </tr>
+        </tbody>
+      </table>
+      <ol>
+        <li>사용자가 <strong>Export csv-file</strong> 선택 (<code>exportAction_</code> → <code>onCSVExport</code>, 1115행)</li>
+        <li><code>onCSVExport()</code> (768–883행) → 저장 경로 확인 → 파일 쓰기</li>
+        <li>Proxy Model (<code>parameterseditor.cpp</code> 115행)을 통해 정렬된 테이블 내용을 CSV로 직렬화</li>
+        <li>Component XML 변경 없음 — 별도 Save 시에만 IP-XACT에 반영</li>
+      </ol>
+
+      <footer class="page-footer">AWorldMagic Develop Manual · 2026-09-02</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202610154"></script>
+</body>
+</html>

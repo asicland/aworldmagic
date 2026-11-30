@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copy to Global Library — Global Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="copy-to-global.html">
+  <link rel="alternate" hreflang="en" href="copy-to-global.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Left Trees &rsaquo; Global Library Tree &rsaquo; Component &rsaquo; Copy to Global Library</nav>
+    <article>
+      <h1>Global Library Tree — Copy to Global Library</h1>
+
+      <p>
+        Copies a Component or Bus to another VLNV inside the Global Library.
+        A project does not have to be open. The source stays.
+      </p>
+
+      <p class="error-toc">
+        <a href="#open">1. How to open</a> ·
+        <a href="#dialog">2. Two-column dialog</a> ·
+        <a href="#after">3. After Copy</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> How to open</h2>
+      <table>
+        <thead>
+          <tr><th>Row</th><th>Title</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Component version leaf</td>
+            <td><strong>Copy Component to Global Library</strong></td>
+          </tr>
+          <tr>
+            <td>Bus version leaf</td>
+            <td><strong>Copy Bus to Global Library</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The menu name is <strong>Copy to Global Library</strong> in both cases.
+        It follows <a href="copy-to-project.en.html">Copy to Project Library</a>.
+        Folders do not have this item.
+        A Component copy copies that Component only. Buses used by the Component are not copied with it.
+      </p>
+
+      <h2 id="dialog"><span class="section-num">2.</span> Two-column dialog</h2>
+      <p>
+        Both column headers are <strong>Global Library</strong>.
+        The left column is the read-only source.
+        Destination Vendor, Library, Name, and Version can be edited and autocomplete from the Global Library.
+        Version defaults to the source version plus <code>_0</code>.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Situation</th><th>Text</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A field is empty</td>
+            <td><code>Vendor</code>, <code>Library</code>, <code>Name</code>, or <code>Version field must be filled</code></td>
+          </tr>
+          <tr>
+            <td>The destination already exists</td>
+            <td><code>The Global Library already contains this VLNV.</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Errors are red text and the dialog stays open.
+        <strong>Copy</strong> starts the copy. <strong>Cancel</strong> closes the dialog.
+      </p>
+
+      <h2 id="after"><span class="section-num">3.</span> After Copy</h2>
+      <p>
+        When progress finishes, the destination VLNV appears in G-Lib.
+        Success is recorded in <a href="../../bottom-panel/output.en.html">Log Window</a> as the dialog title, <code>was successful:</code>, and the destination VLNV.
+        On failure the dialog title is that copy title and the body is <code>Copy to Global Library failed.</code> or the reason.
+        A missing source is <code>Component not found in Global Library:</code> or <code>Bus not found in Global Library:</code>.
+        This command does not start while Excel, ZIP, or another copy is already running.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

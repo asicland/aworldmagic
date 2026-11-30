@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ipxact — Designer Shell — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="ipxact.html">
+  <link rel="alternate" hreflang="en" href="ipxact.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 아래 패널 &rsaquo; Console &rsaquo; ipxact</nav>
+    <article>
+      <h1>Designer Shell — ipxact</h1>
+
+      <p>
+        <strong>Designer Shell</strong>은 메인 윈도우 하단 <strong>Console</strong> 도크에서 명령을 입력하는 셸입니다.
+        프롬프트는 <code>[Designer Shell]$</code> 입니다.
+        이 페이지는 <code>ipxact flist</code>와, 포커스된 design 탭을 대상으로 하는 <code>ipxact curdesign</code>을 설명합니다.
+      </p>
+      <p>
+        도움말: <code>help ipxact</code>, <code>help ipxact flist</code>, <code>help ipxact curdesign</code>,
+        <code>help ipxact curdesign adhoc_connection</code>, <code>help ipxact curdesign bus_connection</code>.
+        하위 명령 없이 <code>ipxact</code>만 입력하면 오류와 함께 사용법을 안내합니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#summary">1. Command summary</a> ·
+        <a href="#flist">2. ipxact flist</a> ·
+        <a href="#vlnv">3. ipxact curdesign vlnv</a> ·
+        <a href="#adhoc">4. ipxact curdesign adhoc_connection</a>
+        (<a href="#adhoc-show">4.1 show</a>,
+        <a href="#adhoc-delete">4.2 delete</a>,
+        <a href="#adhoc-route">4.3 route offpage</a>) ·
+        <a href="#bus">5. ipxact curdesign bus_connection</a>
+      </p>
+
+      <h2 id="summary"><span class="section-num">1.</span> Command summary</h2>
+      <table>
+        <thead>
+          <tr><th>명령</th><th>요약</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ipxact flist</code></td><td>프로젝트 system component의 Verilog 파일 경로를 한 줄에 하나씩 출력</td></tr>
+          <tr><td><code>ipxact curdesign vlnv</code></td><td>포커스된 탭의 design VLNV와 component VLNV</td></tr>
+          <tr><td><code>ipxact curdesign adhoc_connection</code></td><td>현재 design의 ad hoc 연결을 조회·삭제하거나, off-page 경로를 설정</td></tr>
+          <tr><td><code>ipxact curdesign bus_connection show all</code></td><td>명령은 있으나 design을 바꾸거나 목록을 만들지 않음</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="flist"><span class="section-num">2.</span> ipxact flist</h2>
+      <pre>ipxact flist</pre>
+      <p>
+        추가 인자는 없습니다.
+        프로젝트 system component가 쓰는 Verilog 파일의 원격 경로를 한 줄에 하나씩 출력합니다.
+      </p>
+      <p>
+        프로젝트 design/library를 쓸 수 없으면
+        <code>flist - Project design/library handler not available.</code>
+        system component가 없으면
+        <code>flist - System component not available.</code>
+        이 두 경우는 오류로 끝나지 않고 안내만 출력합니다.
+      </p>
+
+      <h2 id="vlnv"><span class="section-num">3.</span> ipxact curdesign vlnv</h2>
+      <pre>ipxact curdesign vlnv</pre>
+      <p>
+        포커스된 design 탭의 VLNV를 출력합니다.
+      </p>
+      <pre>[ INFO ] | IPXAct | curdesign vlnv
+    design: …
+    component: …</pre>
+      <p>포커스된 탭은 다음 중 하나여야 합니다.</p>
+      <ul>
+        <li>HW design 도표 탭.</li>
+        <li>계층 view와 design configuration이 있는, 프로젝트 design용 component 편집 탭.</li>
+      </ul>
+      <p>
+        라이브러리에서 연 일반 component 편집 탭, 텍스트 편집 탭, 그 밖의 탭은 지원하지 않습니다.
+        탭이 없거나 VLNV를 얻지 못하면 오류입니다. 이 명령은 인자를 더 받지 않습니다.
+      </p>
+
+      <h2 id="adhoc"><span class="section-num">4.</span> ipxact curdesign adhoc_connection</h2>
+      <p>
+        같은 포커스 탭의 design을 대상으로 ad hoc 연결을 다룹니다.
+        동사 <code>show</code>, <code>delete</code>, <code>route offpage</code> 뒤에 오는 값은 <code>-key=value</code>입니다.
+      </p>
+      <p>
+        <code>help ipxact curdesign adhoc_connection</code>은 아직
+        <code>show all</code>, <code>show &lt;compInst&gt;/&lt;port&gt;</code> 같은 위치 인자 예시를 보여 줍니다.
+        그 형태는 거부됩니다. 아래 옵션을 사용하십시오.
+        대상 토큰은 <code>인스턴스이름</code> 또는 <code>인스턴스이름/포트또는버스</code>입니다.
+        슬래시 뒤 이름이 버스 인터페이스이면 포트보다 버스가 우선합니다.
+        <code>-t0=</code>은 <code>-target0=</code>, <code>-t1=</code>은 <code>-target1=</code>과 같습니다.
+        짧은 이름과 긴 이름을 같이 쓰면 값이 같아야 합니다.
+      </p>
+
+      <h3 id="adhoc-show"><span class="section-num">4.1</span> show</h3>
+      <pre>ipxact curdesign adhoc_connection show -all=true
+ipxact curdesign adhoc_connection show -t0=u_cpu
+ipxact curdesign adhoc_connection show -t0=u_cpu -t1=u_bus
+ipxact curdesign adhoc_connection show -t0=u_cpu/HADDR
+ipxact curdesign adhoc_connection show -t0=u_cpu/AHB
+ipxact curdesign adhoc_connection show -t0=u_cpu/HADDR -t1=u_bus/HADDR_s</pre>
+      <ul>
+        <li><code>-all=true</code> 또는 <code>-all=</code> (빈 값), <code>-all=1</code> — design의 ad hoc 연결을 모두 출력합니다. 대상 옵션과 같이 쓸 수 없습니다. 값이 없는 <code>-all</code>은 거부됩니다.</li>
+        <li><code>-t0=인스턴스</code> — 그 component instance를 참조하는 연결.</li>
+        <li><code>-t0=</code>와 <code>-t1=</code>가 둘 다 인스턴스 이름 — 두 instance를 모두 참조하는 연결. 두 이름은 달라야 합니다.</li>
+        <li><code>-t0=인스턴스/포트</code> — 그 물리 포트를 참조하는 연결.</li>
+        <li><code>-t0=인스턴스/버스</code> — 버스 인터페이스의 물리 포트로 펼친 뒤 관련 연결을 출력합니다. 물리 포트 이름도 함께 나옵니다.</li>
+        <li>두 개의 <code>인스턴스/포트</code> — 두 포트를 모두 참조하는 연결. 버스 접미사는 두 인자 형식에서 거부됩니다. 두 인자의 형식(인스턴스만, 또는 인스턴스/포트)은 같아야 합니다.</li>
+      </ul>
+      <p>연결이 없으면 <code>(no ad hoc connections …)</code> 안내와 함께 성공합니다.</p>
+
+      <h3 id="adhoc-delete"><span class="section-num">4.2</span> delete</h3>
+      <pre>ipxact curdesign adhoc_connection delete -t0=u_cpu/HADDR
+ipxact curdesign adhoc_connection delete -t0=u_cpu/AHB
+ipxact curdesign adhoc_connection delete -t0=u_cpu/HADDR -t1=u_bus/HADDR_s</pre>
+      <p>
+        <code>-t0=</code>은 필수이며 <code>인스턴스/포트</code> 또는 <code>인스턴스/버스</code>여야 합니다.
+        인스턴스 이름만 주면 오류입니다.
+        맞는 ad hoc 연결을 지우고 design 파일을 저장합니다.
+        접미사가 버스 인터페이스이면, 그 버스의 물리 포트에 걸린 연결을 지우고,
+        그 포트의 ad hoc 표시를 끈 뒤 component도 저장합니다.
+        두 포트를 주면 두 포트를 함께 참조하는 연결만 지웁니다. 버스 접미사는 두 인자 삭제에서 거부됩니다.
+      </p>
+
+      <h3 id="adhoc-route"><span class="section-num">4.3</span> route offpage</h3>
+      <pre>ipxact curdesign adhoc_connection route offpage -offpage=true -conn=SWCLK
+ipxact curdesign adhoc_connection route offpage -offpage=false -all=true
+ipxact curdesign adhoc_connection route offpage -offpage=true -all=true -recurse=true</pre>
+      <p>
+        ad hoc 연결의 off-page 경로 표시를 바꾸고 design을 저장합니다.
+        <code>-offpage=</code>는 <code>true</code> 또는 <code>false</code>만 받습니다.
+      </p>
+      <ul>
+        <li><code>-conn=연결이름</code> — 그 이름의 연결 하나만. 이름은 연결의 wire 이름입니다.</li>
+        <li><code>-all=true</code> (또는 <code>-all=</code>, <code>-all=1</code>) — 포커스된 design의 모든 ad hoc 연결. <code>-conn=</code>과 같이 쓸 수 없습니다.</li>
+        <li><code>-recurse=true</code> — <code>-all=</code>과만 같이 씁니다. 계층 자식 design까지 같은 값을 적용하고 각각 저장합니다.</li>
+      </ul>
+      <p>값이 없는 <code>-all</code>이나 <code>-recurse</code>는 거부됩니다.</p>
+
+      <h2 id="bus"><span class="section-num">5.</span> ipxact curdesign bus_connection</h2>
+      <pre>ipxact curdesign bus_connection show all</pre>
+      <p>
+        명령은 등록되어 있고, 이 문장을 그대로 입력하면 성공으로 끝납니다.
+        콘솔에는 명령을 받았으나 아직 구현되지 않았다는 안내만 나옵니다.
+        버스 연결 목록을 만들지 않으며 design을 바꾸지 않습니다.
+        <code>show all</code>이 아니면 오류입니다.
+        이 하위 명령은 ad hoc 연결과 달리 <code>-all=</code> 형식이 아닙니다.
+      </p>
+
+      <h2><span class="section-num">6.</span> 관련 항목</h2>
+      <p>
+        <a href="design.html">design</a> ·
+        <a href="hdl.html">hdl</a> ·
+        <a href="../component-editor/bus-interfaces.html">Component Editor — Bus interfaces</a> ·
+        <a href="../right-panel/adhoc-port.html">Ad hoc port</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>texteditor — Designer Shell — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="texteditor.html">
+  <link rel="alternate" hreflang="en" href="texteditor.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 아래 패널 &rsaquo; Console &rsaquo; texteditor</nav>
+    <article>
+      <h1>Designer Shell — texteditor</h1>
+
+      <p>
+        <strong>Designer Shell</strong>은 메인 윈도우 하단 <strong>Console</strong> 도크에서 명령을 입력하는 셸입니다.
+        프롬프트는 <code>[Designer Shell]$</code> 입니다.
+        이 페이지는 등록된 하위 명령 <code>texteditor goto</code>를 설명합니다.
+        지금 열려 있는 텍스트 편집기의 커서를 지정한 줄로 옮깁니다.
+      </p>
+      <p>
+        도움말: <code>help texteditor</code> 또는 <code>help texteditor goto</code>.
+        하위 명령 없이 <code>texteditor</code>만 입력하면 오류와 함께 사용법을 안내합니다.
+        <code>help texteditor</code> 본문에는 <code>goto</code>가 아직 나열되지 않습니다.
+        동작과 인자는 <code>help texteditor goto</code>와 아래를 보십시오.
+      </p>
+
+      <p class="error-toc">
+        <a href="#goto">1. texteditor goto</a> ·
+        <a href="#errors">2. Errors</a>
+      </p>
+
+      <h2 id="goto"><span class="section-num">1.</span> texteditor goto</h2>
+      <pre>texteditor goto -line=N</pre>
+      <p>
+        <code>N</code>은 1 이상의 정수입니다. 현재 열린 텍스트 편집기에서 그 줄로 이동합니다.
+        성공하면 <code>Go to line : N</code> 이 출력됩니다.
+      </p>
+      <p>
+        텍스트 편집기에 포커스가 있을 때 <strong>Ctrl+G</strong>를 누르면
+        <strong>Go to Line</strong> 대화상자가 열립니다.
+        줄 번호를 입력하고 OK 또는 Enter를 누르면 그 줄의 맨 앞으로 이동합니다.
+        Cancel 또는 Esc는 커서를 그대로 둡니다.
+        비어 있거나 정수가 아니거나, 1 미만이거나 파일 줄 수보다 크면 대화상자가 열린 채로 오류를 보여 줍니다.
+      </p>
+      <p>
+        <code>help texteditor goto</code>는 <code>texteditor goto {Line Number}</code> 처럼 위치 인자를 보여 줍니다.
+        그 형태는 거부됩니다. <code>-line=</code>을 사용하십시오.
+      </p>
+      <pre>texteditor goto -line=120</pre>
+
+      <h2 id="errors"><span class="section-num">2.</span> Errors</h2>
+      <table>
+        <thead>
+          <tr><th>상황</th><th>요지</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>-line=</code> 없음</td><td><code>-line= is required.</code></td></tr>
+          <tr><td>0 이하</td><td><code>Line number should be over 0.</code></td></tr>
+          <tr><td>정수가 아님</td><td>알 수 없는 값으로 거부</td></tr>
+        </tbody>
+      </table>
+
+      <h2><span class="section-num">3.</span> 관련 항목</h2>
+      <p>
+        <a href="project.html">project</a> ·
+        <a href="hdl.html">hdl</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

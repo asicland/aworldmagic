@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Design — Project Design Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="new-design.html">
+  <link rel="alternate" hreflang="en" href="new-design.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Left Trees &rsaquo; Project Design Tree &rsaquo; Edit &rsaquo; New Design</nav>
+    <article>
+      <h1>Project Design Tree — New Design</h1>
+
+      <p>
+        Creates a Component, a Design, and a Design Configuration under Project Design as one VLNV.
+        Library must be <code>system</code>, <code>chip</code>, <code>platform</code>, <code>subplat0</code>, or <code>subplat1</code>.
+      </p>
+
+      <p class="error-toc">
+        <a href="#open">1. How to open</a> ·
+        <a href="#prefill">2. How fields are filled</a> ·
+        <a href="#dialog">3. Dialog</a> ·
+        <a href="#errors">4. Errors</a> ·
+        <a href="#after">5. After Create</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> How to open</h2>
+      <p>
+        Right-click a vendor, library, or name folder and choose <strong>New Design</strong>.
+        A version leaf does not have this item.
+        The main-menu New Design opens the same dialog with every field empty.
+      </p>
+
+      <h2 id="prefill"><span class="section-num">2.</span> How fields are filled</h2>
+      <p>
+        The title is <strong>New Design</strong>.
+        The subtitle is <code>Create a new Design (Component + Design + DesignCfg) under Project Design.</code>
+        Focus starts on the first empty field.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Where you opened it</th><th>Filled fields</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Main menu (blank VLNV)</td>
+            <td>All four fields empty. Version is not <code>1.0</code></td>
+          </tr>
+          <tr>
+            <td>Vendor folder</td>
+            <td>Vendor only</td>
+          </tr>
+          <tr>
+            <td>Library folder</td>
+            <td>Vendor and Library, and only when Library is system, chip, platform, subplat0, or subplat1</td>
+          </tr>
+          <tr>
+            <td>Name folder</td>
+            <td>Vendor, Library, Name, and Version <code>1.0</code></td>
+          </tr>
+          <tr>
+            <td>A version leaf, if a seed is passed</td>
+            <td>All four fields. The tree menu does not offer New Design on a leaf</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="dialog"><span class="section-num">3.</span> Dialog</h2>
+      <table>
+        <thead>
+          <tr><th>Field</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vendor</strong></td>
+            <td>Autocomplete from vendors already in Project Design</td>
+          </tr>
+          <tr>
+            <td><strong>Library</strong></td>
+            <td>Suggestions are <code>system</code>, <code>chip</code>, <code>platform</code>, <code>subplat0</code>, and <code>subplat1</code></td>
+          </tr>
+          <tr>
+            <td><strong>Name</strong></td>
+            <td>Autocomplete from Project Design component names</td>
+          </tr>
+          <tr>
+            <td><strong>Version</strong></td>
+            <td>Defaults to <code>1.0</code> only from a name folder</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Under the fields, <code>VLNV: vendor:library:name:version</code> updates as you type. An empty part is an em dash (—).
+        <strong>Create</strong> starts creation when the checks pass. <strong>Cancel</strong> closes the dialog without creating a Design.
+      </p>
+
+      <h2 id="errors"><span class="section-num">4.</span> Errors</h2>
+      <p>
+        Errors are red text under the preview. The dialog stays open and focus moves to the matching field.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Situation</th><th>Text</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>No project</td>
+            <td><code>No project is open.</code></td>
+          </tr>
+          <tr>
+            <td>Vendor empty</td>
+            <td><code>Vendor field must be filled</code></td>
+          </tr>
+          <tr>
+            <td>Library empty</td>
+            <td><code>Library field must be filled</code></td>
+          </tr>
+          <tr>
+            <td>Library not allowed</td>
+            <td><code>Library must be one of: system, chip, platform, subplat0, subplat1.</code></td>
+          </tr>
+          <tr>
+            <td>Name empty</td>
+            <td><code>Name field must be filled</code></td>
+          </tr>
+          <tr>
+            <td>Version empty</td>
+            <td><code>Version field must be filled</code></td>
+          </tr>
+          <tr>
+            <td>Characters that cannot be a folder name</td>
+            <td><code>Vendor</code>, <code>Name</code>, or <code>Version contains characters that are not allowed in a folder name</code></td>
+          </tr>
+          <tr>
+            <td>Same VLNV already present</td>
+            <td><code>Project Design already contains this VLNV.</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="after"><span class="section-num">5.</span> After Create</h2>
+      <p>
+        The progress dialog title is <strong>New Design</strong>, and the text is <code>Creating</code> plus the VLNV.
+        When it finishes, the title is <strong>New Design</strong> and the body is <code>Created successfully.</code> plus the VLNV.
+        The tree shows the new Design. The Component Editor does not open by itself.
+        On failure the title is <strong>New Design</strong> and the text is <code>New Design failed.</code> or the failure reason.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-22</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

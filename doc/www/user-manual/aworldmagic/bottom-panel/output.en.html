@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log Window — Bottom Panel — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="output.html">
+  <link rel="alternate" hreflang="en" href="output.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Bottom Panel &rsaquo; Log Window</nav>
+    <article>
+      <h1>Log Window</h1>
+      <p>
+        <strong>Log Window</strong> is the log list at the bottom of the main window.
+        Lines from the application, libraries, designs, simulation, synthesis, and validation accumulate in time order.
+        A new line scrolls the list to the end. The list is read-only.
+      </p>
+
+      <p class="error-toc">
+        <a href="#line">1. One line</a> ·
+        <a href="#work">2. Work names</a> ·
+        <a href="#menu">3. Right-click</a> ·
+        <a href="#double">4. Double-click</a>
+      </p>
+
+      <h2 id="line"><span class="section-num">1.</span> One line</h2>
+      <p>
+        Each line is <code>[time] [work] message</code>. The time is <code>hh:mm:ss</code>.
+        Errors, warnings, and exceptions add a kind after the work name.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Kind</th><th>Shown as</th><th>Color</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Error</td><td><code>[work] [ERROR]</code></td><td>Red</td></tr>
+          <tr><td>Exception</td><td><code>[work] [Exception]</code></td><td>Red</td></tr>
+          <tr><td>Warning</td><td><code>[work] [Warn]</code></td><td>Light blue</td></tr>
+          <tr><td>Info</td><td><code>[work]</code></td><td>Depends on the work name below</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Info lines for App, Global Library creation, and Design are blue.
+        Info lines for Python, simulation, synthesis, and the other works are green.
+        A line with no kind is gray. The message text is light gray.
+      </p>
+
+      <h2 id="work"><span class="section-num">2.</span> Work names</h2>
+      <p>The name in brackets is the action that wrote the line.</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>App</code></td><td>General application messages.</td></tr>
+          <tr><td><code>Python</code></td><td>Output from Python tools.</td></tr>
+          <tr><td><code>SIM Build TC</code></td><td>Test-case build.</td></tr>
+          <tr><td><code>SIM Make TB</code></td><td>Make a testbench.</td></tr>
+          <tr><td><code>SIM SyncRemotePrj</code></td><td>Remote project sync.</td></tr>
+          <tr><td><code>SIM Regression</code></td><td>Regression run.</td></tr>
+          <tr><td><code>Syn Analyze</code>, <code>Syn Elaborate</code>, <code>Syn Compile</code></td><td>Synthesis steps.</td></tr>
+          <tr><td><code>make syn</code>, <code>generate syn_list_f</code></td><td>Synthesis script and Verilog list.</td></tr>
+          <tr><td><code>GLib/NewBus</code>, <code>GLib/NewComponent</code></td><td>Create a bus or a component in the Global Library.</td></tr>
+          <tr><td><code>Design/GlobalLib</code>, <code>Design/ProjectLib</code>, <code>Design/ProjectDesign</code></td><td>Design and library work.</td></tr>
+          <tr><td><code>PRJ Create</code></td><td>Create a project.</td></tr>
+          <tr><td><code>Validator/PortMap/GLib</code>, <code>Validator/PortMap/PrjLib</code></td><td>Port Map validation.</td></tr>
+          <tr><td><code>Validator/AbstractionType/GLib</code>, <code>Validator/AbstractionType/PrjLib</code></td><td>Abstraction type validation.</td></tr>
+          <tr><td><code>Validator/AbstractionDef/GLib</code>, <code>Validator/AbstractionDef/PrjLib</code></td><td>Abstraction definition validation.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="menu"><span class="section-num">3.</span> Right-click</h2>
+      <p>Right-click with no rows selected:</p>
+      <table>
+        <thead>
+          <tr><th>Menu</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Copy to clipboard</strong></td><td>Copies the log that is currently shown.</td></tr>
+          <tr><td><strong>clear screen</strong></td><td>Clears the log.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        After you drag to select rows, right-click also shows <strong>Copy selected to clipboard</strong>.
+        That copies only the selected rows. Esc clears the selection.
+      </p>
+
+      <h2 id="double"><span class="section-num">4.</span> Double-click</h2>
+      <p>Some lines open the place they describe. Other lines stay where they are.</p>
+      <table>
+        <thead>
+          <tr><th>Line</th><th>Opens</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>[name] Build succeeded.</code> or <code>[name] Build failed: N error(s).</code></td>
+            <td>Select Build for that test case.</td>
+          </tr>
+          <tr>
+            <td><code>[name] Regression succeeded.</code> or <code>[name] Regression failed.</code></td>
+            <td>Select Regression for that test case.</td>
+          </tr>
+          <tr>
+            <td><code>comp=[...] busIF=[bus, abstraction, logical]</code></td>
+            <td>The component Port Map in the Global Library or the Project Library. The work name on the line chooses the library.</td>
+          </tr>
+          <tr>
+            <td><code>absDef=[abstraction, bus, logical]</code></td>
+            <td>That abstraction in the Global Library.</td>
+          </tr>
+          <tr>
+            <td>Starts with <code>Component has no view, so its file sets are skipped:</code></td>
+            <td>The component editor. Project Design is used when the component is there, otherwise Project Library.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

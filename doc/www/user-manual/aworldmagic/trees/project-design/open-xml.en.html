@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open XML — Project Design Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="open-xml.html">
+  <link rel="alternate" hreflang="en" href="open-xml.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Left Trees &rsaquo; Project Design Tree &rsaquo; Open &rsaquo; Open XML</nav>
+    <article>
+      <h1>Project Design Tree — Open XML</h1>
+
+      <p>
+        On the <strong>Prj-Design</strong> tab, right-click a design leaf (the version node) to open the <strong>Open XML</strong> submenu.
+        One design keeps a component XML, a design XML, and a design configuration XML in the same folder.
+      </p>
+
+      <p class="error-toc">
+        <a href="#menu">Menu</a>
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/project-desing-tree-rightclick-openxml.jpg" alt="Prj-Design leaf context menu, Open XML submenu">
+        <figcaption>
+          Prj-Design — Open XML. Example: <code>roa / chip / chip_for_roa / 1.0</code>.
+          Items above the separator open inside the app. Externally items open in the OS default app.
+        </figcaption>
+      </figure>
+
+      <h2 id="menu"><span class="section-num">1.</span> Menu</h2>
+      <p>
+        The three items above the separator open in an AWorldMagic text-editor tab.
+        The three <strong>Externally</strong> items open the same files in the Windows or Linux default app.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Menu</th><th>File</th><th>Opens in</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Open XML (.xml)</strong></td>
+            <td>Component XML</td>
+            <td>In-app text editor</td>
+          </tr>
+          <tr>
+            <td><strong>Open XML (.design.xml)</strong></td>
+            <td>Design XML. File name is <code>name.design.version.xml</code></td>
+            <td>In-app text editor</td>
+          </tr>
+          <tr>
+            <td><strong>Open XML (.designcfg.xml)</strong></td>
+            <td>Design configuration XML. File name is <code>name.designcfg.version.xml</code></td>
+            <td>In-app text editor</td>
+          </tr>
+          <tr>
+            <td><strong>Open XML (.xml) Externally</strong></td>
+            <td>The same component XML</td>
+            <td>OS default app</td>
+          </tr>
+          <tr>
+            <td><strong>Open XML (.design.xml) Externally</strong></td>
+            <td>The same design XML</td>
+            <td>OS default app</td>
+          </tr>
+          <tr>
+            <td><strong>Open XML (.designcfg.xml) Externally</strong></td>
+            <td>The same design configuration XML</td>
+            <td>OS default app</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>All three files share the component XML folder. The design and designcfg names insert <code>.design.</code> or <code>.designcfg.</code> between the VLNV name and version.</p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-08</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

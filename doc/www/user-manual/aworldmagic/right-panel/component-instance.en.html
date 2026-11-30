@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Component Instance Details — Right Panel — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="component-instance.html">
+  <link rel="alternate" hreflang="en" href="component-instance.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Right Panel &rsaquo; Component Instance Details</nav>
+    <article>
+      <h1>Component Instance Details</h1>
+      <p>
+        Selecting a component instance on an HW Design fills <strong>Component Instance Details</strong>
+        with that instance's VLNV, name, active view, and configurable elements.
+        The right toolbar button is <strong>Component Instance Detail</strong>.
+      </p>
+      <p>
+        If another right dock is already open, selecting an instance switches the dock to this one.
+        If no right dock is open, only the toolbar icon is checked and you open the dock with the button.
+        A tab that is not an HW Design clears the dock.
+      </p>
+
+      <p class="error-toc">
+        <a href="#vlnv">1. Component VLNV</a> ·
+        <a href="#name">2. Component instance name</a> ·
+        <a href="#view">3. Configuration</a> ·
+        <a href="#elements">4. Configurable element values</a>
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/ComponentInstanceDetails/RightToolBar-ComponentInstanceDetails.jpg"
+             alt="Component Instance Details — u_cmu_top, asicland platform CMU_TOP roa">
+        <figcaption>
+          Component Instance Details. Example: instance <code>u_cmu_top</code>,
+          component <code>asicland:platform:CMU_TOP:roa</code>.
+          Active view and the configurable-element table are empty when nothing is set.
+        </figcaption>
+      </figure>
+
+      <h2 id="vlnv"><span class="section-num">1.</span> Component VLNV</h2>
+      <p>
+        VLNV of the component the instance references. Example: <code>asicland:platform:CMU_TOP:roa</code>.
+        It cannot be edited here.
+      </p>
+
+      <h2 id="name"><span class="section-num">2.</span> Component instance name</h2>
+      <table>
+        <thead>
+          <tr><th>Field</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Name</strong></td>
+            <td>Instance name in the design. Example: <code>u_cmu_top</code>. Changing it renames the instance on the canvas.</td>
+          </tr>
+          <tr>
+            <td><strong>Display Name</strong></td>
+            <td>Display name. It may be empty.</td>
+          </tr>
+          <tr>
+            <td><strong>Description</strong></td>
+            <td>Instance description.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Name, Display Name, and Description cannot be edited when the design is locked.</p>
+
+      <h2 id="view"><span class="section-num">3.</span> Configuration</h2>
+      <p>
+        <strong>Active view</strong> only displays the view name assigned to this instance.
+        It is blank when the design has no design configuration, or when this instance has no view.
+        Choose or clear the view in the View Configuration table of
+        <a href="design-configuration-details.en.html">Design Configuration Details</a>.
+      </p>
+
+      <h2 id="elements"><span class="section-num">4.</span> Configurable element values</h2>
+      <p>
+        Configurable elements of the selected view are listed in the table. The table is empty when there are none.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Column</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>Parameter name.</td></tr>
+          <tr><td><strong>Value, f(x)</strong></td><td>Value or expression given to this instance. Editable when the design is not locked.</td></tr>
+          <tr><td><strong>Default value</strong></td><td>Default defined on the component.</td></tr>
+          <tr><td><strong>Type</strong></td><td>Value type.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Show immediate values</strong> also lists immediate values that cannot be edited on this instance.
+        With the box cleared, only editable values are shown.
+      </p>
+      <p>
+        A software instance shows <strong>File set reference</strong> instead of this table.
+        A system-mapping instance shows property values instead of configurable elements.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

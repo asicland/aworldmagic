@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qt — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="qt.html">
+  <link rel="alternate" hreflang="en" href="qt.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 라이센스 &rsaquo; Qt</nav>
+    <article>
+      <h1>Qt</h1>
+      <p class="error-toc">
+        <a href="#basis">기준</a>
+        <a href="#modules">모듈 라이선스</a>
+      </p>
+
+      <h2 id="basis">기준</h2>
+      <p>
+        이 표는 <strong>Qt 6.9.3</strong> 오픈소스 라이선스입니다.
+        상용 라이선스는 열에 넣지 않습니다.
+      </p>
+      <p>
+        LGPLv3 모듈의 모듈 문서는
+        “GNU Lesser General Public License, version 3, or the GNU General Public License, version 2”입니다.
+        GPLv3 열의 <strong>O</strong>는
+        <a href="https://doc.qt.io/archives/qt-6.9/licensing.html" rel="noopener noreferrer" target="_blank">Qt 6.9 Licensing</a>이
+        LGPL v3 준수 또는 GPL v3를 허용한다고 적은 것에 따릅니다.
+      </p>
+      <p>
+        GPLv3 전용 모듈은 모듈 문서가 “GNU General Public License, version 3”만 적습니다.
+        LGPLv3와 GPLv2는 <strong>X</strong>입니다.
+        Qt Quick 3D도 이 목록입니다.
+      </p>
+      <p>
+        Qt SQL은 아래 표에서 Essential / Base로 두었습니다.
+        Qt 6.9 모듈 목록에서는 Add-on입니다.
+      </p>
+      <p>
+        <strong>AWM 사용</strong> 열은 <code>build/vs2026</code> 각 프로젝트의 <code>QtModules</code>입니다.
+        목록에 있으면 O, 없으면 X입니다.
+        Qt Quick / QML 행은 qml, quick, quickwidgets를 포함합니다.
+        이 표에 없는 Qt XML과 Qt Print Support도 <code>QtModules</code>에 있습니다.
+      </p>
+
+      <h2 id="modules">모듈 라이선스</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>모듈 이름 (Module Name)</th>
+            <th>LGPLv3</th>
+            <th>GPLv2</th>
+            <th>GPLv3</th>
+            <th>AWM 사용</th>
+            <th>비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="8">Essential / Base</td>
+            <td>Qt Core</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>필수 기본 코어 모듈</td>
+          </tr>
+          <tr>
+            <td>Qt GUI</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>그래픽 &amp; 창 관리 모듈</td>
+          </tr>
+          <tr>
+            <td>Qt Widgets</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>데스크톱 UI 폼 모듈</td>
+          </tr>
+          <tr>
+            <td>Qt Quick / QML</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>QML 및 동적 UI 엔진</td>
+          </tr>
+          <tr>
+            <td>Qt Network</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>네트워크 통신 모듈</td>
+          </tr>
+          <tr>
+            <td>Qt Test</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>단위 테스트 모듈</td>
+          </tr>
+          <tr>
+            <td>Qt Sql</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>데이터베이스 연결 모듈</td>
+          </tr>
+          <tr>
+            <td>Qt D-Bus</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>Unix/Linux IPC 통신 모듈</td>
+          </tr>
+          <tr>
+            <td rowspan="12">Add-ons &amp; Graphics</td>
+            <td>Qt 3D</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>3D 시뮬레이션/렌더링</td>
+          </tr>
+          <tr>
+            <td>Qt SVG</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>SVG 이미지 렌더링</td>
+          </tr>
+          <tr>
+            <td>Qt OpenGL</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>OpenGL 연동 및 지원</td>
+          </tr>
+          <tr>
+            <td>Qt Quick Controls</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>표준 UI 컨트롤 모듈</td>
+          </tr>
+          <tr>
+            <td>Qt Multimedia</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>오디오/비디오 재생 및 처리</td>
+          </tr>
+          <tr>
+            <td>Qt Positioning / Location</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>GPS 및 지도/위치 기반 서비스</td>
+          </tr>
+          <tr>
+            <td>Qt WebEngine</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>크로미엄(Chromium) 기반 웹뷰</td>
+          </tr>
+          <tr>
+            <td>Qt PDF</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>PDF 문서 뷰어</td>
+          </tr>
+          <tr>
+            <td>Qt Serial Port / Bus</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>시리얼/CAN 버스 통신</td>
+          </tr>
+          <tr>
+            <td>Qt Remote Objects</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>IPC/RPC 통신 모듈</td>
+          </tr>
+          <tr>
+            <td>Qt State Machines / SCXML</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>상태 머신 컴파일러 및 프레임워크</td>
+          </tr>
+          <tr>
+            <td>Qt Help</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>도움말 시스템 및 문서 뷰어</td>
+          </tr>
+          <tr>
+            <td rowspan="8">GPLv3 전용 모듈<br>(GPLv2/LGPL 미지원)</td>
+            <td>Qt Charts</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>차트 및 그래프 생성 (GPLv3 전용)</td>
+          </tr>
+          <tr>
+            <td>Qt Data Visualization</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>3D 데이터 시각화 (GPLv3 전용)</td>
+          </tr>
+          <tr>
+            <td>Qt CoAP</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>IoT용 CoAP 프로토콜 (GPLv3 전용)</td>
+          </tr>
+          <tr>
+            <td>Qt MQTT</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>IoT용 MQTT 프로토콜 (GPLv3 전용)</td>
+          </tr>
+          <tr>
+            <td>Qt Virtual Keyboard</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>가상 키보드 입력기 (GPLv3 전용)</td>
+          </tr>
+          <tr>
+            <td>Qt Network Authorization</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>OAuth1 / OAuth2 인증 (GPLv3 전용)</td>
+          </tr>
+          <tr>
+            <td>Qt Lottie Animation</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>Lottie 애니메이션 렌더러 (GPLv3 전용)</td>
+          </tr>
+          <tr>
+            <td>Qt Quick 3D</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>고성능 3D QML 엔진 (GPLv3 전용)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        이 표에 없는 Qt 6.9 GPLv3 전용 모듈:
+        Qt Graphs, Qt GRPC, Qt HTTP Server, Qt Quick 3D Physics, Qt Quick Timeline,
+        Qt Wayland Compositor, Qt 5 Compatibility APIs: Graphical Effects.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-14</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

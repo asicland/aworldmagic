@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Column — HW Design — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="add-column.html">
+  <link rel="alternate" hreflang="en" href="add-column.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; HW Design &rsaquo; Design Toolbar &rsaquo; Add Column</nav>
+    <article>
+      <h1>Add Column</h1>
+
+      <p>
+        <strong>Add Column</strong> appends one column on the HW schematic.
+        It does nothing when the current tab is not an HW schematic.
+        The button is off when the document is locked.
+      </p>
+      <p>
+        The dialog title is <strong>Add Column</strong>.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Field</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>Column name</td></tr>
+          <tr><td><strong>Type</strong></td><td>IO, Components, Buses, Memory, or Custom</td></tr>
+          <tr><td><strong>Allowed Items</strong></td><td>Interfaces, Components, Channels, Bridges. Except for Custom, the checks follow the type.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        A new column starts with Type <strong>IO</strong>.
+        Only Custom lets you change Allowed Items yourself.
+        OK adds the column. Cancel closes the dialog.
+      </p>
+      <p>
+        An IO column uses the interface width. Other types use the component-column width.
+        Tools that place items in a column are <a href="interface-tool.en.html">Interface Tool</a> and <a href="drafting.en.html">Drafting Tool</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

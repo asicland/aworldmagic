@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interconnection Tool — HW Design — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="interconnection.html">
+  <link rel="alternate" hreflang="en" href="interconnection.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; HW Design &rsaquo; Design Toolbar &rsaquo; Interconnection Tool</nav>
+    <article>
+      <h1>Interconnection Tool</h1>
+
+      <p>
+        <strong>Interconnection Tool</strong> draws a wire between bus endpoints.
+        The button is off on a locked document. The cursor is a cross.
+      </p>
+
+      <p class="error-toc">
+        <a href="#draw">1. Drawing a wire</a> ·
+        <a href="#offpage">2. Off-page with Shift</a>
+      </p>
+
+      <h2 id="draw"><span class="section-num">1.</span> Drawing a wire</h2>
+      <p>
+        Click a visible endpoint to start the wire there.
+        Endpoints that can accept the wire are highlighted.
+        A second click on a compatible endpoint commits the wire.
+        A click on empty space, or on an endpoint that cannot connect, drops the temporary wire.
+      </p>
+      <p>
+        Releasing Shift also cancels an off-page wire that was still being drawn.
+      </p>
+
+      <h2 id="offpage"><span class="section-num">2.</span> Off-page with Shift</h2>
+      <p>
+        Hold Shift on the first click to start an off-page connection.
+        A normal endpoint is shown as its off-page connector.
+        After one wire is committed, the next off-page wire can start from that same point.
+        Changing the style of a wire that already exists is <a href="off-page.en.html">Toggle Off-Page Tool</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

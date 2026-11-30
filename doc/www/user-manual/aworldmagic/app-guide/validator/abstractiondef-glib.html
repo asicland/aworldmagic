@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AbstractionDef/GLib — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="abstractiondef-glib.html">
+  <link rel="alternate" hreflang="en" href="abstractiondef-glib.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; 검증 &rsaquo; AbstractionDef/GLib</nav>
+    <article>
+      <h1>AbstractionDef/GLib</h1>
+      <p class="error-toc">
+        <a href="#e1001">E1001. The bus definition %1 referenced in %2 is not found in the library.</a>
+      </p>
+
+      <p>Global Library에 등록된 IP-XACT <code>abstractionDefinition</code> 문서를 AWorldMagic이 로드·검증할 때 발생하는 오류를 설명합니다. 로그 태그는 <code>[Validator/AbstractionDef/GLib]</code>입니다. (프로젝트 라이브러리는 <code>[Validator/AbstractionDef/ProjLib]</code>)</p>
+
+      <h2>로그 포맷</h2>
+      <pre><code>&lt;description&gt;  absDef=[&lt;absDefVlnv&gt;,&lt;busDefVlnv&gt;,&lt;logicalPort&gt;]</code></pre>
+      <ul>
+        <li><code>absDefVlnv</code> — 검증 중인 AbstractionDefinition VLNV</li>
+        <li><code>busDefVlnv</code> — 해당 abstraction이 참조하는 BusDefinition VLNV</li>
+        <li><code>logicalPort</code> — 오류 발생 시점의 logical port 이름 (없으면 빈 문자열)</li>
+      </ul>
+
+      <h2 id="e1001">E1001. The bus definition %1 referenced in %2 is not found in the library.</h2>
+      <p><code>abstractionDefinition</code>의 <code>&lt;ipxact:busType&gt;</code>이 가리키는 BusDefinition이 Global Library에 등록되어 있지 않을 때 발생합니다.</p>
+
+      <h2>사례: Authentication:r0p0_0</h2>
+      <p>다음과 같은 ERROR가 LogFast에 출력된 경우:</p>
+      <pre><code>[Validator/AbstractionDef/GLib] [ERROR] The bus definition arm.com:CoreSight:Authentication:r0p0_0 referenced in arm.com:CoreSight:Authentication_rtl:r0p0_1 is not found in the library.  absDef=[arm.com:CoreSight:Authentication_rtl:r0p0_1,arm.com:CoreSight:Authentication:r0p0_0,RXSNPLCRDV]</code></pre>
+
+      <table>
+        <thead>
+          <tr><th>항목</th><th>VLNV / 의미</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>검증 대상 (AbstractionDefinition)</td><td><code>arm.com:CoreSight:Authentication_rtl:r0p0_1</code></td></tr>
+          <tr><td>찾지 못한 BusDefinition (<code>busType</code>)</td><td><code>arm.com:CoreSight:Authentication:r0p0_0</code></td></tr>
+          <tr><td>로그 컨텍스트 port</td><td><code>RXSNPLCRDV</code> (다른 abstraction의 port 이름이 컨텍스트에 남은 경우가 있음)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>ROA 프로젝트와의 관계</h3>
+      <p>이 오류는 특정 ROA design 폴더(<code>designs</code>)나 프로젝트 <code>library</code> 내용 때문이 <strong>아닙니다</strong>. AWM이 <strong>Global Library</strong> (<code>AMagic\library\</code>)를 검증할 때 ARM CoreSight Authentication IP-XACT 패키지의 extends 체인 불일치로 발생합니다.</p>
+      <p>예: <code>ROA_Sample0\library</code>에는 Authentication 관련 XML이 없고, <code>designs</code>에서도 해당 VLNV 문자열이 검색되지 않습니다.</p>
+
+      <h3>실제 파일 위치</h3>
+      <p>Global Library에 존재하는 Authentication 관련 파일은 <strong>r0p0_1 버전만</strong> 있습니다:</p>
+      <pre><code>AMagic\library\arm.com\CoreSight\Authentication\r0p0_1\
+├── Authentication.xml          ← BusDefinition, version = r0p0_1
+└── Authentication_rtl.xml      ← AbstractionDefinition, version = r0p0_1</code></pre>
+
+      <p><code>Authentication_rtl.xml</code> 22행:</p>
+      <pre><code>&lt;ipxact:busType vendor="arm.com" library="CoreSight" name="Authentication" version="r0p0_0"/&gt;</code></pre>
+
+      <p><code>Authentication.xml</code> 21·24행:</p>
+      <pre><code>&lt;ipxact:version&gt;r0p0_1&lt;/ipxact:version&gt;
+&lt;ipxact:extends vendor="arm.com" library="CoreSight" name="Authentication" version="r0p0_0"/&gt;</code></pre>
+
+      <p>즉 파일은 <code>r0p0_1</code> 폴더에 있지만, XML 안에서는 <code>r0p0_0</code>을 부모·버스 타입으로 참조합니다.</p>
+
+      <h3>r0p0_0 폴더는 없음</h3>
+      <p>다른 CoreSight 버스(Channel, JTAG 등)는 base <code>r0p0_0</code> 폴더가 있으나, Authentication만 <code>r0p0_0</code> BusDefinition XML 파일이 <strong>어디에도 없습니다</strong>.</p>
+      <ul>
+        <li>Channel — <code>...\CoreSight\Channel\r0p0_0\Channel.xml</code> (존재)</li>
+        <li>JTAG — <code>...\CoreSight\JTAG\r0p0_0\JTAG.xml</code> (존재)</li>
+        <li><strong>Authentication — <code>...\Authentication\r0p0_0\</code> (없음)</strong></li>
+      </ul>
+
+      <h2>원인 요약</h2>
+      <p><code>arm.com:CoreSight:Authentication:r0p0_0</code>은 별도 XML 파일로 존재하지 않고, Global Library의 <code>Authentication\r0p0_1\</code> XML들이 <strong>참조만 하는 누락된 base BusDefinition</strong>입니다.</p>
+
+      <h2>해결 방향</h2>
+      <ol>
+        <li><strong>ARM 원본에서 base 추가</strong> — <code>Authentication:r0p0_0</code> BusDefinition과 <code>Authentication_rtl:r0p0_0</code> AbstractionDefinition을 <code>...\CoreSight\Authentication\r0p0_0\</code>에 추가 (Channel/JTAG와 동일 구조).</li>
+        <li><strong>busType/extends 수정</strong> — base가 없다면 <code>Authentication_rtl.xml</code>의 <code>busType version</code>을 <code>r0p0_1</code>로, <code>Authentication.xml</code>의 <code>extends</code>도 실제 존재하는 VLNV에 맞춤 (ARM IP-XACT 의미와 일치하는지 확인 필요).</li>
+        <li><strong>Global Library Reload</strong> — 파일 추가·수정 후 AWM에서 Global Library를 수동 리로드.</li>
+      </ol>
+
+      <h2>개발자 참조</h2>
+      <p>AbstractionDefinition Validator 전체 오류 메시지 목록은 레포 내 <code>doc/validators/AbstractionDefintionValidate.md</code> (D-02 등)를 참고하세요.</p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-08-20</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

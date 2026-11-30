@@ -1,0 +1,121 @@
+{
+  "title": "AWorldMagic Develop Manual",
+  "home": "index.html",
+  "sections": [
+    {
+      "id": "code-flow",
+      "title": "코드 플로우",
+      "children": [
+        {
+          "id": "global-library",
+          "title": "Global Library",
+          "children": [
+            {
+              "title": "IP 추가",
+              "href": "global-library/add-ip.html",
+              "status": "draft"
+            }
+          ]
+        },
+        {
+          "id": "project-library",
+          "title": "Project Library",
+          "children": [
+            {
+              "title": "IP 추가",
+              "href": "project-library/add-ip.html",
+              "status": "draft"
+            },
+            {
+              "title": "IO 추가",
+              "href": "project-library/add-io.html",
+              "status": "draft"
+            }
+          ]
+        },
+        {
+          "id": "project-design",
+          "title": "Project Design",
+          "children": []
+        },
+        {
+          "id": "right-toolbar",
+          "title": "우측 툴바",
+          "children": [
+            {
+              "id": "design-configuration-detail",
+              "title": "Design Configuration Detail",
+              "children": [
+                {
+                  "title": "Overview",
+                  "href": "right-toolbar/design-configuration-detail/overview.html"
+                },
+                {
+                  "title": "class AL_UI::ConfigurationEditor",
+                  "href": "right-toolbar/design-configuration-detail/configuration-editor.html"
+                },
+                {
+                  "title": "class AL_UI::ActiveViewEditor",
+                  "href": "right-toolbar/design-configuration-detail/active-view-editor.html"
+                },
+                {
+                  "title": "class AL_UI::ActiveViewDelegate",
+                  "href": "right-toolbar/design-configuration-detail/active-view-delegate.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "component-editor",
+          "title": "Component Editor",
+          "children": [
+            {
+              "title": "Code flow of export csv",
+              "href": "component-editor/code-flow-export-csv.html"
+            },
+            {
+              "title": "Ports/Wire Export Code Flow",
+              "href": "component-editor/ports-wire-export.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "Tests",
+      "children": [
+        {
+          "title": "Component Editor",
+          "href": "tests/component-editor.html",
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "qxlsx",
+      "title": "QXlsx",
+      "children": [
+        {
+          "title": "Overview",
+          "href": "qxlsx/overview.html"
+        }
+      ]
+    },
+    {
+      "id": "cursor-ai",
+      "title": "Cursor.AI",
+      "children": [
+        {
+          "title": "Working Flow",
+          "href": "cursor-ai/working-flow.html"
+        },
+        {
+          "title": "Code Review",
+          "href": "cursor-ai/code-review.html"
+        }
+      ]
+    }
+  ]
+}

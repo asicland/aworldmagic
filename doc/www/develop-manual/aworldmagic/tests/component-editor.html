@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Component Editor — Tests — AWorldMagic Develop Manual</title>
+  <link rel="stylesheet" href="../assets/css/manual.css?v=202610141">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Tests &rsaquo; Component Editor</nav>
+    <article>
+      <h1>Component Editor</h1>
+      <p>테스터가 Component Editor를 손으로 확인하는 체크리스트입니다. 코드 플로우는 <a href="../component-editor/code-flow-export-csv.html">Parameters Export CSV</a>, <a href="../component-editor/ports-wire-export.html">Ports/Wire Export</a>를 봅니다.</p>
+      <p><strong>사전 조건.</strong> Global Library와 열린 Project에 Component가 하나 이상 있다. File set에 파일 타입이 verilog인 <code>*.v</code>가 있다. 버스 인터페이스가 있는 Component와 없는 Component를 각각 준비한다.</p>
+      <p class="error-toc">
+        <a href="#open">열기·저장</a>
+        <a href="#general">General</a>
+        <a href="#files">File sets / 파일</a>
+        <a href="#parameters">Parameters</a>
+        <a href="#ports">Ports</a>
+        <a href="#views">Views</a>
+        <a href="#bus">Bus interface</a>
+        <a href="#library">라이브러리 구분</a>
+      </p>
+
+      <h2 id="open">열기·저장</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>절차</th><th>기대 결과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CE-01</td>
+            <td>Global Library에서 Component를 열어 Component Editor 탭을 띄운다.</td>
+            <td>탭이 열리고 크래시가 없다. 왼쪽 트리에 General, File sets, Parameters, Ports, Views가 보인다.</td>
+          </tr>
+          <tr>
+            <td>CE-02</td>
+            <td>Project Library에서 다른 Component로 CE-01을 반복한다.</td>
+            <td>Project 쪽 Component Editor가 따로 열린다. Global에서 연 탭 내용은 바뀌지 않는다.</td>
+          </tr>
+          <tr>
+            <td>CE-03</td>
+            <td>General에서 설명 한 줄을 바꾸고 저장한다. 탭을 닫고 같은 Component를 다시 연다.</td>
+            <td>저장한 설명이 그대로 보인다.</td>
+          </tr>
+          <tr>
+            <td>CE-04</td>
+            <td>설명을 다시 바꾼 뒤 저장하지 않고 탭을 닫는다.</td>
+            <td>저장 여부 확인이 뜬다. 취소를 고르면 탭이 남고, 저장 안 함을 고르면 재오픈 시 CE-03 값이 유지된다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>실패 시: <code>src_qt/UI/ComponentEditor/treeStructure/ComponentEditorTreeModel.cpp</code>, <code>src_mvvm/AL_MainWindow/MainWindow.cpp</code> 저장·닫기.</p>
+
+      <h2 id="general">General</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>절차</th><th>기대 결과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CE-05</td>
+            <td>General을 선택하고 VLNV와 파일 위치를 라이브러리 트리의 Component와 비교한다.</td>
+            <td>Vendor, Library, Name, Version과 XML 경로가 연 Component와 같다.</td>
+          </tr>
+          <tr>
+            <td>CE-06</td>
+            <td>필수 값을 비우거나 형식에 맞지 않게 입력한다. 이어서 올바른 값으로 되돌린다.</td>
+            <td>잘못된 동안 Validator 표시가 바뀐다. 고치면 표시가 사라진다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>실패 시: <code>src_qt/UI/ComponentEditor/treeStructure/ComponentEditorGeneralItem.cpp</code>.</p>
+
+      <h2 id="files">File sets / 파일</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>절차</th><th>기대 결과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CE-07</td>
+            <td>File sets 아래 <code>*.v</code> 파일 노드의 컨텍스트 메뉴와, 파일을 선택했을 때 에디터 버튼을 확인한다.</td>
+            <td>메뉴에 Edit, Edit/Run with..., Run, Open Containing Folder가 있다. 버튼에는 Edit file, Run file, Open containing folder가 있다.</td>
+          </tr>
+          <tr>
+            <td>CE-08</td>
+            <td>Designer Shell에서 <code>settings file_types -gui</code>를 실행한다. Extensions에 <code>v</code>가 있는 행의 Execute with에 notepad 실행 파일 전체 경로를 넣고 OK한다. 그 파일 타입이 붙은 <code>*.v</code>에서 Run file(또는 트리 Run)을 실행한다.</td>
+            <td>File Types 대화상자만 열린다. OK 후 Run이 notepad를 그 파일과 함께 띄운다.</td>
+          </tr>
+          <tr>
+            <td>CE-09</td>
+            <td>CE-08과 같은 파일에서 Edit file을 실행한다.</td>
+            <td>Execute with의 notepad가 쓰이지 않는다. Edit in Kactus2가 켜져 있으면 AWorldMagic 텍스트 편집기, 아니면 OS 기본 연결로 열린다.</td>
+          </tr>
+          <tr>
+            <td>CE-10</td>
+            <td>해당 행의 Execute with를 비우고 OK한 뒤 같은 파일의 Run을 본다.</td>
+            <td>트리 Run은 비활성이다. Run file을 눌러도 외부 프로그램이 뜨지 않는다.</td>
+          </tr>
+          <tr>
+            <td>CE-11</td>
+            <td>Execute with에 임시 경로를 적고 Cancel한다. 대화상자를 다시 연다.</td>
+            <td>Cancel 직전 값은 저장되지 않는다. 이전에 OK한 값이 남는다.</td>
+          </tr>
+          <tr>
+            <td>CE-12</td>
+            <td><code>settings file_types</code>, <code>settings file_types -gui=true</code>, <code>settings file_types -gui=false</code>, <code>settings file_types -gui -x</code>를 각각 입력한다.</td>
+            <td>네 경우 모두 오류이고 File Types 대화상자는 열리지 않는다.</td>
+          </tr>
+          <tr>
+            <td>CE-13</td>
+            <td>Open Containing Folder를 실행한다.</td>
+            <td>그 파일이 있는 폴더가 OS 파일 탐색기로 열린다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>실패 시: <code>src_qt/UI/ComponentEditor/treeStructure/ComponentEditorFileItem.cpp</code> (<code>run</code>, <code>executablePath</code>), <code>src_qt/UI/Settings/FileTypeSettingsDialog.cpp</code>.</p>
+
+      <h2 id="parameters">Parameters</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>절차</th><th>기대 결과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CE-14</td>
+            <td>Parameters에서 행을 추가하고 이름을 수정한 뒤 그 행을 삭제한다.</td>
+            <td>추가·수정·삭제가 표에 바로 반영된다.</td>
+          </tr>
+          <tr>
+            <td>CE-15</td>
+            <td>표를 우클릭해 Export CSV로 저장한다. Component를 저장하고 다시 연 뒤 표 행 수와 이름을 비교한다.</td>
+            <td>CSV가 생성된다. 재오픈한 표는 저장한 Component와 같다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>실패 시: <a href="../component-editor/code-flow-export-csv.html">Code flow of export csv</a>.</p>
+
+      <h2 id="ports">Ports</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>절차</th><th>기대 결과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CE-16</td>
+            <td>Ports → Wire ports에서 행을 추가하고 이름을 바꾼다.</td>
+            <td>탭 제목의 개수가 행 수와 맞고, 바꾼 이름이 표에 보인다.</td>
+          </tr>
+          <tr>
+            <td>CE-17</td>
+            <td>Wire ports 표를 우클릭해 Export to CSV와 Export to Excel을 각각 저장한다.</td>
+            <td>두 파일 모두 생성되고, 화면에 보이는 행이 들어 있다.</td>
+          </tr>
+          <tr>
+            <td>CE-18</td>
+            <td>Transactional ports 탭이 있으면 CE-17과 같은 메뉴를 실행한다. 탭이 없으면 이 항목은 건너뛴다.</td>
+            <td>메뉴가 동작하고 앱이 종료되지 않는다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>실패 시: <a href="../component-editor/ports-wire-export.html">Ports/Wire Export Code Flow</a>.</p>
+
+      <h2 id="views">Views</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>절차</th><th>기대 결과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CE-19</td>
+            <td>Views에서 행을 추가하고 이름을 수정한 뒤 저장한다. 탭을 닫고 다시 연다.</td>
+            <td>추가·수정한 뷰가 재오픈 후에도 남는다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>실패 시: <code>src_qt/UI/ComponentEditor/treeStructure/ComponentEditorViewsItem.cpp</code>.</p>
+
+      <h2 id="bus">Bus interface</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>절차</th><th>기대 결과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CE-20</td>
+            <td>버스가 있는 Component에서 Bus interfaces 노드를 펼치고 Port maps를 연다.</td>
+            <td>노드와 Port maps 화면이 열린다. 크래시가 없다.</td>
+          </tr>
+          <tr>
+            <td>CE-21</td>
+            <td>버스가 없는 Component에서 Bus interfaces를 연다.</td>
+            <td>빈 목록이다. 크래시가 없다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>실패 시: <code>src_qt/UI/ComponentEditor/treeStructure/ComponentEditorBusInterfacesItem.cpp</code>.</p>
+
+      <h2 id="library">라이브러리 구분</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>절차</th><th>기대 결과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CE-22</td>
+            <td>Global Library Component 설명만 바꾸고 저장한다. 이어서 Project Library의 다른 Component 설명은 바꾸지 않은 채 두 XML을 확인한다.</td>
+            <td>변경은 Global Library XML에만 있다. Project Library XML은 그대로다.</td>
+          </tr>
+          <tr>
+            <td>CE-23</td>
+            <td>CE-22를 Project Library Component에 대해 반대로 반복한다.</td>
+            <td>변경은 Project Library XML에만 있다. Global Library XML은 그대로다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>실패 시: <code>src_mvvm/AL_Model/GlobalLibrary.cpp</code>, <code>src_mvvm/AL_Model/Project/Provider/Library.cpp</code>.</p>
+
+      <footer class="page-footer">AWorldMagic Develop Manual · 2026-10-05</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202610154"></script>
+</body>
+</html>

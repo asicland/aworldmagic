@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parameters — Component Editor — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="parameters.html">
+  <link rel="alternate" hreflang="en" href="parameters.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Component Editor &rsaquo; Parameters</nav>
+    <article>
+      <h1>Component Editor — Parameters</h1>
+
+      <p>
+        The <strong>Parameters</strong> panel edits the IP-XACT <code>parameter</code> list on a component.
+        Parameters are name–value pairs for configuration and metadata; they are configurable elements
+        that may be overridden on design instances.
+        Select <strong>Parameters</strong> in the Component Editor left tree to show the
+        <strong>Parameters</strong> table on the right.
+      </p>
+      <p>
+        IP-XACT parameters are <strong>not the same</strong> as VHDL generics or Verilog parameters.
+        They may map to HDL during generation, but this panel edits parameter definitions in component XML.
+        Column headers with <strong>f(x)</strong> mean the value may be a SystemVerilog expression.
+      </p>
+
+      <nav class="page-toc" aria-label="On this page">
+        <ol>
+          <li><a href="#table">1. Parameters table</a></li>
+          <li>
+            <a href="#columns">2. Column reference</a>
+            <ol>
+              <li><a href="#col-identity">2.1 Identity and documentation</a></li>
+              <li><a href="#col-value">2.2 Type and value</a></li>
+              <li><a href="#col-resolve">2.3 Resolve and vectors</a></li>
+              <li><a href="#col-usage">2.4 Usage count</a></li>
+            </ol>
+          </li>
+          <li><a href="#types">3. Parameter types</a></li>
+          <li><a href="#resolve">4. Resolve policy</a></li>
+          <li>
+            <a href="#menu">5. Context menu and CSV</a>
+            <ol>
+              <li><a href="#csv-export">5.1 Export CSV</a></li>
+              <li><a href="#csv-format">5.2 File format</a></li>
+              <li><a href="#csv-columns">5.3 CSV column reference</a></li>
+              <li><a href="#csv-id">5.4 Parameter id and expressions</a></li>
+              <li><a href="#csv-import">5.5 Import CSV</a></li>
+            </ol>
+          </li>
+        </ol>
+      </nav>
+
+      <figure class="manual-figure">
+        <img src="../picture/component-editor-paramters-screenshot.jpg" alt="Component Editor Parameters — CORTEXM3INTEGRATION (roa) example">
+        <figcaption>
+          Component Editor — Parameters. Example: Project Library <code>arm.com:cpu:CORTEXM3INTEGRATION:roa</code>.
+          HW configuration parameters such as <code>BB_PRESENT</code>, <code>DEBUG_LVL</code>, <code>MPU_PRESENT</code>.
+        </figcaption>
+      </figure>
+
+      <h2 id="table"><span class="section-num">1.</span> Parameters table</h2>
+      <p>
+        Spreadsheet-style editor under the <strong>Parameters</strong> title.
+        Each row is one <code>parameter</code> element in component XML.
+      </p>
+      <ul>
+        <li><strong>Row header (left)</strong> — shows the parameter <strong>Name</strong> (same identifier as the Name column).</li>
+        <li><strong>Column headers</strong> — Name, Display name, Type, Value f(x), Resolve, etc.</li>
+        <li><strong>Value f(x) cells</strong> — editable values are highlighted in yellow (screenshot).</li>
+        <li><strong>Sorting</strong> — click column headers; default sort is Name ascending.</li>
+        <li><strong>Save</strong> — changes apply to the in-memory model and are written to XML when you save the Component Editor.</li>
+      </ul>
+      <p>
+        Screenshot examples: Cortex-M3 integration IP — <code>BB_PRESENT</code> (bit, 1), <code>DEBUG_LVL</code> (byte, 3),
+        <code>NUM_IRQ</code> (byte, 16). Resolve <code>user</code> means the user may override defaults in design configuration.
+      </p>
+
+      <h2 id="columns"><span class="section-num">2.</span> Column reference</h2>
+
+      <h3 id="col-identity"><span class="section-num">2.1</span> Identity and documentation</h3>
+      <table>
+        <thead>
+          <tr><th>Column</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Name</strong></td>
+            <td>Required identifier, unique within the component; used in expressions and references.</td>
+          </tr>
+          <tr>
+            <td><strong>Display name</strong></td>
+            <td>Optional user-friendly label for UI and documentation.</td>
+          </tr>
+          <tr>
+            <td><strong>Description</strong></td>
+            <td>Optional free-text description of the parameter purpose.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="col-value"><span class="section-num">2.2</span> Type and value</h3>
+      <table>
+        <thead>
+          <tr><th>Column</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Type</strong></td>
+            <td>Optional SystemVerilog type constraint — <code>bit</code>, <code>byte</code>, <code>int</code>, <code>string</code>, etc. (section 3).</td>
+          </tr>
+          <tr>
+            <td><strong>Value f(x)</strong></td>
+            <td>
+              Required <strong>default value</strong>. SystemVerilog literal or expression;
+              quote strings (e.g. <code>"Any text"</code>). Override rules depend on Resolve.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Choice</strong></td>
+            <td>Restrict values to a predefined set from component <code>choices</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Min</strong> / <strong>Max</strong></td>
+            <td>Optional lower/upper bounds. No effect for <code>bit</code> or <code>string</code> types.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="col-resolve"><span class="section-num">2.3</span> Resolve and vectors</h3>
+      <table>
+        <thead>
+          <tr><th>Column</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Resolve</strong></td>
+            <td>Configuration policy — <code>immediate</code>, <code>user</code>, <code>generated</code> (section 4). Screenshot: <code>user</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Bit vector left f(x)</strong> / <strong>Bit vector right f(x)</strong></td>
+            <td>Bit-vector range when Type is <code>bit</code>. Expressions must resolve to decimal numbers.</td>
+          </tr>
+          <tr>
+            <td><strong>Array left f(x)</strong> / <strong>Array right f(x)</strong></td>
+            <td>Array dimension bounds for output languages (e.g. Verilog). Both must be set for a valid array.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="col-usage"><span class="section-num">2.4</span> Usage count</h3>
+      <table>
+        <thead>
+          <tr><th>Column</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Usage count</strong></td>
+            <td>
+              Number of references to this parameter inside the component. Screenshot shows <code>0</code> for all rows.
+              Selecting the cell opens reference analysis — useful before rename or delete.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Internal Parameter id is hidden in the UI but is included in
+        <a href="#csv-export">CSV export</a>.
+        Default CSV path: <code>parameterList.csv</code> under the component directory.
+      </p>
+
+      <h2 id="types"><span class="section-num">3.</span> Parameter types</h2>
+      <table>
+        <thead>
+          <tr><th>Type</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>bit</strong></td><td>SystemVerilog bit; default 1-bit unless bit vector left/right set.</td></tr>
+          <tr><td><strong>byte</strong></td><td>8-bit integer.</td></tr>
+          <tr><td><strong>shortint</strong></td><td>16-bit integer.</td></tr>
+          <tr><td><strong>int</strong></td><td>32-bit integer.</td></tr>
+          <tr><td><strong>longint</strong></td><td>64-bit integer.</td></tr>
+          <tr><td><strong>shortreal</strong></td><td>32-bit float. Applies to Min/Max too.</td></tr>
+          <tr><td><strong>real</strong></td><td>64-bit float. Applies to Min/Max too.</td></tr>
+          <tr><td><strong>string</strong></td><td>Arbitrary text; quote the Value.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="resolve"><span class="section-num">4.</span> Resolve policy</h2>
+      <table>
+        <thead>
+          <tr><th>Value</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>immediate</strong></td>
+            <td>Value fixed in the component; no override in design configuration or by generators. Default when Resolve is unset.</td>
+          </tr>
+          <tr>
+            <td><strong>user</strong></td>
+            <td>User may override in design configuration; generators cannot change it. Cortex-M3 screenshot example.</td>
+          </tr>
+          <tr>
+            <td><strong>generated</strong></td>
+            <td>Generators may override in design configuration.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="menu"><span class="section-num">5.</span> Context menu and CSV</h2>
+      <p>Right-click the Parameters table for these actions.</p>
+      <ul>
+        <li><strong>Add row</strong> — new parameter</li>
+        <li><strong>Remove row</strong> — delete selected parameter (may be blocked if referenced)</li>
+        <li>Clear, Copy, Paste selected cells</li>
+        <li><strong>Copy element</strong> / <strong>Paste element</strong> — copy or paste a whole row</li>
+        <li><strong>Recalculate references</strong> — shown only when the Usage count column is selected</li>
+        <li><strong>Import csv-file</strong> / <strong>Export csv-file</strong> — bulk edit and backup</li>
+      </ul>
+
+      <h3 id="csv-export"><span class="section-num">5.1</span> Export CSV</h3>
+      <p>
+        Use <strong>Export csv-file</strong> to dump the Parameters table for spreadsheet review or backup.
+      </p>
+      <ol>
+        <li>Select <strong>Parameters</strong> in the Component Editor left tree.</li>
+        <li><strong>Right-click</strong> the Parameters table.</li>
+        <li>Choose <strong>Export csv-file</strong>.</li>
+        <li>
+          In the save dialog, pick name and location.
+          The default suggestion is <code>parameterList.csv</code> in the component directory.
+        </li>
+      </ol>
+      <p>
+        Every row currently shown in the table is written (current sort order).
+        The hidden <strong>Parameter id</strong> column is included in the file.
+        The example below is <code>parameterList.csv</code> exported from Project Library
+        <code>arm.com:cpu:CORTEXM3INTEGRATION:roa</code>.
+      </p>
+
+      <h3 id="csv-format"><span class="section-num">5.2</span> File format</h3>
+      <ul>
+        <li>
+          The extension is <code>.csv</code>, but the <strong>field separator is a semicolon (<code>;</code>), not a comma</strong>.
+          If Excel puts everything in one column, import the file as text and set the delimiter to semicolon.
+        </li>
+        <li>Row 1 is the header. Each following row is one parameter.</li>
+        <li>Empty values keep the semicolons. Example: <code>BB_PRESENT;;;;1;...</code></li>
+        <li>If a cell contains a newline, that field is wrapped in double quotes (<code>"</code>).</li>
+        <li>Newlines in UI headers are collapsed to spaces. <code>Display name</code> and <code>Usage count</code> appear as single-line names in the CSV.</li>
+        <li><strong>ƒ(x)</strong> in a header means the field may be a SystemVerilog expression.</li>
+      </ul>
+      <p>Header row (15 columns):</p>
+<pre><code>Name;Display name;Description;Type;Value, ƒ(x);Choice;Min;Max;Resolve;Bit vector left, ƒ(x);Bit vector right, ƒ(x);Array left, ƒ(x);Array right, ƒ(x);Usage count;Parameter id;</code></pre>
+      <p>Sample data rows (CORTEXM3INTEGRATION):</p>
+<pre><code>BB_PRESENT;;;;1;;;;;;;;;0;uuid_e5e6a2d2_af38_4813_8abf_fe79de7e34a3
+BIT_MISC_CDBGPWRUPREQ_LSB;;;;4096;;;;;;;;;2;uuid_517ca9c4_48e6_4da7_a541_5c72f5440765
+BIT_MISC_CDBGPWRUPREQ_MSB;;;;uuid_517ca9c4_48e6_4da7_a541_5c72f5440765;;;;;;;;;1;uuid_5f37b3e4_3195_4607_824c_6a71e93f402e
+IRQ_WIDTH;;;;uuid_42032a0d_c4ed_469e_8557_efdf3dc10b5a * uuid_6f3d5b3a_9296_4f0b_a6c9_3b17a67652bf;;;;;;;;;0;uuid_1fccf70e_87d8_45b6_adbb_2cbe1da197b9
+NUM_IRQ;;;;16;;;;;;;;;2;uuid_42032a0d_c4ed_469e_8557_efdf3dc10b5a</code></pre>
+
+      <h3 id="csv-columns"><span class="section-num">5.3</span> CSV column reference</h3>
+      <p>
+        Column order matches the Parameters table. Header names below are the strings written to the export file.
+        Meanings correspond to <a href="#columns">2. Column reference</a>.
+      </p>
+      <table>
+        <thead>
+          <tr><th>CSV header</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Name</code></td>
+            <td>
+              Required identifier, unique within the component.
+              Examples: <code>BB_PRESENT</code>, <code>NUM_IRQ</code>, <code>IRQ_WIDTH</code>.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Display name</code></td>
+            <td>
+              Optional user-friendly label. Empty means Name is used as-is.
+              All rows are empty in the sample export.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Description</code></td>
+            <td>
+              Optional free-text description. Empty in the sample export.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Type</code></td>
+            <td>
+              Optional SystemVerilog type constraint — <code>bit</code>, <code>byte</code>, <code>int</code>, <code>string</code>, etc.
+              (<a href="#types">section 3</a>).
+              Empty means no type is set. All rows are empty in the sample export.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Value, ƒ(x)</code></td>
+            <td>
+              Required default value. Either a numeric literal (<code>1</code>, <code>4096</code>, <code>16</code>)
+              or an expression that references other parameters.
+              The UI shows references by <strong>name</strong>; the CSV writes the
+              <strong>Parameter id (uuid)</strong> instead (<a href="#csv-id">section 5.4</a>).
+            </td>
+          </tr>
+          <tr>
+            <td><code>Choice</code></td>
+            <td>
+              Name of a value set from component <code>choices</code>. Empty means no restriction.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Min</code> / <code>Max</code></td>
+            <td>
+              Optional lower/upper bounds. No effect for <code>bit</code> or <code>string</code> types.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Resolve</code></td>
+            <td>
+              Configuration policy — <code>immediate</code>, <code>user</code>, <code>generated</code>
+              (<a href="#resolve">section 4</a>).
+              Empty means the IP-XACT default (<code>immediate</code>). All rows are empty in the sample export.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Bit vector left, ƒ(x)</code> / <code>Bit vector right, ƒ(x)</code></td>
+            <td>
+              Bit-vector range when Type is <code>bit</code>. Expressions allowed.
+              Unused (empty) in the sample export.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Array left, ƒ(x)</code> / <code>Array right, ƒ(x)</code></td>
+            <td>
+              Array dimension bounds for output languages (e.g. Verilog). Both must be set for a valid array.
+              Unused (empty) in the sample export.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Usage count</code></td>
+            <td>
+              How many times this parameter is referenced inside the component (effectively read-only).
+              Example: <code>NUM_IRQ</code> is <code>2</code> because <code>IRQ_WIDTH</code> and <code>NUM_INTS</code> refer to it.
+              Unreferenced parameters such as <code>BB_PRESENT</code> are <code>0</code>.
+            </td>
+          </tr>
+          <tr>
+            <td><code>Parameter id</code></td>
+            <td>
+              Internal unique id. Format: <code>uuid_</code> plus a UUID with hyphens replaced by underscores.
+              Hidden in the UI. Expressions that refer to other parameters use this value.
+              Example: <code>NUM_IRQ</code> has id
+              <code>uuid_42032a0d_c4ed_469e_8557_efdf3dc10b5a</code>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="csv-id"><span class="section-num">5.4</span> Parameter id and expressions</h3>
+      <p>
+        In the Parameters table, Value cells show references to other parameters by <strong>name</strong>.
+        In the exported CSV, <code>Value, ƒ(x)</code> stores those references as <strong>Parameter id</strong> values.
+        The same applies to the Bit vector and Array columns.
+      </p>
+      <p>CORTEXM3INTEGRATION export examples:</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>CSV <code>Value, ƒ(x)</code></th><th>Meaning in the UI</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>BB_PRESENT</code></td>
+            <td><code>1</code></td>
+            <td>Numeric literal. No parameter reference.</td>
+          </tr>
+          <tr>
+            <td><code>BIT_MISC_CDBGPWRUPREQ_LSB</code></td>
+            <td><code>4096</code></td>
+            <td>Literal. Usage count <code>2</code> — MSB and others refer to this value.</td>
+          </tr>
+          <tr>
+            <td><code>BIT_MISC_CDBGPWRUPREQ_MSB</code></td>
+            <td><code>uuid_517ca9c4_48e6_4da7_a541_5c72f5440765</code></td>
+            <td>
+              Parameter id of LSB. The UI shows the name <code>BIT_MISC_CDBGPWRUPREQ_LSB</code>.
+              MSB is tied to the same value as LSB.
+            </td>
+          </tr>
+          <tr>
+            <td><code>NUM_IRQ</code></td>
+            <td><code>16</code></td>
+            <td>IRQ count. Id <code>uuid_42032a0d_c4ed_469e_8557_efdf3dc10b5a</code>. Usage count <code>2</code>.</td>
+          </tr>
+          <tr>
+            <td><code>LVL_WIDTH</code></td>
+            <td><code>3</code></td>
+            <td>Id <code>uuid_6f3d5b3a_9296_4f0b_a6c9_3b17a67652bf</code>.</td>
+          </tr>
+          <tr>
+            <td><code>IRQ_WIDTH</code></td>
+            <td><code>uuid_42032a0d_… * uuid_6f3d5b3a_…</code></td>
+            <td>UI: <code>NUM_IRQ * LVL_WIDTH</code> (16 × 3).</td>
+          </tr>
+          <tr>
+            <td><code>NUM_INTS</code></td>
+            <td><code>9 + uuid_42032a0d_c4ed_469e_8557_efdf3dc10b5a</code></td>
+            <td>UI: <code>9 + NUM_IRQ</code>.</td>
+          </tr>
+          <tr>
+            <td><code>SPARE</code></td>
+            <td><code>256 - uuid_6975e311_… - 7</code></td>
+            <td>UI: <code>256 - NUM_INTS - 7</code>. <code>uuid_6975e311_…</code> is the id of <code>NUM_INTS</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        When editing the CSV as text, do not replace <code>uuid_…</code> tokens in Value expressions with parameter names.
+        The application resolves references by Parameter id. Names in those fields break the links.
+      </blockquote>
+
+      <h3 id="csv-import"><span class="section-num">5.5</span> Import CSV</h3>
+      <p>
+        <strong>Import csv-file</strong> on the same context menu reads a file and
+        <strong>appends new rows</strong>; it does not overwrite existing parameters.
+      </p>
+      <ul>
+        <li>The delimiter must be semicolon (<code>;</code>), same as export.</li>
+        <li>Each data row must have 15 columns. Otherwise you get an <em>invalid formatting</em> error.</li>
+        <li>Row 1 (header) is skipped. Header text need not match, but column order must match the Parameters table.</li>
+        <li><code>Usage count</code> and <code>Parameter id</code> are not applied on import. New rows get new ids.</li>
+        <li>Therefore importing a CSV that contains uuid references (for clone or transfer) can break expressions, because the original Parameter ids are not restored.</li>
+      </ul>
+
+      <h2><span class="section-num">6.</span> Related topics</h2>
+      <p>
+        <a href="general.en.html">General</a> ·
+        <a href="file-sets.en.html">File sets</a> ·
+        <a href="views.en.html">Views</a>.
+        <a href="ports.en.html">Ports</a>.
+        Bus interfaces and other Component Editor panels will be documented separately.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-09-02</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

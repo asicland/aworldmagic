@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>prjlib — Designer Shell — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="prjlib.html">
+  <link rel="alternate" hreflang="en" href="prjlib.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Bottom Panel &rsaquo; Console &rsaquo; prjlib</nav>
+    <article>
+      <h1>Designer Shell — prjlib</h1>
+
+      <p>
+        <strong>Designer Shell</strong> is the Tcl-style prompt in the <strong>Console</strong> dock at the bottom of the main window.
+        The prompt is <code>[Designer Shell]$</code>.
+        <code>prjlib</code> renames a Project Library VLNV or copies it to a new VLNV.
+        A leading <code>#</code> is a Tcl comment, so the command name has no hash.
+      </p>
+      <p>
+        Help: <code>help prjlib</code>, <code>help prjlib rename</code>, or <code>help prjlib copy</code>.
+      </p>
+
+      <nav class="page-toc" aria-label="On this page">
+        <ol>
+          <li><a href="#rename">1. prjlib rename</a></li>
+          <li><a href="#copy">2. prjlib copy</a></li>
+          <li><a href="#errors">3. Errors</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="rename"><span class="section-num">1.</span> prjlib rename</h2>
+      <pre><code>prjlib rename -cur-vlnv=vendor:library:name:version -new-vlnv=vendor:library:name:version</code></pre>
+      <p>
+        Values may be quoted. Example:
+        <code>prjlib rename -cur-vlnv="acme:ip:uart:1.0" -new-vlnv="acme:ip:uart:2.0"</code>
+      </p>
+      <p>
+        The display string has no IP-XACT type. If one Project Library document has that vendor, library, name, and version, that type is used.
+        The command runs the same checks as <a href="../trees/project-library/rename-vlnv.en.html">Rename this VLNV</a> and emits the same signal.
+        Design updates are all on. Success means the rename was started, not that it finished.
+        A Busy card shows <code>Renaming...</code> while the work runs.
+      </p>
+
+      <h2 id="copy"><span class="section-num">2.</span> prjlib copy</h2>
+      <pre><code>prjlib copy -cur-vlnv=vendor:library:name:version -new-vlnv=vendor:library:name:version</code></pre>
+      <p>
+        Values may be quoted. Example:
+        <code>prjlib copy -cur-vlnv="acme:ip:uart:1.0" -new-vlnv="acme:ip:uart:1.0_copy"</code>
+      </p>
+      <p>
+        The display string has no IP-XACT type. If one Project Library document has that vendor, library, name, and version, that type is used.
+        The command runs the same checks as <a href="../trees/project-library/copy-vlnv.en.html">Copy this VLNV</a> and emits the same signal.
+        The source stays. Design and Project Library references are not changed.
+        A Bus Definition copy also copies its Abstraction Definitions.
+        Success means the copy was started, not that it finished.
+        A Busy card shows <code>Copying...</code> while the work runs.
+      </p>
+
+      <h2 id="errors"><span class="section-num">3.</span> Errors</h2>
+      <p>A rename failure is <code>[ ERROR ] | prjlib rename |</code> plus the sentence below. Success is <code>[ SYSTEM ] | prjlib rename | Rename started.</code></p>
+      <table>
+        <thead>
+          <tr><th>Case</th><th>Text</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Missing <code>-cur-vlnv</code></td><td><code>Option -cur-vlnv is required.</code></td></tr>
+          <tr><td>Missing <code>-new-vlnv</code></td><td><code>Option -new-vlnv is required.</code></td></tr>
+          <tr><td>Not four colon fields</td><td><code>VLNV must be vendor:library:name:version.</code></td></tr>
+          <tr><td>An empty field</td><td><code>Vendor field must be filled</code> and the same form for the other fields</td></tr>
+          <tr><td>Same as current</td><td><code>VLNV is unchanged. Edit at least one field.</code></td></tr>
+          <tr><td>Destination exists</td><td><code>The Project Library already contains this VLNV.</code></td></tr>
+          <tr><td>Source is missing</td><td><code>The Project Library does not contain this VLNV.</code></td></tr>
+          <tr><td>More than one type</td><td><code>More than one Project Library document matches this VLNV.</code></td></tr>
+          <tr><td>Handler is missing</td><td><code>Project Library handler is not available.</code></td></tr>
+        </tbody>
+      </table>
+      <p>A copy failure is <code>[ ERROR ] | prjlib copy |</code> plus the sentence below. Success is <code>[ SYSTEM ] | prjlib copy | Copy started.</code></p>
+      <table>
+        <thead>
+          <tr><th>Case</th><th>Text</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Missing <code>-cur-vlnv</code></td><td><code>Missing -cur-vlnv.</code></td></tr>
+          <tr><td>Missing <code>-new-vlnv</code></td><td><code>Missing -new-vlnv.</code></td></tr>
+          <tr><td>Not four colon fields</td><td><code>VLNV must be vendor:library:name:version.</code></td></tr>
+          <tr><td>An empty field</td><td><code>Vendor field must be filled</code> and the same form for the other fields</td></tr>
+          <tr><td>Same as current</td><td><code>The new VLNV is the same as the original.</code></td></tr>
+          <tr><td>Destination exists</td><td><code>The Project Library already contains this VLNV.</code></td></tr>
+          <tr><td>Source is missing</td><td><code>This document is no longer in the Project Library.</code></td></tr>
+          <tr><td>More than one type</td><td><code>More than one Project Library document matches this VLNV.</code></td></tr>
+          <tr><td>Handler is missing</td><td><code>Library handler is not available.</code></td></tr>
+          <tr><td>Unsupported type</td><td><code>This document type cannot be copied in the Project Library.</code></td></tr>
+          <tr><td>The Bus has no Abstraction Definition</td><td><code>This bus definition has no abstraction definition to copy.</code></td></tr>
+          <tr><td>A new Abstraction Definition already exists</td><td><code>The Project Library already contains this abstraction definition: </code> followed by the destination VLNV</td></tr>
+        </tbody>
+      </table>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-11-05</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

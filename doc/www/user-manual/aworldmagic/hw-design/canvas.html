@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>캔버스 — HW Design — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="canvas.html">
+  <link rel="alternate" hreflang="en" href="canvas.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; HW Design &rsaquo; 캔버스</nav>
+    <article>
+      <h1>캔버스</h1>
+
+      <p>
+        HW 회로도는 열린 Design의 인스턴스와 연결선(와이어)을 열 단위로 보여 줍니다.
+        Project Design 트리에서 Design을 연 뒤 <a href="../trees/project-design/open-hw-design.html">Open HW Design</a>으로 이 탭을 엽니다.
+      </p>
+      <p>
+        탭이 HW 회로도면 위쪽 디자인 툴바의 그리기 도구가 켜집니다.
+        처음 열리거나 다른 탭으로 돌아오면 모드는 <a href="tool-select.html">Tool Select</a>입니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#view">1. 화면에서 이동</a> ·
+        <a href="#select">2. 선택</a> ·
+        <a href="#tools">3. 이 탭에서 쓰는 도구</a>
+      </p>
+
+      <h2 id="view"><span class="section-num">1.</span> 화면에서 이동</h2>
+      <p>
+        회로도가 창보다 크면 가로·세로 스크롤바로 봅니다.
+        Ctrl을 누른 채 마우스 휠을 굴리면 배율이 바뀝니다. 배율 버튼은 <a href="zoom.html">Zoom</a>과 같습니다.
+        범위는 30%에서 300%이고, 한 칸은 10%입니다.
+      </p>
+
+      <h2 id="select"><span class="section-num">2.</span> 선택</h2>
+      <p>
+        <a href="tool-select.html">Tool Select</a>에서 인스턴스, 버스 인터페이스, 연결선을 클릭하면 그 항목이 선택됩니다.
+        항목을 하나만 고른 뒤 끌면 위치가 바뀝니다.
+        오른쪽 버튼을 누르면 다른 그리기 도구를 쓰던 중이어도 Tool Select로 돌아옵니다.
+      </p>
+      <p>
+        문서가 잠겨 있으면 Tool Select만 쓸 수 있습니다.
+        Verilog Generator와 Add Column도 잠긴 문서에서는 꺼집니다.
+      </p>
+
+      <h2 id="tools"><span class="section-num">3.</span> 이 탭에서 쓰는 도구</h2>
+      <p>
+        디자인 툴바 아이콘은 글자 없이 아이콘만 보입니다. 마우스를 올리면 툴팁이 나옵니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>툴팁</th><th>하는 일</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Verlilg Generator</strong></td><td><a href="verilog-generator.html">Verilog 생성</a>. 툴팁 철자가 이렇게 보입니다.</td></tr>
+          <tr><td><strong>Tool Select</strong></td><td><a href="tool-select.html">선택·이동</a></td></tr>
+          <tr><td><strong>Interconnection Tool</strong></td><td><a href="interconnection.html">연결선</a></td></tr>
+          <tr><td><strong>Interface Tool</strong></td><td><a href="interface-tool.html">상위 인터페이스</a></td></tr>
+          <tr><td><strong>Drafting Tool</strong></td><td><a href="drafting.html">초안 인스턴스·포트</a></td></tr>
+          <tr><td><strong>Toggle Off-Page Tool</strong></td><td><a href="off-page.html">오프페이지 표시</a></td></tr>
+          <tr><td><strong>Label</strong></td><td><a href="label.html">스티커 노트</a></td></tr>
+          <tr><td><strong>Add Column</strong></td><td><a href="add-column.html">열 추가</a></td></tr>
+          <tr><td><strong>Zoom In / Zoom Out / Original 1:1 Zoom / Fit Document to View</strong></td><td><a href="zoom.html">배율</a></td></tr>
+        </tbody>
+      </table>
+      <p>
+        그리기 도구는 한 번에 하나만 켜집니다. 켜진 도구를 다시 누르면 Tool Select로 돌아갑니다.
+        탭을 떼어 내는 방법은 <a href="tabs.html">Detach / Close</a>에 있습니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

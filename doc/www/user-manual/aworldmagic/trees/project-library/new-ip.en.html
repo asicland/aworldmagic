@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New IP — Project Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="new-ip.html">
+  <link rel="alternate" hreflang="en" href="new-ip.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Left Trees &rsaquo; Project Library Tree &rsaquo; New &rsaquo; IP</nav>
+    <article>
+      <h1>Project Library Tree — New IP</h1>
+
+      <p>
+        <strong>New IP</strong> on empty space in <strong>Prj-Lib</strong> creates a Component VLNV in the Project Library.
+        The dialog fields and buttons match Global Library New IP.
+        The library that receives the component is the Project Library.
+      </p>
+
+      <p class="error-toc">
+        <a href="#open">1. How to open</a> ·
+        <a href="#dialog">2. What differs in the dialog</a> ·
+        <a href="#after">3. After Create</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> How to open</h2>
+      <p>
+        With a project open, right-click empty space on <strong>Prj-Lib</strong> that is not a node.
+        The menu is <strong>New IP</strong> and <strong>New IO</strong>.
+        <strong>New IP</strong> opens this dialog.
+        The selected node's Vendor and Library are not filled in.
+        With no project open, the empty-space menu does not appear.
+      </p>
+      <p>
+        <strong>Project &gt; New &gt; IP</strong> opens the same dialog.
+        With no project open, the title is <strong>New IP</strong>, the body is <code>No project is open.</code>, and the dialog does not open.
+      </p>
+
+      <h2 id="dialog"><span class="section-num">2.</span> What differs in the dialog</h2>
+      <p>
+        The title, fields, Version default <code>1.0</code>, preview, and Create and Cancel match
+        <a href="../global-library/new-ip.en.html">G-Lib — New IP</a>.
+        The differences are below.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Project Library</th><th>Global Library</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Subtitle</td>
+            <td><code>Create a new Component (VLNV) in the Project Library.</code></td>
+            <td>The sentence that creates it in the Global Library</td>
+          </tr>
+          <tr>
+            <td>Autocomplete</td>
+            <td>Components already in the Project Library</td>
+            <td>Components already in the Global Library</td>
+          </tr>
+          <tr>
+            <td>Duplicate</td>
+            <td><code>The Project Library already contains this VLNV.</code></td>
+            <td><code>The Global Library already contains this VLNV.</code></td>
+          </tr>
+          <tr>
+            <td>Project</td>
+            <td>Must be open</td>
+            <td>Not required</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="after"><span class="section-num">3.</span> After Create</h2>
+      <p>
+        The XML is saved under the project library in <code>vendor/library/name/version</code>.
+        The <a href="component-wizard.en.html">Component Wizard</a> does not run.
+        The Component Editor opens on that VLNV.
+        <a href="../../bottom-panel/output.en.html">Log Window</a> logs that the component XML was created, with the VLNV and the path.
+        If the same VLNV already exists, the title is <strong>New Component</strong> and a duplicate error is shown.
+      </p>
+      <p>
+        A bus is <a href="new-io.en.html">New IO</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

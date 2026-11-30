@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rename this VLNV — Project Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="rename-vlnv.html">
+  <link rel="alternate" hreflang="en" href="rename-vlnv.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Left Trees &rsaquo; Project Library Tree &rsaquo; Component &rsaquo; Rename this VLNV</nav>
+    <article>
+      <h1>Project Library Tree — Rename this VLNV</h1>
+
+      <p>
+        Changes the VLNV of a Project Library Component, Bus Definition, or Abstraction Definition.
+        A copy that keeps the source is <a href="copy-vlnv.en.html">Copy this VLNV</a>.
+        Designer Shell <a href="../../designer-shell/prjlib.en.html"><code>prjlib rename</code></a> starts the same work.
+      </p>
+
+      <p class="error-toc">
+        <a href="#open">1. How to open</a> ·
+        <a href="#dialog">2. Dialog</a> ·
+        <a href="#checks">3. Design updates</a> ·
+        <a href="#errors">4. Errors</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> How to open</h2>
+      <p>
+        Right-click a Component, Bus Definition, or Abstraction Definition version leaf and choose <strong>Rename this VLNV</strong>.
+        Folders do not have this item.
+      </p>
+
+      <h2 id="dialog"><span class="section-num">2.</span> Dialog</h2>
+      <table>
+        <thead>
+          <tr><th>Target</th><th>Title</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Component</td>
+            <td><strong>Rename Component in Project Library</strong></td>
+          </tr>
+          <tr>
+            <td>Bus Definition</td>
+            <td><strong>Rename Bus Definition in Project Library</strong></td>
+          </tr>
+          <tr>
+            <td>Abstraction Definition</td>
+            <td><strong>Rename Abstraction Definition in Project Library</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The left column, <strong>Current VLNV</strong>, is read-only. Edit Vendor, Library, Name, and Version under <strong>New VLNV</strong>.
+        Vendor, Library, and Name complete from Project Library documents of the same IP-XACT type.
+        <strong>Rename</strong> starts the work. <strong>Cancel</strong> closes the card.
+        While the work runs, a Busy card with the same title shows <code>Renaming...</code>.
+      </p>
+      <p>
+        Renaming a Bus Definition does not rename the paired Abstraction Definition.
+        That document's bus type is updated to the new Bus VLNV.
+        An open design diagram can keep showing the old VLNV until it is reopened.
+      </p>
+
+      <h2 id="checks"><span class="section-num">3.</span> Design updates</h2>
+      <p>Every checkbox starts checked. Clearing one leaves those Designs pointing at the removed VLNV.</p>
+      <table>
+        <thead>
+          <tr><th>Target</th><th>Checkboxes</th><th>Always updated</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Component</td>
+            <td>Also update all Designs in Project Design that use this Component</td>
+            <td>Project Library Design component references, and the file set</td>
+          </tr>
+          <tr>
+            <td>Bus Definition</td>
+            <td>Also update all Designs in Project Design that use this Bus<br>
+              Also update all Designs in Project Library that use this Bus</td>
+            <td>Bus extends, Abstraction Definition bus type, Component bus type</td>
+          </tr>
+          <tr>
+            <td>Abstraction Definition</td>
+            <td>Also update all Designs in Project Design that use this Abstraction Definition<br>
+              Also update all Designs in Project Library that use this Abstraction Definition</td>
+            <td>Abstraction Definition extends and Component abstraction references. Its own bus type stays</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Design XML stores Component instance references only. A checked Bus or Abstraction Definition scan that finds nothing
+        writes no Design file and logs <code>No Design in Project Design references this VLNV.</code> or
+        <code>No Design in Project Library references this VLNV.</code>
+      </p>
+
+      <h2 id="errors"><span class="section-num">4.</span> Errors</h2>
+      <p>These stay in red on the open dialog.</p>
+      <table>
+        <thead>
+          <tr><th>Case</th><th>Text</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Vendor is empty</td><td><code>Vendor field must be filled</code></td></tr>
+          <tr><td>Library is empty</td><td><code>Library field must be filled</code></td></tr>
+          <tr><td>Name is empty</td><td><code>Name field must be filled</code></td></tr>
+          <tr><td>Version is empty</td><td><code>Version field must be filled</code></td></tr>
+          <tr><td>All four fields match the current VLNV</td><td><code>VLNV is unchanged. Edit at least one field.</code></td></tr>
+          <tr><td>Project Library already has the VLNV</td><td><code>The Project Library already contains this VLNV.</code></td></tr>
+          <tr><td>Source is gone</td><td><code>The Project Library does not contain this VLNV.</code></td></tr>
+          <tr><td>Handler is missing</td><td><code>Project Library handler is not available.</code></td></tr>
+          <tr><td>Unsupported type</td><td><code>This VLNV type cannot be renamed.</code></td></tr>
+        </tbody>
+      </table>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-11-05</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

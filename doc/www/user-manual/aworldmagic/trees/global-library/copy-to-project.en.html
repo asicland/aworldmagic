@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copy to Project Library — Global Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="copy-to-project.html">
+  <link rel="alternate" hreflang="en" href="copy-to-project.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Left Trees &rsaquo; Global Library Tree &rsaquo; Component &rsaquo; Copy to Project Library</nav>
+    <article>
+      <h1>Global Library Tree — Copy to Project Library</h1>
+
+      <p>
+        Copies a Global Library Component, Bus, or vendor folder into the open project's Project Library.
+        If no project is open, an error is shown and the copy does not start.
+      </p>
+
+      <p class="error-toc">
+        <a href="#where">1. Rows that show the item</a> ·
+        <a href="#component">2. Component</a> ·
+        <a href="#bus">3. Bus</a> ·
+        <a href="#vendor">4. Vendor folder</a> ·
+        <a href="#noproject">5. When no project is open</a>
+      </p>
+
+      <h2 id="where"><span class="section-num">1.</span> Rows that show the item</h2>
+      <table>
+        <thead>
+          <tr><th>Row</th><th>Menu</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Component version leaf</td>
+            <td><strong>Copy to Project Library</strong>, above <a href="copy-to-global.en.html">Copy to Global Library</a></td>
+          </tr>
+          <tr>
+            <td>Bus version leaf</td>
+            <td>The same name. <a href="bus.en.html">Bus</a></td>
+          </tr>
+          <tr>
+            <td>Vendor folder (top level)</td>
+            <td>After <a href="open-folder.en.html">Open Containing Folder</a></td>
+          </tr>
+          <tr>
+            <td>Library or name folder</td>
+            <td>This item is absent</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="component"><span class="section-num">2.</span> Component</h2>
+      <p>
+        The title is <strong>Copy Component to Project Library</strong>.
+        The left column header is <strong>Global Library</strong> and the fields are read-only.
+        The right column header is <strong>Project Library</strong>. Vendor, Library, Name, and Version can be edited.
+        They start equal to the source.
+      </p>
+      <p>
+        The check box reads <code>Also copy buses used by this component (including extended parents)</code> and starts checked.
+        If the destination is already in the Project Library, red text says <code>The Project Library already contains this VLNV.</code> and the dialog stays open.
+        Empty fields are blocked the same way.
+        <strong>Copy</strong> starts the copy. <strong>Cancel</strong> closes the dialog.
+      </p>
+
+      <h2 id="bus"><span class="section-num">3.</span> Bus</h2>
+      <p>
+        The title is <strong>Copy Bus to Project Library</strong>.
+        The two columns match the Component dialog. There is no bus-copy check box.
+        The duplicate text is also <code>The Project Library already contains this VLNV.</code>
+      </p>
+
+      <h2 id="vendor"><span class="section-num">4.</span> Vendor folder</h2>
+      <p>
+        Copies every Component and Bus under that vendor into the Project Library at the same VLNV.
+        There is no confirm dialog. The progress title is <strong>Copy Vendor to Project Library</strong> and the text is <code>Copying vendor items to Project Library...</code>
+        A VLNV that is already in the Project Library is skipped.
+        If that vendor has no Component and no Bus, the copy does not start and <a href="../../bottom-panel/output.en.html">Log Window</a> records that none were found.
+        When it finishes, the log records how many were copied, skipped, and failed.
+      </p>
+
+      <h2 id="noproject"><span class="section-num">5.</span> When no project is open</h2>
+      <p>
+        Both a leaf copy and a vendor copy use the title <strong>Error</strong>.
+        The body is two lines.
+      </p>
+      <p>
+        <code>No project is loaded.</code><br>
+        <code>Open or create a project before copying from Global Library to the Project Library.</code>
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

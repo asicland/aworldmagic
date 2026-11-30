@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AbstractionDef/GLib — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="abstractiondef-glib.html">
+  <link rel="alternate" hreflang="en" href="abstractiondef-glib.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Validation &rsaquo; AbstractionDef/GLib</nav>
+    <article>
+      <h1>AbstractionDef/GLib</h1>
+      <p class="error-toc">
+        <a href="#e1001">E1001. The bus definition %1 referenced in %2 is not found in the library.</a>
+      </p>
+
+      <p>Describes errors emitted when AWorldMagic loads and validates IP-XACT <code>abstractionDefinition</code> documents in the Global Library. Log tag: <code>[Validator/AbstractionDef/GLib]</code>. (Project library uses <code>[Validator/AbstractionDef/ProjLib]</code>.)</p>
+
+      <h2>Log format</h2>
+      <pre><code>&lt;description&gt;  absDef=[&lt;absDefVlnv&gt;,&lt;busDefVlnv&gt;,&lt;logicalPort&gt;]</code></pre>
+      <ul>
+        <li><code>absDefVlnv</code> — VLNV of the AbstractionDefinition being validated</li>
+        <li><code>busDefVlnv</code> — BusDefinition VLNV referenced by that abstraction</li>
+        <li><code>logicalPort</code> — logical port name at error time (empty if none)</li>
+      </ul>
+
+      <h2 id="e1001">E1001. The bus definition %1 referenced in %2 is not found in the library.</h2>
+      <p>Occurs when the BusDefinition pointed to by <code>&lt;ipxact:busType&gt;</code> in an <code>abstractionDefinition</code> is not registered in the Global Library.</p>
+
+      <h2>Example: Authentication:r0p0_0</h2>
+      <p>When LogFast shows:</p>
+      <pre><code>[Validator/AbstractionDef/GLib] [ERROR] The bus definition arm.com:CoreSight:Authentication:r0p0_0 referenced in arm.com:CoreSight:Authentication_rtl:r0p0_1 is not found in the library.  absDef=[arm.com:CoreSight:Authentication_rtl:r0p0_1,arm.com:CoreSight:Authentication:r0p0_0,RXSNPLCRDV]</code></pre>
+
+      <table>
+        <thead>
+          <tr><th>Item</th><th>VLNV / meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Validated AbstractionDefinition</td><td><code>arm.com:CoreSight:Authentication_rtl:r0p0_1</code></td></tr>
+          <tr><td>Missing BusDefinition (<code>busType</code>)</td><td><code>arm.com:CoreSight:Authentication:r0p0_0</code></td></tr>
+          <tr><td>Log context port</td><td><code>RXSNPLCRDV</code> (may be leftover context from another abstraction)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Relation to ROA projects</h3>
+      <p>This error is <strong>not</strong> caused by a specific ROA <code>designs</code> folder or project <code>library</code>. It occurs while AWM validates the <strong>Global Library</strong> (<code>AMagic\library\</code>) due to an incomplete extends chain in the ARM CoreSight Authentication IP-XACT package.</p>
+      <p>Example: <code>ROA_Sample0\library</code> has no Authentication XML, and the VLNV string does not appear under <code>designs</code>.</p>
+
+      <h3>Where files actually live</h3>
+      <p>Only the <strong>r0p0_1</strong> Authentication files exist in the Global Library:</p>
+      <pre><code>AMagic\library\arm.com\CoreSight\Authentication\r0p0_1\
+├── Authentication.xml          ← BusDefinition, version = r0p0_1
+└── Authentication_rtl.xml      ← AbstractionDefinition, version = r0p0_1</code></pre>
+
+      <p>Line 22 of <code>Authentication_rtl.xml</code>:</p>
+      <pre><code>&lt;ipxact:busType vendor="arm.com" library="CoreSight" name="Authentication" version="r0p0_0"/&gt;</code></pre>
+
+      <p>Lines 21 and 24 of <code>Authentication.xml</code>:</p>
+      <pre><code>&lt;ipxact:version&gt;r0p0_1&lt;/ipxact:version&gt;
+&lt;ipxact:extends vendor="arm.com" library="CoreSight" name="Authentication" version="r0p0_0"/&gt;</code></pre>
+
+      <p>Files sit under <code>r0p0_1</code>, but the XML references <code>r0p0_0</code> as parent bus type.</p>
+
+      <h3>No r0p0_0 folder</h3>
+      <p>Other CoreSight buses (Channel, JTAG, etc.) ship a base <code>r0p0_0</code> folder; Authentication does <strong>not</strong> — there is no <code>r0p0_0</code> BusDefinition XML anywhere.</p>
+      <ul>
+        <li>Channel — <code>...\CoreSight\Channel\r0p0_0\Channel.xml</code> (present)</li>
+        <li>JTAG — <code>...\CoreSight\JTAG\r0p0_0\JTAG.xml</code> (present)</li>
+        <li><strong>Authentication — <code>...\Authentication\r0p0_0\</code> (missing)</strong></li>
+      </ul>
+
+      <h2>Root cause</h2>
+      <p><code>arm.com:CoreSight:Authentication:r0p0_0</code> is not a standalone XML file. It is a <strong>missing base BusDefinition</strong> referenced only from <code>Authentication\r0p0_1\</code> in the Global Library.</p>
+
+      <h2>How to fix</h2>
+      <ol>
+        <li><strong>Add base from ARM source</strong> — Install <code>Authentication:r0p0_0</code> BusDefinition and <code>Authentication_rtl:r0p0_0</code> AbstractionDefinition under <code>...\CoreSight\Authentication\r0p0_0\</code> (same layout as Channel/JTAG).</li>
+        <li><strong>Adjust busType/extends</strong> — If no base exists, point <code>busType version</code> in <code>Authentication_rtl.xml</code> and <code>extends</code> in <code>Authentication.xml</code> to VLNVs that are actually registered (confirm IP-XACT semantics with ARM docs).</li>
+        <li><strong>Global Library reload</strong> — After file changes, manually reload the Global Library in AWM.</li>
+      </ol>
+
+      <h2>Developer reference</h2>
+      <p>Full AbstractionDefinition Validator message list: <code>doc/validators/AbstractionDefintionValidate.md</code> (D-02, etc.).</p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-08-20</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

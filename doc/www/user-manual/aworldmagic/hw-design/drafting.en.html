@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drafting Tool — HW Design — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="drafting.html">
+  <link rel="alternate" hreflang="en" href="drafting.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; HW Design &rsaquo; Design Toolbar &rsaquo; Drafting Tool</nav>
+    <article>
+      <h1>Drafting Tool</h1>
+
+      <p>
+        <strong>Drafting Tool</strong> places a draft that is not in the library yet.
+        The button is off on a locked document.
+      </p>
+
+      <p class="error-toc">
+        <a href="#empty">1. Empty column</a> ·
+        <a href="#instance">2. Draft instance</a> ·
+        <a href="#choose">3. When the type is ambiguous</a>
+      </p>
+
+      <h2 id="empty"><span class="section-num">1.</span> Empty column</h2>
+      <p>
+        Click empty space and the column under the cursor decides what is created.
+        A column that allows only interfaces gets a top-level interface.
+        A column that allows components gets a draft instance.
+        A click outside any column adds nothing.
+      </p>
+
+      <h2 id="instance"><span class="section-num">2.</span> Draft instance</h2>
+      <p>
+        The instance name starts at <code>instance</code> and gains a number when that name is taken.
+        Click a draft instance that has no VLNV to add one bus port on it.
+        Clicking an instance that already has a library VLNV does not add a port.
+      </p>
+
+      <h2 id="choose"><span class="section-num">3.</span> When the type is ambiguous</h2>
+      <p>
+        If the column allows both an interface and another item, the <strong>Add Item</strong> dialog opens.
+        Under <strong>Item Type</strong>, choose <strong>Interface</strong> or the allowed <strong>Component</strong> / <strong>Channel</strong> / <strong>Bridge</strong> option.
+        OK adds that type. Cancel adds nothing.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

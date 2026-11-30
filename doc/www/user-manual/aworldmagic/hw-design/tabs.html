@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detach / Close — HW Design — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="tabs.html">
+  <link rel="alternate" hreflang="en" href="tabs.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; HW Design &rsaquo; 탭 &rsaquo; Detach / Close</nav>
+    <article>
+      <h1>Detach / Close</h1>
+
+      <p>
+        가운데 탭 줄은 HW 회로도, 편집기, 텍스트 파일을 함께 담습니다.
+        탭을 끌면 순서를 바꿀 수 있습니다. Ctrl+Tab은 다음 탭으로 갑니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#detach">1. 떼어 내기</a> ·
+        <a href="#close">2. 닫기</a> ·
+        <a href="#folder">3. Open Containing Folder</a> ·
+        <a href="#open-xml">4. Open XML</a>
+      </p>
+
+      <h2 id="detach"><span class="section-num">1.</span> 떼어 내기</h2>
+      <p>
+        탭을 창 밖으로 끌어다 놓으면 별도 창이 열립니다.
+        창 제목은 <strong>Detached Design Tab</strong>이고, 그 안에 같은 탭 줄과 디자인 툴바가 있습니다.
+        그 창에서 Ctrl+S는 현재 문서를 저장하고, Ctrl+Shift+S는 모두 저장합니다.
+      </p>
+      <p>
+        떼어 낸 탭을 메인 창의 탭 줄 위로 끌어다 놓으면 메인 창으로 돌아옵니다.
+        이미 열려 있는 Detached Design Tab 창 안에 놓으면 그 창의 탭 줄로 합쳐집니다.
+        창에 탭이 없으면 그 창은 닫힙니다.
+      </p>
+
+      <h2 id="close"><span class="section-num">2.</span> 닫기</h2>
+      <p>
+        탭의 닫기 단추, 또는 Ctrl+W는 현재 탭을 닫습니다.
+        저장하지 않은 변경이 있으면 다음을 묻습니다.
+      </p>
+      <p>
+        <strong>Do you want to save changes to …?</strong><br>
+        <strong>Yes saves the document. No discards changes. Cancel keeps it open.</strong>
+      </p>
+      <p>
+        Yes는 저장한 뒤 닫습니다. 저장이 실패하면 탭은 그대로입니다.
+        No는 변경을 버리고 닫습니다. Cancel은 탭을 남겨 둡니다.
+      </p>
+      <p>
+        탭 줄을 우클릭하면 <strong>Close All Tabs</strong>가 있습니다.
+        View 메뉴의 <strong>Close All Tabs</strong> (Ctrl+Shift+F4)도 열린 탭을 닫습니다.
+        저장 확인에서 Cancel을 고르면 나머지는 닫히지 않습니다.
+      </p>
+
+      <h2 id="folder"><span class="section-num">3.</span> Open Containing Folder</h2>
+      <p>
+        탭 줄을 우클릭하면, 고른 탭 종류에 따라 <strong>Open Containing Folder</strong>가 앞에 붙습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>탭</th><th>열리는 곳</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>텍스트 편집기</td><td>그 파일이 있는 폴더</td></tr>
+          <tr><td>Global Library 또는 Project Library의 Component, Bus, Abstraction Definition</td><td>그 VLNV 폴더</td></tr>
+          <tr><td>Project Design의 Component 편집기</td><td>그 Design 파일이 있는 폴더</td></tr>
+        </tbody>
+      </table>
+      <p>
+        HW 회로도 탭에는 Open Containing Folder가 없습니다.
+        Close All Tabs와 Copy to Clipboard는 그대로 있습니다.
+      </p>
+
+      <h2 id="open-xml"><span class="section-num">4.</span> Open XML</h2>
+      <p>
+        Component, Bus Definition, Abstraction Definition, HW Design 탭을 우클릭하면
+        <strong>Copy to Clipboard</strong> 아래에 <strong>Open XML</strong>이 있습니다.
+        파일이 없으면 오류를 보여 줍니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>탭</th><th>항목</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Global Library 또는 Project Library의 Component, Bus, Abstraction Definition. Project Design의 Component 편집기.</td>
+            <td>Open XML (.xml), Open XML (.xml) Externally</td>
+          </tr>
+          <tr>
+            <td>HW Design</td>
+            <td>Open XML (.xml), Open XML (.design.xml), Open XML (.designcfg.xml)과 각각의 Externally</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        이름에 Externally가 없는 항목은 AWorldMagic 텍스트 편집기로 엽니다.
+        Externally는 외부 앱으로 엽니다.
+        텍스트 편집기, Welcome, SW Design, System Design에는 이 메뉴가 없습니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-30</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

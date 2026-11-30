@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>v1.4.0.8 — 릴리스 노트 — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="v1.4.0.8.html">
+  <link rel="alternate" hreflang="en" href="v1.4.0.8.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 릴리스 노트 &rsaquo; v1.4.0.8</nav>
+    <article>
+      <h1>v1.4.0.8</h1>
+      <p><code>v1.4.0.5</code> (2026-09-17) 다음 변경부터 <code>v1.4.0.8</code> (2026-09-23)까지입니다.</p>
+      <p class="error-toc">
+        <a href="#features">새 기능</a>
+        · <a href="#changes">동작 변경</a>
+        · <a href="#build">빌드</a>
+        · <a href="#upgrade">업그레이드 시 참고</a>
+      </p>
+
+      <h2 id="features"><span class="section-num">1.</span> 새 기능</h2>
+      <ul>
+        <li>Design를 만들 수 있습니다. Metro 대화상자, Design 트리, Designer Shell <code>design create</code>를 지원합니다. 검증 규칙은 한곳에서 공유하고, 생성은 Busy 표시와 백그라운드 작업으로 진행됩니다. 트리는 전체를 다시 읽지 않고 새 리프만 추가합니다.</li>
+        <li>Design 리프에서 <strong>Delete this Design</strong>으로 삭제합니다. 열린 탭을 닫고, 확인한 뒤 VLNV 폴더를 지웁니다.</li>
+        <li>Project Design Excel <strong>Export All Data</strong>에 Design와 DesignCfg 시트가 추가됩니다. Instance, interconnection, ad-hoc connection, DesignCfg 메타, view configuration이 포함됩니다.</li>
+        <li>Excel Import가 레이아웃까지 복원합니다. 헤더, TOP_IO 순서, Instance, Connection을 되돌리고, off-page 연결은 선 없이 연결된 상태를 유지합니다. Import가 끝나면 같은 VLNV의 열린 HW-Design 탭을 다시 그립니다.</li>
+        <li>Custom CPU에서 Project Version <strong>Ver0</strong>와 <strong>Ver1</strong>을 고를 수 있습니다. 시드는 <code>template_custom_v0</code>와 <code>template_custom_v1</code>입니다. Shell에서 버전을 생략하면 Custom은 Ver0입니다.</li>
+        <li>Metro 대화상자와 Designer Shell <code>project create</code>가 같은 New Project 검증을 사용합니다. Designer Shell 인자는 <code>-key=value</code>입니다. Help 문구는 Usage/Options입니다.</li>
+        <li>Welcome을 일반 탭처럼 다룹니다. <strong>View / Show Welcome Screen</strong> (<code>Ctrl+Shift+W</code>)으로 다시 엽니다. 이미 열려 있으면 그 탭으로 이동합니다. <strong>View / Close All Tabs</strong> (<code>Ctrl+Shift+F4</code>)는 Welcome을 포함해 모든 문서를 닫습니다.</li>
+        <li>Project Design, Library, File, Global Library 트리에서 포커스된 리프를 Enter로 엽니다. 동작은 마우스 더블클릭과 같습니다.</li>
+        <li>Windows에서 <strong>Help / User Manual</strong>이 이 HTTP 매뉴얼을 브라우저로 엽니다. Linux에서는 비활성입니다.</li>
+        <li>Schematic Editor 이름이 Asicland로 바뀌고, 에디터 구현이 갱신되었습니다.</li>
+      </ul>
+
+      <h2 id="changes"><span class="section-num">2.</span> 동작 변경</h2>
+      <ul>
+        <li>New Project CPU 목록에서 <strong>CA53이 제거</strong>되었습니다. 선택지는 CM0, CM3, RISC-V, Custom입니다. CA53 전용 시뮬레이션·합성 분기도 제거되었습니다. SDC의 <code>ROA_TOP.sdc</code> 이름은 유지됩니다.</li>
+        <li>Make TestBench 로그 검사에서 VCS <code>cfs_ident_exec</code>의 Segmentation fault / core dumped는 실패로 세지 않습니다. <code>simv</code> 링크가 된 알려진 경우입니다. 그 외 segfault와 <code>Error-[</code>는 그대로 실패입니다.</li>
+      </ul>
+
+      <h2 id="build"><span class="section-num">3.</span> 빌드</h2>
+      <ul>
+        <li>CentOS 7은 Tcl을 버전 없는 <code>-ltcl</code>로 링크합니다. 호스트가 Tcl 8.5여도 8.6이어도 <code>libtcl.so</code>를 사용합니다. Rocky 8과 Ubuntu 22는 그대로입니다.</li>
+        <li>CentOS 7에서 Schematic undo 명령과 AutoConnector를 Linux UI 빌드에 넣어 <code>libUI.so</code> 링크 오류를 고쳤습니다.</li>
+        <li>Windows <code>build/win11</code>을 Visual Studio 2022용으로 Visual Studio 2026 솔루션과 맞추고, QXlsx의 MSVC <code>stdext</code> 컴파일 오류를 고쳤습니다.</li>
+      </ul>
+
+      <h2 id="upgrade"><span class="section-num">4.</span> 업그레이드 시 참고</h2>
+      <ul>
+        <li>기존 프로젝트에 CA53 CPU 타입이 있으면 New Project와 관련 분기가 그 타입을 더 이상 다루지 않습니다.</li>
+        <li>Designer Shell에서 위치 인자로 넘기던 데이터 옵션은 <code>-key=value</code>로 바꿔야 합니다.</li>
+      </ul>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-05</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

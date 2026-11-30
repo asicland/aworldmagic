@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New IP — Global Library — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="new-ip.html">
+  <link rel="alternate" hreflang="en" href="new-ip.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Main Menu &rsaquo; Global Library &rsaquo; New &rsaquo; IP</nav>
+    <article>
+      <h1>Global Library — New IP</h1>
+
+      <p>
+        <strong>Global Library &gt; New &gt; IP</strong> creates a Component VLNV in the Global Library.
+        A project does not have to be open.
+        It is the same dialog as <strong>New IP</strong> on empty space in G-Lib.
+        Opening it from the tree is described on <a href="../../trees/global-library/new-ip.en.html">Global Library Tree — New IP</a>.
+      </p>
+
+      <p class="error-toc">
+        <a href="#menu">1. Menu</a> ·
+        <a href="#dialog">2. New IP dialog</a> ·
+        <a href="#created">3. After Create</a>
+      </p>
+
+      <h2 id="menu"><span class="section-num">1.</span> Menu</h2>
+      <p>
+        Choose <strong>Global Library &gt; New &gt; IP</strong>, or press <strong>Ctrl+Alt+I</strong>.
+        <strong>IO</strong> on the same menu is <strong>Ctrl+Alt+O</strong>.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/GlobalLibrary-Menu-NewIP.jpg" alt="Global Library menu, New IP">
+        <figcaption>
+          Global Library &gt; New &gt; IP. Shortcut Ctrl+Alt+I.
+        </figcaption>
+      </figure>
+
+      <h2 id="dialog"><span class="section-num">2.</span> New IP dialog</h2>
+      <p>
+        The title is <strong>New IP</strong>.
+        The subtitle says a Component (VLNV) is created in the Global Library.
+        The fields are Vendor, Library, Name, and Version. Version defaults to <code>1.0</code>, and focus starts on Vendor.
+        Vendor, Library, and Name autocomplete from component VLNVs already in the Global Library.
+        Under the fields, <code>VLNV: vendor:library:name:version</code> updates as you type. An empty part is an em dash (—).
+        The selected tree node's Vendor and Library are not filled in.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/GlobalLibrary-NewIP-Dialog.jpg" alt="New IP dialog">
+        <figcaption>
+          New IP. Example: <code>asicland:sample_ip:uart_test:1.0</code>.
+        </figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr><th>Field</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vendor</strong></td>
+            <td>VLNV vendor. Empty: <code>Vendor field must be filled</code></td>
+          </tr>
+          <tr>
+            <td><strong>Library</strong></td>
+            <td>VLNV library. Empty: <code>Library field must be filled</code></td>
+          </tr>
+          <tr>
+            <td><strong>Name</strong></td>
+            <td>VLNV name. Empty: <code>Name field must be filled</code></td>
+          </tr>
+          <tr>
+            <td><strong>Version</strong></td>
+            <td>VLNV version. Default <code>1.0</code>. Empty: <code>Version field must be filled</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        An empty field, or a VLNV that is already in the Global Library, shows red text under the preview and leaves the dialog open.
+        The duplicate message is <code>The Global Library already contains this VLNV.</code>
+        Click <strong>Create</strong>, or press Space while Create has focus. Enter does not activate Create.
+        <strong>Cancel</strong> closes the dialog without creating a component.
+      </p>
+
+      <h2 id="created"><span class="section-num">3.</span> After Create</h2>
+      <p>
+        The XML is saved under the Global Library default location in <code>vendor/library/name/version</code>.
+        The new component has Product Hierarchy <strong>Flat</strong>, Firmness <strong>Mutable</strong>, and Implementation <strong>HW</strong>. Tags are empty.
+        G-Lib reloads, expands that VLNV, and selects the version leaf.
+        The Component Editor opens on General (Component Summary). The Component Wizard does not run.
+        <a href="../../bottom-panel/output.en.html">Log Window</a> logs that the component XML was created, with the VLNV and the path.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/GlobalLibrary-NewIP-Created.jpg" alt="New IP shown in G-Lib and the Component Editor">
+        <figcaption>
+          After create. Tree <code>asicland / sample_ip / uart_test / 1.0</code>, tab <code>[sample_ip] uart_test (1.0) [HW Component]</code>.
+        </figcaption>
+      </figure>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-12</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qt — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="qt.html">
+  <link rel="alternate" hreflang="en" href="qt.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; License &rsaquo; Qt</nav>
+    <article>
+      <h1>Qt</h1>
+      <p class="error-toc">
+        <a href="#basis">Basis</a>
+        <a href="#modules">Module licenses</a>
+      </p>
+
+      <h2 id="basis">Basis</h2>
+      <p>
+        This table is the <strong>Qt 6.9.3</strong> open-source license.
+        The commercial license is not a column.
+      </p>
+      <p>
+        An LGPLv3 module page says
+        “GNU Lesser General Public License, version 3, or the GNU General Public License, version 2.”
+        <strong>O</strong> in the GPLv3 column follows
+        <a href="https://doc.qt.io/archives/qt-6.9/licensing.html" rel="noopener noreferrer" target="_blank">Qt 6.9 Licensing</a>,
+        which allows compliance with LGPL v3 or GPL v3.
+      </p>
+      <p>
+        A GPLv3-only module page names only “GNU General Public License, version 3.”
+        LGPLv3 and GPLv2 are <strong>X</strong>.
+        Qt Quick 3D is in that list.
+      </p>
+      <p>
+        Qt SQL is listed under Essential / Base in this table.
+        The Qt 6.9 module list classifies it as an add-on.
+      </p>
+      <p>
+        <strong>Used by AWM</strong> comes from <code>QtModules</code> in each <code>build/vs2026</code> project.
+        O means the module is listed. X means it is not.
+        The Qt Quick / QML row includes qml, quick, and quickwidgets.
+        Qt XML and Qt Print Support are also in <code>QtModules</code> and are not rows in this table.
+      </p>
+
+      <h2 id="modules">Module licenses</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Group</th>
+            <th>Module Name</th>
+            <th>LGPLv3</th>
+            <th>GPLv2</th>
+            <th>GPLv3</th>
+            <th>Used by AWM</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="8">Essential / Base</td>
+            <td>Qt Core</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>Required core module</td>
+          </tr>
+          <tr>
+            <td>Qt GUI</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>Graphics and window management</td>
+          </tr>
+          <tr>
+            <td>Qt Widgets</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>Desktop UI widgets</td>
+          </tr>
+          <tr>
+            <td>Qt Quick / QML</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>QML and dynamic UI engine</td>
+          </tr>
+          <tr>
+            <td>Qt Network</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>Network communication</td>
+          </tr>
+          <tr>
+            <td>Qt Test</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>Unit test module</td>
+          </tr>
+          <tr>
+            <td>Qt Sql</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>Database connectivity</td>
+          </tr>
+          <tr>
+            <td>Qt D-Bus</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>Unix/Linux IPC</td>
+          </tr>
+          <tr>
+            <td rowspan="12">Add-ons &amp; Graphics</td>
+            <td>Qt 3D</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>3D simulation and rendering</td>
+          </tr>
+          <tr>
+            <td>Qt SVG</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>SVG image rendering</td>
+          </tr>
+          <tr>
+            <td>Qt OpenGL</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>OpenGL integration</td>
+          </tr>
+          <tr>
+            <td>Qt Quick Controls</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>Standard UI controls</td>
+          </tr>
+          <tr>
+            <td>Qt Multimedia</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>Audio and video playback</td>
+          </tr>
+          <tr>
+            <td>Qt Positioning / Location</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>GPS and location services</td>
+          </tr>
+          <tr>
+            <td>Qt WebEngine</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>Chromium-based web view</td>
+          </tr>
+          <tr>
+            <td>Qt PDF</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>PDF document viewer</td>
+          </tr>
+          <tr>
+            <td>Qt Serial Port / Bus</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>Serial and CAN bus</td>
+          </tr>
+          <tr>
+            <td>Qt Remote Objects</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>IPC/RPC</td>
+          </tr>
+          <tr>
+            <td>Qt State Machines / SCXML</td><td>O</td><td>O</td><td>O</td><td>X</td>
+            <td>State machine compiler and framework</td>
+          </tr>
+          <tr>
+            <td>Qt Help</td><td>O</td><td>O</td><td>O</td><td>O</td>
+            <td>Help system and document viewer</td>
+          </tr>
+          <tr>
+            <td rowspan="8">GPLv3-only modules<br>(no GPLv2/LGPL)</td>
+            <td>Qt Charts</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>Charts and graphs (GPLv3 only)</td>
+          </tr>
+          <tr>
+            <td>Qt Data Visualization</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>3D data visualization (GPLv3 only)</td>
+          </tr>
+          <tr>
+            <td>Qt CoAP</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>CoAP for IoT (GPLv3 only)</td>
+          </tr>
+          <tr>
+            <td>Qt MQTT</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>MQTT for IoT (GPLv3 only)</td>
+          </tr>
+          <tr>
+            <td>Qt Virtual Keyboard</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>Virtual keyboard (GPLv3 only)</td>
+          </tr>
+          <tr>
+            <td>Qt Network Authorization</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>OAuth 1 and OAuth 2 (GPLv3 only)</td>
+          </tr>
+          <tr>
+            <td>Qt Lottie Animation</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>Lottie animation renderer (GPLv3 only)</td>
+          </tr>
+          <tr>
+            <td>Qt Quick 3D</td><td>X</td><td>X</td><td>O</td><td>X</td>
+            <td>High-performance 3D QML engine (GPLv3 only)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Qt 6.9 GPLv3-only modules not in this table:
+        Qt Graphs, Qt GRPC, Qt HTTP Server, Qt Quick 3D Physics, Qt Quick Timeline,
+        Qt Wayland Compositor, Qt 5 Compatibility APIs: Graphical Effects.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-10-14</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=202611051"></script>
+</body>
+</html>

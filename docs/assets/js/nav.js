@@ -1316,10 +1316,21 @@
 
   function renderNav(sidebar, nav, base, lang) {
     sidebar.innerHTML = '';
+    var homeHref = base + toLangHref(nav.home || 'index.html', lang);
+
+    var logoLink = document.createElement('a');
+    logoLink.className = 'sidebar-logo';
+    logoLink.href = homeHref;
+    var logo = document.createElement('img');
+    logo.src = base + 'picture/asicland_logo.png';
+    logo.alt = 'Asicland';
+    logoLink.appendChild(logo);
+    sidebar.appendChild(logoLink);
+
     var title = document.createElement('div');
     title.className = 'sidebar-title';
     var home = document.createElement('a');
-    home.href = base + toLangHref(nav.home || 'index.html', lang);
+    home.href = homeHref;
     home.textContent = pickTitle(nav, lang) || 'Manual';
     title.appendChild(home);
     sidebar.appendChild(title);

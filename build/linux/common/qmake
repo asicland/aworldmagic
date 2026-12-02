@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Linux qmake wrapper: applies -spec linux-g++ (not settable in .pro).
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+AWM_QT_DEFAULT="/home/awmroot/bin/local/QT/6.9.3/release"
+
+if [[ -n "${AWM_QT_PREFIX:-}" ]]; then
+    QT_PREFIX="$AWM_QT_PREFIX"
+elif [[ -x "${AWM_QT_DEFAULT}/bin/qmake" ]]; then
+    QT_PREFIX="$AWM_QT_DEFAULT"
+else
+    QT_PREFIX=""
+fi
+
+if [[ -n "$QT_PREFIX" && -x "${QT_PREFIX}/bin/qmake" ]]; then
+    exec "${QT_PREFIX}/bin/qmake" -spec linux-g++ "$@"
+fi
+
+if command -v qmake >/dev/null 2>&1; then
+    exec qmake -spec linux-g++ "$@"
+fi
+
+echo "qmake not found. Set AWM_QT_PREFIX or put qmake on PATH." >&2
+exit 1

@@ -1,0 +1,129 @@
+#pragma once
+
+#ifdef AWM_SHARED_LIB
+#define AWM_QT_CLASS_EXPORT  Q_DECL_EXPORT
+#else
+#define AWM_QT_CLASS_EXPORT
+#endif
+
+
+#ifdef AL_COMM_DLL
+#define AL_COMM_EXPORT Q_DECL_EXPORT
+#else
+#define AL_COMM_EXPORT Q_DECL_IMPORT
+#endif
+
+#ifdef AL_SIGNAL_DLL
+#define AL_SIGNAL_EXPORT Q_DECL_EXPORT
+#else
+#define AL_SIGNAL_EXPORT Q_DECL_IMPORT
+#endif
+
+#ifdef AL_SIGNAL2_DLL
+#define AL_SIGNAL2_EXPORT Q_DECL_EXPORT
+#else
+#define AL_SIGNAL2_EXPORT Q_DECL_IMPORT
+#endif
+
+// Added: 27.08.2026 — Export macro for AL_Theme DLL (Metro Theme/Accent manager).
+#ifdef AL_THEME_DLL
+#define AL_THEME_EXPORT Q_DECL_EXPORT
+#else
+#define AL_THEME_EXPORT Q_DECL_IMPORT
+#endif
+
+#ifdef AL_UI_DLL
+#define AL_UI_EXPORT Q_DECL_EXPORT
+#else
+#define AL_UI_EXPORT Q_DECL_IMPORT
+#endif
+
+#ifdef AL_UI2_DLL
+#define AL_UI2_EXPORT Q_DECL_EXPORT
+#else
+#define AL_UI2_EXPORT Q_DECL_IMPORT
+#endif
+
+#ifdef AL_PYTHON_DLL
+#define AL_PYTHON_EXPORT Q_DECL_EXPORT
+#else
+#define AL_PYTHON_EXPORT Q_DECL_IMPORT
+#endif
+
+
+#ifdef AL_IPXACTModels_DLL
+#define AL_IPXACTModels_EXPORT Q_DECL_EXPORT
+#else
+#define AL_IPXACTModels_EXPORT Q_DECL_IMPORT
+#endif
+
+#ifdef AL_KactusAPI_DLL
+#define AL_KactusAPI_EXPORT Q_DECL_EXPORT
+#else
+#define AL_KactusAPI_EXPORT Q_DECL_IMPORT
+#endif
+
+
+#ifdef AL_AwmApi_DLL
+#define AL_AWMAPI_EXPORT Q_DECL_EXPORT
+#else
+#define AL_AWMAPI_EXPORT Q_DECL_IMPORT
+#endif
+
+
+#ifdef AL_INTERFACE_DLL
+#define AL_INTERFACE_EXPORT Q_DECL_EXPORT
+#else
+#define AL_INTERFACE_EXPORT Q_DECL_IMPORT
+#endif
+
+#ifdef AL_BEHAVIOR_DLL
+#define AL_BEHAVIOR_EXPORT Q_DECL_EXPORT
+#else
+#define AL_BEHAVIOR_EXPORT Q_DECL_IMPORT
+#endif
+
+#ifdef AL_SIM_DLL
+#define AL_SIM_EXPORT Q_DECL_EXPORT
+#else
+#define AL_SIM_EXPORT Q_DECL_IMPORT
+#endif
+
+
+#ifdef AL_VIEW_DLL
+#define AL_VIEW_EXPORT Q_DECL_EXPORT
+#else
+#define AL_VIEW_EXPORT Q_DECL_IMPORT
+#endif
+
+#ifdef AL_VIEWMODEL_DLL
+#define AL_VIEWMODEL_EXPORT Q_DECL_EXPORT
+#else
+#define AL_VIEWMODEL_EXPORT Q_DECL_IMPORT
+#endif
+
+#ifdef AL_MODEL_DLL
+#define AL_MODEL_EXPORT Q_DECL_EXPORT
+#else
+#define AL_MODEL_EXPORT Q_DECL_IMPORT
+#endif
+
+
+#ifdef AL_FACTORY_DLL
+#define AL_FACTORY_EXPORT Q_DECL_EXPORT
+#else
+#define AL_FACTORY_EXPORT Q_DECL_IMPORT
+#endif
+
+
+#ifdef AL_MAINWINDOW_DLL
+#define AL_MAINWINDOW_EXPORT Q_DECL_EXPORT
+#else
+#define AL_MAINWINDOW_EXPORT Q_DECL_IMPORT
+#endif
+
+#ifdef UI_VIEW_DLL
+#define UI_VIEW_EXPORT Q_DECL_EXPORT
+#else
+#define UI_VIEW_EXPORT Q_DECL_IMPORT
+#endif

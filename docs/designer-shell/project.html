@@ -11,7 +11,7 @@
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; 아래 패널 &rsaquo; Console &rsaquo; project</nav>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; Bottom Panel &rsaquo; Console &rsaquo; project</nav>
     <article>
       <h1>Designer Shell — Project</h1>
 
@@ -176,7 +176,7 @@ project create -prjname=NAME -vendor=VENDOR -version=VER -cputype=CPU
           </tr>
           <tr>
             <td><code>-cputype=CPU</code></td>
-            <td><code>cm0</code> | <code>cm3</code> | <code>riscv</code> | <code>custom</code> (대소문자·별칭 허용)</td>
+            <td><code>custom</code> (대소문자 허용. <code>Custom</code>도 같음)</td>
           </tr>
           <tr>
             <td><code>-soc=SOC</code></td>
@@ -184,7 +184,7 @@ project create -prjname=NAME -vendor=VENDOR -version=VER -cputype=CPU
           </tr>
           <tr>
             <td><code>-prjver=N</code></td>
-            <td>프로젝트 버전 <code>0</code>|<code>1</code> (또는 ver0|ver1). CPU 유형에 따라 강제될 수 있음</td>
+            <td>프로젝트 버전 <code>0</code>|<code>1</code> (또는 ver0|ver1)</td>
           </tr>
           <tr>
             <td><code>-parent=DIR</code></td>
@@ -194,7 +194,7 @@ project create -prjname=NAME -vendor=VENDOR -version=VER -cputype=CPU
       </table>
       <pre>project create
 project create -prjname=MyPrj -vendor=asicland -version=1.0 \
-               -cputype=cm3 -prjver=1 -soc=soc</pre>
+               -cputype=custom -prjver=1 -soc=soc</pre>
 
       <h2 id="design-new"><span class="section-num">7.</span> project design new</h2>
       <pre>project design new -vendor=V -library=L -name=N -version=Ver</pre>
@@ -301,6 +301,6 @@ project get ip -vendor=V -library=L -name=N -version=Ver</pre>
       <footer class="page-footer">AWorldMagic User Manual · 2026-10-02</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202611051"></script>
+  <script src="../assets/js/nav.js?v=202612029"></script>
 </body>
 </html>

@@ -20,16 +20,6 @@ NAV_JS_HEADER = """/**
 """
 
 NAV_JS_FOOTER = """
-  function currentFileName() {
-    var path = window.location.pathname.replace(/\\\\/g, '/');
-    var name = path.substring(path.lastIndexOf('/') + 1);
-    return name || 'index.html';
-  }
-
-  function currentLang() {
-    return /\\.en\\.html$/i.test(currentFileName()) ? 'en' : 'ko';
-  }
-
   function pickTitle(node, lang) {
     if (!node) return '';
     var t = node.title;
@@ -62,10 +52,6 @@ NAV_JS_FOOTER = """
       ? stripped.replace(/\\.html$/i, '.en.html')
       : stripped;
     return next + parts.query + parts.hash;
-  }
-
-  function siblingPageHref(lang) {
-    return toLangHref(currentFileName(), lang);
   }
 
   function getBasePath() {
@@ -177,20 +163,6 @@ NAV_JS_FOOTER = """
     return details;
   }
 
-  function renderLangSwitch(lang) {
-    var wrap = document.createElement('div');
-    wrap.className = 'lang-switch';
-    ['ko', 'en'].forEach(function (code) {
-      var a = document.createElement('a');
-      a.href = siblingPageHref(code);
-      a.textContent = code === 'ko' ? 'KO' : 'EN';
-      a.setAttribute('hreflang', code);
-      if (code === lang) a.classList.add('active');
-      wrap.appendChild(a);
-    });
-    return wrap;
-  }
-
   function renderNav(sidebar, nav, base, lang) {
     sidebar.innerHTML = '';
     var title = document.createElement('div');
@@ -200,7 +172,6 @@ NAV_JS_FOOTER = """
     home.textContent = pickTitle(nav, lang) || 'Manual';
     title.appendChild(home);
     sidebar.appendChild(title);
-    sidebar.appendChild(renderLangSwitch(lang));
 
     (nav.sections || []).forEach(function (section) {
       sidebar.appendChild(renderSection(section, base, lang));
@@ -212,7 +183,7 @@ NAV_JS_FOOTER = """
     if (!sidebar) return;
 
     var base = getBasePath();
-    renderNav(sidebar, MANUAL_NAV, base, currentLang());
+    renderNav(sidebar, MANUAL_NAV, base, 'ko');
   }
 
   if (document.readyState === 'loading') {

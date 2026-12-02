@@ -101,6 +101,8 @@ py -3 doc/www/user-manual/aworldmagic/_bootstrap/generate_pages.py
 
 | 날짜 | 내용 |
 |------|------|
+| 2026-12-02 | Getting Started › Install on Windows — 설치 파일을 asicland-aworldmagic-github-setup.zip / asicland-aworldmagic-github-setup.exe 로 변경 (한/영) |
+| 2026-12-02 | Getting Started › Overview — 제품 소개, 사용 흐름, 다른 설계 도구와 다른 점, 활용 효과 (한글) |
 | 2026-10-15 | 샘플 잎 본문 작성 (메인 메뉴, 왼쪽 트리, HW Design, Simulation, Synthesis, Bus interfaces). Instantiations, G-Lib Import Excel, Prj-Lib·G-Lib Open Containing Folder, Console design/system/hdl/ipxact/texteditor 추가 |
 | 2026-10-15 | 아래 패널 › Log Window (한/영, 로그 줄·우클릭·더블 클릭). Output 페이지 이름 변경 |
 | 2026-10-15 | 오른쪽 패널 › Ad-hoc Port Editor (한/영, 포트 목록·Ad-hoc 체크·Tied value) |

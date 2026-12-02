@@ -7,22 +7,31 @@
   "sections": [
     {
       "id": "getting-started",
-      "title": { "ko": "시작하기", "en": "Getting Started" },
+      "title": { "ko": "Getting Started", "en": "Getting Started" },
       "children": [
+        { "title": { "ko": "Overview", "en": "Overview" }, "href": "getting-started/overview.html" },
+        { "title": { "ko": "Install on Windows", "en": "Install on Windows" }, "href": "getting-started/install-app-windows.html" },
         {
-          "title": { "ko": "설치", "en": "Install" },
+          "id": "how-to-build-ubuntu-26",
+          "title": { "ko": "Build on Ubuntu-26.04", "en": "Build on Ubuntu-26.04" },
           "children": [
-            { "title": { "ko": "App 설치하기 (Windows)", "en": "Install App (Windows)" }, "href": "getting-started/install-app-windows.html" },
-            { "title": { "ko": "App 설치하기 (Linux)", "en": "Install App (Linux)" }, "href": "getting-started/install-app-linux.html" }
+            { "title": { "ko": "Overview", "en": "Overview" }, "href": "how-to-build-ubuntu-26/overview.html" },
+            { "title": { "ko": "Setup Ubuntu26.04-LTS", "en": "Setup Ubuntu26.04-LTS" }, "href": "how-to-build-ubuntu-26/setup-ubuntu.html" },
+            { "title": { "ko": "Build QT6.9.3", "en": "Build QT6.9.3" }, "href": "how-to-build-ubuntu-26/build-qt-6.9.3.html" },
+            { "title": { "ko": "Build Verilator v5.052", "en": "Build Verilator v5.052" }, "href": "how-to-build-ubuntu-26/build-verilator-v5.052.html" },
+            { "title": { "ko": "Build AWorldMagic", "en": "Build AWorldMagic" }, "href": "how-to-build-ubuntu-26/build-aworldmagic.html" }
           ]
         },
-        { "title": { "ko": "Quick Start", "en": "Quick Start" }, "href": "getting-started/quick-start.html" },
-        { "title": { "ko": "화면 구성", "en": "Window Layout" }, "href": "getting-started/window-layout.html" }
+        { "title": { "ko": "Quick Start", "en": "Quick Start" }, "href": "getting-started/quick-start.html" }
       ]
     },
     {
+      "id": "gui",
+      "title": { "ko": "GUI", "en": "GUI" },
+      "children": [
+    {
       "id": "main-menu",
-      "title": { "ko": "메인 메뉴", "en": "Main Menu" },
+      "title": { "ko": "Main Menu", "en": "Main Menu" },
       "children": [
         {
           "title": { "ko": "File", "en": "File" },
@@ -54,6 +63,7 @@
               "children": [
                 { "title": { "ko": "Project", "en": "Project" }, "href": "main-menu/project/new-project.html" },
                 { "title": { "ko": "Design", "en": "Design" }, "href": "main-menu/project/new-design.html" },
+                { "title": { "ko": "Design Wrapper", "en": "Design Wrapper" }, "href": "main-menu/project/new-design-wrapper.html" },
                 { "title": { "ko": "IP", "en": "IP" }, "href": "main-menu/project/new-ip.html" },
                 { "title": { "ko": "IO", "en": "IO" }, "href": "main-menu/project/new-io.html" },
                 { "title": { "ko": "BusAbsDef", "en": "BusAbsDef" }, "href": "main-menu/project/new-busabsdef.html" }
@@ -68,8 +78,35 @@
           ]
         },
         {
+          "id": "simulation",
+          "title": { "ko": "Simulation", "en": "Simulation" },
+          "children": [
+            { "title": { "ko": "Make TestBench", "en": "Make TestBench" }, "href": "simulation/make-testbench.html" },
+            {
+              "title": { "ko": "Build TestCase", "en": "Build TestCase" },
+              "children": [
+                { "title": { "ko": "All", "en": "All" }, "href": "simulation/build-all.html" },
+                { "title": { "ko": "Select", "en": "Select" }, "href": "simulation/build-select.html" },
+                { "title": { "ko": "Current", "en": "Current" }, "href": "simulation/build-current.html" }
+              ]
+            },
+            {
+              "title": { "ko": "Regression TestCase", "en": "Regression TestCase" },
+              "children": [
+                { "title": { "ko": "All", "en": "All" }, "href": "simulation/regression-all.html" },
+                { "title": { "ko": "Select", "en": "Select" }, "href": "simulation/regression-select.html" },
+                { "title": { "ko": "Current", "en": "Current" }, "href": "simulation/regression-current.html" }
+              ]
+            },
+            { "title": { "ko": "Verilog List", "en": "Verilog List" }, "href": "simulation/generate-verilog-list.html" },
+            { "title": { "ko": "Break All", "en": "Break All" }, "href": "simulation/break-all.html" }
+          ]
+        },
+        {
           "title": { "ko": "View", "en": "View" },
           "children": [
+            { "title": { "ko": "Designer Shell", "en": "Designer Shell" }, "href": "main-menu/view/designer-shell.html" },
+            { "title": { "ko": "Log Window", "en": "Log Window" }, "href": "main-menu/view/log-window.html" },
             { "title": { "ko": "Show Welcome Screen", "en": "Show Welcome Screen" }, "href": "main-menu/view/welcome.html" },
             { "title": { "ko": "Close All Tabs", "en": "Close All Tabs" }, "href": "main-menu/view/close-all-tabs.html" },
             { "title": { "ko": "Show Console", "en": "Show Console" }, "href": "main-menu/view/show-console.html" },
@@ -94,7 +131,7 @@
     },
     {
       "id": "left-trees",
-      "title": { "ko": "왼쪽 트리", "en": "Left Trees" },
+      "title": { "ko": "Left Trees", "en": "Left Trees" },
       "children": [
         {
           "title": { "ko": "Project Design Tree", "en": "Project Design Tree" },
@@ -250,7 +287,7 @@
     },
     {
       "id": "right-panel",
-      "title": { "ko": "오른쪽 패널", "en": "Right Panel" },
+      "title": { "ko": "Right Panel", "en": "Right Panel" },
       "children": [
         { "title": { "ko": "Component Instance Details", "en": "Component Instance Details" }, "href": "right-panel/component-instance.html" },
         { "title": { "ko": "Ad-hoc Port Editor", "en": "Ad-hoc Port Editor" }, "href": "right-panel/adhoc-port.html" },
@@ -261,7 +298,7 @@
     },
     {
       "id": "bottom-panel",
-      "title": { "ko": "아래 패널", "en": "Bottom Panel" },
+      "title": { "ko": "Bottom Panel", "en": "Bottom Panel" },
       "children": [
         {
           "title": { "ko": "Console", "en": "Console" },
@@ -280,102 +317,7 @@
         },
         { "title": { "ko": "Log Window", "en": "Log Window" }, "href": "bottom-panel/output.html" }
       ]
-    },
-    {
-      "id": "simulation",
-      "title": { "ko": "Simulation", "en": "Simulation" },
-      "children": [
-        { "title": { "ko": "Make TestBench", "en": "Make TestBench" }, "href": "simulation/make-testbench.html" },
-        {
-          "title": { "ko": "Build TestCase", "en": "Build TestCase" },
-          "children": [
-            { "title": { "ko": "All", "en": "All" }, "href": "simulation/build-all.html" },
-            { "title": { "ko": "Select", "en": "Select" }, "href": "simulation/build-select.html" },
-            { "title": { "ko": "Current", "en": "Current" }, "href": "simulation/build-current.html" }
-          ]
-        },
-        {
-          "title": { "ko": "Regression TestCase", "en": "Regression TestCase" },
-          "children": [
-            { "title": { "ko": "All", "en": "All" }, "href": "simulation/regression-all.html" },
-            { "title": { "ko": "Select", "en": "Select" }, "href": "simulation/regression-select.html" },
-            { "title": { "ko": "Current", "en": "Current" }, "href": "simulation/regression-current.html" }
-          ]
-        },
-        { "title": { "ko": "Verilog List", "en": "Verilog List" }, "href": "simulation/generate-verilog-list.html" },
-        { "title": { "ko": "Break All", "en": "Break All" }, "href": "simulation/break-all.html" }
-      ]
-    },
-    {
-      "id": "synthesis",
-      "title": { "ko": "Synthesis", "en": "Synthesis" },
-      "children": [
-        { "title": { "ko": "Generate Verilog List", "en": "Generate Verilog List" }, "href": "synthesis/generate-verilog-list.html" },
-        { "title": { "ko": "Generate SDC", "en": "Generate SDC" }, "href": "synthesis/generate-sdc.html" },
-        { "title": { "ko": "Run Synthesis", "en": "Run Synthesis" }, "href": "synthesis/run.html" },
-        { "title": { "ko": "Break", "en": "Break" }, "href": "synthesis/break.html" }
-      ]
-    },
-    {
-      "id": "validation",
-      "title": { "ko": "검증", "en": "Validation" },
-      "children": [
-        { "title": { "ko": "Double Click", "en": "Double Click" }, "href": "app-guide/validator/double-click.html", "status": "draft" },
-        { "title": { "ko": "AbstractionDef/GLib", "en": "AbstractionDef/GLib" }, "href": "app-guide/validator/abstractiondef-glib.html", "status": "draft" },
-        { "title": { "ko": "PortMap/ProjectLib", "en": "PortMap/ProjectLib" }, "href": "app-guide/validator/portmap-projectlib.html", "status": "draft" }
-      ]
-    },
-    {
-      "id": "ip-xact",
-      "title": { "ko": "IP-XACT", "en": "IP-XACT" },
-      "children": [
-        { "title": { "ko": "Q&A", "en": "Q&A" }, "href": "ip-xact/qa.html", "status": "draft" }
-      ]
-    },
-    {
-      "id": "build",
-      "title": { "ko": "빌드", "en": "Build" },
-      "children": [
-        {
-          "id": "how-to-build-ubuntu-26",
-          "title": { "ko": "Ubuntu 26.04", "en": "Ubuntu 26.04" },
-          "children": [
-            { "title": { "ko": "Overview", "en": "Overview" }, "href": "how-to-build-ubuntu-26/overview.html" },
-            { "title": { "ko": "Setup Ubuntu26.04-LTS", "en": "Setup Ubuntu26.04-LTS" }, "href": "how-to-build-ubuntu-26/setup-ubuntu.html" },
-            { "title": { "ko": "Build QT6.9.3", "en": "Build QT6.9.3" }, "href": "how-to-build-ubuntu-26/build-qt-6.9.3.html" },
-            { "title": { "ko": "Build Verilator v5.052", "en": "Build Verilator v5.052" }, "href": "how-to-build-ubuntu-26/build-verilator-v5.052.html" },
-            { "title": { "ko": "Build AWorldMagic", "en": "Build AWorldMagic" }, "href": "how-to-build-ubuntu-26/build-aworldmagic.html" }
-          ]
-        },
-        {
-          "id": "how-to-build-rocky8",
-          "title": { "ko": "Rocky 8", "en": "Rocky 8" },
-          "children": [
-            { "title": { "ko": "Overview", "en": "Overview" }, "href": "how-to-build-rocky8/overview.html" },
-            { "title": { "ko": "Setup Ubuntu26.04-LTS", "en": "Setup Ubuntu26.04-LTS" }, "href": "how-to-build-rocky8/setup-ubuntu.html" },
-            { "title": { "ko": "Build QT6.9.3", "en": "Build QT6.9.3" }, "href": "how-to-build-rocky8/build-qt-6.9.3.html" },
-            { "title": { "ko": "Build help2man", "en": "Build help2man" }, "href": "how-to-build-rocky8/build-help2man.html" },
-            { "title": { "ko": "Build Verilator v5.052", "en": "Build Verilator v5.052" }, "href": "how-to-build-rocky8/build-verilator-v5.052.html" },
-            { "title": { "ko": "Build AWorldMagic", "en": "Build AWorldMagic" }, "href": "how-to-build-rocky8/build-aworldmagic.html" }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "license",
-      "title": { "ko": "라이센스", "en": "License" },
-      "children": [
-        { "title": { "ko": "Qt", "en": "Qt" }, "href": "license/qt.html" }
-      ]
-    },
-    {
-      "id": "release-note",
-      "title": { "ko": "릴리스 노트", "en": "Release Note" },
-      "children": [
-        { "title": { "ko": "v1.4.0.12", "en": "v1.4.0.12" }, "href": "release-note/v1.4.0.12.html" },
-        { "title": { "ko": "v1.4.0.11", "en": "v1.4.0.11" }, "href": "release-note/v1.4.0.11.html" },
-        { "title": { "ko": "v1.4.0.8", "en": "v1.4.0.8" }, "href": "release-note/v1.4.0.8.html" },
-        { "title": { "ko": "v1.4.0.5", "en": "v1.4.0.5" }, "href": "release-note/v1.4.0.5.html" }
+    }
       ]
     }
   ]

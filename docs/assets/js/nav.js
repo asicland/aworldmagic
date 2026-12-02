@@ -16,1198 +16,29 @@
     {
       "id": "getting-started",
       "title": {
-        "ko": "시작하기",
+        "ko": "Getting Started",
         "en": "Getting Started"
       },
       "children": [
         {
           "title": {
-            "ko": "설치",
-            "en": "Install"
+            "ko": "Overview",
+            "en": "Overview"
           },
-          "children": [
-            {
-              "title": {
-                "ko": "App 설치하기 (Windows)",
-                "en": "Install App (Windows)"
-              },
-              "href": "getting-started/install-app-windows.html"
-            },
-            {
-              "title": {
-                "ko": "App 설치하기 (Linux)",
-                "en": "Install App (Linux)"
-              },
-              "href": "getting-started/install-app-linux.html"
-            }
-          ]
+          "href": "getting-started/overview.html"
         },
         {
           "title": {
-            "ko": "Quick Start",
-            "en": "Quick Start"
+            "ko": "Install on Windows",
+            "en": "Install on Windows"
           },
-          "href": "getting-started/quick-start.html"
+          "href": "getting-started/install-app-windows.html"
         },
-        {
-          "title": {
-            "ko": "화면 구성",
-            "en": "Window Layout"
-          },
-          "href": "getting-started/window-layout.html"
-        }
-      ]
-    },
-    {
-      "id": "main-menu",
-      "title": {
-        "ko": "메인 메뉴",
-        "en": "Main Menu"
-      },
-      "children": [
-        {
-          "title": {
-            "ko": "File",
-            "en": "File"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "Save Current",
-                "en": "Save Current"
-              },
-              "href": "main-menu/file/save-current.html"
-            },
-            {
-              "title": {
-                "ko": "Save All",
-                "en": "Save All"
-              },
-              "href": "main-menu/file/save-all.html"
-            },
-            {
-              "title": {
-                "ko": "Manual Reload",
-                "en": "Manual Reload"
-              },
-              "href": "main-menu/file/manual-reload.html"
-            },
-            {
-              "title": {
-                "ko": "Quit",
-                "en": "Quit"
-              },
-              "href": "main-menu/file/quit.html"
-            }
-          ]
-        },
-        {
-          "title": {
-            "ko": "Global Library",
-            "en": "Global Library"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "New",
-                "en": "New"
-              },
-              "children": [
-                {
-                  "title": {
-                    "ko": "IP",
-                    "en": "IP"
-                  },
-                  "href": "main-menu/global-library/new-ip.html"
-                },
-                {
-                  "title": {
-                    "ko": "IO",
-                    "en": "IO"
-                  },
-                  "href": "main-menu/global-library/new-io.html"
-                }
-              ]
-            },
-            {
-              "title": {
-                "ko": "Configure",
-                "en": "Configure"
-              },
-              "href": "main-menu/global-library/configure.html"
-            }
-          ]
-        },
-        {
-          "title": {
-            "ko": "Project",
-            "en": "Project"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "New",
-                "en": "New"
-              },
-              "children": [
-                {
-                  "title": {
-                    "ko": "Project",
-                    "en": "Project"
-                  },
-                  "href": "main-menu/project/new-project.html"
-                },
-                {
-                  "title": {
-                    "ko": "Design",
-                    "en": "Design"
-                  },
-                  "href": "main-menu/project/new-design.html"
-                },
-                {
-                  "title": {
-                    "ko": "IP",
-                    "en": "IP"
-                  },
-                  "href": "main-menu/project/new-ip.html"
-                },
-                {
-                  "title": {
-                    "ko": "IO",
-                    "en": "IO"
-                  },
-                  "href": "main-menu/project/new-io.html"
-                },
-                {
-                  "title": {
-                    "ko": "BusAbsDef",
-                    "en": "BusAbsDef"
-                  },
-                  "href": "main-menu/project/new-busabsdef.html"
-                }
-              ]
-            },
-            {
-              "title": {
-                "ko": "Open Project",
-                "en": "Open Project"
-              },
-              "href": "main-menu/project/open.html"
-            },
-            {
-              "title": {
-                "ko": "Close Project",
-                "en": "Close Project"
-              },
-              "href": "main-menu/project/close.html"
-            },
-            {
-              "title": {
-                "ko": "Import Project",
-                "en": "Import Project"
-              },
-              "href": "main-menu/project/import.html"
-            },
-            {
-              "title": {
-                "ko": "Export Project",
-                "en": "Export Project"
-              },
-              "href": "main-menu/project/export.html"
-            },
-            {
-              "title": {
-                "ko": "Configure",
-                "en": "Configure"
-              },
-              "href": "main-menu/project/configure.html"
-            },
-            {
-              "title": {
-                "ko": "Remove Project",
-                "en": "Remove Project"
-              },
-              "href": "main-menu/project/remove.html"
-            }
-          ]
-        },
-        {
-          "title": {
-            "ko": "View",
-            "en": "View"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "Show Welcome Screen",
-                "en": "Show Welcome Screen"
-              },
-              "href": "main-menu/view/welcome.html"
-            },
-            {
-              "title": {
-                "ko": "Close All Tabs",
-                "en": "Close All Tabs"
-              },
-              "href": "main-menu/view/close-all-tabs.html"
-            },
-            {
-              "title": {
-                "ko": "Show Console",
-                "en": "Show Console"
-              },
-              "href": "main-menu/view/show-console.html"
-            },
-            {
-              "title": {
-                "ko": "Appearance",
-                "en": "Appearance"
-              },
-              "children": [
-                {
-                  "title": {
-                    "ko": "Theme",
-                    "en": "Theme"
-                  },
-                  "href": "main-menu/view/theme.html"
-                },
-                {
-                  "title": {
-                    "ko": "Accent",
-                    "en": "Accent"
-                  },
-                  "href": "main-menu/view/accent.html"
-                },
-                {
-                  "title": {
-                    "ko": "Font",
-                    "en": "Font"
-                  },
-                  "href": "main-menu/view/font.html"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": {
-            "ko": "Help",
-            "en": "Help"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "User Manual",
-                "en": "User Manual"
-              },
-              "href": "main-menu/help/user-manual.html"
-            },
-            {
-              "title": {
-                "ko": "About",
-                "en": "About"
-              },
-              "href": "main-menu/help/about.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "left-trees",
-      "title": {
-        "ko": "왼쪽 트리",
-        "en": "Left Trees"
-      },
-      "children": [
-        {
-          "title": {
-            "ko": "Project Design Tree",
-            "en": "Project Design Tree"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "개요",
-                "en": "Overview"
-              },
-              "href": "trees/project-design/overview.html"
-            },
-            {
-              "title": {
-                "ko": "열기",
-                "en": "Open"
-              },
-              "children": [
-                {
-                  "title": {
-                    "ko": "Open Component",
-                    "en": "Open Component"
-                  },
-                  "href": "trees/project-design/open-component.html"
-                },
-                {
-                  "title": {
-                    "ko": "Open HW Design",
-                    "en": "Open HW Design"
-                  },
-                  "href": "trees/project-design/open-hw-design.html"
-                },
-                {
-                  "title": {
-                    "ko": "Open XML",
-                    "en": "Open XML"
-                  },
-                  "href": "trees/project-design/open-xml.html"
-                },
-                {
-                  "title": {
-                    "ko": "Open Containing Folder",
-                    "en": "Open Containing Folder"
-                  },
-                  "href": "trees/project-design/open-folder.html"
-                }
-              ]
-            },
-            {
-              "title": {
-                "ko": "편집",
-                "en": "Edit"
-              },
-              "children": [
-                {
-                  "title": {
-                    "ko": "New Design",
-                    "en": "New Design"
-                  },
-                  "href": "trees/project-design/new-design.html"
-                },
-                {
-                  "title": {
-                    "ko": "Copy to Design",
-                    "en": "Copy to Design"
-                  },
-                  "href": "trees/project-design/copy-to-design.html"
-                },
-                {
-                  "title": {
-                    "ko": "Delete this Design",
-                    "en": "Delete this Design"
-                  },
-                  "href": "trees/project-design/delete-design.html"
-                },
-                {
-                  "title": {
-                    "ko": "Generate Verilog",
-                    "en": "Generate Verilog"
-                  },
-                  "href": "trees/project-design/generate-verilog.html"
-                }
-              ]
-            },
-            {
-              "title": {
-                "ko": "Excel",
-                "en": "Excel"
-              },
-              "children": [
-                {
-                  "title": {
-                    "ko": "Export All Data to Excel",
-                    "en": "Export All Data to Excel"
-                  },
-                  "href": "trees/project-design/export-excel.html"
-                },
-                {
-                  "title": {
-                    "ko": "Import All Data from Excel",
-                    "en": "Import All Data from Excel"
-                  },
-                  "href": "trees/project-design/import-excel.html"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": {
-            "ko": "Project Library Tree",
-            "en": "Project Library Tree"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "개요",
-                "en": "Overview"
-              },
-              "href": "trees/project-library/overview.html"
-            },
-            {
-              "title": {
-                "ko": "열기",
-                "en": "Open"
-              },
-              "children": [
-                {
-                  "title": {
-                    "ko": "Open XML",
-                    "en": "Open XML"
-                  },
-                  "href": "trees/project-library/open-xml.html"
-                },
-                {
-                  "title": {
-                    "ko": "Open Containing Folder",
-                    "en": "Open Containing Folder"
-                  },
-                  "href": "trees/project-library/open-folder.html"
-                }
-              ]
-            },
-            {
-              "title": {
-                "ko": "Component",
-                "en": "Component"
-              },
-              "children": [
-                {
-                  "title": {
-                    "ko": "Open Component",
-                    "en": "Open Component"
-                  },
-                  "href": "trees/project-library/open-component.html"
-                },
-                {
-                  "title": {
-                    "ko": "Component Wizard",
-                    "en": "Component Wizard"
-                  },
-                  "href": "trees/project-library/component-wizard.html"
-                },
-                {
-                  "title": {
-                    "ko": "Copy this VLNV",
-                    "en": "Copy this VLNV"
-                  },
-                  "href": "trees/project-library/copy-vlnv.html"
-                },
-                {
-                  "title": {
-                    "ko": "Rename this VLNV",
-                    "en": "Rename this VLNV"
-                  },
-                  "href": "trees/project-library/rename-vlnv.html"
-                },
-                {
-                  "title": {
-                    "ko": "Delete this VLNV",
-                    "en": "Delete this VLNV"
-                  },
-                  "href": "trees/project-library/delete-vlnv.html"
-                }
-              ]
-            },
-            {
-              "title": {
-                "ko": "Bus",
-                "en": "Bus"
-              },
-              "children": [
-                {
-                  "title": {
-                    "ko": "Open Bus Interface",
-                    "en": "Open Bus Interface"
-                  },
-                  "href": "trees/project-library/open-bus.html"
-                }
-              ]
-            },
-            {
-              "title": {
-                "ko": "New",
-                "en": "New"
-              },
-              "children": [
-                {
-                  "title": {
-                    "ko": "IP",
-                    "en": "IP"
-                  },
-                  "href": "trees/project-library/new-ip.html"
-                },
-                {
-                  "title": {
-                    "ko": "IO",
-                    "en": "IO"
-                  },
-                  "href": "trees/project-library/new-io.html"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": {
-            "ko": "Project File Tree",
-            "en": "Project File Tree"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "개요",
-                "en": "Overview"
-              },
-              "href": "trees/project-file/overview.html"
-            },
-            {
-              "title": {
-                "ko": "Open",
-                "en": "Open"
-              },
-              "href": "trees/project-file/open.html"
-            },
-            {
-              "title": {
-                "ko": "Open Containing Folder",
-                "en": "Open Containing Folder"
-              },
-              "href": "trees/project-file/open-folder.html"
-            }
-          ]
-        },
-        {
-          "title": {
-            "ko": "Global Library Tree",
-            "en": "Global Library Tree"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "개요",
-                "en": "Overview"
-              },
-              "href": "trees/global-library/overview.html"
-            },
-            {
-              "title": {
-                "ko": "열기",
-                "en": "Open"
-              },
-              "children": [
-                {
-                  "title": {
-                    "ko": "Open XML",
-                    "en": "Open XML"
-                  },
-                  "href": "trees/global-library/open-xml.html"
-                },
-                {
-                  "title": {
-                    "ko": "Open Containing Folder",
-                    "en": "Open Containing Folder"
-                  },
-                  "href": "trees/global-library/open-folder.html"
-                }
-              ]
-            },
-            {
-              "title": {
-                "ko": "Component",
-                "en": "Component"
-              },
-              "children": [
-                {
-                  "title": {
-                    "ko": "Import Port From Rtl",
-                    "en": "Import Port From Rtl"
-                  },
-                  "href": "trees/global-library/import-port-rtl.html"
-                },
-                {
-                  "title": {
-                    "ko": "Component Wizard",
-                    "en": "Component Wizard"
-                  },
-                  "href": "trees/global-library/component-wizard.html"
-                },
-                {
-                  "title": {
-                    "ko": "Copy to Project Library",
-                    "en": "Copy to Project Library"
-                  },
-                  "href": "trees/global-library/copy-to-project.html"
-                },
-                {
-                  "title": {
-                    "ko": "Copy to Global Library",
-                    "en": "Copy to Global Library"
-                  },
-                  "href": "trees/global-library/copy-to-global.html"
-                },
-                {
-                  "title": {
-                    "ko": "Excel",
-                    "en": "Excel"
-                  },
-                  "href": "trees/global-library/excel.html"
-                },
-                {
-                  "title": {
-                    "ko": "Import All Data from Excel",
-                    "en": "Import All Data from Excel"
-                  },
-                  "href": "trees/global-library/import-excel.html"
-                },
-                {
-                  "title": {
-                    "ko": "Export to ZIP",
-                    "en": "Export to ZIP"
-                  },
-                  "href": "trees/global-library/zip.html"
-                },
-                {
-                  "title": {
-                    "ko": "Delete this VLNV",
-                    "en": "Delete this VLNV"
-                  },
-                  "href": "trees/global-library/delete-vlnv.html"
-                }
-              ]
-            },
-            {
-              "title": {
-                "ko": "Bus",
-                "en": "Bus"
-              },
-              "href": "trees/global-library/bus.html"
-            },
-            {
-              "title": {
-                "ko": "New",
-                "en": "New"
-              },
-              "children": [
-                {
-                  "title": {
-                    "ko": "IP",
-                    "en": "IP"
-                  },
-                  "href": "trees/global-library/new-ip.html"
-                },
-                {
-                  "title": {
-                    "ko": "IO",
-                    "en": "IO"
-                  },
-                  "href": "trees/global-library/new-io.html"
-                },
-                {
-                  "title": {
-                    "ko": "Import from ZIP",
-                    "en": "Import from ZIP"
-                  },
-                  "href": "trees/global-library/import-zip.html"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "hw-design",
-      "title": {
-        "ko": "HW Design",
-        "en": "HW Design"
-      },
-      "children": [
-        {
-          "title": {
-            "ko": "캔버스",
-            "en": "Canvas"
-          },
-          "href": "hw-design/canvas.html"
-        },
-        {
-          "title": {
-            "ko": "디자인 툴바",
-            "en": "Design Toolbar"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "Verilog Generator",
-                "en": "Verilog Generator"
-              },
-              "href": "hw-design/verilog-generator.html"
-            },
-            {
-              "title": {
-                "ko": "Tool Select",
-                "en": "Tool Select"
-              },
-              "href": "hw-design/tool-select.html"
-            },
-            {
-              "title": {
-                "ko": "Interconnection Tool",
-                "en": "Interconnection Tool"
-              },
-              "href": "hw-design/interconnection.html"
-            },
-            {
-              "title": {
-                "ko": "Interface Tool",
-                "en": "Interface Tool"
-              },
-              "href": "hw-design/interface-tool.html"
-            },
-            {
-              "title": {
-                "ko": "Drafting Tool",
-                "en": "Drafting Tool"
-              },
-              "href": "hw-design/drafting.html"
-            },
-            {
-              "title": {
-                "ko": "Toggle Off-Page Tool",
-                "en": "Toggle Off-Page Tool"
-              },
-              "href": "hw-design/off-page.html"
-            },
-            {
-              "title": {
-                "ko": "Label",
-                "en": "Label"
-              },
-              "href": "hw-design/label.html"
-            },
-            {
-              "title": {
-                "ko": "Add Column",
-                "en": "Add Column"
-              },
-              "href": "hw-design/add-column.html"
-            },
-            {
-              "title": {
-                "ko": "Zoom",
-                "en": "Zoom"
-              },
-              "href": "hw-design/zoom.html"
-            }
-          ]
-        },
-        {
-          "title": {
-            "ko": "탭",
-            "en": "Tabs"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "Detach / Close",
-                "en": "Detach / Close"
-              },
-              "href": "hw-design/tabs.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "component-editor",
-      "title": {
-        "ko": "Component Editor",
-        "en": "Component Editor"
-      },
-      "children": [
-        {
-          "title": {
-            "ko": "General",
-            "en": "General"
-          },
-          "href": "component-editor/general.html",
-          "status": "draft"
-        },
-        {
-          "title": {
-            "ko": "File sets",
-            "en": "File sets"
-          },
-          "href": "component-editor/file-sets.html",
-          "status": "draft"
-        },
-        {
-          "title": {
-            "ko": "Parameters",
-            "en": "Parameters"
-          },
-          "href": "component-editor/parameters.html",
-          "status": "draft"
-        },
-        {
-          "title": {
-            "ko": "Instantiations",
-            "en": "Instantiations"
-          },
-          "href": "component-editor/instantiations.html"
-        },
-        {
-          "title": {
-            "ko": "Views",
-            "en": "Views"
-          },
-          "href": "component-editor/views.html",
-          "status": "draft"
-        },
-        {
-          "title": {
-            "ko": "Ports",
-            "en": "Ports"
-          },
-          "href": "component-editor/ports.html",
-          "status": "draft"
-        },
-        {
-          "title": {
-            "ko": "Bus interfaces",
-            "en": "Bus interfaces"
-          },
-          "href": "component-editor/bus-interfaces.html"
-        }
-      ]
-    },
-    {
-      "id": "right-panel",
-      "title": {
-        "ko": "오른쪽 패널",
-        "en": "Right Panel"
-      },
-      "children": [
-        {
-          "title": {
-            "ko": "Component Instance Details",
-            "en": "Component Instance Details"
-          },
-          "href": "right-panel/component-instance.html"
-        },
-        {
-          "title": {
-            "ko": "Ad-hoc Port Editor",
-            "en": "Ad-hoc Port Editor"
-          },
-          "href": "right-panel/adhoc-port.html"
-        },
-        {
-          "title": {
-            "ko": "Design Configuration Details",
-            "en": "Design Configuration Details"
-          },
-          "href": "right-panel/design-configuration-details.html"
-        },
-        {
-          "title": {
-            "ko": "Interface Editor",
-            "en": "Interface Editor"
-          },
-          "href": "right-panel/interface-editor.html"
-        },
-        {
-          "title": {
-            "ko": "Connection Editor",
-            "en": "Connection Editor"
-          },
-          "href": "right-panel/connection-editor.html"
-        }
-      ]
-    },
-    {
-      "id": "bottom-panel",
-      "title": {
-        "ko": "아래 패널",
-        "en": "Bottom Panel"
-      },
-      "children": [
-        {
-          "title": {
-            "ko": "Console",
-            "en": "Console"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "project",
-                "en": "project"
-              },
-              "href": "designer-shell/project.html",
-              "status": "draft"
-            },
-            {
-              "title": {
-                "ko": "prjlib",
-                "en": "prjlib"
-              },
-              "href": "designer-shell/prjlib.html"
-            },
-            {
-              "title": {
-                "ko": "glib",
-                "en": "glib"
-              },
-              "href": "bottom-panel/glib.html",
-              "status": "draft"
-            },
-            {
-              "title": {
-                "ko": "settings",
-                "en": "settings"
-              },
-              "href": "designer-shell/settings.html",
-              "status": "draft"
-            },
-            {
-              "title": {
-                "ko": "componenteditor",
-                "en": "componenteditor"
-              },
-              "href": "bottom-panel/componenteditor.html",
-              "status": "draft"
-            },
-            {
-              "title": {
-                "ko": "design",
-                "en": "design"
-              },
-              "href": "designer-shell/design.html"
-            },
-            {
-              "title": {
-                "ko": "system",
-                "en": "system"
-              },
-              "href": "designer-shell/system.html"
-            },
-            {
-              "title": {
-                "ko": "hdl",
-                "en": "hdl"
-              },
-              "href": "designer-shell/hdl.html"
-            },
-            {
-              "title": {
-                "ko": "ipxact",
-                "en": "ipxact"
-              },
-              "href": "designer-shell/ipxact.html"
-            },
-            {
-              "title": {
-                "ko": "texteditor",
-                "en": "texteditor"
-              },
-              "href": "designer-shell/texteditor.html"
-            }
-          ]
-        },
-        {
-          "title": {
-            "ko": "Log Window",
-            "en": "Log Window"
-          },
-          "href": "bottom-panel/output.html"
-        }
-      ]
-    },
-    {
-      "id": "simulation",
-      "title": {
-        "ko": "Simulation",
-        "en": "Simulation"
-      },
-      "children": [
-        {
-          "title": {
-            "ko": "Make TestBench",
-            "en": "Make TestBench"
-          },
-          "href": "simulation/make-testbench.html"
-        },
-        {
-          "title": {
-            "ko": "Build TestCase",
-            "en": "Build TestCase"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "All",
-                "en": "All"
-              },
-              "href": "simulation/build-all.html"
-            },
-            {
-              "title": {
-                "ko": "Select",
-                "en": "Select"
-              },
-              "href": "simulation/build-select.html"
-            },
-            {
-              "title": {
-                "ko": "Current",
-                "en": "Current"
-              },
-              "href": "simulation/build-current.html"
-            }
-          ]
-        },
-        {
-          "title": {
-            "ko": "Regression TestCase",
-            "en": "Regression TestCase"
-          },
-          "children": [
-            {
-              "title": {
-                "ko": "All",
-                "en": "All"
-              },
-              "href": "simulation/regression-all.html"
-            },
-            {
-              "title": {
-                "ko": "Select",
-                "en": "Select"
-              },
-              "href": "simulation/regression-select.html"
-            },
-            {
-              "title": {
-                "ko": "Current",
-                "en": "Current"
-              },
-              "href": "simulation/regression-current.html"
-            }
-          ]
-        },
-        {
-          "title": {
-            "ko": "Verilog List",
-            "en": "Verilog List"
-          },
-          "href": "simulation/generate-verilog-list.html"
-        },
-        {
-          "title": {
-            "ko": "Break All",
-            "en": "Break All"
-          },
-          "href": "simulation/break-all.html"
-        }
-      ]
-    },
-    {
-      "id": "synthesis",
-      "title": {
-        "ko": "Synthesis",
-        "en": "Synthesis"
-      },
-      "children": [
-        {
-          "title": {
-            "ko": "Generate Verilog List",
-            "en": "Generate Verilog List"
-          },
-          "href": "synthesis/generate-verilog-list.html"
-        },
-        {
-          "title": {
-            "ko": "Generate SDC",
-            "en": "Generate SDC"
-          },
-          "href": "synthesis/generate-sdc.html"
-        },
-        {
-          "title": {
-            "ko": "Run Synthesis",
-            "en": "Run Synthesis"
-          },
-          "href": "synthesis/run.html"
-        },
-        {
-          "title": {
-            "ko": "Break",
-            "en": "Break"
-          },
-          "href": "synthesis/break.html"
-        }
-      ]
-    },
-    {
-      "id": "validation",
-      "title": {
-        "ko": "검증",
-        "en": "Validation"
-      },
-      "children": [
-        {
-          "title": {
-            "ko": "Double Click",
-            "en": "Double Click"
-          },
-          "href": "app-guide/validator/double-click.html",
-          "status": "draft"
-        },
-        {
-          "title": {
-            "ko": "AbstractionDef/GLib",
-            "en": "AbstractionDef/GLib"
-          },
-          "href": "app-guide/validator/abstractiondef-glib.html",
-          "status": "draft"
-        },
-        {
-          "title": {
-            "ko": "PortMap/ProjectLib",
-            "en": "PortMap/ProjectLib"
-          },
-          "href": "app-guide/validator/portmap-projectlib.html",
-          "status": "draft"
-        }
-      ]
-    },
-    {
-      "id": "ip-xact",
-      "title": {
-        "ko": "IP-XACT",
-        "en": "IP-XACT"
-      },
-      "children": [
-        {
-          "title": {
-            "ko": "Q&A",
-            "en": "Q&A"
-          },
-          "href": "ip-xact/qa.html",
-          "status": "draft"
-        }
-      ]
-    },
-    {
-      "id": "build",
-      "title": {
-        "ko": "빌드",
-        "en": "Build"
-      },
-      "children": [
         {
           "id": "how-to-build-ubuntu-26",
           "title": {
-            "ko": "Ubuntu 26.04",
-            "en": "Ubuntu 26.04"
+            "ko": "Build on Ubuntu-26.04",
+            "en": "Build on Ubuntu-26.04"
           },
           "children": [
             {
@@ -1248,123 +79,1097 @@
           ]
         },
         {
-          "id": "how-to-build-rocky8",
           "title": {
-            "ko": "Rocky 8",
-            "en": "Rocky 8"
+            "ko": "Quick Start",
+            "en": "Quick Start"
+          },
+          "href": "getting-started/quick-start.html"
+        }
+      ]
+    },
+    {
+      "id": "gui",
+      "title": {
+        "ko": "GUI",
+        "en": "GUI"
+      },
+      "children": [
+        {
+          "id": "main-menu",
+          "title": {
+            "ko": "Main Menu",
+            "en": "Main Menu"
           },
           "children": [
             {
               "title": {
-                "ko": "Overview",
-                "en": "Overview"
+                "ko": "File",
+                "en": "File"
               },
-              "href": "how-to-build-rocky8/overview.html"
+              "children": [
+                {
+                  "title": {
+                    "ko": "Save Current",
+                    "en": "Save Current"
+                  },
+                  "href": "main-menu/file/save-current.html"
+                },
+                {
+                  "title": {
+                    "ko": "Save All",
+                    "en": "Save All"
+                  },
+                  "href": "main-menu/file/save-all.html"
+                },
+                {
+                  "title": {
+                    "ko": "Manual Reload",
+                    "en": "Manual Reload"
+                  },
+                  "href": "main-menu/file/manual-reload.html"
+                },
+                {
+                  "title": {
+                    "ko": "Quit",
+                    "en": "Quit"
+                  },
+                  "href": "main-menu/file/quit.html"
+                }
+              ]
             },
             {
               "title": {
-                "ko": "Setup Ubuntu26.04-LTS",
-                "en": "Setup Ubuntu26.04-LTS"
+                "ko": "Global Library",
+                "en": "Global Library"
               },
-              "href": "how-to-build-rocky8/setup-ubuntu.html"
+              "children": [
+                {
+                  "title": {
+                    "ko": "New",
+                    "en": "New"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "IP",
+                        "en": "IP"
+                      },
+                      "href": "main-menu/global-library/new-ip.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "IO",
+                        "en": "IO"
+                      },
+                      "href": "main-menu/global-library/new-io.html"
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "ko": "Configure",
+                    "en": "Configure"
+                  },
+                  "href": "main-menu/global-library/configure.html"
+                }
+              ]
             },
             {
               "title": {
-                "ko": "Build QT6.9.3",
-                "en": "Build QT6.9.3"
+                "ko": "Project",
+                "en": "Project"
               },
-              "href": "how-to-build-rocky8/build-qt-6.9.3.html"
+              "children": [
+                {
+                  "title": {
+                    "ko": "New",
+                    "en": "New"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "Project",
+                        "en": "Project"
+                      },
+                      "href": "main-menu/project/new-project.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Design",
+                        "en": "Design"
+                      },
+                      "href": "main-menu/project/new-design.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Design Wrapper",
+                        "en": "Design Wrapper"
+                      },
+                      "href": "main-menu/project/new-design-wrapper.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "IP",
+                        "en": "IP"
+                      },
+                      "href": "main-menu/project/new-ip.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "IO",
+                        "en": "IO"
+                      },
+                      "href": "main-menu/project/new-io.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "BusAbsDef",
+                        "en": "BusAbsDef"
+                      },
+                      "href": "main-menu/project/new-busabsdef.html"
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "ko": "Open Project",
+                    "en": "Open Project"
+                  },
+                  "href": "main-menu/project/open.html"
+                },
+                {
+                  "title": {
+                    "ko": "Close Project",
+                    "en": "Close Project"
+                  },
+                  "href": "main-menu/project/close.html"
+                },
+                {
+                  "title": {
+                    "ko": "Import Project",
+                    "en": "Import Project"
+                  },
+                  "href": "main-menu/project/import.html"
+                },
+                {
+                  "title": {
+                    "ko": "Export Project",
+                    "en": "Export Project"
+                  },
+                  "href": "main-menu/project/export.html"
+                },
+                {
+                  "title": {
+                    "ko": "Configure",
+                    "en": "Configure"
+                  },
+                  "href": "main-menu/project/configure.html"
+                },
+                {
+                  "title": {
+                    "ko": "Remove Project",
+                    "en": "Remove Project"
+                  },
+                  "href": "main-menu/project/remove.html"
+                }
+              ]
+            },
+            {
+              "id": "simulation",
+              "title": {
+                "ko": "Simulation",
+                "en": "Simulation"
+              },
+              "children": [
+                {
+                  "title": {
+                    "ko": "Make TestBench",
+                    "en": "Make TestBench"
+                  },
+                  "href": "simulation/make-testbench.html"
+                },
+                {
+                  "title": {
+                    "ko": "Build TestCase",
+                    "en": "Build TestCase"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "All",
+                        "en": "All"
+                      },
+                      "href": "simulation/build-all.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Select",
+                        "en": "Select"
+                      },
+                      "href": "simulation/build-select.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Current",
+                        "en": "Current"
+                      },
+                      "href": "simulation/build-current.html"
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "ko": "Regression TestCase",
+                    "en": "Regression TestCase"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "All",
+                        "en": "All"
+                      },
+                      "href": "simulation/regression-all.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Select",
+                        "en": "Select"
+                      },
+                      "href": "simulation/regression-select.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Current",
+                        "en": "Current"
+                      },
+                      "href": "simulation/regression-current.html"
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "ko": "Verilog List",
+                    "en": "Verilog List"
+                  },
+                  "href": "simulation/generate-verilog-list.html"
+                },
+                {
+                  "title": {
+                    "ko": "Break All",
+                    "en": "Break All"
+                  },
+                  "href": "simulation/break-all.html"
+                }
+              ]
             },
             {
               "title": {
-                "ko": "Build help2man",
-                "en": "Build help2man"
+                "ko": "View",
+                "en": "View"
               },
-              "href": "how-to-build-rocky8/build-help2man.html"
+              "children": [
+                {
+                  "title": {
+                    "ko": "Designer Shell",
+                    "en": "Designer Shell"
+                  },
+                  "href": "main-menu/view/designer-shell.html"
+                },
+                {
+                  "title": {
+                    "ko": "Log Window",
+                    "en": "Log Window"
+                  },
+                  "href": "main-menu/view/log-window.html"
+                },
+                {
+                  "title": {
+                    "ko": "Show Welcome Screen",
+                    "en": "Show Welcome Screen"
+                  },
+                  "href": "main-menu/view/welcome.html"
+                },
+                {
+                  "title": {
+                    "ko": "Close All Tabs",
+                    "en": "Close All Tabs"
+                  },
+                  "href": "main-menu/view/close-all-tabs.html"
+                },
+                {
+                  "title": {
+                    "ko": "Show Console",
+                    "en": "Show Console"
+                  },
+                  "href": "main-menu/view/show-console.html"
+                },
+                {
+                  "title": {
+                    "ko": "Appearance",
+                    "en": "Appearance"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "Theme",
+                        "en": "Theme"
+                      },
+                      "href": "main-menu/view/theme.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Accent",
+                        "en": "Accent"
+                      },
+                      "href": "main-menu/view/accent.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Font",
+                        "en": "Font"
+                      },
+                      "href": "main-menu/view/font.html"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "title": {
-                "ko": "Build Verilator v5.052",
-                "en": "Build Verilator v5.052"
+                "ko": "Help",
+                "en": "Help"
               },
-              "href": "how-to-build-rocky8/build-verilator-v5.052.html"
-            },
-            {
-              "title": {
-                "ko": "Build AWorldMagic",
-                "en": "Build AWorldMagic"
-              },
-              "href": "how-to-build-rocky8/build-aworldmagic.html"
+              "children": [
+                {
+                  "title": {
+                    "ko": "User Manual",
+                    "en": "User Manual"
+                  },
+                  "href": "main-menu/help/user-manual.html"
+                },
+                {
+                  "title": {
+                    "ko": "About",
+                    "en": "About"
+                  },
+                  "href": "main-menu/help/about.html"
+                }
+              ]
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "license",
-      "title": {
-        "ko": "라이센스",
-        "en": "License"
-      },
-      "children": [
-        {
-          "title": {
-            "ko": "Qt",
-            "en": "Qt"
-          },
-          "href": "license/qt.html"
-        }
-      ]
-    },
-    {
-      "id": "release-note",
-      "title": {
-        "ko": "릴리스 노트",
-        "en": "Release Note"
-      },
-      "children": [
-        {
-          "title": {
-            "ko": "v1.4.0.12",
-            "en": "v1.4.0.12"
-          },
-          "href": "release-note/v1.4.0.12.html"
         },
         {
+          "id": "left-trees",
           "title": {
-            "ko": "v1.4.0.11",
-            "en": "v1.4.0.11"
+            "ko": "Left Trees",
+            "en": "Left Trees"
           },
-          "href": "release-note/v1.4.0.11.html"
+          "children": [
+            {
+              "title": {
+                "ko": "Project Design Tree",
+                "en": "Project Design Tree"
+              },
+              "children": [
+                {
+                  "title": {
+                    "ko": "개요",
+                    "en": "Overview"
+                  },
+                  "href": "trees/project-design/overview.html"
+                },
+                {
+                  "title": {
+                    "ko": "열기",
+                    "en": "Open"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "Open Component",
+                        "en": "Open Component"
+                      },
+                      "href": "trees/project-design/open-component.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Open HW Design",
+                        "en": "Open HW Design"
+                      },
+                      "href": "trees/project-design/open-hw-design.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Open XML",
+                        "en": "Open XML"
+                      },
+                      "href": "trees/project-design/open-xml.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Open Containing Folder",
+                        "en": "Open Containing Folder"
+                      },
+                      "href": "trees/project-design/open-folder.html"
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "ko": "편집",
+                    "en": "Edit"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "New Design",
+                        "en": "New Design"
+                      },
+                      "href": "trees/project-design/new-design.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Copy to Design",
+                        "en": "Copy to Design"
+                      },
+                      "href": "trees/project-design/copy-to-design.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Delete this Design",
+                        "en": "Delete this Design"
+                      },
+                      "href": "trees/project-design/delete-design.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Generate Verilog",
+                        "en": "Generate Verilog"
+                      },
+                      "href": "trees/project-design/generate-verilog.html"
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "ko": "Excel",
+                    "en": "Excel"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "Export All Data to Excel",
+                        "en": "Export All Data to Excel"
+                      },
+                      "href": "trees/project-design/export-excel.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Import All Data from Excel",
+                        "en": "Import All Data from Excel"
+                      },
+                      "href": "trees/project-design/import-excel.html"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "ko": "Project Library Tree",
+                "en": "Project Library Tree"
+              },
+              "children": [
+                {
+                  "title": {
+                    "ko": "개요",
+                    "en": "Overview"
+                  },
+                  "href": "trees/project-library/overview.html"
+                },
+                {
+                  "title": {
+                    "ko": "열기",
+                    "en": "Open"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "Open XML",
+                        "en": "Open XML"
+                      },
+                      "href": "trees/project-library/open-xml.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Open Containing Folder",
+                        "en": "Open Containing Folder"
+                      },
+                      "href": "trees/project-library/open-folder.html"
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "ko": "Component",
+                    "en": "Component"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "Open Component",
+                        "en": "Open Component"
+                      },
+                      "href": "trees/project-library/open-component.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Component Wizard",
+                        "en": "Component Wizard"
+                      },
+                      "href": "trees/project-library/component-wizard.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Copy this VLNV",
+                        "en": "Copy this VLNV"
+                      },
+                      "href": "trees/project-library/copy-vlnv.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Rename this VLNV",
+                        "en": "Rename this VLNV"
+                      },
+                      "href": "trees/project-library/rename-vlnv.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Delete this VLNV",
+                        "en": "Delete this VLNV"
+                      },
+                      "href": "trees/project-library/delete-vlnv.html"
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "ko": "Bus",
+                    "en": "Bus"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "Open Bus Interface",
+                        "en": "Open Bus Interface"
+                      },
+                      "href": "trees/project-library/open-bus.html"
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "ko": "New",
+                    "en": "New"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "IP",
+                        "en": "IP"
+                      },
+                      "href": "trees/project-library/new-ip.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "IO",
+                        "en": "IO"
+                      },
+                      "href": "trees/project-library/new-io.html"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "ko": "Project File Tree",
+                "en": "Project File Tree"
+              },
+              "children": [
+                {
+                  "title": {
+                    "ko": "개요",
+                    "en": "Overview"
+                  },
+                  "href": "trees/project-file/overview.html"
+                },
+                {
+                  "title": {
+                    "ko": "Open",
+                    "en": "Open"
+                  },
+                  "href": "trees/project-file/open.html"
+                },
+                {
+                  "title": {
+                    "ko": "Open Containing Folder",
+                    "en": "Open Containing Folder"
+                  },
+                  "href": "trees/project-file/open-folder.html"
+                }
+              ]
+            },
+            {
+              "title": {
+                "ko": "Global Library Tree",
+                "en": "Global Library Tree"
+              },
+              "children": [
+                {
+                  "title": {
+                    "ko": "개요",
+                    "en": "Overview"
+                  },
+                  "href": "trees/global-library/overview.html"
+                },
+                {
+                  "title": {
+                    "ko": "열기",
+                    "en": "Open"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "Open XML",
+                        "en": "Open XML"
+                      },
+                      "href": "trees/global-library/open-xml.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Open Containing Folder",
+                        "en": "Open Containing Folder"
+                      },
+                      "href": "trees/global-library/open-folder.html"
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "ko": "Component",
+                    "en": "Component"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "Import Port From Rtl",
+                        "en": "Import Port From Rtl"
+                      },
+                      "href": "trees/global-library/import-port-rtl.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Component Wizard",
+                        "en": "Component Wizard"
+                      },
+                      "href": "trees/global-library/component-wizard.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Copy to Project Library",
+                        "en": "Copy to Project Library"
+                      },
+                      "href": "trees/global-library/copy-to-project.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Copy to Global Library",
+                        "en": "Copy to Global Library"
+                      },
+                      "href": "trees/global-library/copy-to-global.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Excel",
+                        "en": "Excel"
+                      },
+                      "href": "trees/global-library/excel.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Import All Data from Excel",
+                        "en": "Import All Data from Excel"
+                      },
+                      "href": "trees/global-library/import-excel.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Export to ZIP",
+                        "en": "Export to ZIP"
+                      },
+                      "href": "trees/global-library/zip.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Delete this VLNV",
+                        "en": "Delete this VLNV"
+                      },
+                      "href": "trees/global-library/delete-vlnv.html"
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "ko": "Bus",
+                    "en": "Bus"
+                  },
+                  "href": "trees/global-library/bus.html"
+                },
+                {
+                  "title": {
+                    "ko": "New",
+                    "en": "New"
+                  },
+                  "children": [
+                    {
+                      "title": {
+                        "ko": "IP",
+                        "en": "IP"
+                      },
+                      "href": "trees/global-library/new-ip.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "IO",
+                        "en": "IO"
+                      },
+                      "href": "trees/global-library/new-io.html"
+                    },
+                    {
+                      "title": {
+                        "ko": "Import from ZIP",
+                        "en": "Import from ZIP"
+                      },
+                      "href": "trees/global-library/import-zip.html"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
+          "id": "hw-design",
           "title": {
-            "ko": "v1.4.0.8",
-            "en": "v1.4.0.8"
+            "ko": "HW Design",
+            "en": "HW Design"
           },
-          "href": "release-note/v1.4.0.8.html"
+          "children": [
+            {
+              "title": {
+                "ko": "캔버스",
+                "en": "Canvas"
+              },
+              "href": "hw-design/canvas.html"
+            },
+            {
+              "title": {
+                "ko": "디자인 툴바",
+                "en": "Design Toolbar"
+              },
+              "children": [
+                {
+                  "title": {
+                    "ko": "Verilog Generator",
+                    "en": "Verilog Generator"
+                  },
+                  "href": "hw-design/verilog-generator.html"
+                },
+                {
+                  "title": {
+                    "ko": "Tool Select",
+                    "en": "Tool Select"
+                  },
+                  "href": "hw-design/tool-select.html"
+                },
+                {
+                  "title": {
+                    "ko": "Interconnection Tool",
+                    "en": "Interconnection Tool"
+                  },
+                  "href": "hw-design/interconnection.html"
+                },
+                {
+                  "title": {
+                    "ko": "Interface Tool",
+                    "en": "Interface Tool"
+                  },
+                  "href": "hw-design/interface-tool.html"
+                },
+                {
+                  "title": {
+                    "ko": "Drafting Tool",
+                    "en": "Drafting Tool"
+                  },
+                  "href": "hw-design/drafting.html"
+                },
+                {
+                  "title": {
+                    "ko": "Toggle Off-Page Tool",
+                    "en": "Toggle Off-Page Tool"
+                  },
+                  "href": "hw-design/off-page.html"
+                },
+                {
+                  "title": {
+                    "ko": "Label",
+                    "en": "Label"
+                  },
+                  "href": "hw-design/label.html"
+                },
+                {
+                  "title": {
+                    "ko": "Add Column",
+                    "en": "Add Column"
+                  },
+                  "href": "hw-design/add-column.html"
+                },
+                {
+                  "title": {
+                    "ko": "Zoom",
+                    "en": "Zoom"
+                  },
+                  "href": "hw-design/zoom.html"
+                }
+              ]
+            },
+            {
+              "title": {
+                "ko": "탭",
+                "en": "Tabs"
+              },
+              "children": [
+                {
+                  "title": {
+                    "ko": "Detach / Close",
+                    "en": "Detach / Close"
+                  },
+                  "href": "hw-design/tabs.html"
+                }
+              ]
+            }
+          ]
         },
         {
+          "id": "component-editor",
           "title": {
-            "ko": "v1.4.0.5",
-            "en": "v1.4.0.5"
+            "ko": "Component Editor",
+            "en": "Component Editor"
           },
-          "href": "release-note/v1.4.0.5.html"
+          "children": [
+            {
+              "title": {
+                "ko": "General",
+                "en": "General"
+              },
+              "href": "component-editor/general.html",
+              "status": "draft"
+            },
+            {
+              "title": {
+                "ko": "File sets",
+                "en": "File sets"
+              },
+              "href": "component-editor/file-sets.html",
+              "status": "draft"
+            },
+            {
+              "title": {
+                "ko": "Parameters",
+                "en": "Parameters"
+              },
+              "href": "component-editor/parameters.html",
+              "status": "draft"
+            },
+            {
+              "title": {
+                "ko": "Instantiations",
+                "en": "Instantiations"
+              },
+              "href": "component-editor/instantiations.html"
+            },
+            {
+              "title": {
+                "ko": "Views",
+                "en": "Views"
+              },
+              "href": "component-editor/views.html",
+              "status": "draft"
+            },
+            {
+              "title": {
+                "ko": "Ports",
+                "en": "Ports"
+              },
+              "href": "component-editor/ports.html",
+              "status": "draft"
+            },
+            {
+              "title": {
+                "ko": "Bus interfaces",
+                "en": "Bus interfaces"
+              },
+              "href": "component-editor/bus-interfaces.html"
+            }
+          ]
+        },
+        {
+          "id": "right-panel",
+          "title": {
+            "ko": "Right Panel",
+            "en": "Right Panel"
+          },
+          "children": [
+            {
+              "title": {
+                "ko": "Component Instance Details",
+                "en": "Component Instance Details"
+              },
+              "href": "right-panel/component-instance.html"
+            },
+            {
+              "title": {
+                "ko": "Ad-hoc Port Editor",
+                "en": "Ad-hoc Port Editor"
+              },
+              "href": "right-panel/adhoc-port.html"
+            },
+            {
+              "title": {
+                "ko": "Design Configuration Details",
+                "en": "Design Configuration Details"
+              },
+              "href": "right-panel/design-configuration-details.html"
+            },
+            {
+              "title": {
+                "ko": "Interface Editor",
+                "en": "Interface Editor"
+              },
+              "href": "right-panel/interface-editor.html"
+            },
+            {
+              "title": {
+                "ko": "Connection Editor",
+                "en": "Connection Editor"
+              },
+              "href": "right-panel/connection-editor.html"
+            }
+          ]
+        },
+        {
+          "id": "bottom-panel",
+          "title": {
+            "ko": "Bottom Panel",
+            "en": "Bottom Panel"
+          },
+          "children": [
+            {
+              "title": {
+                "ko": "Console",
+                "en": "Console"
+              },
+              "children": [
+                {
+                  "title": {
+                    "ko": "project",
+                    "en": "project"
+                  },
+                  "href": "designer-shell/project.html",
+                  "status": "draft"
+                },
+                {
+                  "title": {
+                    "ko": "prjlib",
+                    "en": "prjlib"
+                  },
+                  "href": "designer-shell/prjlib.html"
+                },
+                {
+                  "title": {
+                    "ko": "glib",
+                    "en": "glib"
+                  },
+                  "href": "bottom-panel/glib.html",
+                  "status": "draft"
+                },
+                {
+                  "title": {
+                    "ko": "settings",
+                    "en": "settings"
+                  },
+                  "href": "designer-shell/settings.html",
+                  "status": "draft"
+                },
+                {
+                  "title": {
+                    "ko": "componenteditor",
+                    "en": "componenteditor"
+                  },
+                  "href": "bottom-panel/componenteditor.html",
+                  "status": "draft"
+                },
+                {
+                  "title": {
+                    "ko": "design",
+                    "en": "design"
+                  },
+                  "href": "designer-shell/design.html"
+                },
+                {
+                  "title": {
+                    "ko": "system",
+                    "en": "system"
+                  },
+                  "href": "designer-shell/system.html"
+                },
+                {
+                  "title": {
+                    "ko": "hdl",
+                    "en": "hdl"
+                  },
+                  "href": "designer-shell/hdl.html"
+                },
+                {
+                  "title": {
+                    "ko": "ipxact",
+                    "en": "ipxact"
+                  },
+                  "href": "designer-shell/ipxact.html"
+                },
+                {
+                  "title": {
+                    "ko": "texteditor",
+                    "en": "texteditor"
+                  },
+                  "href": "designer-shell/texteditor.html"
+                }
+              ]
+            },
+            {
+              "title": {
+                "ko": "Log Window",
+                "en": "Log Window"
+              },
+              "href": "bottom-panel/output.html"
+            }
+          ]
         }
       ]
     }
   ]
 };
-
-  function currentFileName() {
-    var path = window.location.pathname.replace(/\\/g, '/');
-    var name = path.substring(path.lastIndexOf('/') + 1);
-    return name || 'index.html';
-  }
-
-  function currentLang() {
-    return /\.en\.html$/i.test(currentFileName()) ? 'en' : 'ko';
-  }
 
   function pickTitle(node, lang) {
     if (!node) return '';
@@ -1398,10 +1203,6 @@
       ? stripped.replace(/\.html$/i, '.en.html')
       : stripped;
     return next + parts.query + parts.hash;
-  }
-
-  function siblingPageHref(lang) {
-    return toLangHref(currentFileName(), lang);
   }
 
   function getBasePath() {
@@ -1513,20 +1314,6 @@
     return details;
   }
 
-  function renderLangSwitch(lang) {
-    var wrap = document.createElement('div');
-    wrap.className = 'lang-switch';
-    ['ko', 'en'].forEach(function (code) {
-      var a = document.createElement('a');
-      a.href = siblingPageHref(code);
-      a.textContent = code === 'ko' ? 'KO' : 'EN';
-      a.setAttribute('hreflang', code);
-      if (code === lang) a.classList.add('active');
-      wrap.appendChild(a);
-    });
-    return wrap;
-  }
-
   function renderNav(sidebar, nav, base, lang) {
     sidebar.innerHTML = '';
     var title = document.createElement('div');
@@ -1536,7 +1323,6 @@
     home.textContent = pickTitle(nav, lang) || 'Manual';
     title.appendChild(home);
     sidebar.appendChild(title);
-    sidebar.appendChild(renderLangSwitch(lang));
 
     (nav.sections || []).forEach(function (section) {
       sidebar.appendChild(renderSection(section, base, lang));
@@ -1548,7 +1334,7 @@
     if (!sidebar) return;
 
     var base = getBasePath();
-    renderNav(sidebar, MANUAL_NAV, base, currentLang());
+    renderNav(sidebar, MANUAL_NAV, base, 'ko');
   }
 
   if (document.readyState === 'loading') {

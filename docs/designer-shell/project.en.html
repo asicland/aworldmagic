@@ -177,7 +177,7 @@ project create -prjname=NAME -vendor=VENDOR -version=VER -cputype=CPU
           </tr>
           <tr>
             <td><code>-cputype=CPU</code></td>
-            <td><code>cm0</code> | <code>cm3</code> | <code>riscv</code> | <code>custom</code> (aliases allowed)</td>
+            <td><code>custom</code> (case-insensitive; <code>Custom</code> is the same)</td>
           </tr>
           <tr>
             <td><code>-soc=SOC</code></td>
@@ -185,7 +185,7 @@ project create -prjname=NAME -vendor=VENDOR -version=VER -cputype=CPU
           </tr>
           <tr>
             <td><code>-prjver=N</code></td>
-            <td>Project version <code>0</code>|<code>1</code> (or ver0|ver1); may be forced by CPU type</td>
+            <td>Project version <code>0</code>|<code>1</code> (or ver0|ver1)</td>
           </tr>
           <tr>
             <td><code>-parent=DIR</code></td>
@@ -195,7 +195,7 @@ project create -prjname=NAME -vendor=VENDOR -version=VER -cputype=CPU
       </table>
       <pre>project create
 project create -prjname=MyPrj -vendor=asicland -version=1.0 \
-               -cputype=cm3 -prjver=1 -soc=soc</pre>
+               -cputype=custom -prjver=1 -soc=soc</pre>
 
       <h2 id="design-new"><span class="section-num">7.</span> project design new</h2>
       <pre>project design new -vendor=V -library=L -name=N -version=Ver</pre>
@@ -303,6 +303,6 @@ project get ip -vendor=V -library=L -name=N -version=Ver</pre>
       <footer class="page-footer">AWorldMagic User Manual · 2026-10-02</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202611051"></script>
+  <script src="../assets/js/nav.js?v=202612029"></script>
 </body>
 </html>

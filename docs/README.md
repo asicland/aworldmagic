@@ -101,6 +101,7 @@ py -3 doc/www/user-manual/aworldmagic/_bootstrap/generate_pages.py
 
 | 날짜 | 내용 |
 |------|------|
+| 2026-12-02 | Home — 카드 그리드를 nav.json 중첩 목차로 교체 (한/영) |
 | 2026-12-02 | Getting Started › Install on Windows — 설치 파일을 asicland-aworldmagic-github-setup.zip / asicland-aworldmagic-github-setup.exe 로 변경 (한/영) |
 | 2026-12-02 | Getting Started › Overview — 제품 소개, 사용 흐름, 다른 설계 도구와 다른 점, 활용 효과 (한글) |
 | 2026-10-15 | 샘플 잎 본문 작성 (메인 메뉴, 왼쪽 트리, HW Design, Simulation, Synthesis, Bus interfaces). Instantiations, G-Lib Import Excel, Prj-Lib·G-Lib Open Containing Folder, Console design/system/hdl/ipxact/texteditor 추가 |

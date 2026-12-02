@@ -13,43 +13,277 @@
   <main>
     <nav class="breadcrumb"><a href="index.html">Home</a></nav>
     <article>
-      <h1>AWorldMagic — User Manual</h1>
-      
-<p>AWorldMagic은 IP-XACT 라이브러리·설계 관리와 Verilog·프로젝트 워크플로를 위한 데스크톱 애플리케이션입니다. 카테고리 카드와 사이드바에서 각 문서로 이동합니다.</p>
+      <h1>AWorldMagic 사용자 설명서</h1>
 
-<h2>카테고리</h2>
-<div class="card-grid">
-  <a class="card" href="getting-started/overview.html">
-    <h3>Getting Started</h3>
-    <p>Overview, Install on Windows, Build on Ubuntu-26.04, Quick Start</p>
-  </a>
-  <a class="card" href="main-menu/file/save-current.html">
-    <h3>Main Menu</h3>
-    <p>File, Global Library, Project, Simulation, View, Help</p>
-  </a>
-  <a class="card" href="trees/project-design/overview.html">
-    <h3>Left Trees</h3>
-    <p>Project Design, Project Library, Project File, Global Library</p>
-  </a>
-  <a class="card" href="hw-design/canvas.html">
-    <h3>HW Design</h3>
-    <p>캔버스, 디자인 툴바, 탭</p>
-  </a>
-  <a class="card" href="component-editor/general.html">
-    <h3>Component Editor</h3>
-    <p>General, File sets, Parameters, Views, Ports, Bus interfaces</p>
-  </a>
-  <a class="card" href="right-panel/component-instance.html">
-    <h3>Right Panel</h3>
-    <p>Instance, Ad-hoc, Interface, Connection</p>
-  </a>
-  <a class="card" href="designer-shell/project.html">
-    <h3>Bottom Panel</h3>
-    <p>Console, Log Window</p>
-  </a>
-</div>
+      <h2>Getting Started</h2>
+      <ul class="doc-toc">
+        <li><a href="getting-started/overview.html">Overview</a></li>
+        <li><a href="getting-started/install-app-windows.html">Install on Windows</a></li>
+        <li>Build on Ubuntu-26.04
+          <ul>
+            <li><a href="how-to-build-ubuntu-26/overview.html">Overview</a></li>
+            <li><a href="how-to-build-ubuntu-26/setup-ubuntu.html">Setup Ubuntu26.04-LTS</a></li>
+            <li><a href="how-to-build-ubuntu-26/build-qt-6.9.3.html">Build QT6.9.3</a></li>
+            <li><a href="how-to-build-ubuntu-26/build-verilator-v5.052.html">Build Verilator v5.052</a></li>
+            <li><a href="how-to-build-ubuntu-26/build-aworldmagic.html">Build AWorldMagic</a></li>
+          </ul>
+        </li>
+        <li><a href="getting-started/quick-start.html">Quick Start</a></li>
+      </ul>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-08-20</footer>
+      <h2>GUI</h2>
+      <ul class="doc-toc">
+        <li>Main Menu
+          <ul>
+            <li>File
+              <ul>
+                <li><a href="main-menu/file/save-current.html">Save Current</a></li>
+                <li><a href="main-menu/file/save-all.html">Save All</a></li>
+                <li><a href="main-menu/file/manual-reload.html">Manual Reload</a></li>
+                <li><a href="main-menu/file/quit.html">Quit</a></li>
+              </ul>
+            </li>
+            <li>Global Library
+              <ul>
+                <li>New
+                  <ul>
+                    <li><a href="main-menu/global-library/new-ip.html">IP</a></li>
+                    <li><a href="main-menu/global-library/new-io.html">IO</a></li>
+                  </ul>
+                </li>
+                <li><a href="main-menu/global-library/configure.html">Configure</a></li>
+              </ul>
+            </li>
+            <li>Project
+              <ul>
+                <li>New
+                  <ul>
+                    <li><a href="main-menu/project/new-project.html">Project</a></li>
+                    <li><a href="main-menu/project/new-design.html">Design</a></li>
+                    <li><a href="main-menu/project/new-design-wrapper.html">Design Wrapper</a></li>
+                    <li><a href="main-menu/project/new-ip.html">IP</a></li>
+                    <li><a href="main-menu/project/new-io.html">IO</a></li>
+                    <li><a href="main-menu/project/new-busabsdef.html">BusAbsDef</a></li>
+                  </ul>
+                </li>
+                <li><a href="main-menu/project/open.html">Open Project</a></li>
+                <li><a href="main-menu/project/close.html">Close Project</a></li>
+                <li><a href="main-menu/project/import.html">Import Project</a></li>
+                <li><a href="main-menu/project/export.html">Export Project</a></li>
+                <li><a href="main-menu/project/configure.html">Configure</a></li>
+                <li><a href="main-menu/project/remove.html">Remove Project</a></li>
+              </ul>
+            </li>
+            <li>Simulation
+              <ul>
+                <li><a href="simulation/make-testbench.html">Make TestBench</a></li>
+                <li>Build TestCase
+                  <ul>
+                    <li><a href="simulation/build-all.html">All</a></li>
+                    <li><a href="simulation/build-select.html">Select</a></li>
+                    <li><a href="simulation/build-current.html">Current</a></li>
+                  </ul>
+                </li>
+                <li>Regression TestCase
+                  <ul>
+                    <li><a href="simulation/regression-all.html">All</a></li>
+                    <li><a href="simulation/regression-select.html">Select</a></li>
+                    <li><a href="simulation/regression-current.html">Current</a></li>
+                  </ul>
+                </li>
+                <li><a href="simulation/generate-verilog-list.html">Verilog List</a></li>
+                <li><a href="simulation/break-all.html">Break All</a></li>
+              </ul>
+            </li>
+            <li>View
+              <ul>
+                <li><a href="main-menu/view/designer-shell.html">Designer Shell</a></li>
+                <li><a href="main-menu/view/log-window.html">Log Window</a></li>
+                <li><a href="main-menu/view/welcome.html">Show Welcome Screen</a></li>
+                <li><a href="main-menu/view/close-all-tabs.html">Close All Tabs</a></li>
+                <li><a href="main-menu/view/show-console.html">Show Console</a></li>
+                <li>Appearance
+                  <ul>
+                    <li><a href="main-menu/view/theme.html">Theme</a></li>
+                    <li><a href="main-menu/view/accent.html">Accent</a></li>
+                    <li><a href="main-menu/view/font.html">Font</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>Help
+              <ul>
+                <li><a href="main-menu/help/user-manual.html">User Manual</a></li>
+                <li><a href="main-menu/help/about.html">About</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>Left Trees
+          <ul>
+            <li>Project Design Tree
+              <ul>
+                <li><a href="trees/project-design/overview.html">개요</a></li>
+                <li>열기
+                  <ul>
+                    <li><a href="trees/project-design/open-component.html">Open Component</a></li>
+                    <li><a href="trees/project-design/open-hw-design.html">Open HW Design</a></li>
+                    <li><a href="trees/project-design/open-xml.html">Open XML</a></li>
+                    <li><a href="trees/project-design/open-folder.html">Open Containing Folder</a></li>
+                  </ul>
+                </li>
+                <li>편집
+                  <ul>
+                    <li><a href="trees/project-design/new-design.html">New Design</a></li>
+                    <li><a href="trees/project-design/copy-to-design.html">Copy to Design</a></li>
+                    <li><a href="trees/project-design/delete-design.html">Delete this Design</a></li>
+                    <li><a href="trees/project-design/generate-verilog.html">Generate Verilog</a></li>
+                  </ul>
+                </li>
+                <li>Excel
+                  <ul>
+                    <li><a href="trees/project-design/export-excel.html">Export All Data to Excel</a></li>
+                    <li><a href="trees/project-design/import-excel.html">Import All Data from Excel</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>Project Library Tree
+              <ul>
+                <li><a href="trees/project-library/overview.html">개요</a></li>
+                <li>열기
+                  <ul>
+                    <li><a href="trees/project-library/open-xml.html">Open XML</a></li>
+                    <li><a href="trees/project-library/open-folder.html">Open Containing Folder</a></li>
+                  </ul>
+                </li>
+                <li>Component
+                  <ul>
+                    <li><a href="trees/project-library/open-component.html">Open Component</a></li>
+                    <li><a href="trees/project-library/component-wizard.html">Component Wizard</a></li>
+                    <li><a href="trees/project-library/copy-vlnv.html">Copy this VLNV</a></li>
+                    <li><a href="trees/project-library/rename-vlnv.html">Rename this VLNV</a></li>
+                    <li><a href="trees/project-library/delete-vlnv.html">Delete this VLNV</a></li>
+                  </ul>
+                </li>
+                <li>Bus
+                  <ul>
+                    <li><a href="trees/project-library/open-bus.html">Open Bus Interface</a></li>
+                  </ul>
+                </li>
+                <li>New
+                  <ul>
+                    <li><a href="trees/project-library/new-ip.html">IP</a></li>
+                    <li><a href="trees/project-library/new-io.html">IO</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>Project File Tree
+              <ul>
+                <li><a href="trees/project-file/overview.html">개요</a></li>
+                <li><a href="trees/project-file/open.html">Open</a></li>
+                <li><a href="trees/project-file/open-folder.html">Open Containing Folder</a></li>
+              </ul>
+            </li>
+            <li>Global Library Tree
+              <ul>
+                <li><a href="trees/global-library/overview.html">개요</a></li>
+                <li>열기
+                  <ul>
+                    <li><a href="trees/global-library/open-xml.html">Open XML</a></li>
+                    <li><a href="trees/global-library/open-folder.html">Open Containing Folder</a></li>
+                  </ul>
+                </li>
+                <li>Component
+                  <ul>
+                    <li><a href="trees/global-library/import-port-rtl.html">Import Port From Rtl</a></li>
+                    <li><a href="trees/global-library/component-wizard.html">Component Wizard</a></li>
+                    <li><a href="trees/global-library/copy-to-project.html">Copy to Project Library</a></li>
+                    <li><a href="trees/global-library/copy-to-global.html">Copy to Global Library</a></li>
+                    <li><a href="trees/global-library/excel.html">Excel</a></li>
+                    <li><a href="trees/global-library/import-excel.html">Import All Data from Excel</a></li>
+                    <li><a href="trees/global-library/zip.html">Export to ZIP</a></li>
+                    <li><a href="trees/global-library/delete-vlnv.html">Delete this VLNV</a></li>
+                  </ul>
+                </li>
+                <li><a href="trees/global-library/bus.html">Bus</a></li>
+                <li>New
+                  <ul>
+                    <li><a href="trees/global-library/new-ip.html">IP</a></li>
+                    <li><a href="trees/global-library/new-io.html">IO</a></li>
+                    <li><a href="trees/global-library/import-zip.html">Import from ZIP</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>HW Design
+          <ul>
+            <li><a href="hw-design/canvas.html">캔버스</a></li>
+            <li>디자인 툴바
+              <ul>
+                <li><a href="hw-design/verilog-generator.html">Verilog Generator</a></li>
+                <li><a href="hw-design/tool-select.html">Tool Select</a></li>
+                <li><a href="hw-design/interconnection.html">Interconnection Tool</a></li>
+                <li><a href="hw-design/interface-tool.html">Interface Tool</a></li>
+                <li><a href="hw-design/drafting.html">Drafting Tool</a></li>
+                <li><a href="hw-design/off-page.html">Toggle Off-Page Tool</a></li>
+                <li><a href="hw-design/label.html">Label</a></li>
+                <li><a href="hw-design/add-column.html">Add Column</a></li>
+                <li><a href="hw-design/zoom.html">Zoom</a></li>
+              </ul>
+            </li>
+            <li>탭
+              <ul>
+                <li><a href="hw-design/tabs.html">Detach / Close</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>Component Editor
+          <ul>
+            <li><a href="component-editor/general.html">General</a></li>
+            <li><a href="component-editor/file-sets.html">File sets</a></li>
+            <li><a href="component-editor/parameters.html">Parameters</a></li>
+            <li><a href="component-editor/instantiations.html">Instantiations</a></li>
+            <li><a href="component-editor/views.html">Views</a></li>
+            <li><a href="component-editor/ports.html">Ports</a></li>
+            <li><a href="component-editor/bus-interfaces.html">Bus interfaces</a></li>
+          </ul>
+        </li>
+        <li>Right Panel
+          <ul>
+            <li><a href="right-panel/component-instance.html">Component Instance Details</a></li>
+            <li><a href="right-panel/adhoc-port.html">Ad-hoc Port Editor</a></li>
+            <li><a href="right-panel/design-configuration-details.html">Design Configuration Details</a></li>
+            <li><a href="right-panel/interface-editor.html">Interface Editor</a></li>
+            <li><a href="right-panel/connection-editor.html">Connection Editor</a></li>
+          </ul>
+        </li>
+        <li>Bottom Panel
+          <ul>
+            <li>Console
+              <ul>
+                <li><a href="designer-shell/project.html">project</a></li>
+                <li><a href="designer-shell/prjlib.html">prjlib</a></li>
+                <li><a href="bottom-panel/glib.html">glib</a></li>
+                <li><a href="designer-shell/settings.html">settings</a></li>
+                <li><a href="bottom-panel/componenteditor.html">componenteditor</a></li>
+                <li><a href="designer-shell/design.html">design</a></li>
+                <li><a href="designer-shell/system.html">system</a></li>
+                <li><a href="designer-shell/hdl.html">hdl</a></li>
+                <li><a href="designer-shell/ipxact.html">ipxact</a></li>
+                <li><a href="designer-shell/texteditor.html">texteditor</a></li>
+              </ul>
+            </li>
+            <li><a href="bottom-panel/output.html">Log Window</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-02</footer>
     </article>
   </main>
   <script src="assets/js/nav.js?v=202612029"></script>

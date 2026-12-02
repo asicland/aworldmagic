@@ -445,6 +445,15 @@ pre.mermaid {
 .card h3 { margin: 0 0 0.5rem; color: var(--color-accent); font-size: 1.05rem; }
 .card p { margin: 0; font-size: 0.9rem; color: var(--color-muted); }
 
+article ul.doc-toc,
+article ul.doc-toc ul {
+  margin: 0.2rem 0 0.2rem 1.25rem;
+}
+
+article ul.doc-toc li {
+  margin: 0.12rem 0;
+}
+
 .steps { counter-reset: step; list-style: none; margin: 1rem 0; padding: 0; }
 .steps li {
   counter-increment: step;

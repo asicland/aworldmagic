@@ -17,8 +17,8 @@
 
       <p>
         <strong>Component Editor</strong>는 IP-XACT <code>component</code> 문서를 편집하는 패널입니다.
-        Global Library 또는 Project Library에서 component VLNV를 열면 메인 창에 <code>[HW Component]</code> 탭이 생기며,
-        좌측 네비게이션 트리에서 <strong>General</strong>을 선택하면 아래와 같은 <strong>Component summary</strong> 화면이 표시됩니다.
+        Global Library 또는 Project Library에서 component VLNV를 열면 메인 창에 <code>[HW Component]</code> 탭이 생기고,
+        왼쪽 탐색 트리에서 <strong>General</strong>을 선택하면 아래와 같은 <strong>Component summary</strong> 화면이 나타납니다.
       </p>
 
       <p class="error-toc">
@@ -38,17 +38,17 @@
         <img src="../picture/component_editor_general.png" alt="Component Editor General 패널 — CORTEXM3INTEGRATION (roa) 예시">
         <figcaption>
           Component Editor — General. 예: Project Library의 <code>arm.com:cpu:CORTEXM3INTEGRATION:roa</code>.
-          우측 Component summary 영역에 6개 GUI 그룹이 배치됩니다.
+          오른쪽 Component summary 영역에 GUI 그룹 6개가 배치되어 있습니다.
         </figcaption>
       </figure>
 
       <p>
-        좌측 트리에는 <strong>General</strong>, File sets, Parameters, Views, Ports, Bus interfaces 등 component 하위 항목이 있습니다.
-        이 페이지는 <strong>General</strong> 패널(우측 요약 영역)만 설명합니다.
+        왼쪽 트리에는 <strong>General</strong>, File sets, Parameters, Views, Ports, Bus interfaces 등 component의 하위 항목이 있으며,
+        이 페이지에서는 <strong>General</strong> 패널(오른쪽 요약 영역)만 설명합니다.
       </p>
 
       <h2 id="vlnv"><span class="section-num">1.</span> Component VLNV and location</h2>
-      <p>component를 라이브러리에서 식별하는 VLNV와 XML 파일 경로를 표시합니다. 생성 후 VLNV 필드는 일반적으로 변경하지 않습니다.</p>
+      <p>라이브러리에서 component를 식별하는 VLNV와 XML 파일 경로가 표시됩니다. VLNV 필드는 component를 만든 뒤에는 보통 바꾸지 않습니다.</p>
       <table>
         <thead>
           <tr><th>필드</th><th>역할</th></tr>
@@ -58,32 +58,32 @@
           <tr><td><strong>Library</strong></td><td>벤더 내 라이브러리 분류. 예: <code>cpu</code></td></tr>
           <tr><td><strong>Name</strong></td><td>component 이름. 예: <code>CORTEXM3INTEGRATION</code></td></tr>
           <tr><td><strong>Version</strong></td><td>component 버전. 예: <code>roa</code></td></tr>
-          <tr><td><strong>Path</strong></td><td>component XML 파일의 절대 경로(읽기 전용). 디스크상 저장 위치 확인·백업 시 사용</td></tr>
+          <tr><td><strong>Path</strong></td><td>component XML 파일의 절대 경로(읽기 전용). 디스크상 저장 위치를 확인하거나 백업할 때 사용</td></tr>
         </tbody>
       </table>
-      <p>네 개 필드(Vendor, Library, Name, Version)를 합친 VLNV가 Global/Project Library 트리·design instance·validator 로그에서 component를 가리키는 키입니다.</p>
+      <p>네 필드(Vendor, Library, Name, Version)를 합친 VLNV는 Global/Project Library 트리, design instance, validator 로그에서 component를 가리키는 키로 쓰입니다.</p>
 
       <h2 id="kactus"><span class="section-num">2.</span> Kactus attributes</h2>
       <p>
-        AWorldMagic(Kactus2) 확장 메타데이터입니다. IP-XACT 표준 위에 <strong>분류·재사용 정책·구현 종류</strong>를
-        기록하는 Kactus vendor extension(<code>kactus2:kts_attributes</code>)으로 component XML에 저장됩니다.
+        AWorldMagic(Kactus2)의 확장 메타데이터입니다. IP-XACT 표준에 더해 <strong>분류·재사용 정책·구현 종류</strong>를
+        기록하며, Kactus vendor extension(<code>kactus2:kts_attributes</code>) 형태로 component XML에 저장됩니다.
       </p>
       <ul>
-        <li><strong>HW component</strong>에서만 Product Hierarchy·Firmness·Tags를 편집할 수 있습니다. SW component는 Implementation만 읽기 전용으로 표시됩니다.</li>
-        <li><strong>Implementation</strong>은 component 생성 시 결정되며, 생성 후 General에서 변경할 수 없습니다.</li>
-        <li>Product Hierarchy를 바꾸면 Component Editor 좌측 트리에 표시되는 패널(워크스페이스 <code>ComponentEditorFilters</code> 설정)이 갱신될 수 있습니다.</li>
+        <li><strong>HW component</strong>에서만 Product Hierarchy·Firmness·Tags를 편집할 수 있습니다. SW component에서는 Implementation만 읽기 전용으로 표시됩니다.</li>
+        <li><strong>Implementation</strong>은 component를 만들 때 정해지며, 만든 뒤에는 General에서 바꿀 수 없습니다.</li>
+        <li>Product Hierarchy를 바꾸면 Component Editor 왼쪽 트리에 표시되는 패널(워크스페이스 <code>ComponentEditorFilters</code> 설정)이 갱신될 수 있습니다.</li>
         <li>Global Library·Design 트리의 Hierarchy / Firmness / Tags 필터와 연동됩니다.</li>
       </ul>
 
       <h3 id="kactus-hierarchy"><span class="section-num">2.1</span> Product Hierarchy</h3>
       <p>
-        IP가 <strong>제품·보드·칩·SoC·블록</strong> 중 어느 설계 계층에 속하는지 분류합니다.
-        신규 HW Component·HW Design 마법사에서는 VLNV <strong>Library</strong> 필드가 비어 있거나 hierarchy 이름과 같을 때,
+        IP가 <strong>제품·보드·칩·SoC·블록</strong> 중 어느 설계 계층에 속하는지를 분류합니다.
+        새 HW Component나 HW Design을 만드는 마법사에서는 VLNV <strong>Library</strong> 필드가 비어 있거나 hierarchy 이름과 같으면,
         선택한 hierarchy에 맞춰 Library가 자동으로 채워질 수 있습니다(예: <code>flat</code>, <code>ip</code>).
       </p>
       <p>
-        빌드 설정 <code>PRODUCTHIERARCHY_IP_ONLY</code>가 켜져 있으면 UI에 <code>IP</code>만 표시됩니다.
-        기본 빌드에서는 아래 6개 값이 모두 표시됩니다. 스크린샷 예는 <code>Flat</code>입니다.
+        빌드 설정 <code>PRODUCTHIERARCHY_IP_ONLY</code>가 켜져 있으면 UI에 <code>IP</code>만 표시되고,
+        기본 빌드에서는 아래 6개 값이 모두 표시됩니다. 스크린샷의 값은 <code>Flat</code>입니다.
       </p>
       <table>
         <thead>
@@ -93,7 +93,7 @@
           <tr>
             <td><strong>Flat</strong></td>
             <td>다른 hierarchy 분류에 해당하지 않는 단일(비계층) HW block.</td>
-            <td>leaf RTL 모듈, 단독 component. 신규 HW Component 기본값.</td>
+            <td>leaf RTL 모듈, 단독 component. 새 HW Component의 기본값.</td>
           </tr>
           <tr>
             <td><strong>IP</strong></td>
@@ -127,8 +127,8 @@
       <h3 id="kactus-firmness"><span class="section-num">2.2</span> Firmness</h3>
       <p>
         component의 <strong>재사용·편집 정책</strong>을 나타냅니다. 라이브러리에서 Template / Mutable / Fixed 필터로
-        목록을 좁히거나, 팀 내 IP 관리 규칙(마스터 템플릿 vs 릴리스 고정 IP)을 표현할 때 사용합니다.
-        신규 HW Component·HW Design 마법사의 기본값은 <code>Template</code>입니다. 스크린샷 예는 <code>Mutable</code>입니다.
+        목록을 좁히거나, 팀 내 IP 관리 규칙(마스터 템플릿과 릴리스된 고정 IP의 구분)을 표현할 때 사용합니다.
+        새 HW Component·HW Design 마법사의 기본값은 <code>Template</code>이며, 스크린샷의 값은 <code>Mutable</code>입니다.
       </p>
       <table>
         <thead>
@@ -137,7 +137,7 @@
         <tbody>
           <tr>
             <td><strong>Template</strong></td>
-            <td>새 component를 만들 때 복사·파생하는 <strong>베이스</strong>입니다. 그대로 design에 instance하기보다 Save As로 새 VLNV를 만든 뒤 사용하는 것이 좋습니다.</td>
+            <td>새 component를 만들 때 복사·파생하는 <strong>베이스</strong>입니다. 그대로 design에 instance하기보다는 Save As로 새 VLNV를 만든 뒤 쓰는 것이 좋습니다.</td>
             <td>사내 표준 port/bus IF skeleton, component wizard 시작점.</td>
           </tr>
           <tr>
@@ -157,8 +157,8 @@
       <h3 id="kactus-implementation"><span class="section-num">2.3</span> Implementation</h3>
       <p>
         component가 <strong>HW·SW·SYS</strong> 중 어떤 구현을 대상으로 하는지 나타냅니다.
-        생성 후 변경할 수 없으며, General 패널에서는 읽기 전용으로 표시됩니다.
-        이 값에 따라 Component Editor 좌측 트리에 나타나는 패널이 달라집니다.
+        component를 만든 뒤에는 바꿀 수 없으며, General 패널에서는 읽기 전용으로 표시됩니다.
+        이 값에 따라 Component Editor 왼쪽 트리에 나타나는 패널이 달라집니다.
       </p>
       <table>
         <thead>
@@ -192,7 +192,7 @@
       <ul>
         <li>Global Library·Project Library 트리에서 Tags 필터로 component 목록을 좁힐 수 있습니다.</li>
         <li>팀·프로젝트·IP 성격(예: <code>verified</code>, <code>ROA</code>)을 시각적으로 구분하는 데 사용합니다.</li>
-        <li>Save As 시 태그도 함께 복사·편집할 수 있습니다.</li>
+        <li>Save As를 할 때 태그도 함께 복사하고 편집할 수 있습니다.</li>
       </ul>
 
       <h2 id="copyright"><span class="section-num">3.</span> Copyright information</h2>
@@ -206,29 +206,29 @@
           <tr><td><strong>License</strong></td><td>라이선스 문구 또는 SPDX 식별자. 배포·재사용 조건 기록</td></tr>
         </tbody>
       </table>
-      <p>입력 즉시 component 모델에 반영되며, 저장 시 XML에 함께 기록됩니다.</p>
+      <p>입력하는 즉시 component 모델에 반영되고, 저장하면 XML에 함께 기록됩니다.</p>
 
       <h2 id="description"><span class="section-num">4.</span> Descriptions</h2>
       <p>
-        component의 <strong>기능·용도</strong>를 설명하는 다중 줄 텍스트 영역입니다.
-        IP-XACT description에 대응하며, 설계 문서·라이브러리 카탈로그용 요약으로 사용합니다.
+        component의 <strong>기능과 용도</strong>를 설명하는 여러 줄 텍스트 영역입니다.
+        IP-XACT description에 해당하며, 설계 문서나 라이브러리 카탈로그용 요약으로 씁니다.
       </p>
       <ul>
         <li>RTL 포트 목록이 아니라 <em>무엇을 하는 IP인지</em>를 적습니다.</li>
-        <li>XML Header(파일 주석)와 구분 — Description은 IP 의미, Header는 파일/저작권 주석 성격입니다.</li>
+        <li>XML Header(파일 주석)와는 구분됩니다. Description에는 IP의 의미를, Header에는 파일/저작권 주석 성격의 내용을 적습니다.</li>
       </ul>
 
       <h2 id="xml-header"><span class="section-num">5.</span> XML Header</h2>
       <p>
-        component XML 파일 <strong>상단 주석 블록</strong>을 편집합니다.
-        Verilog/VHDL 등 생성 파일에 삽입되는 헤더 텍스트로 쓰이거나, XML export 시 top comment로 저장됩니다.
+        component XML 파일의 <strong>맨 위 주석 블록</strong>을 편집합니다.
+        Verilog/VHDL 등 생성 파일에 들어가는 헤더 텍스트로 쓰이거나, XML을 export할 때 top comment로 저장됩니다.
       </p>
-      <p>여러 줄 입력 가능. 저장 시 component의 top comments로 기록됩니다.</p>
+      <p>여러 줄을 입력할 수 있으며, 저장하면 component의 top comments로 기록됩니다.</p>
 
       <h2 id="validators"><span class="section-num">6.</span> Validators</h2>
       <p>
-        UI 그룹 제목은 <strong>Validation</strong>입니다. 현재 component에 대해
-        <code>ComponentValidator</code>가 실행한 결과를 요약합니다.
+        UI의 그룹 제목은 <strong>Validation</strong>이며, 현재 component에 대해
+        <code>ComponentValidator</code>를 실행한 결과를 요약해 보여 줍니다.
       </p>
       <table>
         <thead>
@@ -248,7 +248,7 @@
       <p>
         Ports·Bus interfaces 등 다른 탭의 세부 검증 오류는 Log Window의
         <code>[Validator/PortMap/…]</code>, <code>[Validator/AbstractionDef/…]</code> 태그로도 출력될 수 있습니다.
-        General의 Validation은 <strong>component 수준 요약</strong>입니다.
+        General의 Validation은 <strong>component 수준의 요약</strong>입니다.
       </p>
 
       <h2><span class="section-num">7.</span> 관련 항목</h2>
@@ -257,12 +257,12 @@
         <a href="parameters.html">Parameters</a> — component parameter 편집.
         <a href="views.html">Views</a> — component view 정의.
         <a href="ports.html">Ports</a> — wire·transactional port 편집.
-        Bus interfaces 등 다른 Component Editor 패널은 별도 페이지로 추가 예정입니다.
+        Bus interfaces 등 다른 Component Editor 패널은 별도 페이지로 추가할 예정입니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-08-28</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

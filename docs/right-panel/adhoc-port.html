@@ -16,14 +16,14 @@
       <h1>Ad-hoc Port Editor</h1>
       <p>
         HW Design에서 컴포넌트나 ad-hoc 포트를 선택하면 <strong>Ad-Hoc Port Editor</strong>에
-        그 컴포넌트의 포트 목록이 나옵니다. ad-hoc 포트를 선택하면 아래쪽에 그 포트의 정보와 tied value도 나옵니다.
+        그 컴포넌트의 포트 목록이 나옵니다. ad-hoc 포트를 선택한 경우에는 아래쪽에 그 포트의 정보와 tied value도 함께 나옵니다.
         오른쪽 툴바 버튼 이름은 <strong>Ad-hoc port editor</strong>입니다.
       </p>
       <p>
-        이 독은 대상을 선택해도 자동으로 열리지 않습니다. 버튼을 눌러 엽니다.
-        버스 인터페이스나 연결선을 선택하면 내용이 비워집니다.
+        이 독은 대상을 선택해도 자동으로 열리지 않으므로 버튼을 눌러 직접 열어야 합니다.
+        버스 인터페이스나 연결선을 선택하면 내용이 비워지고,
         HW Design이 아닌 탭으로 바꾸거나 마지막 문서를 닫아도 비워집니다.
-        design가 잠겨 있으면 표와 tied value를 고칠 수 없습니다.
+        design이 잠겨 있으면 표와 tied value를 고칠 수 없습니다.
       </p>
 
       <p class="error-toc">
@@ -40,16 +40,16 @@
           Ad-Hoc Port Editor. 예: 컴포넌트 <code>u_cpuss</code>.
           이미 연결된 포트에 마우스를 올리면
           <q>Connected ad hoc port cannot be disabled.</q>가 나옵니다.
-          아래는 캔버스에서 고른 ad-hoc 포트 <code>clk_HCLK_cm3</code>입니다.
+          아래쪽에는 캔버스에서 고른 ad-hoc 포트 <code>clk_HCLK_cm3</code>의 정보가 나와 있습니다.
         </figcaption>
       </figure>
 
       <h2 id="list"><span class="section-num">1.</span> 포트 목록</h2>
       <p>
-        맨 위 <strong>Component</strong>는 선택한 인스턴스 이름입니다. 예: <code>u_cpuss</code>.
-        표는 그 컴포넌트의 포트를 이름순으로 보여 줍니다.
-        컴포넌트만 선택하면 이 표만 채워지고, Port information과 Tied value는 숨겨집니다.
-        캔버스의 ad-hoc 포트를 선택하면 그 포트가 속한 컴포넌트의 표와 아래 정보가 함께 채워집니다.
+        맨 위 <strong>Component</strong>에는 선택한 인스턴스 이름이 표시됩니다. 예: <code>u_cpuss</code>.
+        그 아래 표에는 이 컴포넌트의 포트가 이름순으로 나옵니다.
+        컴포넌트만 선택하면 이 표만 채워지고 Port information과 Tied value는 숨겨집니다.
+        캔버스에서 ad-hoc 포트를 선택하면 그 포트가 속한 컴포넌트의 표와 아래쪽 정보가 함께 채워집니다.
       </p>
       <table>
         <thead>
@@ -66,15 +66,15 @@
           </tr>
           <tr>
             <td><strong>Ad-hoc</strong></td>
-            <td>체크하면 그 포트가 캔버스에 ad-hoc 포트로 보입니다. 해제하면 숨겨집니다.</td>
+            <td>체크하면 그 포트가 캔버스에 ad-hoc 포트로 나타나고, 해제하면 숨겨집니다.</td>
           </tr>
         </tbody>
       </table>
 
       <h2 id="check"><span class="section-num">2.</span> Ad-hoc 체크</h2>
       <p>
-        다음 포트는 글자가 흐리게 보이고 Ad-hoc 체크를 끌 수 없습니다.
-        행에 마우스를 올리면 이유가 나옵니다.
+        아래와 같은 포트는 글자가 흐리게 표시되며 Ad-hoc 체크를 끌 수 없습니다.
+        행에 마우스를 올리면 그 이유가 툴팁으로 나옵니다.
       </p>
       <table>
         <thead>
@@ -82,7 +82,7 @@
         </thead>
         <tbody>
           <tr>
-            <td>이미 ad-hoc으로 연결되어 있습니다. off-page 연결도 포함됩니다.</td>
+            <td>이미 ad-hoc으로 연결되어 있습니다(off-page 연결 포함).</td>
             <td><q>Connected ad hoc port cannot be disabled.</q></td>
           </tr>
           <tr>
@@ -90,7 +90,7 @@
             <td><q>Port with a tie off value cannot be disabled.</q></td>
           </tr>
           <tr>
-            <td>컴포넌트 정의가 그 포트를 ad-hoc으로 보이게 고정합니다.</td>
+            <td>컴포넌트 정의에서 그 포트를 ad-hoc으로 항상 보이도록 고정해 두었습니다.</td>
             <td><q>Component determines port … to be visible.</q></td>
           </tr>
         </tbody>
@@ -98,7 +98,7 @@
 
       <h2 id="info"><span class="section-num">3.</span> Port information</h2>
       <p>
-        캔버스에서 고른 ad-hoc 포트의 정의입니다. 표에서 다른 행에 마우스를 올려도 이 내용은 바뀌지 않습니다.
+        캔버스에서 고른 ad-hoc 포트의 정의가 표시됩니다. 표에서 다른 행에 마우스를 올려도 이 내용은 바뀌지 않으며,
         네 칸 모두 보기 전용입니다.
       </p>
       <table>
@@ -115,8 +115,8 @@
 
       <h2 id="tie"><span class="section-num">4.</span> Tied value</h2>
       <p>
-        연결선 없이 포트에 상수나 식을 묶습니다. 입력을 끝내면 design에 반영됩니다.
-        값에는 design 파라미터를 쓸 수 있습니다.
+        연결선을 긋지 않고 포트에 상수나 식을 묶어 둘 때 사용합니다. 입력을 마치면 design에 바로 반영되며,
+        값에는 design 파라미터도 쓸 수 있습니다.
       </p>
       <table>
         <thead>
@@ -142,14 +142,14 @@
         </tbody>
       </table>
       <p>
-        인스턴스의 ad-hoc 포트는 방향이 <code>in</code> 또는 <code>inout</code>일 때만 Tied value를 고칠 수 있습니다.
-        <code>out</code>이면 칸이 비활성입니다.
-        다이어그램 경계의 ad-hoc 포트는 방향이 <code>out</code> 또는 <code>inout</code>일 때 고칠 수 있습니다.
+        인스턴스의 ad-hoc 포트는 방향이 <code>in</code> 또는 <code>inout</code>일 때만 Tied value를 고칠 수 있고,
+        <code>out</code>이면 칸이 비활성화됩니다.
+        반대로 다이어그램 경계의 ad-hoc 포트는 방향이 <code>out</code> 또는 <code>inout</code>일 때 고칠 수 있습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

@@ -16,8 +16,8 @@
       <h1>Global Library Tree — Copy to Global Library</h1>
 
       <p>
-        Global Library 안에서 Component 또는 Bus를 다른 VLNV로 복사합니다.
-        프로젝트가 없어도 됩니다. 원본은 남습니다.
+        Global Library 안에서 Component나 Bus를 다른 VLNV로 복사합니다.
+        프로젝트가 열려 있지 않아도 되며, 원본은 그대로 남습니다.
       </p>
 
       <p class="error-toc">
@@ -43,18 +43,16 @@
         </tbody>
       </table>
       <p>
-        메뉴 이름은 둘 다 <strong>Copy to Global Library</strong>입니다.
-        <a href="copy-to-project.html">Copy to Project Library</a> 다음입니다.
-        폴더에는 이 항목이 없습니다.
-        Component 복사는 그 Component만 복사합니다. 그 Component가 쓰는 Bus는 따라가지 않습니다.
+        메뉴 이름은 둘 다 <strong>Copy to Global Library</strong>이고, <a href="copy-to-project.html">Copy to Project Library</a> 바로 다음에 있습니다.
+        폴더에는 이 메뉴가 없습니다.
+        Component를 복사하면 그 Component만 복사되고, 그 Component가 쓰는 Bus는 함께 복사되지 않습니다.
       </p>
 
       <h2 id="dialog"><span class="section-num">2.</span> 두 열 대화상자</h2>
       <p>
-        왼쪽과 오른쪽 열 머리글은 둘 다 <strong>Global Library</strong>입니다.
-        왼쪽은 읽기 전용 원본입니다.
-        오른쪽 Vendor, Library, Name, Version은 고칠 수 있고, Global Library에 있는 값으로 자동 완성됩니다.
-        Version 기본값은 원본 Version 뒤에 <code>_0</code>입니다.
+        왼쪽과 오른쪽 열의 머리글은 둘 다 <strong>Global Library</strong>입니다.
+        왼쪽은 읽기 전용인 원본이고, 오른쪽의 Vendor, Library, Name, Version은 고칠 수 있으며 Global Library에 있는 값으로 자동 완성됩니다.
+        Version 기본값은 원본 Version 뒤에 <code>_0</code>을 붙인 값입니다.
       </p>
       <table>
         <thead>
@@ -72,22 +70,22 @@
         </tbody>
       </table>
       <p>
-        오류는 빨간 글이고 대화상자는 열린 채입니다.
-        <strong>Copy</strong>가 복사를 시작합니다. <strong>Cancel</strong>은 닫습니다.
+        오류 메시지는 빨간 글씨로 표시되고, 대화상자는 닫히지 않습니다.
+        <strong>Copy</strong>를 누르면 복사가 시작되고, <strong>Cancel</strong>을 누르면 대화상자가 닫힙니다.
       </p>
 
       <h2 id="after"><span class="section-num">3.</span> 복사 뒤</h2>
       <p>
-        진행이 끝나면 대상 VLNV가 G-Lib에 나타납니다.
-        성공은 <a href="../../bottom-panel/output.html">Log Window</a>에 제목과 <code>was successful:</code>, 대상 VLNV로 남습니다.
-        실패하면 대화상자 제목이 그 복사 제목이고 본문은 <code>Copy to Global Library failed.</code> 또는 이유입니다.
-        원본이 없으면 Component는 <code>Component not found in Global Library:</code>, Bus는 <code>Bus not found in Global Library:</code>입니다.
-        Excel, ZIP, 다른 복사가 진행 중이면 이 명령은 시작하지 않습니다.
+        복사가 끝나면 대상 VLNV가 G-Lib에 나타납니다.
+        성공하면 <a href="../../bottom-panel/output.html">Log Window</a>에 제목과 <code>was successful:</code>, 대상 VLNV가 함께 남습니다.
+        실패하면 복사 대화상자와 제목이 같은 메시지 창이 뜨고, 본문에는 <code>Copy to Global Library failed.</code> 또는 실패 이유가 표시됩니다.
+        원본이 없을 때의 본문은 Component면 <code>Component not found in Global Library:</code>, Bus면 <code>Bus not found in Global Library:</code>입니다.
+        Excel, ZIP 작업이나 다른 복사가 진행 중이면 이 명령은 시작되지 않습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

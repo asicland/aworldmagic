@@ -15,9 +15,9 @@
     <article>
       <h1>Design Configuration Details</h1>
       <p>
-        HW Design 탭이 현재 문서일 때, 오른쪽 툴바의 <strong>Design Configuration Detail</strong>을 누르면
-        <strong>Design Configuration Details</strong> 독이 열립니다. 이 독에서 지금 연 design의 configuration을 고르고,
-        인스턴스마다 사용할 view를 지정합니다.
+        HW Design 탭이 활성화된 상태에서 오른쪽 툴바의 <strong>Design Configuration Detail</strong>을 누르면
+        <strong>Design Configuration Details</strong> 독이 열립니다. 이 독에서는 지금 열려 있는 design의 configuration을 고르고,
+        인스턴스마다 어떤 view를 사용할지 지정할 수 있습니다.
       </p>
 
       <p class="error-toc">
@@ -33,23 +33,23 @@
              alt="Design Configuration Details — Select configuration, Design Configuration VLNV, View Configuration">
         <figcaption>
           Design Configuration Details. 예: <code>asicland:chip:ROA_TOP.designcfg:roa</code>.
-          Instance name은 읽기 전용이고, Active view가 있는 행만 그 view 이름을 보여 줍니다.
+          Instance name은 읽기 전용이며, Active view가 지정된 행에만 그 view 이름이 표시됩니다.
         </figcaption>
       </figure>
 
       <h2 id="select"><span class="section-num">1.</span> Select configuration</h2>
       <p>
-        <strong>Select configuration</strong> 콤보에는 지금 연 design를 가리키는 hierarchical view 이름만 나옵니다.
-        현재 열려 있는 view가 선택되어 있습니다.
+        <strong>Select configuration</strong> 콤보에는 지금 열려 있는 design을 가리키는 hierarchical view 이름만 나오며,
+        현재 열려 있는 view가 선택된 상태로 표시됩니다.
       </p>
       <p>
-        다른 항목을 고르면 그 view로 design를 다시 엽니다. design에 저장하지 않은 수정이 있으면 저장 여부를 묻습니다.
+        다른 항목을 고르면 그 view로 design을 다시 엽니다. 이때 design에 저장하지 않은 수정 사항이 있으면 먼저 저장할지 묻습니다.
       </p>
 
       <h2 id="add"><span class="section-num">2.</span> Add...</h2>
       <p>
-        <strong>Add...</strong>는 <strong>Create New Configuration</strong> 대화를 엽니다.
-        design가 잠겨 있으면 이 버튼은 꺼집니다.
+        <strong>Add...</strong>를 누르면 <strong>Create New Configuration</strong> 대화 상자가 열립니다.
+        design이 잠겨 있으면 이 버튼은 비활성화됩니다.
       </p>
       <table>
         <thead>
@@ -66,29 +66,29 @@
           </tr>
           <tr>
             <td><strong>Use current design</strong></td>
-            <td>지금 design를 가리키는 configuration을 만듭니다.</td>
+            <td>현재 design을 가리키는 configuration을 만듭니다.</td>
           </tr>
           <tr>
             <td><strong>Create new design</strong></td>
-            <td>빈 design와 그 design를 가리키는 configuration을 만듭니다.</td>
+            <td>빈 design을 새로 만들고, 그 design을 가리키는 configuration도 함께 만듭니다.</td>
           </tr>
           <tr>
             <td><strong>Copy current design</strong></td>
-            <td>지금 design를 새 VLNV로 복사하고, 그 복사본을 가리키는 configuration을 만듭니다.</td>
+            <td>현재 design을 새 VLNV로 복사하고, 그 복사본을 가리키는 configuration을 만듭니다.</td>
           </tr>
         </tbody>
       </table>
-      <p>확인하면 위 component에 그 이름의 view가 생기고, 독은 새 configuration을 보여 줍니다.</p>
+      <p>확인을 누르면 최상위 component에 입력한 이름의 view가 생기고, 독에는 새 configuration이 표시됩니다.</p>
 
       <h2 id="vlnv"><span class="section-num">3.</span> Design Configuration VLNV</h2>
       <p>
-        design configuration이 있으면 그 VLNV를 보여 줍니다.
+        design configuration이 있으면 그 VLNV가 표시됩니다.
         예: <code>asicland:chip:ROA_TOP.designcfg:roa</code>.
-        design configuration이 없는 design에서는 이 영역이 숨겨집니다.
+        design configuration이 없는 design에서는 이 영역이 보이지 않습니다.
       </p>
 
       <h2 id="views"><span class="section-num">4.</span> View Configuration</h2>
-      <p>design 안의 컴포넌트 인스턴스마다 한 행이 있습니다.</p>
+      <p>design 안의 컴포넌트 인스턴스 하나가 표의 한 행에 해당합니다.</p>
       <table>
         <thead>
           <tr><th>열</th><th>편집</th></tr>
@@ -101,27 +101,27 @@
           <tr>
             <td><strong>Active view</strong></td>
             <td>
-              그 인스턴스가 사용할 view입니다. 칸을 더블클릭하거나, 선택한 뒤 편집 키를 누르면
-              그 컴포넌트의 view 이름 콤보가 열립니다. 아직 지정하지 않은 행은 비어 있습니다.
-              값을 비우면 그 인스턴스의 active view 설정이 빠집니다.
+              그 인스턴스가 사용할 view입니다. 칸을 더블클릭하거나 칸을 선택한 뒤 편집 키를 누르면
+              해당 컴포넌트의 view 이름을 고를 수 있는 콤보가 열립니다. 아직 지정하지 않은 행은 비어 있습니다.
+              값을 비우면 그 인스턴스의 active view 설정이 제거됩니다.
             </td>
           </tr>
         </tbody>
       </table>
       <p>
-        design configuration이 없거나 design가 잠겨 있으면 표는 비활성입니다.
-        인스턴스를 추가·삭제하거나 이름을 바꾸면 표의 행도 같이 바뀝니다.
+        design configuration이 없거나 design이 잠겨 있으면 표가 비활성화됩니다.
+        인스턴스를 추가·삭제하거나 이름을 바꾸면 표의 행도 그에 맞춰 바뀝니다.
       </p>
 
       <h2 id="save"><span class="section-num">5.</span> 저장</h2>
       <p>
-        Active view를 바꾸거나 configuration을 추가하면 design가 수정된 상태가 됩니다.
-        design를 저장하면 그 내용이 design configuration에 기록됩니다.
+        Active view를 바꾸거나 configuration을 추가하면 design이 수정된 상태로 표시되고,
+        design을 저장하면 그 내용이 design configuration에 기록됩니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

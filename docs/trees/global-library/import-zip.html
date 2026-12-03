@@ -17,7 +17,7 @@
 
       <p>
         ZIP 안의 VLNV 폴더를 Global Library로 가져옵니다.
-        프로젝트가 없어도 됩니다. 이미 있는 VLNV는 건너뜁니다.
+        프로젝트가 열려 있지 않아도 되며, Global Library에 이미 있는 VLNV는 건너뜁니다.
       </p>
 
       <p class="error-toc">
@@ -28,21 +28,19 @@
 
       <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
       <p>
-        <strong>G-Lib</strong>에서 노드가 아닌 빈 공간을 우클릭합니다.
-        <strong>Import from ZIP</strong>은 <a href="new-ip.html">New IP</a>, <a href="new-io.html">New IO</a> 다음 구분선 아래입니다.
-        리프 메뉴의 <a href="zip.html">Export to ZIP</a>과 짝입니다. 내보낸 ZIP을 여기서 다시 넣습니다.
+        <strong>G-Lib</strong>에서 노드가 없는 빈 공간을 우클릭하면, <a href="new-ip.html">New IP</a>, <a href="new-io.html">New IO</a> 다음 구분선 아래에 <strong>Import from ZIP</strong>이 있습니다.
+        리프 메뉴의 <a href="zip.html">Export to ZIP</a>과 짝을 이루는 명령으로, 내보낸 ZIP을 여기서 다시 가져옵니다.
       </p>
 
       <h2 id="file"><span class="section-num">2.</span> ZIP 선택</h2>
       <p>
-        파일 대화상자 제목은 <strong>Import from ZIP</strong>입니다.
-        필터는 <code>ZIP files (*.zip)</code>입니다.
-        이전에 쓴 ZIP 폴더가 있으면 그 폴더에서 시작합니다.
-        취소를 누르면 가져오기는 시작하지 않습니다.
+        파일 대화상자의 제목은 <strong>Import from ZIP</strong>이고, 필터는 <code>ZIP files (*.zip)</code>입니다.
+        이전에 ZIP 작업에 쓴 폴더가 남아 있으면 그 폴더에서 시작합니다.
+        여기서 취소하면 가져오기는 시작되지 않습니다.
       </p>
       <p>
-        ZIP에 암호가 있으면 제목 <strong>Import from ZIP</strong>인 암호 카드가 열립니다.
-        암호를 취소하면 가져오기도 취소됩니다.
+        ZIP에 암호가 걸려 있으면 제목이 <strong>Import from ZIP</strong>인 암호 입력 카드가 열립니다.
+        이 카드에서 취소하면 가져오기도 취소됩니다.
       </p>
       <table>
         <thead>
@@ -64,23 +62,22 @@
 
       <h2 id="result"><span class="section-num">3.</span> 결과</h2>
       <p>
-        푸는 동안 진행 표시가 있습니다.
-        Global Library에 이미 있는 VLNV 폴더는 건너뛰고 <a href="../../bottom-panel/output.html">Log Window</a>에 <code>Import from ZIP skipped (already in Global Library):</code>가 남습니다.
-        끝나면 로그에 <code>Import from ZIP done: imported N folder(s), skipped M, … file(s)</code>와 ZIP 경로가 남습니다.
-        가져온 VLNV가 트리에 나타납니다.
+        압축을 푸는 동안에는 진행 상황이 표시됩니다.
+        Global Library에 이미 있는 VLNV 폴더는 건너뛰며, 이때 <a href="../../bottom-panel/output.html">Log Window</a>에 <code>Import from ZIP skipped (already in Global Library):</code>가 남습니다.
+        작업이 끝나면 로그에 <code>Import from ZIP done: imported N folder(s), skipped M, … file(s)</code>와 ZIP 경로가 남고, 가져온 VLNV가 트리에 나타납니다.
       </p>
       <p>
-        실패하면 제목 <strong>Import from ZIP</strong>인 오류가 열립니다.
+        실패하면 제목이 <strong>Import from ZIP</strong>인 오류 창이 열립니다.
         규격 JSON이 없거나 VLNV 폴더가 없으면 본문은
         <code>Invalid archive: specification JSON is missing.</code> 또는
         <code>No VLNV folders found in ZIP.</code>입니다.
-        프로젝트용 ZIP처럼 Global Library 내보내기가 아닌 파일도 이 오류로 거절됩니다.
-        다른 ZIP·Excel·복사가 진행 중이면 이 명령은 시작하지 않습니다.
+        프로젝트용 ZIP처럼 Global Library에서 내보낸 파일이 아니면 마찬가지로 이 오류가 나며 가져오지 않습니다.
+        다른 ZIP, Excel, 복사 작업이 진행 중이면 이 명령은 시작되지 않습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

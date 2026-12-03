@@ -101,6 +101,7 @@ py -3 doc/www/user-manual/aworldmagic/_bootstrap/generate_pages.py
 
 | 날짜 | 내용 |
 |------|------|
+| 2026-12-03 | 한글 페이지 전체 문장 다듬기 — 번역투·끊어진 문장을 자연스러운 한국어로 수정 (사실·UI 이름·코드·링크는 그대로) |
 | 2026-12-02 | 사이드바 상단에 Asicland 로고 추가 (`picture/asicland_logo.png`, 클릭 시 Home) |
 | 2026-12-02 | Home — 카드 그리드를 nav.json 중첩 목차로 교체 (한/영) |
 | 2026-12-02 | Getting Started › Install on Windows — 설치 파일을 asicland-aworldmagic-github-setup.zip / asicland-aworldmagic-github-setup.exe 로 변경 (한/영) |

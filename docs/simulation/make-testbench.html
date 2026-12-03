@@ -16,33 +16,33 @@
       <h1>Make TestBench</h1>
 
       <p>
-        Simulation 메뉴와 Synthesis 메뉴, 그리고 그 단축키는 열린 프로젝트 버전이 <strong>Ver1</strong>일 때만 켜집니다.
-        Ver0이거나 프로젝트가 없으면 메뉴가 회색이고 단축키도 동작하지 않습니다.
+        Simulation 메뉴와 Synthesis 메뉴, 그리고 각 메뉴의 단축키는 열려 있는 프로젝트의 버전이 <strong>Ver1</strong>일 때만 활성화됩니다.
+        프로젝트 버전이 Ver0이거나 열린 프로젝트가 없으면 메뉴가 회색으로 표시되고 단축키도 동작하지 않습니다.
       </p>
 
       <p>
-        Simulation 메뉴의 <strong>Make TestBench</strong> (F8)는 테스트벤치를 만듭니다.
-        시작 전에 <a href="generate-verilog-list.html">Verilog List &rsaquo; Generate</a>와 같은 목록 재생성을 한 번 돌립니다.
-        그 대화상자에서 Cancel을 고르면 목록은 쓰이지 않고, Make TestBench 자체는 이어서 진행됩니다.
+        Simulation 메뉴의 <strong>Make TestBench</strong> (F8)를 누르면 테스트벤치를 만듭니다.
+        시작하기 전에 <a href="generate-verilog-list.html">Verilog List &rsaquo; Generate</a>와 같은 목록 재생성을 한 번 실행하는데,
+        이때 뜨는 대화상자에서 Cancel을 고르면 목록은 쓰지 않고 Make TestBench만 이어서 진행합니다.
       </p>
       <p>
-        로그에 <strong>Starting Make TestBench</strong>가 나옵니다.
+        시작하면 로그에 <strong>Starting Make TestBench</strong>가 나옵니다.
         끝나면 <strong>Make TestBench succeeded.</strong> 또는 <strong>Make TestBench failed: N error(s).</strong> 가 찍히고,
         이어서 <strong>======== All TestCase Build Done ========</strong> 와 오류 개수 요약이 나옵니다.
       </p>
       <p>
-        다른 작업이 돌아가는 중이면 로그에 <strong>Applicaton is busy now.</strong> 가 반복됩니다. 철자가 이렇게 보입니다.
-        Windows에서는 파일 동기화를 기다리는 동안 <strong>Waiting for file sync</strong> 가 나올 수 있습니다.
+        앱이 다른 작업을 하고 있으면 로그에 <strong>Applicaton is busy now.</strong> 가 반복해서 나옵니다. 실제 로그에도 철자가 이렇게 나옵니다.
+        Windows에서는 파일 동기화를 기다리는 동안 <strong>Waiting for file sync</strong> 가 표시될 수 있습니다.
       </p>
       <p>
-        오른쪽 툴바의 <strong>Make TestBench</strong>는 이 명령을 바로 실행하지 않습니다.
-        오른쪽 독 <strong>Simulation Make TestBench</strong>를 열고 닫습니다.
-        독은 검은 로그 목록입니다. 오류로 읽히는 줄을 더블클릭하거나, 고른 뒤 Enter를 누르면 그 파일을 편집기로 엽니다. 오류 위치가 아니면 열리지 않습니다.
+        오른쪽 툴바의 <strong>Make TestBench</strong>는 이 명령을 바로 실행하지 않고,
+        오른쪽 독 <strong>Simulation Make TestBench</strong>를 열거나 닫습니다.
+        이 독은 검은 배경의 로그 목록입니다. 오류로 인식된 줄을 더블클릭하거나, 그 줄을 고른 뒤 Enter를 누르면 그 파일이 편집기에서 열립니다. 오류 위치가 아닌 줄에서는 열리지 않습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

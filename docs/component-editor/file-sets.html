@@ -16,10 +16,10 @@
       <h1>Component Editor — File sets</h1>
 
       <p>
-        <strong>File sets</strong> 패널은 IP-XACT <code>fileSet</code> 목록과 component에 포함된
+        <strong>File sets</strong> 패널에서는 IP-XACT <code>fileSet</code> 목록과 component에 포함된
         HDL·제약·문서 파일, 그리고 파일 간 <strong>의존 관계(dependency)</strong>를 관리합니다.
-        Component Editor 좌측 트리에서 <strong>File sets</strong>를 선택하면 우측에
-        <strong>File sets summary</strong>와 <strong>File dependencies</strong> 영역이 표시됩니다.
+        Component Editor 왼쪽 트리에서 <strong>File sets</strong>를 선택하면 오른쪽에
+        <strong>File sets summary</strong>와 <strong>File dependencies</strong> 영역이 나타납니다.
       </p>
 
       <p class="error-toc">
@@ -36,21 +36,21 @@
         <img src="../picture/component-editor-fileset-screenshot.jpg" alt="Component Editor File sets — CORTEXM3INTEGRATION (roa) 예시">
         <figcaption>
           Component Editor — File sets. 예: Project Library <code>arm.com:cpu:CORTEXM3INTEGRATION:roa</code>.
-          상단 요약 표, 중앙 File dependencies, 하단 source directories·Dependency information.
+          위쪽은 요약 표, 가운데는 File dependencies, 아래쪽은 source directories와 Dependency information입니다.
         </figcaption>
       </figure>
 
       <p>
-        스크린샷처럼 좌측 트리에서 <strong>File sets</strong> 하위에 <code>rtlSource</code> 같은 개별 file set 노드가 있으면,
-        해당 노드를 선택했을 때 file set 이름·파일 목록·빌드 옵션 등을 편집하는 별도 패널이 열립니다(5절).
-        이 페이지는 <strong>File sets</strong> 루트 패널(요약 + dependency UI)을 설명합니다.
+        스크린샷처럼 왼쪽 트리의 <strong>File sets</strong> 아래에 <code>rtlSource</code> 같은 개별 file set 노드가 있으면,
+        그 노드를 선택했을 때 file set 이름·파일 목록·빌드 옵션 등을 편집하는 별도 패널이 열립니다(5절).
+        이 페이지에서는 <strong>File sets</strong> 루트 패널(요약 + dependency UI)을 설명합니다.
       </p>
 
       <h2 id="summary"><span class="section-num">1.</span> File sets summary</h2>
       <p>
-        component에 정의된 <strong>file set</strong> 목록을 표 형태로 보여 주는 상단 영역입니다.
-        IP-XACT <code>fileSet</code> 요소 하나가 표의 한 행에 대응합니다.
-        우클릭 컨텍스트 메뉴로 행 추가·삭제, CSV import/export 등을 사용할 수 있습니다.
+        위쪽 영역에는 component에 정의된 <strong>file set</strong> 목록이 표로 나옵니다.
+        IP-XACT <code>fileSet</code> 요소 하나가 표의 한 행에 해당하며,
+        우클릭 메뉴에서 행 추가·삭제, CSV import/export 등을 할 수 있습니다.
       </p>
       <table>
         <thead>
@@ -60,43 +60,43 @@
           <tr>
             <td><strong>Name</strong></td>
             <td>
-              file set 식별자(필수). component XML 내에서 고유해야 합니다.
-              스크린샷 예: <code>rtlSource</code> — RTL Verilog 소스 묶음.
+              file set 식별자(필수). component XML 안에서 고유해야 합니다.
+              스크린샷 예: <code>rtlSource</code>(RTL Verilog 소스 묶음).
             </td>
           </tr>
           <tr>
             <td><strong>Group identifiers</strong></td>
             <td>
-              file set의 용도·역할을 나타내는 선택적 태그(복수 가능).
-              편집기가 <code>sourceFiles</code>, <code>simulation</code>, <code>documentation</code> 등을 제안할 수 있습니다.
+              file set의 용도나 역할을 나타내는 태그(선택, 여러 개 가능).
+              편집기가 <code>sourceFiles</code>, <code>simulation</code>, <code>documentation</code> 등을 제안할 수 있으며,
               synthesis·simulation 도구가 file set을 구분할 때 참고합니다.
             </td>
           </tr>
           <tr>
             <td><strong>Description</strong></td>
             <td>
-              file set에 대한 자유 형식 설명(선택). 카탈로그·팀 문서용 메모로 사용합니다.
+              file set에 대한 자유 형식 설명(선택). 카탈로그나 팀 문서용 메모로 씁니다.
             </td>
           </tr>
         </tbody>
       </table>
       <p>
-        summary 표를 변경하면 component 모델에 즉시 반영되며, 저장 시 IP-XACT XML에 기록됩니다.
-        기본 import/export 경로는 component 디렉터리 아래 <code>fileSetList.csv</code>입니다.
+        summary 표에서 바꾼 내용은 component 모델에 바로 반영되고, 저장하면 IP-XACT XML에 기록됩니다.
+        import/export 기본 경로는 component 디렉터리 아래의 <code>fileSetList.csv</code>입니다.
       </p>
 
       <h2 id="dependencies"><span class="section-num">2.</span> File dependencies</h2>
       <p>
-        component의 <strong>모든 file set</strong>에 속한 파일을 트리·표 형태로 나열하고,
-        include·instantiation 등으로 파생된 <strong>파일 간 의존 관계</strong>를 시각화·편집하는 중앙 영역입니다.
-        Verilog·VHDL·C 등 파일 타입별 플러그인이 소스를 분석해 dependency를 자동 생성합니다.
+        가운데 영역에서는 component의 <strong>모든 file set</strong>에 속한 파일을 트리·표 형태로 나열하고,
+        include나 instantiation 등에서 생기는 <strong>파일 간 의존 관계</strong>를 시각적으로 확인하고 편집할 수 있습니다.
+        Verilog·VHDL·C 등 파일 타입별 플러그인이 소스를 분석해 dependency를 자동으로 만들며,
         패널을 처음 열 때 dependency scan이 실행됩니다.
       </p>
 
       <h3 id="dep-filters"><span class="section-num">2.1</span> Filter toolbar</h3>
       <p>
-        표 상단 툴바의 토글 버튼으로 dependency 그래프·목록에 표시할 항목을 필터링합니다.
-        여러 필터를 동시에 켤 수 있습니다. 맨 오른쪽 <strong>Rescan</strong>으로 dependency 분석을 다시 실행합니다.
+        표 위쪽 툴바의 토글 버튼으로 dependency 그래프와 목록에 표시할 항목을 거를 수 있으며, 여러 필터를 동시에 켤 수 있습니다.
+        dependency 분석을 다시 실행하려면 맨 오른쪽 <strong>Rescan</strong>을 누릅니다.
       </p>
       <table>
         <thead>
@@ -137,15 +137,15 @@
           </tr>
           <tr>
             <td><strong>Show Differences</strong></td>
-            <td>분석 결과와 저장된 dependency 간 차이를 강조합니다.</td>
+            <td>분석 결과와 저장된 dependency 사이의 차이를 강조합니다.</td>
           </tr>
         </tbody>
       </table>
 
       <h3 id="dep-table"><span class="section-num">2.2</span> File dependency table</h3>
       <p>
-        폴더·파일을 계층 트리로 보여 주며, 각 파일이 속한 file set과 dependency 화살표를 한눈에 확인할 수 있습니다.
-        Path 열에는 <code>$(REPO_DESIGN)</code> 같은 프로젝트 매크로가 포함될 수 있습니다.
+        폴더와 파일을 계층 트리로 보여 주며, 각 파일이 속한 file set과 dependency 화살표를 한눈에 확인할 수 있습니다.
+        Path 열에는 <code>$(REPO_DESIGN)</code> 같은 프로젝트 매크로가 들어갈 수 있습니다.
       </p>
       <table>
         <thead>
@@ -156,34 +156,34 @@
             <td><strong>Status</strong></td>
             <td>
               마지막 dependency 분석 이후 파일 변경 여부(녹색·노란색·빨간색 아이콘).
-              Rescan 전후 diff 확인에 사용합니다.
+              Rescan 전후의 차이를 확인할 때 씁니다.
             </td>
           </tr>
           <tr>
             <td><strong>Path</strong></td>
             <td>
-              디스크상 파일 경로. 폴더 노드는 하위 <code>.v</code>·<code>.vhd</code> 등 파일을 포함합니다.
+              디스크상의 파일 경로. 폴더 노드 아래에는 <code>.v</code>·<code>.vhd</code> 등의 파일이 들어 있습니다.
               스크린샷 예: <code>$(REPO_DESIGN)/ROA_TOP/rtl/.../cm3_bus_matrix/verilog/cm3_bus_matrix.v</code>
             </td>
           </tr>
           <tr>
             <td><strong>Filesets</strong></td>
             <td>
-              해당 파일이 속한 file set 이름. 스크린샷 예: 모든 Verilog 파일이 <code>rtlSource</code>에 매핑.
+              그 파일이 속한 file set 이름. 스크린샷에서는 모든 Verilog 파일이 <code>rtlSource</code>에 매핑되어 있습니다.
             </td>
           </tr>
           <tr>
             <td><strong>#</strong> (Create dependency)</td>
             <td>
-              수동 dependency 생성. 첫 클릭으로 시작 파일, 두 번째 클릭으로 종료(선행) 파일을 지정합니다.
+              dependency를 수동으로 만듭니다. 처음 클릭한 파일이 시작 파일, 두 번째로 클릭한 파일이 종료(선행) 파일이 되며,
               첫 파일이 두 번째 파일에 <strong>의존</strong>한다는 관계가 만들어집니다.
             </td>
           </tr>
           <tr>
             <td><strong>Dependencies</strong></td>
             <td>
-              해당 파일과 연결된 dependency 화살표. 의존하는 쪽은 둥근 끝, 선행(필요) 파일 쪽은 화살촉.
-              화살표를 클릭하면 하단 <strong>Dependency information</strong> 패널에 상세가 표시됩니다.
+              그 파일과 연결된 dependency 화살표. 의존하는 쪽은 둥근 끝, 선행(필요) 파일 쪽은 화살촉으로 표시됩니다.
+              화살표를 클릭하면 아래쪽 <strong>Dependency information</strong> 패널에 자세한 내용이 나옵니다.
             </td>
           </tr>
         </tbody>
@@ -191,20 +191,19 @@
 
       <h2 id="source-dirs"><span class="section-num">3.</span> File set source directories</h2>
       <p>
-        File dependencies 패널 <strong>왼쪽 하단</strong>에 있는 목록입니다.
-        component XML의 <code>sourceDirectory</code> 항목에 대응하며, 도구가 자동으로 file set에 파일을
-        스캔·추가할 때 <strong>검색 루트 디렉터리</strong>로 사용합니다.
+        File dependencies 패널 <strong>왼쪽 아래</strong>에 있는 목록으로, component XML의 <code>sourceDirectory</code> 항목에 해당합니다.
+        도구가 file set에 넣을 파일을 자동으로 스캔·추가할 때 이 경로를 <strong>검색 루트 디렉터리</strong>로 사용합니다.
       </p>
       <ul>
         <li>목록이 비어 있으면 <em>Double click to add new item.</em> 안내가 표시됩니다.</li>
-        <li>항목을 더블클릭하거나 편집하여 component 기준 상대·절대 경로를 추가합니다.</li>
-        <li>변경 시 dependency 모델이 갱신되며, Rescan과 함께 새 경로 아래 파일이 반영됩니다.</li>
+        <li>항목을 더블클릭하거나 편집해서 component 기준 상대 경로나 절대 경로를 추가합니다.</li>
+        <li>경로를 바꾸면 dependency 모델이 갱신되고, Rescan하면 새 경로 아래 파일이 반영됩니다.</li>
       </ul>
 
       <h2 id="dep-info"><span class="section-num">4.</span> Dependency information</h2>
       <p>
-        File dependencies 표에서 dependency 화살표를 선택하면 <strong>오른쪽 하단</strong> 패널에
-        해당 관계의 속성이 표시됩니다. 제목은 <code>Dependency information: fileA ---&gt; fileB</code> 형태로 바뀝니다.
+        File dependencies 표에서 dependency 화살표를 선택하면 <strong>오른쪽 아래</strong> 패널에
+        그 관계의 속성이 표시되고, 패널 제목이 <code>Dependency information: fileA ---&gt; fileB</code> 형태로 바뀝니다.
       </p>
       <table>
         <thead>
@@ -213,19 +212,19 @@
         <tbody>
           <tr>
             <td><strong>Description</strong></td>
-            <td>dependency에 대한 자유 형식 메모. 설계·리뷰 시 include/instantiation 맥락을 기록합니다.</td>
+            <td>dependency에 대한 자유 형식 메모. 설계·리뷰 때 include/instantiation 맥락을 적어 둡니다.</td>
           </tr>
           <tr>
             <td><strong>Bidirectional</strong></td>
             <td>
-              두 파일이 서로 의존(↔)함을 표시합니다. 수동 dependency에서만 편집 가능합니다.
+              두 파일이 서로 의존(↔)한다는 표시입니다. 수동 dependency에서만 편집할 수 있습니다.
             </td>
           </tr>
           <tr>
             <td><strong>Locked</strong></td>
             <td>
-              dependency를 잠가 Rescan·편집으로 바뀌지 않게 보호합니다.
-              수동 dependency이며 Bidirectional이 아닐 때 설정할 수 있습니다.
+              dependency를 잠가서 Rescan이나 편집으로 바뀌지 않게 합니다.
+              수동 dependency이고 Bidirectional이 아닐 때 설정할 수 있습니다.
             </td>
           </tr>
           <tr>
@@ -239,18 +238,18 @@
 
       <h2 id="tree"><span class="section-num">5.</span> Left tree — file set nodes</h2>
       <p>
-        좌측 Component Editor 트리에서 <strong>File sets</strong> 아래 각 file set(예: <code>rtlSource</code>)을
-        선택하면 file set 전용 편집 패널로 전환됩니다. 그 패널에서는 다음을 편집할 수 있습니다.
+        Component Editor 왼쪽 트리에서 <strong>File sets</strong> 아래의 각 file set(예: <code>rtlSource</code>)을
+        선택하면 file set 전용 편집 패널로 바뀌며, 이 패널에서 다음 항목을 편집할 수 있습니다.
       </p>
       <ul>
         <li><strong>File set name and description</strong> — 이름·설명</li>
-        <li><strong>Group identifiers</strong> — summary 표와 동일 개념</li>
+        <li><strong>Group identifiers</strong> — summary 표와 같은 개념</li>
         <li><strong>Files</strong> — file set에 포함된 개별 파일 목록·파일 타입·빌드 명령</li>
         <li><strong>Dependent directories</strong> — file set 수준의 추가 검색 경로</li>
       </ul>
       <p>
-        File sets 루트(이 페이지)는 <em>전체 file set 목록 + cross-file dependency</em>를,
-        하위 file set 노드는 <em>한 file set 안의 파일·속성</em>을 담당합니다.
+        즉, File sets 루트(이 페이지)에서는 <em>전체 file set 목록과 cross-file dependency</em>를,
+        하위 file set 노드에서는 <em>한 file set 안의 파일과 속성</em>을 다룹니다.
       </p>
 
       <h2><span class="section-num">6.</span> 관련 항목</h2>
@@ -259,12 +258,12 @@
         <a href="parameters.html">Parameters</a> — component parameter 편집.
         <a href="views.html">Views</a> — component view 정의.
         <a href="ports.html">Ports</a> — wire·transactional port 편집.
-        Bus interfaces 등 다른 Component Editor 패널은 별도 페이지로 추가 예정입니다.
+        Bus interfaces 등 다른 Component Editor 패널은 별도 페이지로 추가할 예정입니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-08-28</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

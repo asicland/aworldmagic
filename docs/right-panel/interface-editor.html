@@ -20,8 +20,8 @@
         오른쪽 툴바 버튼 이름도 <strong>Interface Editor</strong>입니다.
       </p>
       <p>
-        Ad-hoc 포트, 컴포넌트 인스턴스, 연결선을 선택하면 이 독은 비워집니다.
-        다른 오른쪽 독이 이미 열려 있으면 버스 인터페이스를 선택하는 즉시 이 독으로 바뀝니다.
+        Ad-hoc 포트나 컴포넌트 인스턴스, 연결선을 선택하면 이 독의 내용은 비워집니다.
+        버스 인터페이스를 선택했을 때 다른 오른쪽 독이 이미 열려 있으면 곧바로 이 독으로 바뀌고,
         오른쪽 독이 하나도 열려 있지 않으면 툴바 아이콘만 켜집니다.
       </p>
 
@@ -38,7 +38,7 @@
           Interface Editor. 예: 인터페이스 <code>clk</code>, mode <code>slave</code>,
           bus <code>asicland:interface:clock_if:1.0</code>,
           abstraction <code>asicland:interface:clock_if.absDef:1.0</code>.
-          logical <code>clock</code>이 physical <code>clk[0..0]</code>에 연결되어 있습니다.
+          logical 포트 <code>clock</code>이 physical 포트 <code>clk[0..0]</code>에 연결되어 있습니다.
         </figcaption>
       </figure>
 
@@ -47,8 +47,8 @@
         <strong>Bus type VLNV</strong>와 <strong>Abstraction type VLNV</strong>는 이 인터페이스가 따르는 정의를 보여 줍니다.
         예: <code>asicland:interface:clock_if:1.0</code>,
         <code>asicland:interface:clock_if.absDef:1.0</code>.
-        Abstraction은 인스턴스의 active view가 가리키는 abstraction입니다.
-        두 값은 이 화면에서 바꿀 수 없습니다.
+        Abstraction type에는 인스턴스의 active view가 가리키는 abstraction이 표시됩니다.
+        두 값 모두 이 화면에서는 바꿀 수 없습니다.
       </p>
 
       <h2 id="name"><span class="section-num">2.</span> Bus interface name</h2>
@@ -72,13 +72,13 @@
         </tbody>
       </table>
       <p>
-        라이브러리에서 가져온 인터페이스처럼 타입이 잠겨 있거나 design가 잠겨 있으면
-        Name, Interface mode, Description은 회색으로 표시되고 고칠 수 없습니다.
-        캔버스에서 새로 그리는 임시 인터페이스는 design가 잠겨 있지 않을 때 이 칸을 고칠 수 있습니다.
+        라이브러리에서 가져온 인터페이스처럼 타입이 잠겨 있거나 design이 잠겨 있으면
+        Name, Interface mode, Description이 회색으로 표시되며 고칠 수 없습니다.
+        반면 캔버스에서 새로 그리는 임시 인터페이스는 design이 잠겨 있지 않다면 이 칸들을 고칠 수 있습니다.
       </p>
 
       <h2 id="ports"><span class="section-num">3.</span> Port maps</h2>
-      <p>logical 포트와 physical 포트의 대응입니다.</p>
+      <p>각 logical 포트가 어떤 physical 포트에 대응하는지 보여 줍니다.</p>
       <table>
         <thead>
           <tr><th>열</th><th>동작</th></tr>
@@ -96,15 +96,15 @@
             <td><strong>Exclude</strong></td>
             <td>
               체크하면 그 physical 포트를 이 연결의 active interface에서 제외합니다.
-              design가 잠겨 있거나 인터페이스가 hierarchical이면 체크할 수 없습니다.
+              design이 잠겨 있거나 인터페이스가 hierarchical이면 체크할 수 없습니다.
             </td>
           </tr>
         </tbody>
       </table>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

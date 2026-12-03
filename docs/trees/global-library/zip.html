@@ -18,7 +18,7 @@
       <p>
         <strong>G-Lib</strong>에서 Component 버전 리프를 ZIP으로 내보냅니다.
         그 Component가 쓰는 Bus Definition과 Abstraction Definition 폴더도 함께 들어갑니다.
-        가져오기는 <a href="import-zip.html">Import from ZIP</a>입니다.
+        내보낸 ZIP은 <a href="import-zip.html">Import from ZIP</a>으로 다시 가져올 수 있습니다.
       </p>
 
       <p class="error-toc">
@@ -35,8 +35,8 @@
         vendor, library, name 폴더와 Bus 리프의 메뉴에는 이 항목이 없습니다.
       </p>
       <p>
-        메뉴는 <strong>Export All Data to Excel</strong>, <strong>Import All Data from Excel</strong> 아래이고,
-        구분선 다음의 <strong>Delete this VLNV</strong>보다 위입니다.
+        메뉴에서는 <strong>Export All Data to Excel</strong>, <strong>Import All Data from Excel</strong> 아래,
+        구분선 다음에 오는 <strong>Delete this VLNV</strong> 위에 있습니다.
       </p>
 
       <figure class="manual-figure">
@@ -49,18 +49,18 @@
       <h2 id="save-dialog"><span class="section-num">2.</span> 저장 파일 대화상자</h2>
       <p>
         <strong>Export to ZIP</strong>을 고르면 제목이 <strong>Export to ZIP</strong>인 저장 대화상자가 열립니다.
-        Windows에서는 시스템 저장 대화상자입니다.
-        파일 형식은 <strong>ZIP files (*.zip)</strong>입니다. 이름에서 확장자를 빼면 <code>.zip</code>이 붙습니다.
+        Windows에서는 시스템 저장 대화상자가 쓰입니다.
+        파일 형식은 <strong>ZIP files (*.zip)</strong>이며, 이름에 확장자를 빼고 입력하면 <code>.zip</code>이 자동으로 붙습니다.
       </p>
       <p>
         기본 파일 이름은 <code>이름_버전.zip</code>입니다. 예: <code>uart_test_1.0.zip</code>.
-        처음 열리는 폴더는 이전에 고른 Import from ZIP 또는 Export to ZIP 폴더입니다.
-        그 폴더가 없으면 해당 Component 폴더가 열리고, 그것도 없으면 Global Library 기본 경로가 열립니다.
-        이번에 고른 폴더는 다음 Import from ZIP과 Export to ZIP이 같이 씁니다.
+        처음에는 이전에 Import from ZIP이나 Export to ZIP에서 고른 폴더가 열립니다.
+        그 폴더가 없으면 그 Component 폴더가, 그것도 없으면 Global Library 기본 경로가 열립니다.
+        이번에 고른 폴더는 다음번 Import from ZIP과 Export to ZIP에서도 함께 쓰입니다.
       </p>
       <p>
-        <strong>취소</strong>하면 비밀번호 대화상자가 열리지 않고 ZIP을 만들지 않습니다.
-        같은 Component가 Global Library에 없으면 파일 대화상자 전에
+        여기서 <strong>취소</strong>하면 비밀번호 대화상자가 열리지 않고 ZIP도 만들어지지 않습니다.
+        해당 Component가 Global Library에 없으면 파일 대화상자가 뜨기 전에
         <code>Component not found in Global Library</code> 오류가 납니다.
       </p>
 
@@ -74,8 +74,7 @@
       <h2 id="password"><span class="section-num">3.</span> Export to ZIP 옵션</h2>
       <p>
         파일 이름을 정하면 <strong>Export to ZIP</strong> 옵션 대화상자가 열립니다.
-        칸은 <strong>Password</strong>와 <strong>Confirm password</strong>입니다.
-        기본은 <code>*</code>로 가려지고, 포커스는 Password에 있습니다.
+        입력 칸은 <strong>Password</strong>와 <strong>Confirm password</strong> 두 개이며, 기본적으로 입력한 글자가 <code>*</code>로 가려지고 처음 포커스는 Password에 있습니다.
       </p>
 
       <figure class="manual-figure">
@@ -104,7 +103,7 @@
           </tr>
           <tr>
             <td><strong>Skip password</strong></td>
-            <td>두 칸을 끄고 비밀번호 없는 ZIP을 만듦. <strong>Apply</strong>만으로 진행</td>
+            <td>두 칸을 비활성화하고 비밀번호 없는 ZIP을 만듦. <strong>Apply</strong>만 누르면 진행</td>
           </tr>
           <tr>
             <td><strong>Apply</strong></td>
@@ -121,7 +120,7 @@
         Tab 순서는 Password, Confirm password, Show password characters, Skip password, Apply, Cancel입니다.
       </p>
       <p>
-        비밀번호를 쓸 때 <strong>Apply</strong>가 거부하면 대화상자 안에 빨간 글이 남고 창은 열린 채입니다.
+        비밀번호를 입력한 상태에서 아래 조건 때문에 <strong>Apply</strong>가 거부되면, 대화상자 안에 빨간 글씨로 메시지가 표시되고 창은 닫히지 않습니다.
       </p>
 
       <table>
@@ -147,46 +146,46 @@
       <h2 id="result"><span class="section-num">4.</span> 만든 뒤</h2>
       <p>
         ZIP에는 고른 Component의 <code>vendor/library/name/version</code> 폴더 전체가 들어갑니다.
-        그 Component의 Bus Interface가 가리키는 Bus Definition과,
+        그 Component의 Bus Interface가 가리키는 Bus Definition과
         그 버스의 Abstraction Definition(버스 아래 항목과 Abstraction Ref)도 같은 방식으로 들어갑니다.
       </p>
       <p>
-        ZIP 안에는 파일 이름과 같은 <code>{이름}.tar</code>과 <code>{이름}.json</code>만 있습니다.
+        ZIP 안에는 ZIP 파일 이름과 같은 이름의 <code>{이름}.tar</code>와 <code>{이름}.json</code>만 들어 있습니다.
         예: <code>uart_test_1.0.tar</code>, <code>uart_test_1.0.json</code>.
-        tar 안에 VLNV 폴더가 있습니다.
-        json은 각 항목의 type, vendor, library, name, version, 폴더, XML 파일 이름을 적습니다.
+        VLNV 폴더는 tar 안에 있고,
+        json에는 각 항목의 type, vendor, library, name, version, 폴더, XML 파일 이름이 기록됩니다.
         format은 <code>awm-glib-tarzip</code>, kind는 <code>globalLibrary</code>입니다.
       </p>
       <p>
-        비밀번호를 넣으면 ZipCrypto ZIP입니다. <strong>Skip password</strong>는 비밀번호 없는 ZIP입니다.
-        진행 중에는 제목 <strong>Export to ZIP</strong>, 본문 <code>Creating ZIP archive...</code>가 뜹니다.
+        비밀번호를 넣으면 ZipCrypto 방식의 ZIP이 만들어지고, <strong>Skip password</strong>를 고르면 비밀번호 없는 ZIP이 만들어집니다.
+        진행 중에는 제목이 <strong>Export to ZIP</strong>이고 본문이 <code>Creating ZIP archive...</code>인 창이 뜹니다.
       </p>
       <p>
-        끝나면 <a href="../../bottom-panel/output.html">Log Window</a>에
+        작업이 끝나면 <a href="../../bottom-panel/output.html">Log Window</a>에
         <code>Export to ZIP done: … N file(s) → 경로</code>가 남고,
         ZIP이 있는 폴더가 탐색기로 열립니다.
-        시작 로그는 <code>Export to ZIP start: VLNV → 경로 (no password)</code> 또는
+        시작할 때 남는 로그는 <code>Export to ZIP start: VLNV → 경로 (no password)</code> 또는
         <code>(password set)</code>입니다.
-        넣은 폴더마다 <code>Export to ZIP folder: vendor/library/name/version</code>이 남습니다.
+        ZIP에 넣은 폴더마다 <code>Export to ZIP folder: vendor/library/name/version</code>도 남습니다.
       </p>
       <p>
-        Global Library에 없는 항목, 폴더가 없는 항목, XML이 없는 항목은 경고만 남기고 나머지는 계속 넣습니다.
-        경고 문장은
+        Global Library에 없는 항목, 폴더가 없는 항목, XML이 없는 항목은 경고만 남기고 건너뛰며, 나머지는 계속 ZIP에 넣습니다.
+        이때 남는 경고 문구는
         <code>Export to ZIP skipped (not in Global Library)</code>,
         <code>Export to ZIP skipped (folder missing)</code>,
         <code>Export to ZIP skipped XML (missing)</code>입니다.
         넣을 XML이 하나도 없으면
-        <code>No IP-XACT XML files found to list in the ZIP spec.</code> 오류 대화상자가 납니다.
-        실패 대화상자 제목은 <strong>Export to ZIP</strong>입니다.
+        <code>No IP-XACT XML files found to list in the ZIP spec.</code> 오류 대화상자가 뜹니다.
+        실패했을 때 뜨는 대화상자의 제목은 <strong>Export to ZIP</strong>입니다.
       </p>
       <p>
-        다른 Export to ZIP, Import from ZIP, Copy to Global Library, vendor의 Copy to Project Library가 돌아가는 동안에는
+        다른 Export to ZIP, Import from ZIP, Copy to Global Library, vendor 폴더의 Copy to Project Library가 진행되는 동안에는
         이 메뉴를 골라도 대화상자가 열리지 않습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-12</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

@@ -17,9 +17,9 @@
 
       <p>
         Project Library의 Component, Bus Definition, Abstraction Definition을 새 VLNV로 복사합니다.
-        원본은 남습니다. 이미 있는 Design과 Project Library 참조는 바뀌지 않습니다.
-        같은 일은 Designer Shell <a href="../../designer-shell/prjlib.html"><code>prjlib copy</code></a>로도 시작합니다.
-        원본을 지우고 참조를 옮기는 명령은 <a href="rename-vlnv.html">Rename this VLNV</a>입니다.
+        원본은 그대로 남고, 기존 Design과 Project Library에 있는 참조도 바뀌지 않습니다.
+        같은 작업을 Designer Shell의 <a href="../../designer-shell/prjlib.html"><code>prjlib copy</code></a>로도 할 수 있습니다.
+        원본을 지우고 참조까지 새 VLNV로 옮기려면 <a href="rename-vlnv.html">Rename this VLNV</a>를 쓰십시오.
       </p>
 
       <p class="error-toc">
@@ -31,8 +31,8 @@
 
       <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
       <p>
-        Component, Bus Definition, Abstraction Definition의 버전 리프를 오른쪽 클릭하고 <strong>Copy this VLNV</strong>를 고릅니다.
-        Bus Definition과 Abstraction Definition도 같은 항목입니다. 폴더에는 없습니다.
+        Component, Bus Definition, Abstraction Definition의 버전 리프를 우클릭하고 <strong>Copy this VLNV</strong>를 고르면 됩니다.
+        Bus Definition과 Abstraction Definition에서도 메뉴 이름은 같으며, 폴더에는 이 메뉴가 없습니다.
       </p>
 
       <h2 id="dialog"><span class="section-num">2.</span> 대화상자</h2>
@@ -56,13 +56,13 @@
         </tbody>
       </table>
       <p>
-        왼쪽 <strong>Original VLNV</strong>는 읽기 전용입니다. 오른쪽 <strong>New VLNV</strong>의 Vendor, Library, Name, Version을 고칩니다.
-        네 칸은 원본으로 채워집니다. Version에 <code>_0</code>이 붙지는 않습니다.
-        Vendor, Library, Name은 같은 IP-XACT 타입의 Project Library 값으로 자동 완성됩니다.
+        왼쪽 <strong>Original VLNV</strong>는 읽기 전용이고, 오른쪽 <strong>New VLNV</strong>의 Vendor, Library, Name, Version을 고치면 됩니다.
+        네 칸에는 처음에 원본 값이 채워져 있으며, Version에 <code>_0</code>이 붙지는 않습니다.
+        Vendor, Library, Name은 Project Library에 있는 같은 IP-XACT 타입의 값으로 자동 완성됩니다.
         체크박스는 없습니다.
-        <strong>Copy</strong>가 작업을 시작합니다. <strong>Cancel</strong>은 닫습니다.
-        Enter는 다음 칸으로 이동하고, Version에서 Enter는 <strong>Copy</strong>입니다.
-        작업 중에는 제목이 같은 Busy 카드에 <code>Copying...</code>이 표시됩니다.
+        <strong>Copy</strong>를 누르면 작업이 시작되고, <strong>Cancel</strong>을 누르면 대화상자가 닫힙니다.
+        Enter를 누르면 다음 칸으로 이동하며, Version 칸에서 Enter를 누르면 <strong>Copy</strong>를 누른 것과 같습니다.
+        작업하는 동안에는 대화상자와 제목이 같은 Busy 카드에 <code>Copying...</code>이 표시됩니다.
       </p>
 
       <h2 id="result"><span class="section-num">3.</span> 복사되는 문서</h2>
@@ -77,24 +77,24 @@
           </tr>
           <tr>
             <td>Bus Definition</td>
-            <td>Bus 문서와 자식 Abstraction Definition이 복사됩니다.
-              새 Abstraction Definition의 vendor, library, version은 새 Bus를 따르고 name은 원본 Abstraction Definition name입니다.
-              bus type은 새 Bus를 가리킵니다. Bus의 extends는 그대로입니다.</td>
+            <td>Bus 문서와 그 아래 Abstraction Definition이 함께 복사됩니다.
+              새 Abstraction Definition의 vendor, library, version은 새 Bus를 따르고, name은 원본 Abstraction Definition의 name을 그대로 씁니다.
+              bus type은 새 Bus를 가리키며, Bus의 extends는 바뀌지 않습니다.</td>
           </tr>
           <tr>
             <td>Abstraction Definition</td>
-            <td>그 Abstraction Definition만 복사됩니다. bus type은 원래 Bus를 가리킨 채입니다.</td>
+            <td>그 Abstraction Definition만 복사됩니다. bus type은 원래 Bus를 그대로 가리킵니다.</td>
           </tr>
         </tbody>
       </table>
       <p>
         복사가 끝나면 새 VLNV가 트리에 나타납니다.
-        종속 파일 중 원본 폴더에 없는 파일은 건너뛰고
+        종속 파일 가운데 원본 폴더에 없는 파일은 건너뛰며, 이때
         <a href="../../bottom-panel/output.html">Log Window</a>에 <code>File does not exist:</code>가 남습니다.
       </p>
 
       <h2 id="errors"><span class="section-num">4.</span> 오류</h2>
-      <p>아래 경우는 빨간 글이고 대화상자는 열린 채입니다.</p>
+      <p>아래 경우에는 메시지가 빨간 글씨로 표시되고, 대화상자는 닫히지 않습니다.</p>
       <table>
         <thead>
           <tr><th>상황</th><th>문장</th></tr>
@@ -114,9 +114,9 @@
         </tbody>
       </table>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-11-05</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

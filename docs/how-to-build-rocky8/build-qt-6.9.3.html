@@ -14,10 +14,10 @@
     <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; How to Build &rsaquo; Rocky 8 &rsaquo; Build QT6.9.3</nav>
     <article>
       <h1>Build QT6.9.3</h1>
-      <p><strong>초안:</strong> 본문은 Ubuntu 26.04.1 문서 복사본입니다. Rocky Linux 8에 맞춘 내용은 추후 수정합니다.</p>
+      <p><strong>초안:</strong> 아래 본문은 Ubuntu 26.04.1 문서를 그대로 복사한 것입니다. Rocky Linux 8에 맞는 내용은 나중에 수정할 예정입니다.</p>
       <p class="error-toc">
         <a href="#overview">개요</a>
-        <a href="#why-source">왜 소스 빌드</a>
+        <a href="#why-source">소스로 빌드하는 이유</a>
         <a href="#packages">준비 패키지</a>
         <a href="#download">소스 다운로드</a>
         <a href="#prefix">Install prefix</a>
@@ -30,7 +30,7 @@
       </p>
 
       <h2 id="overview">개요</h2>
-      <p>Ubuntu <strong>26.04.1 LTS</strong> (x86_64, VirtualBox 게스트 포함)에서 <strong>Qt 6.9.3</strong>을 공식 <strong>소스 아카이브</strong>로 받아 빌드·설치하는 절차입니다. AWorldMagic Linux가 기대하는 <code>qmake</code>와 공유 라이브러리를 맞추기 위한 단계이며, AWorldMagic 앱 자체 빌드는 다음 문서에서 다룹니다.</p>
+      <p>Ubuntu <strong>26.04.1 LTS</strong> (x86_64, VirtualBox 게스트 포함)에서 <strong>Qt 6.9.3</strong> 공식 <strong>소스 아카이브</strong>를 받아 빌드하고 설치하는 절차입니다. AWorldMagic Linux 빌드에 필요한 <code>qmake</code>와 공유 라이브러리를 준비하는 단계이며, AWorldMagic 앱 빌드는 다음 문서에서 다룹니다.</p>
       <p>레포 내부 참고(Ubuntu 22용 원문): <code>doc/manual/HowToBuildOnUbuntu22/QT_6.9.3.md</code></p>
       <ul>
         <li>공식 빌드 가이드: <a href="https://doc.qt.io/qt-6.9/linux-building.html" rel="noopener noreferrer" target="_blank">Building Qt for Linux/X11 (Qt 6.9)</a></li>
@@ -50,10 +50,10 @@
           <tr><td>AWM에 필요한 모듈</td><td><code>qtbase</code>, <code>qtshadertools</code>, <code>qtdeclarative</code>, <code>qtsvg</code>, <code>qttools</code></td></tr>
         </tbody>
       </table>
-      <p><code>qtwebengine</code>은 <strong>빌드하지 않습니다</strong> (용량·시간 크고 AWorldMagic 미사용). 다운로드 약 1&nbsp;GB, 빌드 트리는 수십&nbsp;GB, 설치 약 1–2&nbsp;GB, 컴파일은 <code>-j$(nproc)</code> 기준 수 시간 걸릴 수 있습니다.</p>
+      <p><code>qtwebengine</code>은 <strong>빌드하지 않습니다</strong>. 용량이 크고 빌드 시간도 오래 걸리는 데다 AWorldMagic에서 쓰지 않기 때문입니다. 다운로드는 약 1&nbsp;GB, 빌드 트리는 수십&nbsp;GB, 설치는 약 1–2&nbsp;GB를 차지하며, 컴파일은 <code>-j$(nproc)</code> 기준으로 몇 시간이 걸릴 수 있습니다.</p>
 
-      <h2 id="why-source">왜 소스 빌드</h2>
-      <p>배포판 <code>apt</code>의 Qt 패키지 버전이 6.9.3과 다를 수 있고, Online Installer 바이너리는 glibc/호스트 조합에 따라 기대 prefix와 어긋날 수 있습니다. AWorldMagic Linux qmake 경로는 보통 <code>$HOME/bin/local/QT/6.9.3/release</code>를 보므로, <strong>동일 버전 + prefix 설치</strong>가 가장 확실합니다. Ubuntu 26.04는 22.04보다 GCC/glibc가 새지만, 절차는 공식 single tarball + shadow build로 동일합니다.</p>
+      <h2 id="why-source">소스로 빌드하는 이유</h2>
+      <p>배포판 <code>apt</code>의 Qt 패키지는 버전이 6.9.3과 다를 수 있고, Online Installer 바이너리는 glibc와 호스트 조합에 따라 기대하는 prefix와 어긋날 수 있습니다. AWorldMagic Linux qmake는 보통 <code>$HOME/bin/local/QT/6.9.3/release</code> 경로를 보므로, <strong>같은 버전을 이 prefix에 설치</strong>하는 방법이 가장 확실합니다. Ubuntu 26.04는 22.04보다 GCC/glibc 버전이 높지만, 공식 single tarball을 shadow build하는 절차는 똑같습니다.</p>
 
       <h2 id="packages">준비 패키지</h2>
       <p>빌드 도구와 X11 / OpenGL 헤더를 설치합니다.</p>
@@ -107,7 +107,7 @@ sudo apt install -y \
     libxkbcommon-dev \
     libxkbcommon-x11-dev \
     libxrender-dev</code></pre>
-      <p>버전 확인 (CMake는 <strong>3.22 이상</strong>):</p>
+      <p>버전을 확인합니다. CMake는 <strong>3.22 이상</strong>이어야 합니다.</p>
       <pre><code>gcc --version
 cmake --version
 ninja --version
@@ -122,14 +122,14 @@ wget https://download.qt.io/official_releases/qt/6.9/6.9.3/single/qt-everywhere-
 wget https://download.qt.io/official_releases/qt/6.9/6.9.3/single/md5sums.txt
 
 md5sum -c md5sums.txt --ignore-missing</code></pre>
-      <p><code>official_releases</code>가 없어지면 동일 파일은 <a href="https://download.qt.io/archive/qt/6.9/6.9.3/single/" rel="noopener noreferrer" target="_blank">archive</a>에도 있습니다.</p>
+      <p><code>official_releases</code>에서 파일이 내려가더라도 같은 파일을 <a href="https://download.qt.io/archive/qt/6.9/6.9.3/single/" rel="noopener noreferrer" target="_blank">archive</a>에서 받을 수 있습니다.</p>
       <pre><code>tar xf qt-everywhere-src-6.9.3.tar.xz</code></pre>
       <p>소스는 <code>$HOME/OpenSource/QT/6.9.3/qt-everywhere-src-6.9.3</code>에 풀립니다. 소스 트리 안에서 빌드하지 말고, <strong>별도 빌드 디렉터리</strong>(shadow build)를 씁니다.</p>
 
       <h2 id="prefix">Install prefix</h2>
-      <p>AWorldMagic Linux qmake가 우선 찾는 경로:</p>
+      <p>AWorldMagic Linux qmake가 먼저 찾는 경로는 다음과 같습니다.</p>
       <pre><code>$HOME/bin/local/QT/6.9.3/release</code></pre>
-      <p><code>build/linux/common/awm_common_base.pri</code>, <code>build/linux/common/build_config.default.sh</code>와 맞춥니다. 다른 위치에 설치한 경우 <code>AWM_QT_PREFIX</code>로 가리킵니다.</p>
+      <p>이 경로는 <code>build/linux/common/awm_common_base.pri</code>, <code>build/linux/common/build_config.default.sh</code>의 설정과 맞춘 것입니다. 다른 위치에 설치했다면 <code>AWM_QT_PREFIX</code>로 그 경로를 지정합니다.</p>
       <pre><code>export QT_PREFIX="$HOME/bin/local/QT/6.9.3/release"
 
 mkdir -p "$QT_PREFIX"</code></pre>
@@ -149,14 +149,14 @@ cd "$HOME/OpenSource/QT/6.9.3/qt-6.9.3-build-release"
     -nomake tests \
     -skip qtwebengine \
     -skip qtwebview</code></pre>
-      <p><code>configure</code>는 CMake를 감싸며, <code>ninja</code>가 PATH에 있으면 Ninja를 씁니다. 요약에서 <strong>xcb</strong>(및 보통 OpenGL)가 켜져 있는지 확인합니다. xcb가 없으면 위 apt 패키지가 빠진 것입니다.</p>
-      <p>더 줄이려면 선택적으로 <code>-skip qt3d -skip qtquick3d -skip qtmultimedia -skip qtcharts</code>를 추가할 수 있습니다. <code>qtdeclarative</code>, <code>qtshadertools</code>, <code>qtsvg</code>, <code>qttools</code>는 <strong>skip하지 마세요</strong> (QML/Quick, SVG, Qt Help).</p>
+      <p><code>configure</code>는 CMake를 감싼 스크립트로, <code>ninja</code>가 PATH에 있으면 Ninja를 사용합니다. configure 요약에서 <strong>xcb</strong>(보통 OpenGL도)가 켜져 있는지 확인합니다. xcb가 없다면 위 apt 패키지 중 일부가 빠진 것입니다.</p>
+      <p>빌드 범위를 더 줄이려면 <code>-skip qt3d -skip qtquick3d -skip qtmultimedia -skip qtcharts</code>를 추가해도 됩니다. 단, <code>qtdeclarative</code>, <code>qtshadertools</code>, <code>qtsvg</code>, <code>qttools</code>는 QML/Quick, SVG, Qt Help에 필요하므로 <strong>skip하지 마세요</strong>.</p>
 
       <h2 id="build">빌드·설치</h2>
       <pre><code>cmake --build . --parallel "$(nproc)"
 cmake --install .</code></pre>
       <p><code>$QT_PREFIX</code>가 <code>$HOME</code> 아래면 <code>cmake --install</code>에 <code>sudo</code>가 필요 없습니다.</p>
-      <p>설치가 끝난 뒤 빌드 디렉터리(<code>qt-6.9.3-build-release</code>)를 지우면 수십 GB를 회수할 수 있습니다. 재구성할 수 있으니 tarball 또는 소스 트리는 남겨 두는 편이 낫습니다.</p>
+      <p>설치가 끝난 뒤 빌드 디렉터리(<code>qt-6.9.3-build-release</code>)를 지우면 수십 GB를 확보할 수 있습니다. 나중에 다시 구성할 수 있도록 tarball이나 소스 트리는 남겨 두는 편이 좋습니다.</p>
 
       <h2 id="verify">확인</h2>
       <pre><code>"$QT_PREFIX/bin/qmake" -v
@@ -168,11 +168,11 @@ ls "$QT_PREFIX/lib/libQt6Help.so"</code></pre>
       <p><code>qmake -v</code>에 <strong>Qt version 6.9.3</strong>과 선택한 prefix가 나와야 합니다.</p>
       <pre><code>export PATH="$QT_PREFIX/bin:$PATH"
 export LD_LIBRARY_PATH="$QT_PREFIX/lib:${LD_LIBRARY_PATH:-}"</code></pre>
-      <p>다른 prefix를 쓴 경우 AWorldMagic 빌드 전에:</p>
+      <p>다른 prefix를 썼다면 AWorldMagic을 빌드하기 전에 다음을 설정합니다.</p>
       <pre><code>export AWM_QT_PREFIX="$QT_PREFIX"</code></pre>
 
       <h2 id="debug-qt">선택: debug Qt</h2>
-      <p>AWorldMagic Linux는 보통 <strong>release</strong> Qt에 링크합니다. Qt 프레임워크 디버그 심볼이 필요할 때만 별도 prefix로 debug 빌드를 합니다 (release와 <strong>다른</strong> 빌드 디렉터리).</p>
+      <p>AWorldMagic Linux는 보통 <strong>release</strong> Qt에 링크합니다. Qt 프레임워크의 디버그 심볼이 필요할 때만 별도 prefix에 debug 빌드를 하며, 빌드 디렉터리도 release와 <strong>다른</strong> 곳을 사용합니다.</p>
       <pre><code>export QT_PREFIX_DEBUG="$HOME/bin/local/QT/6.9.3/debug"
 mkdir -p "$QT_PREFIX_DEBUG" "$HOME/OpenSource/QT/6.9.3/qt-6.9.3-build-debug"
 cd "$HOME/OpenSource/QT/6.9.3/qt-6.9.3-build-debug"
@@ -193,11 +193,11 @@ cmake --install .</code></pre>
           <tr><th>증상</th><th>확인</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>CMake 3.22 or higher is required</code></td><td><code>cmake --version</code>; 오래된 커스텀 CMake가 PATH 앞에 있지 않은지</td></tr>
-          <tr><td>xcb / Qt GUI 비활성</td><td>apt 목록 재설치 후 빌드 디렉터리 삭제·재 configure</td></tr>
+          <tr><td><code>CMake 3.22 or higher is required</code></td><td><code>cmake --version</code>, 오래된 커스텀 CMake가 PATH 앞쪽에 있지 않은지</td></tr>
+          <tr><td>xcb / Qt GUI 비활성</td><td>위 apt 목록을 다시 설치한 뒤 빌드 디렉터리를 지우고 configure 재실행</td></tr>
           <tr><td>OpenGL not found</td><td><code>libgl1-mesa-dev</code> / <code>libegl1-mesa-dev</code></td></tr>
           <tr><td>QML / Quick 없음</td><td><code>qtdeclarative</code> / <code>qtshadertools</code>를 skip하지 않았는지</td></tr>
-          <tr><td><code>cannot find -lQt6Help</code></td><td><code>qttools</code> 빌드 여부; configure 로그</td></tr>
+          <tr><td><code>cannot find -lQt6Help</code></td><td><code>qttools</code> 빌드 여부, configure 로그</td></tr>
           <tr><td>Install permission denied</td><td><code>$HOME/bin/local/…</code> 쓰기 권한</td></tr>
           <tr><td><code>libQt6Core.so.6</code> 로드 실패</td><td><code>LD_LIBRARY_PATH=$QT_PREFIX/lib</code> 또는 AWM rpath</td></tr>
           <tr><td><code>qtwebengine</code> 오류</td><td><code>-skip qtwebengine</code> 유지</td></tr>
@@ -210,12 +210,12 @@ cmake --install .</code></pre>
         <li><code>qt-everywhere-src-6.9.3.tar.xz</code> 다운로드·검증·압축 해제</li>
         <li>별도 빌드 디렉터리에서 <code>configure -prefix … -release … -skip qtwebengine</code></li>
         <li><code>cmake --build</code> / <code>cmake --install</code></li>
-        <li><code>qmake -v</code>로 6.9.3 확인 → AWorldMagic Linux 빌드 단계로 진행</li>
+        <li><code>qmake -v</code>로 6.9.3을 확인한 뒤 AWorldMagic Linux 빌드 단계로 진행</li>
       </ol>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-14</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

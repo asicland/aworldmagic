@@ -16,8 +16,8 @@
       <h1>Global Library Tree — 개요</h1>
 
       <p>
-        <strong>G-Lib</strong>은 Global Library의 VLNV를 vendor, library, name, version 순으로 보여 줍니다.
-        프로젝트가 없어도 트리는 열립니다. 버전 리프를 더블클릭하거나 Enter를 누르면 그 문서의 편집기가 열립니다.
+        <strong>G-Lib</strong>은 Global Library의 VLNV를 vendor, library, name, version 단계로 나누어 보여 줍니다.
+        프로젝트가 열려 있지 않아도 트리를 쓸 수 있으며, 버전 리프를 더블클릭하거나 Enter를 누르면 그 문서의 편집기가 열립니다.
       </p>
 
       <p class="error-toc">
@@ -28,7 +28,7 @@
 
       <h2 id="component"><span class="section-num">1.</span> Component 리프</h2>
       <p>
-        첫 항목은 <strong>Open Component</strong>입니다. 더블클릭과 Enter도 그 편집기를 엽니다.
+        메뉴의 첫 항목은 <strong>Open Component</strong>이며, 더블클릭하거나 Enter를 눌러도 같은 편집기가 열립니다.
       </p>
       <table>
         <thead>
@@ -73,37 +73,36 @@
           </tr>
           <tr>
             <td><strong>Copy to Clipboard</strong></td>
-            <td>VLNV, Name, XML Path, Folder Path를 클립보드에 넣습니다. Copy to Project Library와 Copy to Global Library는 문서를 복제합니다.</td>
+            <td>VLNV, Name, XML Path, Folder Path 중 하나를 클립보드에 복사합니다. 문서 자체를 복제하는 메뉴는 Copy to Project Library와 Copy to Global Library입니다.</td>
           </tr>
         </tbody>
       </table>
 
       <h2 id="bus"><span class="section-num">2.</span> Bus와 다른 문서</h2>
       <p>
-        Bus 리프는 <a href="bus.html">Bus</a> 페이지입니다.
-        첫 항목은 <strong>Open Bus Interface</strong>입니다.
-        Component Wizard, Excel, ZIP은 Bus에 없습니다.
-        Copy to Project Library, Copy to Global Library, Delete this VLNV, Copy to Clipboard는 있습니다.
+        Bus 리프는 <a href="bus.html">Bus</a> 페이지에서 설명합니다.
+        메뉴의 첫 항목은 <strong>Open Bus Interface</strong>입니다.
+        Bus에는 Component Wizard, Excel, ZIP 메뉴가 없고, Copy to Project Library, Copy to Global Library, Delete this VLNV, Copy to Clipboard는 있습니다.
       </p>
       <p>
-        Component와 Bus가 아닌 문서의 첫 항목 이름은 종류를 따릅니다.
+        Component와 Bus가 아닌 문서는 첫 항목 이름이 문서 종류에 따라 달라집니다.
         예: Open Design, Open Abstraction Definition, Open Catalog.
-        문서 복사·Excel·ZIP·Wizard는 Component에만 있습니다. Copy to Clipboard와 삭제는 리프 공통입니다.
+        문서 복사, Excel, ZIP, Wizard는 Component에만 있고, Copy to Clipboard와 삭제는 모든 리프에 공통으로 있습니다.
       </p>
 
       <h2 id="folder"><span class="section-num">3.</span> 폴더와 빈 공간</h2>
       <p>
-        vendor, library, name 폴더에는 <a href="open-folder.html">Open Containing Folder</a>가 있습니다.
-        vendor 폴더에만 <a href="copy-to-project.html">Copy to Project Library</a>가 더 있습니다.
+        vendor, library, name 폴더에는 <a href="open-folder.html">Open Containing Folder</a>가 있고,
+        vendor 폴더에만 <a href="copy-to-project.html">Copy to Project Library</a>가 하나 더 있습니다.
       </p>
       <p>
-        노드가 아닌 빈 공간을 우클릭하면 <a href="new-ip.html">New IP</a>, <a href="new-io.html">New IO</a>, <a href="import-zip.html">Import from ZIP</a>이 나옵니다.
-        고른 노드의 값은 New IP 칸에 채워지지 않습니다.
+        노드가 없는 빈 공간을 우클릭하면 <a href="new-ip.html">New IP</a>, <a href="new-io.html">New IO</a>, <a href="import-zip.html">Import from ZIP</a>이 나옵니다.
+        선택해 둔 노드가 있어도 그 값이 New IP 칸에 채워지지는 않습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-19</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

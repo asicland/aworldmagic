@@ -16,34 +16,34 @@
       <h1>Break</h1>
 
       <p>
-        Simulation 메뉴와 Synthesis 메뉴, 그리고 그 단축키는 열린 프로젝트 버전이 <strong>Ver1</strong>일 때만 켜집니다.
-        Ver0이거나 프로젝트가 없으면 메뉴가 회색이고 단축키도 동작하지 않습니다.
+        Simulation 메뉴와 Synthesis 메뉴, 그리고 각 메뉴의 단축키는 열려 있는 프로젝트의 버전이 <strong>Ver1</strong>일 때만 활성화됩니다.
+        프로젝트 버전이 Ver0이거나 열린 프로젝트가 없으면 메뉴가 회색으로 표시되고 단축키도 동작하지 않습니다.
       </p>
 
       <p>
-        Synthesis 메뉴의 <strong>Break</strong> (Shift+F10)은 돌아가는 Run Synthesis를 강제로 멈춥니다.
-        확인 대화상자는 없습니다.
+        Synthesis 메뉴의 <strong>Break</strong> (Shift+F10)를 누르면 실행 중인 Run Synthesis가 강제로 멈춥니다.
+        따로 확인을 묻는 대화상자는 뜨지 않습니다.
       </p>
       <p>
         로그는 <strong>======== Synthesis Break (user) ========</strong> 로 시작합니다.
-        Windows에서는 이어서 <strong>Force-stopping remote Run Synthesis (dc_shell / make syn_awm).</strong> 가 나옵니다.
-        Linux에서는 <strong>Force-stopping Run Synthesis (dc_shell / make syn_awm).</strong> 입니다.
+        이어서 Windows에서는 <strong>Force-stopping remote Run Synthesis (dc_shell / make syn_awm).</strong> 가,
+        Linux에서는 <strong>Force-stopping Run Synthesis (dc_shell / make syn_awm).</strong> 가 나옵니다.
       </p>
       <p>
-        멈추기 요청이 나가면
+        중지 요청을 보내면 로그에
         <strong>Synthesis Break: sent remote force-kill (pkill -9 -f dc_main.tcl / make syn_awm). Incomplete synthesis results may remain.</strong>
-        또는 Linux에서 remote가 빠진 같은 문장이 로그에 남습니다.
+        가 남습니다. Linux에서는 이 문장에서 remote만 빠집니다.
         요청을 시작하지 못하면
         <strong>Synthesis Break: could not start remote force-kill client (application may be busy).</strong>
-        또는 remote가 없는 같은 문장입니다.
+        가 남고, Linux에서는 역시 remote가 빠진 문장이 나옵니다.
       </p>
       <p>
-        시뮬 작업을 멈추는 키는 다릅니다. Simulation &rsaquo; <a href="../simulation/break-all.html">Break All</a> (F10).
+        시뮬레이션 작업은 다른 키로 멈춥니다. Simulation &rsaquo; <a href="../simulation/break-all.html">Break All</a> (F10)을 사용하면 됩니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

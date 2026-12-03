@@ -16,16 +16,16 @@
       <h1>Designer Shell — texteditor</h1>
 
       <p>
-        <strong>Designer Shell</strong>은 메인 윈도우 하단 <strong>Console</strong> 도크에서 명령을 입력하는 셸입니다.
+        <strong>Designer Shell</strong>은 메인 윈도우 아래쪽 <strong>Console</strong> 도크에서 명령을 입력하는 셸이며,
         프롬프트는 <code>[Designer Shell]$</code> 입니다.
-        이 페이지는 등록된 하위 명령 <code>texteditor goto</code>를 설명합니다.
-        지금 열려 있는 텍스트 편집기의 커서를 지정한 줄로 옮깁니다.
+        이 페이지에서는 등록된 하위 명령 <code>texteditor goto</code>를 설명합니다.
+        이 명령은 지금 열려 있는 텍스트 편집기의 커서를 지정한 줄로 옮깁니다.
       </p>
       <p>
-        도움말: <code>help texteditor</code> 또는 <code>help texteditor goto</code>.
-        하위 명령 없이 <code>texteditor</code>만 입력하면 오류와 함께 사용법을 안내합니다.
-        <code>help texteditor</code> 본문에는 <code>goto</code>가 아직 나열되지 않습니다.
-        동작과 인자는 <code>help texteditor goto</code>와 아래를 보십시오.
+        도움말은 <code>help texteditor</code> 또는 <code>help texteditor goto</code>로 볼 수 있습니다.
+        하위 명령 없이 <code>texteditor</code>만 입력하면 오류와 함께 사용법이 표시됩니다.
+        다만 <code>help texteditor</code> 본문에는 아직 <code>goto</code>가 나오지 않으므로,
+        동작과 인자는 <code>help texteditor goto</code>와 아래 설명을 참고하십시오.
       </p>
 
       <p class="error-toc">
@@ -36,19 +36,19 @@
       <h2 id="goto"><span class="section-num">1.</span> texteditor goto</h2>
       <pre>texteditor goto -line=N</pre>
       <p>
-        <code>N</code>은 1 이상의 정수입니다. 현재 열린 텍스트 편집기에서 그 줄로 이동합니다.
+        <code>N</code>에는 1 이상의 정수를 넣습니다. 그러면 현재 열린 텍스트 편집기에서 그 줄로 이동하고,
         성공하면 <code>Go to line : N</code> 이 출력됩니다.
       </p>
       <p>
         텍스트 편집기에 포커스가 있을 때 <strong>Ctrl+G</strong>를 누르면
         <strong>Go to Line</strong> 대화상자가 열립니다.
-        줄 번호를 입력하고 OK 또는 Enter를 누르면 그 줄의 맨 앞으로 이동합니다.
-        Cancel 또는 Esc는 커서를 그대로 둡니다.
-        비어 있거나 정수가 아니거나, 1 미만이거나 파일 줄 수보다 크면 대화상자가 열린 채로 오류를 보여 줍니다.
+        줄 번호를 입력하고 OK나 Enter를 누르면 그 줄의 맨 앞으로 이동하고,
+        Cancel이나 Esc를 누르면 커서가 그대로 있습니다.
+        입력이 비어 있거나 정수가 아니거나, 1보다 작거나 파일의 줄 수보다 크면 대화상자가 열린 채로 오류를 보여 줍니다.
       </p>
       <p>
-        <code>help texteditor goto</code>는 <code>texteditor goto {Line Number}</code> 처럼 위치 인자를 보여 줍니다.
-        그 형태는 거부됩니다. <code>-line=</code>을 사용하십시오.
+        <code>help texteditor goto</code>에는 <code>texteditor goto {Line Number}</code> 처럼 위치 인자 형태로 나오지만,
+        실제로 이렇게 입력하면 거부됩니다. <code>-line=</code>을 사용하십시오.
       </p>
       <pre>texteditor goto -line=120</pre>
 
@@ -70,9 +70,9 @@
         <a href="hdl.html">hdl</a>.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

@@ -16,8 +16,8 @@
       <h1>Global Library Tree — New IO</h1>
 
       <p>
-        <strong>G-Lib</strong> 빈 공간에서 Global Library에 Bus Definition VLNV를 만듭니다.
-        프로젝트가 없어도 됩니다. Vendor, Library, Name, Version이 모두 필요합니다.
+        <strong>G-Lib</strong>의 빈 공간 메뉴에서 Global Library에 Bus Definition VLNV를 새로 만들 수 있습니다.
+        프로젝트가 열려 있지 않아도 되며, Vendor, Library, Name, Version은 모두 입력해야 합니다.
       </p>
 
       <p class="error-toc">
@@ -28,9 +28,8 @@
 
       <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
       <p>
-        노드가 아닌 빈 공간을 우클릭하면 <a href="new-ip.html">New IP</a>, <strong>New IO</strong>, <a href="import-zip.html">Import from ZIP</a>이 나옵니다.
-        <strong>New IO</strong>가 이 대화상자를 엽니다.
-        메인 메뉴 <strong>Global Library &gt; New &gt; IO</strong>도 같습니다.
+        노드가 없는 빈 공간을 우클릭하면 <a href="new-ip.html">New IP</a>, <strong>New IO</strong>, <a href="import-zip.html">Import from ZIP</a>이 나오는데, 여기서 <strong>New IO</strong>를 고르면 이 대화상자가 열립니다.
+        메인 메뉴 <strong>Global Library &gt; New &gt; IO</strong>로 열어도 같습니다.
       </p>
 
       <figure class="manual-figure">
@@ -42,10 +41,9 @@
 
       <h2 id="dialog"><span class="section-num">2.</span> New I/O 대화상자</h2>
       <p>
-        제목은 <strong>New I/O</strong>입니다.
-        설명은 <code>Create a new Bus Definition (VLNV) in the Global Library.</code>입니다.
-        Project Library에서 열면 설명만 Project Library로 바뀝니다.
-        <a href="../project-library/new-io.html">Prj-Lib — New IO</a>를 보십시오.
+        대화상자 제목은 <strong>New I/O</strong>이고, 설명 문구는 <code>Create a new Bus Definition (VLNV) in the Global Library.</code>입니다.
+        Project Library에서 열면 설명 문구만 Project Library로 바뀝니다.
+        자세한 내용은 <a href="../project-library/new-io.html">Prj-Lib — New IO</a>를 참고하십시오.
       </p>
       <table>
         <thead>
@@ -71,8 +69,8 @@
         </tbody>
       </table>
       <p>
-        칸 아래 <code>VLNV: vendor:library:name:version</code>이 바로 바뀝니다. 빈 칸은 대시(—)입니다.
-        <strong>Create</strong>가 기본 버튼이라 Enter로 만들 수 있습니다. <strong>Cancel</strong>은 만들지 않고 닫습니다.
+        입력하는 대로 칸 아래의 <code>VLNV: vendor:library:name:version</code> 미리보기가 바로 바뀌며, 비어 있는 칸은 대시(—)로 표시됩니다.
+        <strong>Create</strong>가 기본 버튼이므로 Enter만 눌러도 만들 수 있습니다. <strong>Cancel</strong>을 누르면 아무것도 만들지 않고 닫힙니다.
       </p>
 
       <figure class="manual-figure">
@@ -84,9 +82,8 @@
 
       <h2 id="after"><span class="section-num">3.</span> 만든 뒤</h2>
       <p>
-        버스 정의와 abstraction 정의가 Global Library 기본 위치의 그 VLNV 폴더에 저장됩니다.
-        버스 정의 편집기가 열립니다.
-        <a href="../../bottom-panel/output.html">Log Window</a>에 두 XML을 만들었다는 로그가 남습니다.
+        버스 정의와 abstraction 정의가 Global Library 기본 위치 아래의 그 VLNV 폴더에 저장되고, 버스 정의 편집기가 열립니다.
+        <a href="../../bottom-panel/output.html">Log Window</a>에는 두 XML을 만들었다는 로그가 남습니다.
       </p>
       <table>
         <thead>
@@ -111,9 +108,9 @@
         </tbody>
       </table>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

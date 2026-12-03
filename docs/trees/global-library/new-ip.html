@@ -16,9 +16,9 @@
       <h1>Global Library Tree — New IP</h1>
 
       <p>
-        <strong>G-Lib</strong>에서 새 Component VLNV를 Global Library에 만듭니다.
-        트리가 그 항목을 펼쳐 버전 리프를 고르고, Component Editor의 General이 열립니다.
-        Component Wizard는 실행되지 않습니다.
+        <strong>G-Lib</strong>에서 Global Library에 새 Component VLNV를 만듭니다.
+        만들고 나면 트리가 그 항목을 펼쳐 버전 리프를 선택하고, Component Editor의 General 화면이 열립니다.
+        이때 Component Wizard는 실행되지 않습니다.
       </p>
 
       <p class="error-toc">
@@ -31,11 +31,11 @@
       <h2 id="empty-space"><span class="section-num">1.</span> 빈 공간에서 우클릭</h2>
       <p>
         <strong>G-Lib</strong> 탭에서 노드가 없는 빈 공간을 우클릭하면 <strong>New IP</strong>, <strong>New IO</strong>, <strong>Import from ZIP</strong>이 나옵니다.
-        <strong>New IP</strong>가 Global Library용 대화상자를 엽니다.
-        고른 노드의 Vendor와 Library는 칸에 채워지지 않습니다.
+        이 중 <strong>New IP</strong>를 고르면 Global Library용 대화상자가 열립니다.
+        선택해 둔 노드가 있어도 그 Vendor와 Library가 칸에 미리 채워지지는 않습니다.
       </p>
       <p>
-        vendor, library, name 폴더를 우클릭하면 <strong>Open Containing Folder</strong>가 나옵니다.
+        참고로 vendor, library, name 폴더를 우클릭하면 <strong>Open Containing Folder</strong>가 나오고,
         vendor 폴더에는 <strong>Copy to Project Library</strong>도 있습니다.
       </p>
 
@@ -68,11 +68,10 @@
 
       <h2 id="dialog"><span class="section-num">2.</span> New IP 대화상자</h2>
       <p>
-        제목은 <strong>New IP</strong>입니다.
-        설명은 Global Library에 Component (VLNV)를 만든다는 문장입니다.
-        칸은 Vendor, Library, Name, Version입니다. Version 기본값은 <code>1.0</code>이고, 포커스는 Vendor에 있습니다.
+        대화상자 제목은 <strong>New IP</strong>이고, 설명 문구는 Global Library에 Component (VLNV)를 만든다는 내용입니다.
+        입력 칸은 Vendor, Library, Name, Version 네 개입니다. Version 기본값은 <code>1.0</code>이고, 처음 열면 포커스가 Vendor에 있습니다.
         Vendor, Library, Name은 Global Library에 이미 있는 component의 값으로 자동 완성됩니다.
-        칸 아래에는 <code>VLNV: vendor:library:name:version</code>이 바로 바뀝니다. 빈 칸은 대시(—)입니다.
+        입력하는 대로 칸 아래의 <code>VLNV: vendor:library:name:version</code> 미리보기가 바로 바뀌며, 비어 있는 칸은 대시(—)로 표시됩니다.
       </p>
 
       <figure class="manual-figure">
@@ -107,19 +106,18 @@
       </table>
 
       <p>
-        빈 칸이거나 같은 VLNV가 Global Library에 있으면 미리보기 아래에 빨간 글이 나오고 대화상자는 열린 채입니다.
-        중복일 때 문장은 <code>The Global Library already contains this VLNV.</code>입니다.
-        <strong>Create</strong>를 클릭하거나, Create에 포커스가 있을 때 Space로 만듭니다. Enter는 Create를 누르지 않습니다.
-        <strong>Cancel</strong>은 만들지 않고 닫습니다.
+        빈 칸이 있거나 같은 VLNV가 Global Library에 이미 있으면 미리보기 아래에 빨간 글씨로 메시지가 나오고, 대화상자는 닫히지 않습니다.
+        중복일 때의 메시지는 <code>The Global Library already contains this VLNV.</code>입니다.
+        만들려면 <strong>Create</strong>를 클릭하거나, Create에 포커스가 있을 때 Space를 누르면 됩니다. Enter를 눌러서는 Create가 실행되지 않습니다.
+        <strong>Cancel</strong>을 누르면 아무것도 만들지 않고 닫힙니다.
       </p>
 
       <h2 id="created"><span class="section-num">3.</span> 만든 뒤</h2>
       <p>
-        XML은 Global Library 기본 위치 아래 <code>vendor/library/name/version</code> 폴더에 저장됩니다.
-        새 component의 Product Hierarchy는 <strong>Flat</strong>, Firmness는 <strong>Mutable</strong>, Implementation은 <strong>HW</strong>입니다. Tags는 비어 있습니다.
-        G-Lib 트리를 다시 읽고 그 VLNV를 펼쳐 버전 리프를 선택합니다.
-        Component Editor가 General(Component Summary)로 열립니다.
-        <a href="../../bottom-panel/output.html">Log Window</a>에 component XML을 만들었다는 로그가 VLNV와 경로와 함께 남습니다.
+        XML은 Global Library 기본 위치 아래의 <code>vendor/library/name/version</code> 폴더에 저장됩니다.
+        새 component의 Product Hierarchy는 <strong>Flat</strong>, Firmness는 <strong>Mutable</strong>, Implementation은 <strong>HW</strong>로 설정되고, Tags는 비어 있습니다.
+        그다음 G-Lib 트리를 다시 읽어 그 VLNV를 펼치고 버전 리프를 선택하며, Component Editor가 General(Component Summary) 화면으로 열립니다.
+        <a href="../../bottom-panel/output.html">Log Window</a>에는 component XML을 만들었다는 로그가 VLNV, 경로와 함께 남습니다.
       </p>
 
       <figure class="manual-figure">
@@ -131,9 +129,8 @@
 
       <h2 id="menu"><span class="section-num">4.</span> 메뉴로 열기</h2>
       <p>
-        <strong>Global Library &gt; New &gt; IP</strong> 또는 <strong>Ctrl+Alt+I</strong>도 같은 대화상자를 엽니다.
-        프로젝트가 열려 있지 않아도 됩니다.
-        대화상자 이후는 2절, 3절과 같습니다.
+        <strong>Global Library &gt; New &gt; IP</strong> 메뉴나 <strong>Ctrl+Alt+I</strong>로도 같은 대화상자를 열 수 있으며, 프로젝트가 열려 있지 않아도 됩니다.
+        대화상자가 열린 뒤의 과정은 2절, 3절과 같습니다.
         메뉴 항목 설명은 <a href="../../main-menu/global-library/new-ip.html">메인 메뉴 — Global Library — New IP</a>에 있습니다.
       </p>
 
@@ -144,9 +141,9 @@
         </figcaption>
       </figure>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-12</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

@@ -16,15 +16,15 @@
       <h1>Component Editor — Views</h1>
 
       <p>
-        <strong>Views</strong> 패널은 IP-XACT component의 <code>view</code> 목록을 관리합니다.
-        <strong>view</strong>는 component의 표현 수준(representation)을 정의하며,
-        simulation·synthesis 등 용도별로 서로 다른 view를 둘 수 있습니다.
-        component를 design에 instance할 때 그중 하나가 <strong>active view</strong>로 선택됩니다.
+        <strong>Views</strong> 패널에서는 IP-XACT component의 <code>view</code> 목록을 관리합니다.
+        <strong>view</strong>는 component를 어떤 수준으로 표현할지(representation)를 정의하며,
+        simulation이나 synthesis처럼 용도에 따라 서로 다른 view를 둘 수 있습니다.
+        component를 design에 instance로 넣으면 그중 하나가 <strong>active view</strong>로 선택됩니다.
       </p>
       <p>
-        Component Editor 좌측 트리에서 <strong>Views</strong>를 선택하면 우측에
-        <strong>Views summary</strong> 표가 표시됩니다.
-        view가 아직 없으면 Name / View type / Description 헤더만 있는 빈 표가 나타납니다(스크린샷).
+        Component Editor 왼쪽 트리에서 <strong>Views</strong>를 선택하면 오른쪽에
+        <strong>Views summary</strong> 표가 나타납니다.
+        view가 아직 하나도 없으면 스크린샷처럼 Name / View type / Description 헤더만 있는 빈 표가 보입니다.
       </p>
 
       <p class="error-toc">
@@ -39,25 +39,25 @@
         <img src="../picture/component-editor-views-screenshot.jpg" alt="Component Editor Views — CORTEXM3INTEGRATION (roa) 예시">
         <figcaption>
           Component Editor — Views. 예: Project Library <code>arm.com:cpu:CORTEXM3INTEGRATION:roa</code>.
-          view가 정의되지 않은 경우 빈 Views summary 표.
+          view가 하나도 정의되지 않아 Views summary 표가 비어 있습니다.
         </figcaption>
       </figure>
 
       <h2 id="summary"><span class="section-num">1.</span> Views summary</h2>
       <p>
-        상단 <strong>Views summary</strong> 제목 아래 표는 component에 등록된 모든 view를 한눈에 보여 줍니다.
-        IP-XACT <code>view</code> 요소 하나가 표의 한 행에 대응합니다.
+        맨 위 <strong>Views summary</strong> 제목 아래의 표에서 component에 등록된 모든 view를 한눈에 볼 수 있습니다.
+        IP-XACT <code>view</code> 요소 하나가 표의 한 행에 해당합니다.
       </p>
       <ul>
-        <li>행을 추가하면 좌측 트리에 동일 이름의 view 노드가 생깁니다.</li>
-        <li>행을 삭제하면 해당 view 정의와 트리 노드가 함께 제거됩니다.</li>
-        <li>변경은 component 모델에 즉시 반영되며, 저장 시 XML에 기록됩니다.</li>
-        <li>기본 CSV import/export 경로: component 디렉터리 아래 <code>viewListing.csv</code>.</li>
+        <li>행을 추가하면 왼쪽 트리에 같은 이름의 view 노드가 생깁니다.</li>
+        <li>행을 삭제하면 그 view 정의와 트리 노드가 함께 삭제됩니다.</li>
+        <li>변경 내용은 component 모델에 바로 반영되고, 저장하면 XML에 기록됩니다.</li>
+        <li>CSV import/export 기본 경로는 component 디렉터리 아래의 <code>viewListing.csv</code>입니다.</li>
       </ul>
       <p>
         view는 component instantiation, design instantiation, design configuration instantiation
-        등을 조합해 “이 component를 어떻게 구현·계층화할지”를 지정합니다.
-        세부 연결은 4절의 개별 view 편집 패널에서 설정합니다.
+        등을 조합해 “이 component를 어떻게 구현하고 계층을 구성할지”를 지정합니다.
+        세부 연결은 4절에서 설명하는 개별 view 편집 패널에서 설정합니다.
       </p>
 
       <h2 id="columns"><span class="section-num">2.</span> Column reference</h2>
@@ -70,24 +70,24 @@
             <td><strong>Name</strong></td>
             <td>예</td>
             <td>
-              view 식별자(필수). component 내에서 고유해야 합니다.
-              Name 셀은 필수 필드 배경색으로 표시됩니다. 유효하지 않은 이름은 오류 색으로 강조될 수 있습니다.
+              view 식별자(필수)로, component 안에서 고유해야 합니다.
+              Name 셀은 필수 필드 배경색으로 표시되며, 유효하지 않은 이름은 오류 색으로 강조될 수 있습니다.
             </td>
           </tr>
           <tr>
             <td><strong>View type</strong></td>
             <td>아니오</td>
             <td>
-              view 정의에 따라 <strong>자동 결정</strong>되는 읽기 전용 열.
-              <code>hierarchical</code> 또는 <code>non-hierarchical</code>(3절).
-              design instantiation 등 계층 정보가 연결되면 hierarchical로 표시됩니다.
+              view 정의에 따라 <strong>자동으로 정해지는</strong> 읽기 전용 열로,
+              <code>hierarchical</code> 또는 <code>non-hierarchical</code>(3절) 중 하나입니다.
+              design instantiation 같은 계층 정보가 연결되면 hierarchical로 표시됩니다.
             </td>
           </tr>
           <tr>
             <td><strong>Description</strong></td>
             <td>예</td>
             <td>
-              view 용도에 대한 선택적 설명. 표에는 여러 줄일 경우 첫 줄만 요약 표시될 수 있습니다.
+              view 용도에 대한 설명(선택). 여러 줄이면 표에는 첫 줄만 요약해 표시될 수 있습니다.
             </td>
           </tr>
         </tbody>
@@ -102,28 +102,28 @@
           <tr>
             <td><strong>non-hierarchical</strong></td>
             <td>
-              component를 단일 수준(flat) 표현으로 다루는 view.
-              내부 sub-component를 design으로 묶지 않는 독립 표현에 해당합니다.
+              component를 단일 수준(flat)으로 표현하는 view입니다.
+              내부 sub-component를 design으로 묶지 않는 독립적인 표현입니다.
             </td>
           </tr>
           <tr>
             <td><strong>hierarchical</strong></td>
             <td>
-              내부 구조를 <code>design</code>으로 기술하는 계층 view.
-              design instantiation·design configuration instantiation이 연결되면 hierarchical로 분류됩니다.
+              내부 구조를 <code>design</code>으로 기술하는 계층 view입니다.
+              design instantiation이나 design configuration instantiation이 연결되면 hierarchical로 분류됩니다.
             </td>
           </tr>
         </tbody>
       </table>
       <p>
         View type은 summary 표에서 직접 편집할 수 없습니다.
-        개별 view 편집 패널에서 instantiation 참조를 설정하면 타입이 갱신됩니다.
+        개별 view 편집 패널에서 instantiation 참조를 설정하면 그에 맞춰 타입이 갱신됩니다.
       </p>
 
       <h2 id="tree"><span class="section-num">4.</span> Left tree — view nodes</h2>
       <p>
-        summary 표에 view를 추가하거나, 좌측 트리 <strong>Views</strong> 아래 노드를 선택하면
-        view 전용 편집 패널로 전환됩니다. 주요 GUI 그룹은 다음과 같습니다.
+        summary 표에 view를 추가하거나 왼쪽 트리의 <strong>Views</strong> 아래 노드를 선택하면
+        view 전용 편집 패널로 바뀝니다. 이 패널의 주요 그룹은 다음과 같습니다.
       </p>
       <ul>
         <li><strong>View name and description</strong> — view 이름·설명</li>
@@ -133,16 +133,16 @@
         <li><strong>Module parameters</strong> — 선택한 component instantiation의 module parameter(읽기 전용 표시)</li>
       </ul>
       <p>
-        Views summary(이 페이지)는 <em>view 목록·타입 요약</em>을,
-        하위 view 노드는 <em>각 view의 instantiation·design 연결</em>을 담당합니다.
+        즉, Views summary(이 페이지)에서는 <em>view 목록과 타입을 요약</em>해 보고,
+        하위 view 노드에서는 <em>각 view의 instantiation·design 연결</em>을 다룹니다.
       </p>
 
       <h2 id="menu"><span class="section-num">5.</span> Context menu and CSV</h2>
-      <p>Views summary 표에서 우클릭하면 다음 작업을 사용할 수 있습니다.</p>
+      <p>Views summary 표에서 우클릭하면 다음 작업을 할 수 있습니다.</p>
       <ul>
         <li><strong>Add row</strong> — 새 view 추가</li>
-        <li><strong>Remove row</strong> — 선택 view 삭제</li>
-        <li>선택 셀 Clear, Copy, Paste</li>
+        <li><strong>Remove row</strong> — 선택한 view 삭제</li>
+        <li>선택한 셀 Clear, Copy, Paste</li>
         <li>CSV <strong>Import</strong> / <strong>Export</strong></li>
       </ul>
 
@@ -152,12 +152,12 @@
         <a href="file-sets.html">File sets</a> ·
         <a href="parameters.html">Parameters</a> ·
         <a href="ports.html">Ports</a>.
-        Bus interfaces 등 다른 Component Editor 패널은 별도 페이지로 추가 예정입니다.
+        Bus interfaces 등 다른 Component Editor 패널은 별도 페이지로 추가할 예정입니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-08-28</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

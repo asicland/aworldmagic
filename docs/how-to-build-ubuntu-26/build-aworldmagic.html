@@ -29,7 +29,7 @@
 
       <h2 id="overview">개요</h2>
       <p>Ubuntu <strong>26.04.1 LTS</strong>에서 AWorldMagic을 Linux qmake로 빌드하는 절차입니다. 소스는 GitLab에서 <strong>tar.gz</strong>로 받고, 빌드는 <code>build/linux/ubuntu22</code> 경로를 사용합니다.</p>
-      <p><code>build/linux</code>에는 <strong>ubuntu26</strong> 전용 트리가 없습니다 (플랫폼: <code>centos7</code> / <code>rocky8</code> / <code>ubuntu22</code>). Ubuntu 26.04.1 호스트에서도 qmake·make 절차는 <strong>ubuntu22와 동일</strong>하므로 이 문서는 <code>build/linux/ubuntu22/release</code>를 기준으로 합니다.</p>
+      <p><code>build/linux</code>에는 <strong>ubuntu26</strong> 전용 트리가 없고, <code>centos7</code> / <code>rocky8</code> / <code>ubuntu22</code> 플랫폼만 있습니다. Ubuntu 26.04.1 호스트에서도 qmake·make 절차는 <strong>ubuntu22와 같으므로</strong>, 이 문서는 <code>build/linux/ubuntu22/release</code>를 기준으로 설명합니다.</p>
       <p>선행 문서: <a href="setup-ubuntu.html">Setup Ubuntu26.04-LTS</a>, <a href="build-qt-6.9.3.html">Build QT6.9.3</a>.</p>
       <table>
         <thead>
@@ -52,7 +52,7 @@
       <p><code>qmake -v</code>에 <strong>Qt version 6.9.3</strong>과 위 prefix가 나와야 합니다.</p>
 
       <h2 id="download">소스 다운로드</h2>
-      <p>GitLab 프로젝트 <strong>AWorldMagic</strong>에서 태그를 고른 뒤, 웹 UI로 소스 아카이브를 받습니다. 아래 스크린샷은 태그 <strong>v1.4.0.5</strong> 예입니다. 다른 태그·브랜치도 절차는 같습니다.</p>
+      <p>GitLab 프로젝트 <strong>AWorldMagic</strong>에서 태그를 고른 뒤, 웹 UI로 소스 아카이브를 받습니다. 아래 스크린샷은 태그 <strong>v1.4.0.5</strong>를 예로 든 것이며, 다른 태그나 브랜치도 절차는 같습니다.</p>
       <ol>
         <li>브라우저에서 AWorldMagic 저장소를 엽니다.</li>
         <li>상단에서 받을 <strong>태그</strong>(또는 브랜치)를 선택합니다 (예: <code>v1.4.0.5</code>).</li>
@@ -66,10 +66,10 @@
         <figcaption>GitLab — Code → Download source code → <strong>tar.gz</strong> (태그 v1.4.0.5 예)</figcaption>
       </figure>
 
-      <p>Windows에서 tar.gz를 받은 뒤 VirtualBox Ubuntu 게스트로 보낼 때는, 호스트 <strong>PowerShell</strong>에서 <code>scp</code>를 사용합니다. VirtualBox NAT에서 SSH가 호스트 포트 <strong>2222</strong>로 포워딩된 경우 예:</p>
-      <p>게스트에서 받을 디렉터리를 먼저 만듭니다.</p>
+      <p>Windows에서 받은 tar.gz를 VirtualBox Ubuntu 게스트로 보낼 때는 호스트 <strong>PowerShell</strong>에서 <code>scp</code>를 사용합니다. 아래는 VirtualBox NAT에서 SSH를 호스트 포트 <strong>2222</strong>로 포워딩한 경우의 예입니다.</p>
+      <p>먼저 게스트에 파일을 받을 디렉터리를 만듭니다.</p>
       <pre><code>mkdir -p "$HOME/OpenSource/AWorldMagic/1.4.0.5"</code></pre>
-      <p>호스트(Windows) PowerShell — 다운로드한 파일이 있는 폴더에서 (사용자·포트·경로는 환경에 맞게 바꿉니다):</p>
+      <p>그다음 호스트(Windows)의 PowerShell을 열고, 다운로드한 파일이 있는 폴더에서 다음을 실행합니다. 사용자, 포트, 경로는 환경에 맞게 바꿉니다.</p>
       <pre><code>PS D:\work\aaa&gt; scp -P 2222 .\aworldmagic-v1.4.0.5.tar.gz hthwang@127.0.0.1:/home/hthwang/OpenSource/AWorldMagic/1.4.0.5
 hthwang@127.0.0.1's password:
 aworldmagic-v1.4.0.5.tar.gz                                                                                  100%   63MB  17.0MB/s   00:03
@@ -77,7 +77,7 @@ PS D:\work\aaa&gt;</code></pre>
       <ul>
         <li><code>-P 2222</code> — VirtualBox NAT SSH 포트 포워드 (게스트 22 → 호스트 2222).</li>
         <li><code>hthwang@127.0.0.1</code> — 게스트 Linux 계정과 호스트에서 보이는 주소.</li>
-        <li>원격 경로는 이 문서 기본 소스 작업 경로 <code>$HOME/OpenSource/AWorldMagic/1.4.0.5</code>입니다.</li>
+        <li>원격 경로는 이 문서의 기본 소스 작업 경로인 <code>$HOME/OpenSource/AWorldMagic/1.4.0.5</code>입니다.</li>
       </ul>
       <p>게스트 브라우저에서 직접 tar.gz를 받아도 됩니다.</p>
 
@@ -87,27 +87,27 @@ cd "$HOME/OpenSource/AWorldMagic/1.4.0.5"
 # 파일명은 GitLab이 붙인 이름일 수 있습니다 (예: aworldmagic-v1.4.0.5.tar.gz).
 tar xzf aworldmagic-v1.4.0.5.tar.gz
 cd aworldmagic-v1.4.0.5</code></pre>
-      <p>레포 루트에는 <code>build/</code>, <code>src_mvvm/</code>, <code>src_qt/</code> 등이 있어야 합니다. 이후 명령은 이 루트(또는 상대 경로가 맞는 위치)에서 실행합니다.</p>
+      <p>레포 루트에는 <code>build/</code>, <code>src_mvvm/</code>, <code>src_qt/</code> 등이 있어야 합니다. 이후 명령은 이 루트에서(또는 상대 경로가 맞는 위치에서) 실행합니다.</p>
 
       <h2 id="env">환경 변수</h2>
-      <p>문서 기본은 <strong>bash</strong>입니다. Qt를 <code>$HOME/bin/local/QT/6.9.3/release</code>에 둔 경우 빌드 전에 다음을 설정합니다.</p>
+      <p>이 문서는 <strong>bash</strong>를 기준으로 합니다. Qt를 <code>$HOME/bin/local/QT/6.9.3/release</code>에 설치했다면 빌드하기 전에 다음을 설정합니다.</p>
       <pre><code>export AWM_QT_PREFIX="$HOME/bin/local/QT/6.9.3/release"
 export PATH="$AWM_QT_PREFIX/bin:$PATH"
 export LD_LIBRARY_PATH="$AWM_QT_PREFIX/lib:${LD_LIBRARY_PATH:-}"
 # Ubuntu 26: tcl.h 는 /usr/include/tcl8.6/ 에만 있음 (아래 Tcl 절)
 export CPLUS_INCLUDE_PATH="/usr/include/tcl8.6${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}"</code></pre>
-      <p><code>build/linux/ubuntu22/build_config.sh</code>는 <strong>csh</strong>용입니다. bash에서는 위 <code>export</code>로 충분합니다. tcsh를 쓰는 경우:</p>
+      <p><code>build/linux/ubuntu22/build_config.sh</code>는 <strong>csh</strong>용이므로, bash에서는 위 <code>export</code>만으로 충분합니다. tcsh를 쓴다면 다음을 실행합니다.</p>
       <pre><code>source build/linux/ubuntu22/build_config.sh</code></pre>
       <p>(기본 스크립트는 <code>/home/awmroot/bin/local/QT/…</code>를 보므로, <code>$HOME</code> prefix를 쓸 때는 bash에서 <code>AWM_QT_PREFIX</code>를 명시하는 편이 안전합니다.)</p>
 
       <h3 id="tcl-include">Tcl 헤더 (Ubuntu 26)</h3>
-      <p>소스는 <code>#include &lt;tcl.h&gt;</code>를 씁니다. Linux qmake(<code>build/linux/common/awm_common_base.pri</code>)는 Tcl을 <strong>링크</strong>(<code>-ltcl8.6</code>)만 하고, include 경로는 넣지 않습니다. Ubuntu 22에서는 <code>tcl-dev</code>가 <code>/usr/include/tcl.h</code>를 두는 경우가 많아 그대로 빌드됩니다.</p>
+      <p>소스는 <code>#include &lt;tcl.h&gt;</code>를 사용합니다. 그런데 Linux qmake(<code>build/linux/common/awm_common_base.pri</code>)는 Tcl을 <strong>링크</strong>(<code>-ltcl8.6</code>)만 하고 include 경로는 추가하지 않습니다. Ubuntu 22에서는 <code>tcl-dev</code>가 <code>/usr/include/tcl.h</code>를 설치하는 경우가 많아 그대로 빌드됩니다.</p>
       <p>Ubuntu 26은 <code>tcl8.6-dev</code>를 설치해도 헤더가 버전 디렉터리에만 있습니다.</p>
       <pre><code>ls -l /usr/include/tcl.h /usr/include/tcl8.6/tcl.h
 # /usr/include/tcl.h          → 없음
 # /usr/include/tcl8.6/tcl.h   → 있음</code></pre>
-      <p>이 상태면 컴파일이 <code>fatal error: tcl.h: No such file or directory</code>로 멈춥니다. <code>make</code> 전에 위 <code>CPLUS_INCLUDE_PATH</code>를 설정합니다. gcc가 컴파일 시 읽으므로 <strong>qmake를 다시 돌릴 필요는 없습니다.</strong> <code>-I/usr/include/tcl8.6</code>이면 같은 폴더의 <code>tclDecls.h</code>도 같이 찾습니다.</p>
-      <p><code>/usr/include/tcl.h</code>만 심볼릭 링크로 만들면, 이어서 <code>tclDecls.h</code>를 못 찾을 수 있습니다. 그 방법은 쓰지 않습니다. 선행 설치는 <a href="setup-ubuntu.html#tcl">Setup Ubuntu — tcl</a> (<code>tcl8.6</code>, <code>tcl8.6-dev</code>)입니다.</p>
+      <p>이 상태에서는 컴파일이 <code>fatal error: tcl.h: No such file or directory</code>로 멈추므로, <code>make</code> 전에 위 <code>CPLUS_INCLUDE_PATH</code>를 설정합니다. 이 변수는 gcc가 컴파일할 때 읽으므로 <strong>qmake를 다시 돌릴 필요는 없습니다.</strong> <code>-I/usr/include/tcl8.6</code>으로 잡으면 같은 폴더의 <code>tclDecls.h</code>도 함께 찾습니다.</p>
+      <p><code>/usr/include/tcl.h</code>만 심볼릭 링크로 만들면 이어서 <code>tclDecls.h</code>를 찾지 못할 수 있으므로, 이 방법은 쓰지 않습니다. 필요한 패키지(<code>tcl8.6</code>, <code>tcl8.6-dev</code>)는 <a href="setup-ubuntu.html#tcl">Setup Ubuntu — tcl</a>에서 미리 설치합니다.</p>
 
       <h2 id="build">빌드</h2>
       <p>레포 내부 참고: <code>build/linux/ubuntu22/release/BUILD.md</code></p>
@@ -116,13 +116,13 @@ chmod +x qmake
 ./qmake AWorldMagic.pro
 export CPLUS_INCLUDE_PATH="/usr/include/tcl8.6${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}"
 make -j$(nproc)</code></pre>
-      <p>디버그 앱 빌드는 동일하게 <code>build/linux/ubuntu22/debug</code>에서 수행합니다.</p>
+      <p>디버그 앱은 같은 방법으로 <code>build/linux/ubuntu22/debug</code>에서 빌드합니다.</p>
       <pre><code>cd build/linux/ubuntu22/debug
 chmod +x qmake
 ./qmake AWorldMagic.pro
 export CPLUS_INCLUDE_PATH="/usr/include/tcl8.6${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}"
 make -j$(nproc)</code></pre>
-      <p>vcxproj 변경 후 <code>.pri</code>를 다시 맞출 때만 (보통 배포 tar.gz에는 이미 포함):</p>
+      <p>vcxproj를 변경해서 <code>.pri</code>를 다시 맞춰야 할 때만 다음을 실행합니다. 보통 배포 tar.gz에는 이미 반영되어 있습니다.</p>
       <pre><code>cd build/linux/common
 python3 sync_pro_from_vcxproj.py
 python3 setup_platform_wrappers.py</code></pre>
@@ -138,7 +138,7 @@ python3 setup_platform_wrappers.py</code></pre>
           <tr><td>중간 오브젝트</td><td><code>build/linux/ubuntu22/release/&lt;TARGET&gt;/obj/</code></td></tr>
         </tbody>
       </table>
-      <p>ubuntu22에는 centos7/rocky8용 <code>install.sh</code> 패키지 스크립트가 없습니다. 이 문서는 <strong>빌드·산출물</strong>까지를 범위로 합니다.</p>
+      <p>ubuntu22에는 centos7/rocky8에 있는 <code>install.sh</code> 패키지 스크립트가 없으므로, 이 문서는 <strong>빌드·산출물</strong>까지만 다룹니다.</p>
 
       <h2 id="troubleshoot">트러블슈팅</h2>
       <table>
@@ -150,7 +150,7 @@ python3 setup_platform_wrappers.py</code></pre>
           <tr><td><code>libQt6*.so</code> 로드 실패</td><td><code>LD_LIBRARY_PATH=$AWM_QT_PREFIX/lib</code></td></tr>
           <tr><td><code>AWorldMagic.pro</code> / 경로 오류</td><td>레포 루트에서 <code>cd build/linux/ubuntu22/release</code> 후 실행했는지</td></tr>
           <tr><td><code>tcl.h: No such file or directory</code></td><td>Ubuntu 26은 <code>/usr/include/tcl8.6/tcl.h</code>만 있음. <code>export CPLUS_INCLUDE_PATH=/usr/include/tcl8.6</code> 후 <code>make</code> (<a href="#tcl-include">Tcl 헤더</a>). <code>tcl.h</code>만 심볼릭 링크하지 말 것</td></tr>
-          <tr><td>Tcl 링크 오류</td><td><code>libtcl8.6</code> apt 설치; 필요 시 <code>AWM_TCL_LIB</code></td></tr>
+          <tr><td>Tcl 링크 오류</td><td><code>libtcl8.6</code> apt 설치, 필요하면 <code>AWM_TCL_LIB</code></td></tr>
           <tr><td>ubuntu26 폴더 없음</td><td>정상 — <code>ubuntu22</code> 경로를 사용</td></tr>
         </tbody>
       </table>
@@ -164,9 +164,9 @@ python3 setup_platform_wrappers.py</code></pre>
         <li><code>BaseLayOut/BaseLayOut</code> 및 <code>lib/*.so</code> 확인</li>
       </ol>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-14</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

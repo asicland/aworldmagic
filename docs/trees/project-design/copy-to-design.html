@@ -17,7 +17,7 @@
 
       <p>
         Project Design의 Design을 다른 VLNV로 복사합니다.
-        원본은 그대로 둡니다. Component, Design, Design Configuration이 대상 VLNV로 만들어집니다.
+        원본은 그대로 남고, 대상 VLNV로 Component, Design, Design Configuration이 새로 만들어집니다.
       </p>
 
       <p class="error-toc">
@@ -29,14 +29,14 @@
 
       <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
       <p>
-        버전 리프를 우클릭하고 <strong>Copy to Design</strong>을 고릅니다.
+        버전 리프를 우클릭하고 <strong>Copy to Design</strong>을 고르면 됩니다.
         폴더 항목에는 이 메뉴가 없습니다.
       </p>
 
       <h2 id="dialog"><span class="section-num">2.</span> 두 열 대화상자</h2>
       <p>
-        제목은 <strong>Copy Component to Design</strong>입니다.
-        왼쪽과 오른쪽 열 머리글은 둘 다 <strong>Project Design</strong>입니다.
+        대화상자 제목은 <strong>Copy Component to Design</strong>이고,
+        왼쪽과 오른쪽 열의 머리글은 둘 다 <strong>Project Design</strong>입니다.
       </p>
       <table>
         <thead>
@@ -51,22 +51,22 @@
           <tr>
             <td>오른쪽 (대상)</td>
             <td>Vendor, Library, Name, Version</td>
-            <td>편집 가능. Version 기본값은 원본 Version 뒤에 <code>_0</code></td>
+            <td>편집 가능. Version 기본값은 원본 Version 뒤에 <code>_0</code>을 붙인 값</td>
           </tr>
         </tbody>
       </table>
       <p>
         대상 Vendor, Library, Name은 Project Design에 있는 값으로 자동 완성됩니다.
-        <strong>Copy</strong>가 복사를 시작합니다. <strong>Cancel</strong>은 복사하지 않고 닫습니다.
+        <strong>Copy</strong>를 누르면 복사가 시작되고, <strong>Cancel</strong>을 누르면 복사하지 않고 대화상자를 닫습니다.
       </p>
 
       <h2 id="errors"><span class="section-num">3.</span> 오류</h2>
       <p>
-        빈 칸이나 이미 있는 대상은 빨간 글이고 대화상자는 열린 채입니다.
+        칸이 비어 있거나 대상 VLNV가 이미 있으면 빨간 글씨로 오류가 표시되고, 대화상자는 닫히지 않습니다.
       </p>
       <table>
         <thead>
-          <tr><th>상황</th><th>문장</th></tr>
+          <tr><th>상황</th><th>메시지</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -92,20 +92,20 @@
         </tbody>
       </table>
       <p>
-        원본이 Project Design에 없으면 제목 <strong>Copy to Design</strong>, 본문 <code>Source Component not found in Project Design:</code>와 VLNV입니다.
+        원본이 Project Design에 없으면 제목이 <strong>Copy to Design</strong>인 대화상자에 <code>Source Component not found in Project Design:</code>와 VLNV가 표시됩니다.
       </p>
 
       <h2 id="after"><span class="section-num">4.</span> 복사 뒤</h2>
       <p>
-        진행 문장은 <code>Copying</code>과 원본에서 대상으로 가는 화살표입니다.
-        끝나면 제목 <strong>Copy to Design</strong>, 본문 <code>Copied successfully.</code>와 대상 VLNV입니다.
-        실패하면 <code>Copy to Design failed.</code> 또는 실패 이유입니다.
-        다른 복사, Excel, New Design, 삭제가 진행 중이면 이 명령은 시작하지 않습니다.
+        복사하는 동안에는 <code>Copying</code>과 함께 원본에서 대상을 가리키는 화살표가 진행 문구로 표시됩니다.
+        완료되면 제목이 <strong>Copy to Design</strong>인 대화상자에 <code>Copied successfully.</code>와 대상 VLNV가 나옵니다.
+        실패하면 <code>Copy to Design failed.</code> 또는 실패 이유가 표시됩니다.
+        다른 복사, Excel, New Design, 삭제 작업이 진행 중일 때는 이 명령이 시작되지 않습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

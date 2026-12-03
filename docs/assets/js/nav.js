@@ -1167,6 +1167,22 @@
           ]
         }
       ]
+    },
+    {
+      "id": "simulation-examples",
+      "title": {
+        "ko": "Simulation",
+        "en": "Simulation"
+      },
+      "children": [
+        {
+          "title": {
+            "ko": "Verilator Ex1",
+            "en": "Verilator Ex1"
+          },
+          "href": "simulation/verilator-ex1.html"
+        }
+      ]
     }
   ]
 };

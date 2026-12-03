@@ -15,14 +15,14 @@
     <article>
       <h1>Project — New BusAbsDef</h1>
 
-      <p><strong>Project &gt; New &gt; BusAbsDef</strong>는 프로젝트 라이브러리에 이미 있는 Bus에 새 Bus Abstraction Definition을 만듭니다. 단축키는 <strong>Ctrl+Shift+A</strong>입니다. 제목은 <strong>New BusAbsDef</strong>이고, 버튼은 <strong>Create</strong>와 <strong>Cancel</strong>입니다.</p>
-      <p>프로젝트가 없으면 제목 <strong>New BusAbsDef</strong>, 문구 <strong>No project is open.</strong> 오류가 나고 대화상자는 열리지 않습니다.</p>
-      <p><a href="new-io.html">New IO</a>는 새 Bus와 그 Bus에 붙는 Abstraction Definition을 Bus 폴더에 함께 만듭니다. BusAbsDef는 Bus를 새로 만들지 않습니다. 고른 Bus를 가리키는 Abstraction Definition만 만들고, 파일은 그 Bus XML 옆이 아니라 새 VLNV 폴더에 둡니다.</p>
+      <p><strong>Project &gt; New &gt; BusAbsDef</strong>를 사용하면 프로젝트 라이브러리에 이미 있는 Bus에 대해 새 Bus Abstraction Definition을 만들 수 있습니다. 단축키는 <strong>Ctrl+Shift+A</strong>입니다. 열리는 대화상자의 제목은 <strong>New BusAbsDef</strong>이고, 버튼은 <strong>Create</strong>와 <strong>Cancel</strong>이 있습니다.</p>
+      <p>프로젝트가 열려 있지 않으면 제목이 <strong>New BusAbsDef</strong>이고 <strong>No project is open.</strong>이라는 오류가 표시되며, 대화상자는 열리지 않습니다.</p>
+      <p><a href="new-io.html">New IO</a>는 새 Bus와, 그 Bus에 딸린 Abstraction Definition을 Bus 폴더에 함께 만듭니다. 반면 BusAbsDef는 Bus를 새로 만들지 않고, 선택한 Bus를 가리키는 Abstraction Definition만 만듭니다. 이때 파일은 그 Bus XML 옆이 아니라 새 VLNV 폴더에 저장됩니다.</p>
 
       <p class="error-toc"><a href="#fields">1. 칸</a> · <a href="#errors">2. 오류</a> · <a href="#after">3. 만든 뒤</a></p>
 
       <h2 id="fields"><span class="section-num">1.</span> 칸</h2>
-      <p>설명은 Project Library에 있는 Bus를 위한 Bus Abstraction Definition을 만든다는 문장입니다. 왼쪽 열은 <strong>Bus</strong>, 오른쪽 열은 <strong>BusAbsDef</strong>입니다. 각 열은 Vendor, Library, Name, Version입니다. 열 아래 미리보기는 <code>VLNV: vendor:library:name:version</code>이고, 빈 칸은 대시(—)입니다.</p>
+      <p>대화상자에는 Project Library에 있는 Bus를 위한 Bus Abstraction Definition을 만든다는 설명이 표시됩니다. 왼쪽 열은 <strong>Bus</strong>, 오른쪽 열은 <strong>BusAbsDef</strong>이며, 각 열에 Vendor, Library, Name, Version 칸이 있습니다. 열 아래에는 <code>VLNV: vendor:library:name:version</code> 형식의 미리보기가 표시되고, 비어 있는 칸은 대시(—)로 나타납니다.</p>
       <table>
         <thead>
           <tr>
@@ -47,24 +47,24 @@
           </tr>
         </tbody>
       </table>
-      <p>빨간 오류 칸은 Create 버튼 바로 위에 있습니다. 오류가 있으면 대화상자는 닫히지 않습니다.</p>
+      <p>빨간색 오류 표시 영역은 Create 버튼 바로 위에 있으며, 오류가 있는 동안에는 대화상자가 닫히지 않습니다.</p>
 
       <h2 id="errors"><span class="section-num">2.</span> 오류</h2>
       <ul>
         <li><strong>No project is open.</strong></li>
         <li><strong>Bus Vendor field must be filled</strong> 등, 비어 있는 Bus 칸</li>
         <li><strong>BusAbsDef Vendor field must be filled</strong> 등, 비어 있는 BusAbsDef 칸</li>
-        <li><strong>The Project Library does not contain this Bus.</strong> — 입력한 Bus가 프로젝트 라이브러리의 Bus가 아님</li>
+        <li><strong>The Project Library does not contain this Bus.</strong> — 입력한 Bus가 프로젝트 라이브러리에 없음</li>
         <li><strong>The Project Library already contains this BusAbsDef VLNV.</strong> — 같은 VLNV가 이미 있음</li>
       </ul>
 
       <h2 id="after"><span class="section-num">3.</span> 만든 뒤</h2>
-      <p>XML은 프로젝트 라이브러리 아래 <code>vendor/library/name/version</code>에 저장됩니다. 예를 들어 Vendor <code>a</code>, Library <code>b</code>, Name <code>c</code>, Version <code>d</code>이면 폴더는 <code>a/b/c/d</code>입니다. Bus가 있는 폴더와 달라도 됩니다.</p>
-      <p>만든 VLNV의 편집기가 열립니다. <a href="../../bottom-panel/output.html">Log Window</a>에 Abstraction Definition XML을 만들었다는 로그가 VLNV, Bus, 경로와 함께 남습니다.</p>
+      <p>XML 파일은 프로젝트 라이브러리 아래의 <code>vendor/library/name/version</code> 폴더에 저장됩니다. 예를 들어 Vendor가 <code>a</code>, Library가 <code>b</code>, Name이 <code>c</code>, Version이 <code>d</code>이면 폴더는 <code>a/b/c/d</code>가 됩니다. 이 폴더는 Bus가 있는 폴더와 달라도 상관없습니다.</p>
+      <p>만들고 나면 새 VLNV의 편집기가 열리고, <a href="../../bottom-panel/output.html">Log Window</a>에는 Abstraction Definition XML을 만들었다는 로그가 VLNV, Bus, 경로와 함께 남습니다.</p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-18</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

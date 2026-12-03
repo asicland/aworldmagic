@@ -16,9 +16,9 @@
       <h1>Global Library Tree — Import All Data from Excel</h1>
 
       <p>
-        Excel 파일로 Global Library Component의 Parameters, Physical Ports, Bus interfaces, Port maps를 바꿉니다.
-        기존 값은 지워지고, 되돌릴 수 없습니다.
-        파일을 만드는 명령은 <a href="excel.html">Export All Data to Excel</a>입니다.
+        Excel 파일의 내용으로 Global Library Component의 Parameters, Physical Ports, Bus interfaces, Port maps를 바꿉니다.
+        기존 값은 지워지며 되돌릴 수 없습니다.
+        가져올 Excel 파일은 <a href="excel.html">Export All Data to Excel</a>로 만들 수 있습니다.
       </p>
 
       <p class="error-toc">
@@ -30,17 +30,16 @@
 
       <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
       <p>
-        Component 버전 리프를 우클릭하고 <strong>Import All Data from Excel</strong>을 고릅니다.
-        <a href="excel.html">Export All Data to Excel</a> 바로 아래이고, <a href="zip.html">Export to ZIP</a>보다 위입니다.
+        Component 버전 리프를 우클릭하고 <strong>Import All Data from Excel</strong>을 고르면 됩니다.
+        이 항목은 <a href="excel.html">Export All Data to Excel</a> 바로 아래, <a href="zip.html">Export to ZIP</a> 위에 있습니다.
         Bus 리프와 폴더에는 이 항목이 없습니다.
       </p>
 
       <h2 id="warning"><span class="section-num">2.</span> 경고</h2>
       <p>
-        제목은 <strong>Warning : Import All Data from Excel</strong>입니다.
-        본문은 고를 Excel로 Parameters, Physical Ports, Bus interfaces, Port maps를 바꾼다는 문장입니다.
-        <code>This cannot be undone.</code>이 강조됩니다.
-        그 다음 Component VLNV와 <code>Do you want to continue?</code>입니다.
+        경고 창의 제목은 <strong>Warning : Import All Data from Excel</strong>입니다.
+        본문에서는 앞으로 고를 Excel 파일로 Parameters, Physical Ports, Bus interfaces, Port maps를 바꾼다고 알리며, <code>This cannot be undone.</code>은 강조되어 표시됩니다.
+        그 아래에 Component VLNV와 <code>Do you want to continue?</code>가 나옵니다.
       </p>
       <table>
         <thead>
@@ -60,17 +59,16 @@
 
       <h2 id="file"><span class="section-num">3.</span> 파일 선택</h2>
       <p>
-        파일 대화상자 제목은 <strong>Import All Data from Excel</strong>입니다.
-        필터는 <code>Excel files (*.xlsx)</code>입니다.
-        처음 가리키는 파일은 그 Component 폴더의 <code>Export.xlsx</code>입니다.
-        취소를 누르면 가져오기는 시작하지 않습니다.
-        고른 파일이 없으면 제목 <strong>Import All Data from Excel</strong>, 본문 <code>Import file not found:</code>와 경로입니다.
+        파일 대화상자의 제목은 <strong>Import All Data from Excel</strong>이고, 필터는 <code>Excel files (*.xlsx)</code>입니다.
+        처음에는 그 Component 폴더의 <code>Export.xlsx</code>가 선택되어 있습니다.
+        여기서 취소하면 가져오기는 시작되지 않습니다.
+        고른 파일이 실제로 없으면 제목이 <strong>Import All Data from Excel</strong>이고 본문에 <code>Import file not found:</code>와 경로가 표시되는 메시지가 나옵니다.
       </p>
 
       <h2 id="after"><span class="section-num">4.</span> 가져온 뒤</h2>
       <p>
-        진행 제목은 <strong>Import All Data from Excel</strong>이고 처음 문장은 <code>Preparing import...</code>입니다.
-        끝나면 같은 제목, 버튼 <strong>OK</strong>, 본문 <code>Import completed successfully.</code>, VLNV, 파일 경로, 시트 요약입니다.
+        진행 창의 제목은 <strong>Import All Data from Excel</strong>이고, 처음 표시되는 문구는 <code>Preparing import...</code>입니다.
+        가져오기가 끝나면 같은 제목에 <strong>OK</strong> 버튼이 있는 메시지가 열리고, 본문에는 <code>Import completed successfully.</code>, VLNV, 파일 경로, 시트 요약이 나옵니다.
       </p>
       <table>
         <thead>
@@ -90,13 +88,13 @@
         </tbody>
       </table>
       <p>
-        Excel 내보내기, Global Library 복사, vendor를 프로젝트로 복사하는 작업이 진행 중이면 가져오기는 시작하지 않습니다.
-        Project Design의 같은 메뉴는 <a href="../project-design/import-excel.html">Prj-Design — Import All Data from Excel</a>입니다.
+        Excel 내보내기, Global Library 복사, vendor를 프로젝트로 복사하는 작업이 진행 중이면 가져오기는 시작되지 않습니다.
+        Project Design에서 같은 메뉴를 쓰는 방법은 <a href="../project-design/import-excel.html">Prj-Design — Import All Data from Excel</a>을 참고하십시오.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

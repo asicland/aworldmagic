@@ -16,8 +16,8 @@
       <h1>Project Design Tree — Import All Data from Excel</h1>
 
       <p>
-        Excel 파일로 그 Design의 Parameters, Physical Ports, Bus interfaces, Port maps를 바꿉니다.
-        기존 값은 지워지고, 되돌릴 수 없습니다.
+        Excel 파일의 내용으로 그 Design의 Parameters, Physical Ports, Bus interfaces, Port maps를 교체합니다.
+        기존 값은 지워지며 되돌릴 수 없습니다.
       </p>
 
       <p class="error-toc">
@@ -29,17 +29,16 @@
 
       <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
       <p>
-        버전 리프를 우클릭하고 <strong>Import All Data from Excel</strong>을 고릅니다.
-        <a href="export-excel.html">Export All Data to Excel</a> 바로 아래입니다.
+        버전 리프를 우클릭한 뒤, <a href="export-excel.html">Export All Data to Excel</a> 바로 아래에 있는 <strong>Import All Data from Excel</strong>을 고르면 됩니다.
         폴더 항목에는 이 메뉴가 없습니다.
       </p>
 
       <h2 id="warning"><span class="section-num">2.</span> 경고</h2>
       <p>
-        제목은 <strong>Warning : Import All Data from Excel</strong>입니다.
-        본문은 고를 Excel의 데이터로 Parameters, Physical Ports, Bus interfaces, Port maps를 바꾼다는 문장입니다.
-        <code>This cannot be undone.</code>이 강조됩니다.
-        그 다음 Component VLNV와 <code>Do you want to continue?</code>입니다.
+        경고 대화상자의 제목은 <strong>Warning : Import All Data from Excel</strong>입니다.
+        본문에는 선택할 Excel 파일의 데이터로 Parameters, Physical Ports, Bus interfaces, Port maps를 교체한다는 안내가 나오고,
+        <code>This cannot be undone.</code>은 강조되어 표시됩니다.
+        이어서 Component VLNV와 <code>Do you want to continue?</code>가 나옵니다.
       </p>
       <table>
         <thead>
@@ -48,7 +47,7 @@
         <tbody>
           <tr>
             <td><strong>Yes</strong></td>
-            <td>파일 선택으로 진행</td>
+            <td>파일 선택 단계로 넘어감</td>
           </tr>
           <tr>
             <td><strong>No</strong></td>
@@ -59,19 +58,19 @@
 
       <h2 id="file"><span class="section-num">3.</span> 파일 선택</h2>
       <p>
-        파일 대화상자 제목은 <strong>Import All Data from Excel</strong>입니다.
+        파일 대화상자의 제목은 <strong>Import All Data from Excel</strong>이고,
         필터는 <code>Excel files (*.xlsx)</code>입니다.
-        처음 가리키는 파일은 그 Design 폴더의 <code>Export.xlsx</code>입니다. 다른 <code>.xlsx</code>를 골라도 됩니다.
-        취소를 누르면 가져오기는 시작하지 않습니다.
-        고른 파일이 없으면 제목 <strong>Import All Data from Excel</strong>, 본문 <code>Import file not found:</code>와 경로입니다.
+        처음에는 그 Design 폴더의 <code>Export.xlsx</code>를 가리키지만, 다른 <code>.xlsx</code> 파일을 골라도 됩니다.
+        취소를 누르면 가져오기가 시작되지 않습니다.
+        고른 파일이 없으면 제목이 <strong>Import All Data from Excel</strong>인 대화상자에 <code>Import file not found:</code>와 경로가 표시됩니다.
       </p>
 
       <h2 id="after"><span class="section-num">4.</span> 가져온 뒤</h2>
       <p>
-        진행 제목은 <strong>Import All Data from Excel</strong>이고 처음 문장은 <code>Preparing import...</code>입니다.
+        진행 대화상자의 제목은 <strong>Import All Data from Excel</strong>이고, 처음에는 <code>Preparing import...</code>가 표시됩니다.
         버튼은 <strong>Close now</strong>입니다.
-        끝나면 같은 제목, 버튼 <strong>OK</strong>, 본문 <code>Import completed successfully.</code>, VLNV, 파일 경로, 시트 요약입니다.
-        그 Component의 회로도가 열려 있으면 그림이 다시 그려집니다.
+        완료되면 같은 제목에 버튼이 <strong>OK</strong>인 대화상자가 나오고, 본문에는 <code>Import completed successfully.</code>, VLNV, 파일 경로, 시트 요약이 표시됩니다.
+        그 Component의 회로도가 열려 있으면 회로도가 다시 그려집니다.
       </p>
       <table>
         <thead>
@@ -91,13 +90,13 @@
         </tbody>
       </table>
       <p>
-        Global Library의 같은 메뉴는 <a href="../global-library/import-excel.html">G-Lib — Import All Data from Excel</a>입니다.
-        파일을 만드는 쪽은 <a href="export-excel.html">Export All Data to Excel</a>입니다.
+        Global Library의 같은 메뉴는 <a href="../global-library/import-excel.html">G-Lib — Import All Data from Excel</a>을 참고하십시오.
+        가져올 파일은 <a href="export-excel.html">Export All Data to Excel</a>로 만들 수 있습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

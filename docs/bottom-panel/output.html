@@ -16,7 +16,7 @@
       <h1>Log Window</h1>
       <p>
         <strong>Log Window</strong>는 메인 창 아래의 로그 목록입니다.
-        앱, 라이브러리, 디자인, 시뮬레이션, 합성, 검증이 남긴 줄이 시간순으로 쌓이고, 새 줄이 오면 맨 아래로 이동합니다.
+        앱, 라이브러리, 디자인, 시뮬레이션, 합성, 검증 작업이 남긴 줄이 시간순으로 쌓이며, 새 줄이 들어오면 맨 아래로 스크롤됩니다.
         이 목록은 읽기 전용입니다.
       </p>
 
@@ -29,8 +29,8 @@
 
       <h2 id="line"><span class="section-num">1.</span> 한 줄의 모양</h2>
       <p>
-        각 줄은 <code>[시각] [작업] 메시지</code>입니다. 시각은 <code>hh:mm:ss</code>입니다.
-        오류, 경고, 예외는 작업 이름 뒤에 종류가 붙습니다.
+        각 줄은 <code>[시각] [작업] 메시지</code> 형식이며, 시각은 <code>hh:mm:ss</code>로 표시됩니다.
+        오류, 경고, 예외 줄에는 작업 이름 뒤에 종류가 붙습니다.
       </p>
       <table>
         <thead>
@@ -44,13 +44,13 @@
         </tbody>
       </table>
       <p>
-        App, Global Library 생성, Design 계열의 일반 줄은 파랑입니다.
-        Python과 시뮬레이션, 합성 등 나머지 일반 줄은 초록입니다.
-        종류가 없는 줄은 회색입니다. 메시지 본문은 밝은 회색입니다.
+        App, Global Library 생성, Design 계열의 일반 줄은 파랑이고,
+        Python, 시뮬레이션, 합성 등 나머지 일반 줄은 초록입니다.
+        종류가 없는 줄은 회색이며, 메시지 본문은 밝은 회색으로 표시됩니다.
       </p>
 
       <h2 id="work"><span class="section-num">2.</span> 작업 이름</h2>
-      <p>대괄호 안의 작업 이름은 그 줄을 남긴 동작입니다.</p>
+      <p>대괄호 안의 작업 이름은 그 줄을 남긴 동작을 나타냅니다.</p>
       <table>
         <thead>
           <tr><th>이름</th><th>동작</th></tr>
@@ -85,12 +85,12 @@
         </tbody>
       </table>
       <p>
-        줄을 끌어 선택한 뒤 오른쪽 클릭하면 <strong>Copy selected to clipboard</strong>도 나옵니다.
-        선택한 줄만 복사합니다. Esc는 선택을 해제합니다.
+        줄을 끌어서 선택한 뒤 오른쪽 클릭하면 <strong>Copy selected to clipboard</strong>도 나오며,
+        이 메뉴는 선택한 줄만 복사합니다. 선택은 Esc를 누르면 해제됩니다.
       </p>
 
       <h2 id="double"><span class="section-num">4.</span> 더블 클릭</h2>
-      <p>일부 줄은 더블 클릭하면 그 로그가 가리키는 화면으로 이동합니다. 다른 줄은 더블 클릭해도 그대로입니다.</p>
+      <p>일부 줄은 더블 클릭하면 그 로그가 가리키는 화면으로 이동합니다. 그 밖의 줄은 더블 클릭해도 아무 변화가 없습니다.</p>
       <table>
         <thead>
           <tr><th>줄</th><th>이동</th></tr>
@@ -106,7 +106,7 @@
           </tr>
           <tr>
             <td><code>comp=[...] busIF=[버스, abstraction, logical]</code></td>
-            <td>Global Library 또는 Project Library의 그 컴포넌트 Port Map으로 이동합니다. 줄의 작업 이름이 어느 라이브러리인지 정합니다.</td>
+            <td>Global Library 또는 Project Library의 그 컴포넌트 Port Map으로 이동합니다. 어느 라이브러리로 갈지는 그 줄의 작업 이름으로 정해집니다.</td>
           </tr>
           <tr>
             <td><code>absDef=[abstraction, bus, logical]</code></td>
@@ -114,14 +114,14 @@
           </tr>
           <tr>
             <td><code>Component has no view, so its file sets are skipped:</code> 로 시작</td>
-            <td>그 컴포넌트 편집기를 엽니다. Project Design에 있으면 그곳을, 없으면 Project Library를 엽니다.</td>
+            <td>그 컴포넌트의 편집기를 엽니다. 컴포넌트가 Project Design에 있으면 Project Design에서, 없으면 Project Library에서 엽니다.</td>
           </tr>
         </tbody>
       </table>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

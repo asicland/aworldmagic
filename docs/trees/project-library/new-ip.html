@@ -16,9 +16,8 @@
       <h1>Project Library Tree — New IP</h1>
 
       <p>
-        <strong>Prj-Lib</strong> 빈 공간에서 Project Library에 Component VLNV를 만듭니다.
-        대화상자 칸과 버튼은 Global Library New IP와 같습니다.
-        만드는 장소만 Project Library입니다.
+        <strong>Prj-Lib</strong>의 빈 공간 메뉴에서 Project Library에 Component VLNV를 새로 만들 수 있습니다.
+        대화상자의 칸과 버튼은 Global Library의 New IP와 같고, 만들어지는 위치만 Project Library로 다릅니다.
       </p>
 
       <p class="error-toc">
@@ -29,22 +28,21 @@
 
       <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
       <p>
-        프로젝트가 열린 상태에서 <strong>Prj-Lib</strong>의 노드가 아닌 빈 공간을 우클릭합니다.
-        메뉴는 <strong>New IP</strong>와 <strong>New IO</strong>입니다.
-        <strong>New IP</strong>가 이 대화상자를 엽니다.
-        고른 노드의 Vendor와 Library는 칸에 채워지지 않습니다.
-        프로젝트가 없으면 빈 공간 메뉴는 뜨지 않습니다.
+        프로젝트가 열려 있을 때 <strong>Prj-Lib</strong>에서 노드가 없는 빈 공간을 우클릭하면 <strong>New IP</strong>와 <strong>New IO</strong> 메뉴가 나옵니다.
+        여기서 <strong>New IP</strong>를 고르면 이 대화상자가 열립니다.
+        선택해 둔 노드가 있어도 그 Vendor와 Library가 칸에 미리 채워지지는 않습니다.
+        프로젝트가 열려 있지 않으면 빈 공간 메뉴가 뜨지 않습니다.
       </p>
       <p>
-        메인 메뉴 <strong>Project &gt; New &gt; IP</strong>도 같은 대화상자입니다.
-        프로젝트가 없으면 제목 <strong>New IP</strong>, 본문 <code>No project is open.</code>이고 대화상자는 열리지 않습니다.
+        메인 메뉴 <strong>Project &gt; New &gt; IP</strong>로도 같은 대화상자를 열 수 있습니다.
+        이때 프로젝트가 없으면 제목이 <strong>New IP</strong>, 본문이 <code>No project is open.</code>인 메시지가 나오고 대화상자는 열리지 않습니다.
       </p>
 
       <h2 id="dialog"><span class="section-num">2.</span> 대화상자 차이</h2>
       <p>
-        제목, 칸, Version 기본값 <code>1.0</code>, 미리보기, Create와 Cancel은
+        제목, 칸, Version 기본값 <code>1.0</code>, 미리보기, Create와 Cancel 버튼은
         <a href="../global-library/new-ip.html">G-Lib — New IP</a>와 같습니다.
-        다른 점은 아래입니다.
+        다른 점은 아래 표와 같습니다.
       </p>
       <table>
         <thead>
@@ -77,18 +75,17 @@
       <h2 id="after"><span class="section-num">3.</span> 만든 뒤</h2>
       <p>
         XML은 프로젝트 라이브러리 아래 <code>vendor/library/name/version</code>에 저장됩니다.
-        <a href="component-wizard.html">Component Wizard</a>는 실행되지 않습니다.
-        Component Editor가 그 VLNV로 열립니다.
-        <a href="../../bottom-panel/output.html">Log Window</a>에 component XML을 만들었다는 로그가 VLNV와 경로와 함께 남습니다.
-        같은 VLNV가 이미 있으면 제목 <strong>New Component</strong>와 중복 오류가 납니다.
+        이때 <a href="component-wizard.html">Component Wizard</a>는 실행되지 않고, 새 VLNV로 Component Editor가 바로 열립니다.
+        <a href="../../bottom-panel/output.html">Log Window</a>에는 component XML을 만들었다는 로그가 VLNV, 경로와 함께 남습니다.
+        같은 VLNV가 이미 있으면 제목이 <strong>New Component</strong>인 중복 오류가 납니다.
       </p>
       <p>
-        Bus는 <a href="new-io.html">New IO</a>입니다.
+        Bus를 만들려면 <a href="new-io.html">New IO</a>를 쓰십시오.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-15</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

@@ -27,11 +27,11 @@
       </p>
 
       <h2 id="overview">개요</h2>
-      <p>Ubuntu <strong>26.04.1 LTS Desktop</strong> ISO를 받아 VirtualBox 등에 설치한 뒤, 원격 작업을 위해 <strong>OpenSSH 서버</strong>를 설치·기동하는 절차입니다. NAT를 유지한 채 Windows에서 <code>2222 → 22</code> 포트 포워딩으로 SSH 접속한 다음, 게스트에 <strong>gcc</strong>와 <strong>Tcl</strong>을 설치합니다.</p>
-      <p>Qt 6.9.3·AWorldMagic 빌드를 같은 게스트에서 하려면 VirtualBox VM에 <strong>CPU 8개</strong>, <strong>메모리 16&nbsp;GB</strong>, <strong>스토리지 100&nbsp;GB</strong>를 권장합니다 (<a href="#vbox-resources">VirtualBox 권장 사양</a>).</p>
+      <p>Ubuntu <strong>26.04.1 LTS Desktop</strong> ISO를 받아 VirtualBox 등에 설치하고, 원격으로 작업할 수 있도록 <strong>OpenSSH 서버</strong>를 설치해 실행하는 절차입니다. 네트워크는 NAT를 그대로 두고 <code>2222 → 22</code> 포트 포워딩으로 Windows에서 SSH 접속한 다음, 게스트에 <strong>gcc</strong>와 <strong>Tcl</strong>을 설치합니다.</p>
+      <p>Qt 6.9.3과 AWorldMagic을 같은 게스트에서 빌드하려면 VirtualBox VM에 <strong>CPU 8개</strong>, <strong>메모리 16&nbsp;GB</strong>, <strong>스토리지 100&nbsp;GB</strong>를 할당하기를 권장합니다 (<a href="#vbox-resources">VirtualBox 권장 사양</a>).</p>
 
       <h2 id="iso">ISO 다운로드</h2>
-      <p>다음 페이지에서 Ubuntu Desktop 26.04.1 LTS (amd64) ISO 다운로드를 시작합니다.</p>
+      <p>다음 페이지에 들어가면 Ubuntu Desktop 26.04.1 LTS (amd64) ISO 다운로드가 시작됩니다.</p>
       <ul>
         <li>
           다운로드 페이지:
@@ -41,16 +41,16 @@
         </li>
         <li>파일명 예: <code>ubuntu-26.04.1-desktop-amd64.iso</code></li>
       </ul>
-      <p>다운로드가 자동으로 시작되지 않으면 해당 페이지의 <strong>download now</strong> 링크를 사용합니다. VirtualBox에 새 가상머신을 만들고 이 ISO로 부팅·설치합니다. VM 생성 시 아래 <a href="#vbox-resources">권장 사양</a>을 적용합니다.</p>
+      <p>다운로드가 자동으로 시작되지 않으면 그 페이지의 <strong>download now</strong> 링크를 누릅니다. 그다음 VirtualBox에서 새 가상 머신을 만들어 이 ISO로 부팅해 설치합니다. VM을 만들 때는 아래 <a href="#vbox-resources">권장 사양</a>을 적용합니다.</p>
 
       <h3>SHA256 검증 (권장)</h3>
-      <p>ISO가 있는 디렉터리에서 다음을 실행합니다 (공식 thank-you 페이지의 checksum과 동일).</p>
+      <p>ISO가 있는 디렉터리에서 다음 명령을 실행합니다. checksum 값은 공식 thank-you 페이지에 나온 값과 같습니다.</p>
       <pre><code>echo "601e30fbf5d97759367c632e2c33630665039b7e2158fd068403da3ccf1bda1f *ubuntu-26.04.1-desktop-amd64.iso" | shasum -a 256 --check</code></pre>
-      <p>성공 시 출력:</p>
+      <p>검증에 성공하면 다음과 같이 출력됩니다.</p>
       <pre><code>ubuntu-26.04.1-desktop-amd64.iso: OK</code></pre>
 
       <h2 id="vbox-resources">VirtualBox 권장 사양</h2>
-      <p>Qt 6.9.3 소스 빌드와 AWorldMagic Linux 빌드는 CPU·메모리·디스크를 많이 사용합니다. VirtualBox에서 Ubuntu 게스트를 만들 때(또는 설정에서) 다음을 <strong>권장</strong>합니다.</p>
+      <p>Qt 6.9.3 소스 빌드와 AWorldMagic Linux 빌드는 CPU·메모리·디스크를 많이 사용하므로, VirtualBox에서 Ubuntu 게스트를 만들 때(또는 설정에서) 다음 값을 <strong>권장</strong>합니다.</p>
       <table>
         <thead>
           <tr><th>항목</th><th>권장 값</th><th>VirtualBox 설정 위치 (예)</th></tr>
@@ -62,13 +62,13 @@
         </tbody>
       </table>
       <ul>
-        <li>호스트 PC의 물리 CPU·RAM보다 작게 잡습니다. 예: 호스트 RAM 32&nbsp;GB이면 게스트 16&nbsp;GB가 무난합니다.</li>
-        <li>스토리지는 <strong>동적 할당(VDI)</strong>이어도 됩니다. Virtual Media Manager에서 가상 크기만 100&nbsp;GB로 키운 뒤에는, 게스트 안의 파티션·파일시스템(<code>/</code>)도 확장해야 <code>df -h</code>에 반영됩니다.</li>
+        <li>게스트 사양은 호스트 PC의 물리 CPU·RAM보다 작게 잡습니다. 예를 들어 호스트 RAM이 32&nbsp;GB라면 게스트에 16&nbsp;GB를 주면 무난합니다.</li>
+        <li>스토리지는 <strong>동적 할당(VDI)</strong>이어도 됩니다. 다만 Virtual Media Manager에서 가상 크기만 100&nbsp;GB로 키웠다면, 게스트 안의 파티션과 파일시스템(<code>/</code>)도 확장해야 <code>df -h</code>에 반영됩니다.</li>
         <li>디스크가 부족하면 Qt 빌드 중 <code>No space left on device</code>로 실패할 수 있습니다 (<a href="build-qt-6.9.3.html">Build QT6.9.3</a>).</li>
       </ul>
 
       <h2 id="ssh">OpenSSH 서버</h2>
-      <p>Ubuntu에서 OpenSSH 서버를 설치하고 실행하는 방법입니다. 게스트 부팅 후 터미널에서 진행합니다.</p>
+      <p>Ubuntu에서 OpenSSH 서버를 설치하고 실행하는 방법입니다. 게스트를 부팅한 뒤 터미널에서 진행합니다.</p>
 
       <h3>1. 패키지 목록 업데이트</h3>
       <p>터미널을 실행하고 최신 패키지 정보를 불러옵니다.</p>
@@ -76,24 +76,24 @@
       <p><strong>확인방법:</strong> <code>Reading package lists... Done</code> 메시지가 나오면 성공입니다.</p>
 
       <h3>2. OpenSSH 서버 설치</h3>
-      <p>1~2분 소요. SSH 데몬 패키지를 설치합니다.</p>
+      <p>SSH 데몬 패키지를 설치합니다. 1~2분 정도 걸립니다.</p>
       <pre><code>sudo apt install openssh-server -y</code></pre>
-      <p><strong>확인방법:</strong> 에러 없이 설치가 완료되고 터미널 입력창이 다시 활성화되면 정상 완료입니다.</p>
+      <p><strong>확인방법:</strong> 에러 없이 설치가 끝나고 터미널 프롬프트가 다시 나오면 정상입니다.</p>
 
       <h3>3. SSH 서비스 상태 및 자동 실행 확인</h3>
       <p>SSH 서비스가 정상적으로 동작 중인지 확인합니다.</p>
       <pre><code>sudo systemctl status ssh</code></pre>
-      <p><strong>확인방법:</strong> 출력 내용 중 <code>active (running)</code> 상태 표시를 확인합니다. 꺼져 있다면 다음으로 실행합니다.</p>
+      <p><strong>확인방법:</strong> 출력에 <code>active (running)</code>이 표시되는지 확인합니다. 서비스가 꺼져 있다면 다음 명령으로 실행합니다.</p>
       <pre><code>sudo systemctl start ssh</code></pre>
 
       <h3>4. 방화벽(UFW) 허용 설정</h3>
-      <p>필수 보안 설정. 방화벽이 활성화되어 있다면 SSH 접속 포트(22번)를 허용해야 합니다.</p>
+      <p>꼭 필요한 보안 설정입니다. 방화벽이 켜져 있다면 SSH 접속 포트(22번)를 허용해야 합니다.</p>
       <pre><code>sudo ufw allow ssh</code></pre>
-      <p><strong>확인방법:</strong> <code>Rules updated</code> 메시지가 출력되고, 아래 명령 입력 시 <code>22/tcp ALLOW</code> 항목이 표시되는지 확인합니다.</p>
+      <p><strong>확인방법:</strong> <code>Rules updated</code> 메시지가 출력된 뒤, 아래 명령을 입력했을 때 <code>22/tcp ALLOW</code> 항목이 보이는지 확인합니다.</p>
       <pre><code>sudo ufw status</code></pre>
 
       <h2 id="ssh-port-forward">VirtualBox 포트 포워딩 (NAT)</h2>
-      <p><strong>방법 1: Port Forwarding 사용 (기본 NAT 네트워크 유지)</strong> — VirtualBox의 기본 네트워크 방식인 NAT를 그대로 두면서, Windows의 특정 포트를 Ubuntu 게스트의 <strong>22</strong>번(SSH)으로 연결합니다. Win PC의 <strong>2222</strong> 포트를 이 VBox 게스트의 <strong>22</strong>번 포트로 포워딩한다는 뜻입니다.</p>
+      <p><strong>방법 1: Port Forwarding 사용 (기본 NAT 네트워크 유지)</strong> — VirtualBox의 기본 네트워크 방식인 NAT를 그대로 두면서, Windows의 특정 포트를 Ubuntu 게스트의 <strong>22</strong>번(SSH)으로 연결합니다. 여기서는 Windows PC의 <strong>2222</strong> 포트를 이 VirtualBox 게스트의 <strong>22</strong>번 포트로 포워딩합니다.</p>
 
       <h3>1. VirtualBox 포트 포워딩 설정</h3>
       <ol>
@@ -109,7 +109,7 @@
         <figcaption>네트워크 → 어댑터 1 → NAT → 포트 포워딩</figcaption>
       </figure>
 
-      <p>규칙 목록에서 우측 <strong>+</strong> 버튼으로 규칙을 추가합니다.</p>
+      <p>규칙 목록 오른쪽의 <strong>+</strong> 버튼을 눌러 규칙을 추가합니다.</p>
       <table>
         <thead>
           <tr><th>항목</th><th>값</th></tr>
@@ -119,7 +119,7 @@
           <tr><td>프로토콜</td><td>TCP</td></tr>
           <tr><td>호스트 IP</td><td>비워 두어도 됨 (<code>127.0.0.1</code>도 가능)</td></tr>
           <tr><td>호스트 포트</td><td><code>2222</code> (Windows에서 사용할 포트)</td></tr>
-          <tr><td>게스트 IP</td><td>비워 두어도 동작 가능 (필요 시 게스트에서 <code>ip a</code>로 확인한 NAT IP, 예: <code>10.0.2.15</code>)</td></tr>
+          <tr><td>게스트 IP</td><td>비워 두어도 동작함 (필요하면 게스트에서 <code>ip a</code>로 확인한 NAT IP, 예: <code>10.0.2.15</code>)</td></tr>
           <tr><td>게스트 포트</td><td><code>22</code></td></tr>
         </tbody>
       </table>
@@ -131,43 +131,43 @@
         <figcaption>포트 포워딩 규칙: 호스트 포트 2222 → 게스트 포트 22</figcaption>
       </figure>
 
-      <p><strong>확인방법:</strong> 포트 포워딩 목록에 <code>2222 → 22</code> 규칙이 정상 등록되었는지 확인합니다.</p>
+      <p><strong>확인방법:</strong> 포트 포워딩 목록에 <code>2222 → 22</code> 규칙이 제대로 등록되었는지 확인합니다.</p>
 
       <h2 id="ssh-windows">Windows에서 SSH 접속</h2>
       <p>Windows Terminal / PowerShell / CMD를 열고, 로컬호스트의 <strong>2222</strong>번 포트로 게스트 SSH에 접속합니다. <code>ubuntu_username</code>은 게스트에 만든 Ubuntu 계정 이름입니다.</p>
       <pre><code>ssh -p 2222 ubuntu_username@127.0.0.1</code></pre>
-      <p>예 (스크린샷과 동일 패턴):</p>
+      <p>예 (스크린샷과 같은 형식):</p>
       <pre><code>ssh -p 2222 hthwang@127.0.0.1</code></pre>
-      <p>비밀번호 입력 후 Ubuntu 셸 프롬프트가 나오면 성공입니다.</p>
+      <p>비밀번호를 입력한 뒤 Ubuntu 셸 프롬프트가 나오면 성공입니다.</p>
 
       <figure class="manual-figure">
         <img src="../picture/VBox-SSH-Connecton-with-Win11.jpg"
-             alt="Windows에서 ssh -p 2222로 Ubuntu 게스트 접속">
+             alt="Windows에서 ssh -p 2222로 Ubuntu 게스트에 접속한 화면">
         <figcaption>Windows Terminal — <code>ssh -p 2222 …@127.0.0.1</code> 접속 예</figcaption>
       </figure>
 
-      <p>이후 명령은 Windows에서 SSH로 들어간 <strong>Ubuntu 게스트 셸</strong>에서 실행합니다.</p>
+      <p>이후 명령은 Windows에서 SSH로 접속한 <strong>Ubuntu 게스트 셸</strong>에서 실행합니다.</p>
 
       <h3 id="gcc">1. gcc 설치</h3>
-      <p>C/C++ 컴파일러와 <code>make</code>를 설치합니다. Ubuntu에서는 <code>build-essential</code>이 <code>gcc</code>, <code>g++</code>, <code>make</code>를 함께 넣습니다. Qt 6.9.3·AWorldMagic Linux 빌드는 이 시스템 GCC를 사용합니다.</p>
+      <p>C/C++ 컴파일러와 <code>make</code>를 설치합니다. Ubuntu에서는 <code>build-essential</code> 하나로 <code>gcc</code>, <code>g++</code>, <code>make</code>가 함께 설치되며, Qt 6.9.3과 AWorldMagic Linux 빌드는 이 시스템 GCC를 사용합니다.</p>
       <pre><code>sudo apt update
 sudo apt install -y build-essential</code></pre>
-      <p><strong>확인방법:</strong> 에러 없이 설치가 끝난 뒤 버전이 출력되면 성공입니다.</p>
+      <p><strong>확인방법:</strong> 에러 없이 설치가 끝나고, 아래 명령으로 버전이 출력되면 성공입니다.</p>
       <pre><code>gcc --version
 g++ --version
 make --version</code></pre>
-      <p><code>gcc (Ubuntu …)</code>와 <code>g++ (Ubuntu …)</code>가 보이면 됩니다. 배포판 GCC이면 충분하며, Ubuntu 22용처럼 GCC 11을 소스에서 따로 빌드할 필요는 없습니다.</p>
+      <p><code>gcc (Ubuntu …)</code>와 <code>g++ (Ubuntu …)</code>가 보이면 됩니다. 배포판에 들어 있는 GCC로 충분하므로, Ubuntu 22에서처럼 GCC 11을 소스에서 따로 빌드할 필요는 없습니다.</p>
 
       <h3 id="tcl">2. tcl 설치</h3>
-      <p>AWorldMagic Linux 링크는 Tcl 8.6을 사용합니다 (<code>-ltcl8.6</code>, <code>tcl.h</code>). 인터프리터와 개발 패키지를 함께 설치합니다.</p>
+      <p>AWorldMagic Linux 빌드는 링크할 때 Tcl 8.6을 사용하므로(<code>-ltcl8.6</code>, <code>tcl.h</code>), 인터프리터와 개발 패키지를 함께 설치합니다.</p>
       <pre><code>sudo apt install -y tcl tcl-dev</code></pre>
-      <p>버전을 8.6으로 고정하려면 다음을 사용합니다.</p>
+      <p>버전을 8.6으로 고정하려면 다음 명령을 사용합니다.</p>
       <pre><code>sudo apt install -y tcl8.6 tcl8.6-dev</code></pre>
-      <p><strong>확인방법:</strong> Tcl 패치 레벨과 헤더가 있으면 성공입니다.</p>
+      <p><strong>확인방법:</strong> Tcl 패치 레벨이 출력되고 헤더 파일이 있으면 성공입니다.</p>
       <pre><code>echo 'puts [info patchlevel]' | tclsh
 ls /usr/include/tcl.h
 dpkg -l 'tcl*' 'libtcl*'</code></pre>
-      <p><code>tclsh</code>가 <code>8.6.x</code>를 출력하고 <code>/usr/include/tcl.h</code>가 있으면 AWorldMagic 링크에 필요한 구성입니다. 링크 오류가 나면 <a href="build-aworldmagic.html#troubleshoot">Build AWorldMagic 트러블슈팅</a>의 Tcl 항목을 봅니다.</p>
+      <p><code>tclsh</code>가 <code>8.6.x</code>를 출력하고 <code>/usr/include/tcl.h</code>가 있으면 AWorldMagic 링크에 필요한 구성이 갖춰진 것입니다. 링크 오류가 나면 <a href="build-aworldmagic.html#troubleshoot">Build AWorldMagic 트러블슈팅</a>의 Tcl 항목을 참고하세요.</p>
 
       <h2 id="summary">요약</h2>
       <ol>
@@ -182,9 +182,9 @@ dpkg -l 'tcl*' 'libtcl*'</code></pre>
         <li><code>tcl</code> / <code>tcl-dev</code> 설치, <code>tclsh</code>와 <code>tcl.h</code> 확인</li>
       </ol>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-14</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

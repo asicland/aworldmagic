@@ -16,7 +16,7 @@
       <h1>Build help2man</h1>
       <p class="error-toc">
         <a href="#overview">개요</a>
-        <a href="#deps">의존</a>
+        <a href="#deps">의존 패키지</a>
         <a href="#download">다운로드</a>
         <a href="#build">Configure·빌드·설치</a>
         <a href="#verify">확인</a>
@@ -24,7 +24,7 @@
       </p>
 
       <h2 id="overview">개요</h2>
-      <p>GNU <strong>help2man</strong>을 소스에서 빌드해 <code>$HOME/bin/local</code>에 설치하는 절차입니다. Verilator 5.052 <code>make</code>가 man 페이지를 만들 때 <code>help2man</code>을 호출하므로, <a href="build-verilator-v5.052.html">Build Verilator v5.052</a>보다 <strong>먼저</strong> 완료합니다. Rocky Linux 8 기본 저장소의 help2man은 없거나 쓰기 어려울 수 있어 소스 설치를 씁니다.</p>
+      <p>GNU <strong>help2man</strong>을 소스에서 빌드해 <code>$HOME/bin/local</code>에 설치하는 절차입니다. Verilator 5.052 <code>make</code>가 man 페이지를 만들 때 <code>help2man</code>을 호출하므로, <a href="build-verilator-v5.052.html">Build Verilator v5.052</a>보다 <strong>먼저</strong> 이 작업을 끝내 둡니다. Rocky Linux 8 기본 저장소에는 help2man이 없거나 쓰기 어려울 수 있어서 소스로 설치합니다.</p>
       <ul>
         <li>프로젝트: <a href="https://www.gnu.org/software/help2man/" rel="noopener noreferrer" target="_blank">gnu.org — help2man</a></li>
         <li>소스: <a href="https://ftp.gnu.org/gnu/help2man/help2man-1.49.3.tar.xz" rel="noopener noreferrer" target="_blank">ftp.gnu.org …/help2man-1.49.3.tar.xz</a></li>
@@ -41,8 +41,8 @@
         </tbody>
       </table>
 
-      <h2 id="deps">의존</h2>
-      <p><code>perl</code>, <code>make</code>, <code>gcc</code>가 있으면 됩니다. 이미 설치되어 있으면 이 절은 건너뜁니다. 확인:</p>
+      <h2 id="deps">의존 패키지</h2>
+      <p><code>perl</code>, <code>make</code>, <code>gcc</code>만 있으면 됩니다. 이미 설치되어 있다면 이 절은 건너뜁니다. 설치 여부는 다음 명령으로 확인합니다.</p>
       <pre><code>perl --version
 make --version
 gcc --version</code></pre>
@@ -52,7 +52,7 @@ gcc --version</code></pre>
       <pre><code>mkdir -p "$HOME/OpenSource/help2man/1.49.3"
 cd "$HOME/OpenSource/help2man/1.49.3"
 wget https://ftp.gnu.org/gnu/help2man/help2man-1.49.3.tar.xz</code></pre>
-      <p>Windows에서 받은 tarball을 게스트로 보낼 때는 Verilator와 같이 <code>scp -P 2222</code>를 씁니다. 원격 경로는 <code>$HOME/OpenSource/help2man/1.49.3</code>입니다.</p>
+      <p>Windows에서 받은 tarball을 게스트로 보낼 때는 Verilator 때와 마찬가지로 <code>scp -P 2222</code>를 사용하며, 원격 경로는 <code>$HOME/OpenSource/help2man/1.49.3</code>입니다.</p>
 
       <h2 id="build">Configure·빌드·설치</h2>
       <pre><code>cd "$HOME/OpenSource/help2man/1.49.3"
@@ -61,13 +61,13 @@ cd help2man-1.49.3
 ./configure --prefix="$HOME/bin/local"
 make
 make install</code></pre>
-      <p>prefix가 홈 아래이면 <code>sudo</code>는 필요 없습니다. 설치 후 실행 파일은 <code>$HOME/bin/local/bin/help2man</code>입니다.</p>
+      <p>prefix가 홈 디렉터리 아래라면 <code>sudo</code>는 필요 없습니다. 설치가 끝나면 실행 파일은 <code>$HOME/bin/local/bin/help2man</code>에 있습니다.</p>
 
       <h2 id="verify">확인</h2>
       <pre><code>export PATH="$HOME/bin/local/bin:$PATH"
 which help2man
 help2man --version</code></pre>
-      <p><code>which</code>가 <code>$HOME/bin/local/bin/help2man</code>을 가리키고, 버전에 <code>1.49.3</code>이 있으면 성공입니다. Verilator 빌드 세션에서도 같은 <code>PATH</code>가 잡혀 있어야 <code>help2man</code>을 찾습니다. 세션마다 쓰려면 <code>~/.bashrc</code> 등에 <code>PATH</code> export를 추가합니다.</p>
+      <p><code>which</code>가 <code>$HOME/bin/local/bin/help2man</code>을 가리키고 버전에 <code>1.49.3</code>이 나오면 성공입니다. Verilator를 빌드하는 세션에서도 같은 <code>PATH</code>가 잡혀 있어야 <code>help2man</code>을 찾을 수 있습니다. 새 세션에서도 계속 쓰려면 <code>~/.bashrc</code> 등에 <code>PATH</code> export를 추가합니다.</p>
 
       <h2 id="summary">요약</h2>
       <ol>
@@ -75,12 +75,12 @@ help2man --version</code></pre>
         <li><code>$HOME/OpenSource/help2man/1.49.3</code>에서 GNU tarball 다운로드</li>
         <li><code>./configure --prefix="$HOME/bin/local"</code> → <code>make</code> → <code>make install</code></li>
         <li><code>PATH</code>에 <code>$HOME/bin/local/bin</code>을 넣고 <code>help2man --version</code> 확인</li>
-        <li>이어서 <a href="build-verilator-v5.052.html">Build Verilator v5.052</a></li>
+        <li>이어서 <a href="build-verilator-v5.052.html">Build Verilator v5.052</a> 진행</li>
       </ol>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-14</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

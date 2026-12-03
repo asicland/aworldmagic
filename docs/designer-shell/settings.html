@@ -16,14 +16,14 @@
       <h1>Designer Shell — Settings</h1>
 
       <p>
-        <strong>Designer Shell</strong>은 메인 윈도우 하단 <strong>Console</strong> 도크에서 Tcl 스타일 명령을 입력하는 셸입니다.
+        <strong>Designer Shell</strong>은 메인 윈도우 아래쪽 <strong>Console</strong> 도크에서 Tcl 스타일 명령을 입력하는 셸이며,
         프롬프트는 <code>[Designer Shell]$</code> 입니다.
-        이 페이지는 <code>settings</code> 명령군 — 전체 Settings 대화상자와 File Types 설정 대화상자 — 을 설명합니다.
+        이 페이지에서는 전체 Settings 대화상자와 File Types 설정 대화상자를 여는 <code>settings</code> 명령군을 설명합니다.
       </p>
       <p>
-        도움말: <code>help settings</code>, <code>help settings all</code>, <code>help settings file_types</code>.
-        하위 명령이 없으면 오류와 함께 사용법을 안내합니다.
-        <code>-gui</code>는 값이 없는 플래그입니다. <code>-gui=true</code>, <code>-gui=false</code>는 오류입니다.
+        도움말은 <code>help settings</code>, <code>help settings all</code>, <code>help settings file_types</code>로 볼 수 있습니다.
+        하위 명령 없이 입력하면 오류와 함께 사용법이 표시됩니다.
+        <code>-gui</code>는 값을 받지 않는 플래그이므로 <code>-gui=true</code>, <code>-gui=false</code>처럼 쓰면 오류가 납니다.
       </p>
 
       <nav class="page-toc" aria-label="이 페이지 목차">
@@ -54,10 +54,10 @@
 
       <h2 id="overview"><span class="section-num">1.</span> Overview</h2>
       <p>
-        <code>settings</code>는 앱 설정을 여는 Designer Shell 명령의 루트입니다.
-        하위 명령이 없으면 오류와 함께 사용법을 안내합니다.
-        하위 명령은 <code>all</code>과 <code>file_types</code>입니다.
-        각각 <code>-gui</code> 플래그가 있을 때만 대화상자를 엽니다.
+        <code>settings</code>는 앱 설정을 여는 Designer Shell 명령들의 루트 명령입니다.
+        하위 명령 없이 입력하면 오류와 함께 사용법이 표시됩니다.
+        하위 명령에는 <code>all</code>과 <code>file_types</code>가 있으며,
+        둘 다 <code>-gui</code> 플래그를 붙였을 때만 대화상자를 엽니다.
       </p>
 
       <h2 id="summary"><span class="section-num">2.</span> Command summary</h2>
@@ -68,11 +68,11 @@
         <tbody>
           <tr>
             <td><code>settings all -gui</code></td>
-            <td>General부터 Environment variables까지 전체 Settings 대화상자를 연다</td>
+            <td>General부터 Environment variables까지 전체 Settings 대화상자를 엽니다</td>
           </tr>
           <tr>
             <td><code>settings file_types -gui</code></td>
-            <td>File Types 설정 대화상자를 연다. 확장자와 실행 프로그램을 저장한다</td>
+            <td>File Types 설정 대화상자를 엽니다. 확장자와 실행 프로그램을 저장합니다</td>
           </tr>
         </tbody>
       </table>
@@ -82,14 +82,14 @@
       <h3 id="ft-usage"><span class="section-num">3.1</span> Usage</h3>
       <pre>settings file_types -gui</pre>
       <p>
-        대화상자를 여는 입력은 이 한 줄입니다.
-        <code>-gui</code>는 값이 없는 플래그입니다.
-        <code>=</code>를 붙이거나, 다른 옵션을 함께 쓰거나, 옵션을 빼면 대화상자는 열리지 않습니다.
+        대화상자는 이 한 줄로 엽니다.
+        <code>-gui</code>는 값을 받지 않는 플래그여서,
+        <code>=</code>를 붙이거나 다른 옵션을 함께 쓰거나 옵션을 빼면 대화상자가 열리지 않습니다.
       </p>
 
       <h3 id="ft-dialog"><span class="section-num">3.2</span> Dialog</h3>
       <p>
-        대화상자 제목은 <strong>File Types</strong>입니다.
+        대화상자 제목은 <strong>File Types</strong>이고,
         표의 열은 다음과 같습니다.
       </p>
       <table>
@@ -116,20 +116,20 @@
         </tbody>
       </table>
       <p>
-        <strong>OK</strong>만 저장합니다. <strong>Cancel</strong>은 기존 설정을 유지합니다.
+        설정은 <strong>OK</strong>를 눌러야만 저장되고, <strong>Cancel</strong>을 누르면 기존 설정이 그대로 유지됩니다.
       </p>
 
       <h3 id="ft-run"><span class="section-num">3.3</span> Run file</h3>
       <p>
         Extensions에 <code>v</code>가 있는 행의 Execute with에 notepad 실행 파일 경로를 넣으면,
-        그 파일 타입이 붙은 <code>*.v</code>에서 Component Editor <strong>Run file</strong>
-        (트리 메뉴 <strong>Run</strong>)이 그 프로그램으로 파일을 엽니다.
+        그 파일 타입이 지정된 <code>*.v</code>에서 Component Editor의 <strong>Run file</strong>
+        (트리 메뉴 <strong>Run</strong>)을 실행했을 때 그 프로그램으로 파일이 열립니다.
       </p>
       <p>
         실행 파일은 확장자 문자열이 아니라 그 행의 파일 타입 이름에 연결됩니다.
-        파일에 기록된 파일 타입이 그 행 이름과 같아야 합니다.
-        <strong>Edit file</strong>은 Execute with 경로를 쓰지 않습니다.
-        Edit in Kactus2가 켜져 있으면 AWorldMagic 텍스트 편집기, 아니면 운영체제 기본 연결로 엽니다.
+        따라서 파일에 기록된 파일 타입이 그 행의 이름과 같아야 합니다.
+        한편 <strong>Edit file</strong>은 Execute with 경로를 쓰지 않습니다.
+        Edit in Kactus2가 켜져 있으면 AWorldMagic 텍스트 편집기로, 꺼져 있으면 운영체제의 기본 연결 프로그램으로 파일을 엽니다.
       </p>
 
       <h3 id="ft-errors"><span class="section-num">3.4</span> Errors</h3>
@@ -168,9 +168,9 @@
       <h3 id="ft-example"><span class="section-num">3.5</span> Example</h3>
       <pre>settings file_types -gui</pre>
       <p>
-        File Types 표를 연 뒤, verilog 행 Extensions에 <code>v</code>를 두고
-        Execute with에 notepad 실행 파일 경로를 넣은 다음 OK합니다.
-        이후 그 타입이 붙은 <code>*.v</code>에서 <strong>Run file</strong>을 실행하면 notepad가 파일과 함께 열립니다.
+        File Types 표가 열리면 verilog 행의 Extensions에 <code>v</code>를 두고,
+        Execute with에 notepad 실행 파일 경로를 넣은 다음 OK를 누릅니다.
+        그 뒤로는 그 타입이 지정된 <code>*.v</code>에서 <strong>Run file</strong>을 실행하면 notepad로 그 파일이 열립니다.
       </p>
 
       <h2 id="all"><span class="section-num">4.</span> settings all</h2>
@@ -178,15 +178,15 @@
       <h3 id="all-usage"><span class="section-num">4.1</span> Usage</h3>
       <pre>settings all -gui</pre>
       <p>
-        대화상자를 여는 입력은 이 한 줄입니다.
-        <code>-gui</code>는 값이 없는 플래그입니다.
-        <code>=</code>를 붙이거나, 다른 옵션을 함께 쓰거나, 옵션을 빼면 대화상자는 열리지 않습니다.
+        대화상자는 이 한 줄로 엽니다.
+        <code>-gui</code>는 값을 받지 않는 플래그여서,
+        <code>=</code>를 붙이거나 다른 옵션을 함께 쓰거나 옵션을 빼면 대화상자가 열리지 않습니다.
       </p>
 
       <h3 id="all-dialog"><span class="section-num">4.2</span> Dialog</h3>
       <p>
-        대화상자 제목은 <strong>Settings</strong>입니다.
-        왼쪽 목록의 페이지는 다음과 같습니다.
+        대화상자 제목은 <strong>Settings</strong>이고,
+        왼쪽 목록에는 다음 페이지가 있습니다.
       </p>
       <table>
         <thead>
@@ -220,7 +220,7 @@
         </tbody>
       </table>
       <p>
-        <strong>OK</strong>는 모든 페이지를 저장합니다. <strong>Cancel</strong>은 기존 설정을 유지합니다.
+        <strong>OK</strong>를 누르면 모든 페이지의 설정이 저장되고, <strong>Cancel</strong>을 누르면 기존 설정이 그대로 유지됩니다.
       </p>
 
       <h3 id="all-errors"><span class="section-num">4.3</span> Errors</h3>
@@ -251,7 +251,7 @@
       <h3 id="all-example"><span class="section-num">4.4</span> Example</h3>
       <pre>settings all -gui</pre>
       <p>
-        Settings 대화상자가 열립니다. 페이지를 고친 뒤 OK하면 저장됩니다.
+        Settings 대화상자가 열립니다. 원하는 페이지를 고친 뒤 OK를 누르면 저장됩니다.
       </p>
 
       <h2><span class="section-num">5.</span> 관련 항목</h2>
@@ -260,9 +260,9 @@
         <a href="../component-editor/file-sets.html">Component Editor — File sets</a>.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-05</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

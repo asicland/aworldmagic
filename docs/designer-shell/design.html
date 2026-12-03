@@ -16,15 +16,15 @@
       <h1>Designer Shell — design</h1>
 
       <p>
-        <strong>Designer Shell</strong>은 메인 윈도우 하단 <strong>Console</strong> 도크에서 명령을 입력하는 셸입니다.
+        <strong>Designer Shell</strong>은 메인 윈도우 아래쪽 <strong>Console</strong> 도크에서 명령을 입력하는 셸이며,
         프롬프트는 <code>[Designer Shell]$</code> 입니다.
-        이 페이지는 <code>design</code> 명령 — 현재 프로젝트에 Design을 만들거나, 연결 로그를 요청하거나, view와 파일을 출력하는 명령 — 을 설명합니다.
+        이 페이지에서는 현재 프로젝트에 Design을 만들거나, 연결 로그를 요청하거나, view와 파일을 출력하는 <code>design</code> 명령을 설명합니다.
       </p>
       <p>
-        도움말: <code>help design</code> 또는 <code>help design SUBCOMMAND</code>
+        도움말은 <code>help design</code> 또는 <code>help design SUBCOMMAND</code>로 볼 수 있습니다
         (예: <code>help design create</code>, <code>help design views display</code>, <code>help design views files</code>).
-        인자는 <code>-key=value</code> 형식입니다.
-        프로젝트가 열려 있어야 합니다. 인자 없이 <code>design</code>만 입력하면 사용법이 출력됩니다.
+        인자는 <code>-key=value</code> 형식으로 줍니다.
+        이 명령을 쓰려면 프로젝트가 열려 있어야 하며, 인자 없이 <code>design</code>만 입력하면 사용법이 출력됩니다.
       </p>
 
       <p class="error-toc">
@@ -64,11 +64,11 @@
       <pre>design create
 design create -vendor=VENDOR -library=LIB -name=NAME -version=VER</pre>
       <p>
-        프로젝트가 열려 있어야 합니다. 닫혀 있으면 <code>Design Create: no project is open.</code> 이고 New Design은 열리지 않습니다.
+        프로젝트가 열려 있어야 합니다. 프로젝트가 닫혀 있으면 <code>Design Create: no project is open.</code> 가 출력되고 New Design은 열리지 않습니다.
       </p>
       <p>
-        옵션이 없으면 New Design 대화상자가 열립니다.
-        옵션이 있으면 New Design과 같은 규칙으로 검사한 뒤, 그 VLNV로 Design 생성을 요청합니다.
+        옵션 없이 입력하면 New Design 대화상자가 열립니다.
+        옵션을 주면 New Design과 같은 규칙으로 값을 검사한 뒤, 그 VLNV로 Design을 만들어 달라고 요청합니다.
       </p>
       <table>
         <thead>
@@ -80,14 +80,14 @@ design create -vendor=VENDOR -library=LIB -name=NAME -version=VER</pre>
             <td><code>-library=</code></td>
             <td>
               <code>system</code>, <code>chip</code>, <code>platform</code>, <code>subplat0</code>, <code>subplat1</code> 중 하나. 대소문자는 구분하지 않습니다.
-              New Design 대화상자와 같습니다. 그 밖의 값은 <code>Library must be one of: system, chip, platform, subplat0, subplat1.</code>
+              New Design 대화상자와 같습니다. 그 밖의 값을 주면 <code>Library must be one of: system, chip, platform, subplat0, subplat1.</code> 가 출력됩니다.
             </td>
           </tr>
           <tr><td><code>-name=</code></td><td>Design 이름. 폴더 이름에 쓸 수 없는 문자는 거부됩니다.</td></tr>
           <tr><td><code>-version=</code></td><td>버전. 폴더 이름에 쓸 수 없는 문자는 거부됩니다.</td></tr>
         </tbody>
       </table>
-      <p>같은 VLNV가 이미 Project Design에 있으면 <code>Project Design already contains this VLNV.</code></p>
+      <p>같은 VLNV가 이미 Project Design에 있으면 <code>Project Design already contains this VLNV.</code> 가 출력됩니다.</p>
       <pre>design create
 design create -vendor=asicland -library=platform -name=my_design -version=1.0</pre>
 
@@ -95,12 +95,12 @@ design create -vendor=asicland -library=platform -name=my_design -version=1.0</p
       <pre>design log -connection=on
 design log -connection=off</pre>
       <p>
-        연결을 선택했을 때 design 연결 정보를 로그로 남기라는 요청입니다.
-        <code>-connection</code>은 <code>on</code> 또는 <code>off</code>만 받습니다. 대소문자는 구분하지 않습니다.
+        연결을 선택했을 때 design 연결 정보를 로그로 남기도록 요청하는 명령입니다.
+        <code>-connection</code>은 <code>on</code> 또는 <code>off</code>만 받으며, 대소문자는 구분하지 않습니다.
       </p>
       <p>
-        명령은 접수되었다는 문장만 출력합니다.
-        캔버스에서 연결을 선택해도 아직 design 연결 정보는 기록되지 않습니다.
+        다만 지금은 요청이 접수되었다는 문장만 출력합니다.
+        캔버스에서 연결을 선택해도 design 연결 정보는 아직 기록되지 않습니다.
       </p>
 
       <h2 id="views-display"><span class="section-num">4.</span> design views display</h2>
@@ -108,22 +108,22 @@ design log -connection=off</pre>
 design views display -vendor=VENDOR -library=LIB -name=NAME -version=VER -recursive</pre>
       <p>
         열린 프로젝트의 Project Design에 있는 component의 view 이름을 출력합니다.
-        프로젝트가 없거나 그 VLNV가 Project Design에 없으면 오류입니다.
+        프로젝트가 없거나 그 VLNV가 Project Design에 없으면 오류가 납니다.
         <code>-vendor</code>, <code>-library</code>, <code>-name</code>, <code>-version</code>이 모두 필요합니다.
       </p>
       <p>
-        <code>-recursive</code>는 값이 없는 플래그입니다. <code>-recursive=true</code>는 오류입니다.
-        이 플래그가 있으면 계층 view마다 design 안의 component instance와, 그 instance에 선택된 view 이름을 이어서 출력합니다.
+        <code>-recursive</code>는 값을 받지 않는 플래그이므로 <code>-recursive=true</code>처럼 쓰면 오류가 납니다.
+        이 플래그를 붙이면 계층 view마다 design 안의 component instance와, 그 instance에 선택된 view 이름을 이어서 출력합니다.
       </p>
       <p>출력은 대략 다음 형태입니다.</p>
       <ul>
         <li>첫 줄은 component VLNV입니다.</li>
         <li>다음 줄은 한 칸 들여 쓴 view 이름입니다.</li>
         <li>
-          <code>-recursive</code>이고 view가 계층이면, 그 아래에
+          <code>-recursive</code>를 붙였고 view가 계층 view이면, 그 아래에
           <code>인스턴스이름  VLNV  view=선택된view</code> 가 붙습니다.
-          draft instance는 <code>(draft)</code>, 라이브러리에 component가 없으면 <code>(not found)</code>가 붙습니다.
-          design을 찾지 못하면 <code>unresolved</code>, 같은 계층을 다시 만나면 <code>cycle</code>입니다.
+          draft instance에는 <code>(draft)</code>가, 라이브러리에 component가 없으면 <code>(not found)</code>가 붙습니다.
+          design을 찾지 못하면 <code>unresolved</code>, 같은 계층을 다시 만나면 <code>cycle</code>이 표시됩니다.
         </li>
       </ul>
       <pre>design views display -vendor=asicland -library=system -name=soc -version=1.0
@@ -135,11 +135,11 @@ design views display -vendor=asicland -library=system -name=soc -version=1.0 -re
 design views files -vendor=VENDOR -library=LIB -name=NAME -version=VER -view_name=VIEW -recursive</pre>
       <p>
         한 view에 연결된 파일 이름을 한 줄에 하나씩 출력합니다.
-        파일은 그 view의 component instantiation이 참조하는 file set에서 옵니다.
+        파일 목록은 그 view의 component instantiation이 참조하는 file set에서 가져옵니다.
         <code>-view_name=</code>은 필수입니다.
-        <code>-recursive</code>는 값이 없는 플래그이며, 그 view 아래 component instance의 파일까지 출력합니다.
+        <code>-recursive</code>는 값을 받지 않는 플래그이며, 붙이면 그 view 아래 component instance의 파일까지 출력합니다.
       </p>
-      <p>파일이 없으면 성공이되 출력은 비어 있습니다. view 이름이나 VLNV가 없으면 오류입니다.</p>
+      <p>파일이 없으면 명령은 성공하지만 출력은 비어 있습니다. view 이름이나 VLNV가 없으면 오류가 납니다.</p>
       <pre>design views files -vendor=asicland -library=system -name=soc -version=1.0 -view_name=rtl
 design views files -vendor=asicland -library=system -name=soc -version=1.0 -view_name=rtl -recursive</pre>
 
@@ -151,9 +151,9 @@ design views files -vendor=asicland -library=system -name=soc -version=1.0 -view
         <a href="../component-editor/instantiations.html">Component Editor — Instantiations</a>.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-22</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=202612029"></script>
+  <script src="../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

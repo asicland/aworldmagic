@@ -16,19 +16,19 @@
       <h1>Project Design Tree — Verilog</h1>
 
       <p>
-        Design 버전 리프의 <strong>Verilog</strong> 하위 메뉴는 세 가지입니다.
-        그 Design의 Verilog를 만들고, AWorldMagic에서 열거나, 외부 프로그램으로 엽니다.
+        Design 버전 리프의 <strong>Verilog</strong> 하위 메뉴에는 세 가지 항목이 있습니다.
+        이 항목으로 그 Design의 Verilog를 만들거나, 만든 파일을 AWorldMagic이나 외부 프로그램으로 열 수 있습니다.
       </p>
 
       <p class="error-toc">
         <a href="#menu">1. 하위 메뉴</a> ·
         <a href="#generate">2. Generate</a> ·
-        <a href="#open">3. Open in AWM와 Open Externally</a>
+        <a href="#open">3. Open in AWM과 Open Externally</a>
       </p>
 
       <h2 id="menu"><span class="section-num">1.</span> 하위 메뉴</h2>
       <p>
-        버전 리프를 우클릭하고 <strong>Verilog</strong>를 펼칩니다.
+        버전 리프를 우클릭하고 <strong>Verilog</strong>를 펼치면 됩니다.
         폴더 항목에는 이 메뉴가 없습니다.
       </p>
       <table>
@@ -38,7 +38,7 @@
         <tbody>
           <tr>
             <td><strong>Generate</strong></td>
-            <td>그 Design의 Verilog 파일을 Design 폴더에 만듦</td>
+            <td>그 Design의 Verilog 파일을 Design 폴더에 만듭니다</td>
           </tr>
           <tr>
             <td><strong>Open in AWM</strong></td>
@@ -52,28 +52,28 @@
       </table>
       <p>
         Generate와 열기 항목 사이에 구분선이 있습니다.
-        파일을 열려면 먼저 Generate로 파일을 만듭니다.
+        파일을 열려면 먼저 Generate로 파일을 만들어야 합니다.
       </p>
 
       <h2 id="generate"><span class="section-num">2.</span> Generate</h2>
       <p>
-        <strong>Generate</strong>는 그 Component의 계층 Design에서 Verilog를 만듭니다.
-        파일은 그 Design 폴더의 모듈 이름에 <code>.v</code>를 붙인 경로입니다.
-        완료 대화상자는 뜨지 않습니다. 만든 파일은 아래 열기 항목으로 확인합니다.
+        <strong>Generate</strong>는 그 Component의 계층 Design으로부터 Verilog를 만듭니다.
+        파일은 그 Design 폴더에 모듈 이름 뒤에 <code>.v</code>를 붙인 이름으로 저장됩니다.
+        완료 대화상자는 뜨지 않으므로, 만든 파일은 아래 열기 항목으로 확인하면 됩니다.
       </p>
       <p>
-        library가 <code>subplat0</code> 또는 <code>subplat1</code>이면 모듈 이름과 파일 이름은 <code>subplat0_[name]</code>, <code>subplat1_[name]</code>입니다.
-        <code>[name]</code>은 그 Design의 이름입니다.
-        계층은 platform 아래 <code>subplat0</code>, 그 아래 <code>subplat1</code>입니다.
-        platform에 넣는 Design 계층은 <code>subplat0</code>뿐입니다.
-        각 리프의 Generate는 그 Design 폴더에 자기 <code>.v</code>만 만듭니다.
-        platform <code>.v</code>의 인스턴스 타입은 <code>subplat0_[name]</code>이고, <code>subplat0</code> <code>.v</code>의 인스턴스 타입은 <code>subplat1_[name]</code>입니다.
+        library가 <code>subplat0</code> 또는 <code>subplat1</code>이면 모듈 이름과 파일 이름은 각각 <code>subplat0_[name]</code>, <code>subplat1_[name]</code>이 됩니다.
+        여기서 <code>[name]</code>은 그 Design의 이름입니다.
+        계층 구조는 platform 아래에 <code>subplat0</code>이 있고, 그 아래에 <code>subplat1</code>이 있는 형태입니다.
+        platform 안에 넣을 수 있는 Design 계층은 <code>subplat0</code> 하나뿐입니다.
+        각 리프에서 Generate를 실행하면 그 Design 폴더에 자기 <code>.v</code> 파일만 만들어집니다.
+        platform <code>.v</code>에서 인스턴스 타입은 <code>subplat0_[name]</code>이고, <code>subplat0</code> <code>.v</code>에서 인스턴스 타입은 <code>subplat1_[name]</code>입니다.
       </p>
 
-      <h2 id="open"><span class="section-num">3.</span> Open in AWM와 Open Externally</h2>
+      <h2 id="open"><span class="section-num">3.</span> Open in AWM과 Open Externally</h2>
       <p>
-        두 항목 모두 같은 <code>.v</code> 경로를 찾습니다.
-        모듈 이름을 정할 수 없으면 경로가 비고, 파일이 없으면 오류입니다.
+        두 항목은 모두 같은 <code>.v</code> 경로를 찾습니다.
+        모듈 이름을 정할 수 없으면 경로가 비게 되고, 파일이 없으면 오류가 표시됩니다.
       </p>
       <table>
         <thead>
@@ -93,13 +93,13 @@
         </tbody>
       </table>
       <p>
-        <strong>Open in AWM</strong>은 텍스트 편집기 탭입니다.
-        <strong>Open Externally</strong>는 AWorldMagic 밖에 파일을 엽니다.
+        <strong>Open in AWM</strong>은 파일을 텍스트 편집기 탭으로 열고,
+        <strong>Open Externally</strong>는 AWorldMagic 밖에서 파일을 엽니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-23</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

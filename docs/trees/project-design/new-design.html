@@ -16,8 +16,8 @@
       <h1>Project Design Tree — New Design</h1>
 
       <p>
-        Project Design 아래에 Component, Design, Design Configuration을 한 VLNV로 만듭니다.
-        Library는 <code>system</code>, <code>chip</code>, <code>platform</code>, <code>subplat0</code>, <code>subplat1</code> 중 하나여야 합니다.
+        Project Design 아래에 같은 VLNV를 쓰는 Component, Design, Design Configuration을 한 번에 만듭니다.
+        Library에는 <code>system</code>, <code>chip</code>, <code>platform</code>, <code>subplat0</code>, <code>subplat1</code> 중 하나만 쓸 수 있습니다.
       </p>
 
       <p class="error-toc">
@@ -30,16 +30,16 @@
 
       <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
       <p>
-        vendor, library, name 폴더를 우클릭하고 <strong>New Design</strong>을 고릅니다.
-        버전 리프에는 이 메뉴가 없습니다.
-        메인 메뉴의 New Design도 같은 대화상자이며, 칸은 비어 있습니다.
+        vendor, library, name 폴더를 우클릭하고 <strong>New Design</strong>을 고르면 됩니다.
+        버전 리프의 우클릭 메뉴에는 이 항목이 없습니다.
+        메인 메뉴의 New Design을 눌러도 같은 대화상자가 열리는데, 이때는 칸이 비어 있습니다.
       </p>
 
       <h2 id="prefill"><span class="section-num">2.</span> 칸이 채워지는 방식</h2>
       <p>
-        제목은 <strong>New Design</strong>입니다.
-        설명은 <code>Create a new Design (Component + Design + DesignCfg) under Project Design.</code>입니다.
-        포커스는 첫 번째 빈 칸에 있습니다.
+        대화상자 제목은 <strong>New Design</strong>이고,
+        설명 문구는 <code>Create a new Design (Component + Design + DesignCfg) under Project Design.</code>입니다.
+        대화상자가 열리면 포커스는 첫 번째 빈 칸에 놓입니다.
       </p>
       <table>
         <thead>
@@ -48,7 +48,7 @@
         <tbody>
           <tr>
             <td>메인 메뉴 (빈 VLNV)</td>
-            <td>네 칸 모두 비움. Version도 <code>1.0</code>이 아님</td>
+            <td>네 칸 모두 비어 있음. Version도 <code>1.0</code>으로 채워지지 않음</td>
           </tr>
           <tr>
             <td>vendor 폴더</td>
@@ -56,7 +56,7 @@
           </tr>
           <tr>
             <td>library 폴더</td>
-            <td>Vendor와 Library. Library가 system, chip, platform, subplat0, subplat1일 때만</td>
+            <td>Vendor와 Library. 단, Library가 system, chip, platform, subplat0, subplat1 중 하나일 때만 채워짐</td>
           </tr>
           <tr>
             <td>name 폴더</td>
@@ -64,7 +64,7 @@
           </tr>
           <tr>
             <td>버전 리프에서 연 경우</td>
-            <td>네 칸 모두 그 VLNV. 트리 메뉴에는 이 항목이 없음</td>
+            <td>네 칸 모두 그 VLNV로 채워짐. 단, 트리의 리프 우클릭 메뉴에는 New Design이 없음</td>
           </tr>
         </tbody>
       </table>
@@ -89,22 +89,22 @@
           </tr>
           <tr>
             <td><strong>Version</strong></td>
-            <td>name 폴더에서만 기본값 <code>1.0</code></td>
+            <td>name 폴더에서 열었을 때만 기본값 <code>1.0</code></td>
           </tr>
         </tbody>
       </table>
       <p>
-        칸 아래 <code>VLNV: vendor:library:name:version</code>이 바로 바뀝니다. 빈 칸은 대시(—)입니다.
-        <strong>Create</strong>는 검사를 통과하면 만들기 시작합니다. <strong>Cancel</strong>은 만들지 않고 닫습니다.
+        칸 아래의 <code>VLNV: vendor:library:name:version</code> 미리보기는 입력하는 대로 바로 바뀌고, 비어 있는 칸은 대시(—)로 표시됩니다.
+        <strong>Create</strong>를 누르면 입력값을 검사하고, 통과하면 생성을 시작합니다. <strong>Cancel</strong>을 누르면 아무것도 만들지 않고 대화상자를 닫습니다.
       </p>
 
       <h2 id="errors"><span class="section-num">4.</span> 오류</h2>
       <p>
-        오류는 미리보기 아래 빨간 글입니다. 대화상자는 열린 채이고, 해당 칸으로 포커스가 갑니다.
+        오류가 있으면 미리보기 아래에 빨간 글씨로 표시됩니다. 대화상자는 닫히지 않고, 문제가 있는 칸으로 포커스가 이동합니다.
       </p>
       <table>
         <thead>
-          <tr><th>상황</th><th>문장</th></tr>
+          <tr><th>상황</th><th>메시지</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -120,7 +120,7 @@
             <td><code>Library field must be filled</code></td>
           </tr>
           <tr>
-            <td>Library가 허용 목록이 아님</td>
+            <td>Library가 허용 목록에 없음</td>
             <td><code>Library must be one of: system, chip, platform, subplat0, subplat1.</code></td>
           </tr>
           <tr>
@@ -144,15 +144,15 @@
 
       <h2 id="after"><span class="section-num">5.</span> 만든 뒤</h2>
       <p>
-        진행 대화상자 제목은 <strong>New Design</strong>이고, 문장은 <code>Creating</code>과 VLNV입니다.
-        끝나면 제목 <strong>New Design</strong>, 본문 <code>Created successfully.</code>와 VLNV가 나옵니다.
-        트리가 그 Design을 보여 줍니다. Component Editor는 자동으로 열리지 않습니다.
-        실패하면 제목 <strong>New Design</strong>과 <code>New Design failed.</code> 또는 실패 이유가 나옵니다.
+        생성하는 동안에는 제목이 <strong>New Design</strong>인 진행 대화상자에 <code>Creating</code>과 VLNV가 표시됩니다.
+        완료되면 제목이 <strong>New Design</strong>인 대화상자에 <code>Created successfully.</code>와 VLNV가 나오고, 트리에 새 Design이 나타납니다.
+        Component Editor는 자동으로 열리지 않습니다.
+        실패하면 제목이 <strong>New Design</strong>인 대화상자에 <code>New Design failed.</code> 또는 실패 이유가 표시됩니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-22</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=202612029"></script>
+  <script src="../../assets/js/nav.js?v=2026120302"></script>
 </body>
 </html>

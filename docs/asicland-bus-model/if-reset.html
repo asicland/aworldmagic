@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If_reset — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="if-reset.html">
+  <link rel="alternate" hreflang="en" href="if-reset.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_reset</nav>
+    <article>
+      <h1>If_reset</h1>
+      <p class="error-toc">
+        <a href="#purpose">용도</a>
+        <a href="#busdef">busDef</a>
+        <a href="#absdef">absDef 패턴</a>
+        <a href="#usage">설계에서 쓰는 법</a>
+        <a href="#catalog">카탈로그</a>
+      </p>
+
+      <h2 id="purpose"><span class="section-num">1.</span> 용도</h2>
+      <p><code>if_reset</code>은 <strong>리셋</strong> 연결용 공통 버스입니다.
+        active-low 물리 핀이라도 logical 이름을 <code>rstn</code>으로 바꾸지 않고, 공통 logical을 유지하는 것이 규칙입니다.</p>
+
+      <h2 id="busdef"><span class="section-num">2.</span> busDef</h2>
+
+        <p>공통 busDef: <code>asicland:if_reset:reset:1.0</code></p>
+
+      <h2 id="absdef"><span class="section-num">3.</span> absDef 패턴</h2>
+
+        <table>
+          <thead><tr><th>VLNV</th><th>Desc</th></tr></thead>
+          <tbody>
+            <tr><td><code>asicland:if_reset:wire:hw</code></td><td>HW 리셋(<code>reset_hw</code>). 샘플 SoC에서 자주 사용</td></tr>
+            <tr><td><code>asicland:if_reset:wire:sw</code></td><td>SW 리셋</td></tr>
+            <tr><td><code>asicland:if_reset:wire:1ch</code></td><td>HW+SW가 함께 있는 1채널</td></tr>
+            <tr><td><code>asicland:if_reset:wire:base</code></td><td>extend 기준 absDef</td></tr>
+            <tr><td><code>asicland:if_reset:gpio:1.0</code> 등</td><td>블록별 absDef(gpio, uart, sram, …)</td></tr>
+          </tbody>
+        </table>
+        <p>
+          <code>wire:hw</code>는 <code>wire:base</code>를 extend하고, required logical은 <code>reset_hw</code>입니다.
+          블록(IP) 쪽은 보통 slave입니다.
+        </p>
+
+      <p>
+        아래 그림은 이 라이브러리에 있는 absDef의 extends 관계입니다.
+        화살표는 부모에서 자식으로 상속한다는 뜻입니다.
+        화살표가 없는 상자는 다른 absDef를 상속하지 않습니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-AbsDef-Extend-if_reset.svg"
+             alt="if_reset absDef extends 관계">
+        <figcaption>if_reset absDef 상속. 노란 상자는 위에서 아래로 상속하고, 오른쪽 묶음은 마지막 노란 상자를 extends합니다. 파란 상자는 다른 absDef를 상속하지 않습니다.</figcaption>
+      </figure>
+
+      <h2 id="usage"><span class="section-num">4.</span> 설계에서 쓰는 법</h2>
+
+        <p>
+          클록과 마찬가지로 SoC 전용 <code>riscv_rstn</code> busDef를 만들지 말고 이 VLNV를 재사용합니다.
+          polarity(active-low 등)는 description에 적고 logical 이름은 유지합니다.
+          ROA용 absDef(<code>roa_*</code> 등)는 해당 플랫폼에만 붙입니다.
+        </p>
+
+      <h2 id="catalog"><span class="section-num">5.</span> 카탈로그</h2>
+      <p>
+        전체 VLNV 목록은 <a href="../global-library/ip-xact-bus-io.html">IP-XACT Bus(IO)</a>의 <code>if_reset</code> 구간을 참고하세요.
+        상위 개념은 <a href="overview.html">Overview</a>에 있습니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120403"></script>
+</body>
+</html>

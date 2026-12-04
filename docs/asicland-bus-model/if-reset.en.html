@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If_reset — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="if-reset.html">
+  <link rel="alternate" hreflang="en" href="if-reset.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_reset</nav>
+    <article>
+      <h1>If_reset</h1>
+      <p class="error-toc">
+        <a href="#purpose">Purpose</a>
+        <a href="#busdef">busDef</a>
+        <a href="#absdef">absDef pattern</a>
+        <a href="#usage">How designs use it</a>
+        <a href="#catalog">Catalog</a>
+      </p>
+
+      <h2 id="purpose"><span class="section-num">1.</span> Purpose</h2>
+      <p><code>if_reset</code> is the shared bus for <strong>reset</strong> connections.
+        Even when the physical pin is active-low, keep the common logical name instead of renaming it to <code>rstn</code>.</p>
+
+      <h2 id="busdef"><span class="section-num">2.</span> busDef</h2>
+
+        <p>Shared busDef: <code>asicland:if_reset:reset:1.0</code></p>
+
+      <h2 id="absdef"><span class="section-num">3.</span> absDef pattern</h2>
+
+        <table>
+          <thead><tr><th>VLNV</th><th>Desc</th></tr></thead>
+          <tbody>
+            <tr><td><code>asicland:if_reset:wire:hw</code></td><td>HW reset (<code>reset_hw</code>); common in the sample SoC</td></tr>
+            <tr><td><code>asicland:if_reset:wire:sw</code></td><td>SW reset</td></tr>
+            <tr><td><code>asicland:if_reset:wire:1ch</code></td><td>One channel with HW and SW</td></tr>
+            <tr><td><code>asicland:if_reset:wire:base</code></td><td>Base absDef for extend</td></tr>
+            <tr><td><code>asicland:if_reset:gpio:1.0</code> and similar</td><td>Per-block absDefs (gpio, uart, sram, …)</td></tr>
+          </tbody>
+        </table>
+        <p>
+          <code>wire:hw</code> extends <code>wire:base</code> and requires logical <code>reset_hw</code>.
+          The IP block side is usually the slave.
+        </p>
+
+      <p>
+        The figure below is the extends relationship of the absDefs in this library.
+        An arrow means the child absDef extends the parent.
+        A box with no arrow does not extend another absDef.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-AbsDef-Extend-if_reset.svg"
+             alt="if_reset absDef extends relationship">
+        <figcaption>if_reset absDef inheritance. Amber boxes extend downward. The group on the right extends the last amber box. Blue boxes do not extend another absDef.</figcaption>
+      </figure>
+
+      <h2 id="usage"><span class="section-num">4.</span> How designs use it</h2>
+
+        <p>
+          Do not invent an SoC-only <code>riscv_rstn</code> busDef; reuse these VLNVs.
+          Record polarity (for example active-low) in the description and keep logical names stable.
+          Attach ROA absDefs (<code>roa_*</code> and similar) only on that platform.
+        </p>
+
+      <h2 id="catalog"><span class="section-num">5.</span> Catalog</h2>
+      <p>
+        For the full VLNV list, see the <code>if_reset</code> block in
+        <a href="../global-library/ip-xact-bus-io.en.html">IP-XACT Bus(IO)</a>.
+        For the overall model, see <a href="overview.en.html">Overview</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120403"></script>
+</body>
+</html>

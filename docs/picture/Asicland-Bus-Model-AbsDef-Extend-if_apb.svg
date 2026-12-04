@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="868" height="720" viewBox="0 0 868 720" role="img" aria-label="if_apb absDef extends">
+  <rect width="868" height="720" fill="#f8fafc"/>
+  <text x="434" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f172a">if_apb absDef</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="24" y="48.0" width="172" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="110.0" y="70.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">apb4_absdef:0</text>
+  <line x1="110.0" y1="82.0" x2="110.0" y2="91.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="92.0" width="172" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="110.0" y="114.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">apb4_absdef:1</text>
+  <line x1="110.0" y1="126.0" x2="110.0" y2="135.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="136.0" width="172" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="110.0" y="158.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">apb4_absdef:2</text>
+  <line x1="110.0" y1="170.0" x2="110.0" y2="179.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="180.0" width="172" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="110.0" y="202.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">apb4_absdef:3</text>
+  <line x1="110.0" y1="214.0" x2="110.0" y2="223.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="224.0" width="172" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="110.0" y="246.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">apb4_absdef:4</text>
+  <line x1="110.0" y1="258.0" x2="110.0" y2="267.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="268.0" width="172" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="110.0" y="290.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">apb4_absdef:5</text>
+  <line x1="110.0" y1="302.0" x2="110.0" y2="311.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="312.0" width="172" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="110.0" y="334.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">apb4_absdef:6</text>
+  <line x1="110.0" y1="346.0" x2="110.0" y2="355.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="356.0" width="172" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="110.0" y="378.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">apb4_absdef:7</text>
+  <line x1="110.0" y1="390.0" x2="110.0" y2="399.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="400.0" width="172" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="110.0" y="422.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">apb4_absdef:8</text>
+  <line x1="110.0" y1="434.0" x2="110.0" y2="443.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="444.0" width="172" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="110.0" y="466.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">apb4_absdef:9</text>
+  <line x1="110.0" y1="478.0" x2="110.0" y2="487.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="488.0" width="172" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="110.0" y="510.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">apb4_absdef:last</text>
+  <rect x="280" y="388.0" width="564" height="234" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="292" y="400.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="378.0" y="422.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:1.0</text>
+  <rect x="476" y="400.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="562.0" y="422.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:all</text>
+  <rect x="660" y="400.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="746.0" y="422.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:core</text>
+  <rect x="292" y="444.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="378.0" y="466.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:dec_r</text>
+  <rect x="476" y="444.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="562.0" y="466.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:dec_r_0</text>
+  <rect x="660" y="444.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="746.0" y="466.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:paddr</text>
+  <rect x="292" y="488.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="378.0" y="510.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:penable</text>
+  <rect x="476" y="488.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="562.0" y="510.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:pprot</text>
+  <rect x="660" y="488.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="746.0" y="510.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:prdata</text>
+  <rect x="292" y="532.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="378.0" y="554.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:pready</text>
+  <rect x="476" y="532.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="562.0" y="554.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:psel</text>
+  <rect x="660" y="532.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="746.0" y="554.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:pslverr</text>
+  <rect x="292" y="576.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="378.0" y="598.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:pstrb</text>
+  <rect x="476" y="576.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="562.0" y="598.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:pwdata</text>
+  <rect x="660" y="576.0" width="172" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="746.0" y="598.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb4_rtl:pwrite</text>
+  <line x1="196" y1="505.0" x2="279" y2="505.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="238.0" y="499.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">extends</text>
+  <rect x="24" y="662.0" width="172" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="110.0" y="684.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">apb4_absdef:1.0</text>
+  <rect x="208" y="662.0" width="172" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="294.0" y="684.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">apb4_decode_rtl:1.0</text>
+</svg>

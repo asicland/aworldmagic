@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If_pad — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="if-pad.html">
+  <link rel="alternate" hreflang="en" href="if-pad.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_pad</nav>
+    <article>
+      <h1>If_pad</h1>
+      <p class="error-toc">
+        <a href="#purpose">Purpose</a>
+        <a href="#busdef">busDef</a>
+        <a href="#absdef">absDef pattern</a>
+        <a href="#usage">How designs use it</a>
+        <a href="#catalog">Catalog</a>
+      </p>
+
+      <h2 id="purpose"><span class="section-num">1.</span> Purpose</h2>
+      <p><code>if_pad</code> models <strong>chip pad / IO</strong> signals as IP-XACT buses.
+        Pad groups such as GPIO, UART, QSPI, and debug pins are expressed as absDefs.</p>
+
+      <h2 id="busdef"><span class="section-num">2.</span> busDef</h2>
+
+        <p>Primary busDefs:</p>
+        <ul>
+          <li><code>asicland:if_pad:pad:1.0</code> — general pad bus</li>
+          <li><code>asicland:if_pad:qspi_dual:1.0</code> — QSPI dual pad bus</li>
+        </ul>
+
+      <h2 id="absdef"><span class="section-num">3.</span> absDef pattern</h2>
+
+        <p>absDefs are split by IP or function. Examples:</p>
+        <table>
+          <thead><tr><th>VLNV</th><th>Desc</th></tr></thead>
+          <tbody>
+            <tr><td><code>asicland:if_pad:gpio:1.0</code></td><td>GPIO pad group</td></tr>
+            <tr><td><code>asicland:if_pad:uart:1.0</code></td><td>UART pad group</td></tr>
+            <tr><td><code>asicland:if_pad:wire:in</code> / <code>out</code> / <code>inout</code></td><td>Unidirectional / bidirectional wire pads</td></tr>
+            <tr><td><code>asicland:if_pad:qspi_dual:1.0</code></td><td>QSPI dual pad absDef</td></tr>
+            <tr><td><code>asicland:if_pad:absdef_cpu:1.0</code> and similar</td><td>Shared absDefs for CPU / IP0–IP2</td></tr>
+          </tbody>
+        </table>
+        <p>
+          To fan out or merge pad buses, use <code>ip_pad</code> combiner / splitter IPs in the same tree.
+        </p>
+
+      <p>
+        The figure below is the extends relationship of the absDefs in this library.
+        An arrow means the child absDef extends the parent.
+        A box with no arrow does not extend another absDef.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-AbsDef-Extend-if_pad.svg"
+             alt="if_pad absDef extends relationship">
+        <figcaption>if_pad absDef inheritance. Amber boxes extend downward. The group on the right extends the last amber box. Blue boxes do not extend another absDef.</figcaption>
+      </figure>
+
+      <h2 id="usage"><span class="section-num">4.</span> How designs use it</h2>
+
+        <p>
+          Assign the absDef on the component bus interface and portMap physical ports to logicals.
+          In the design, interconnect chip-top pads and peripheral IPs with the same VLNV.
+          Avoid inventing a new busDef such as <code>uart_pad</code> for each SoC.
+        </p>
+
+      <h2 id="catalog"><span class="section-num">5.</span> Catalog</h2>
+      <p>
+        For the full VLNV list, see the <code>if_pad</code> block in
+        <a href="../global-library/ip-xact-bus-io.en.html">IP-XACT Bus(IO)</a>.
+        For the overall model, see <a href="overview.en.html">Overview</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120403"></script>
+</body>
+</html>

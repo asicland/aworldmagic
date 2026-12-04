@@ -1183,6 +1183,94 @@
           "href": "simulation/verilator-ex1.html"
         }
       ]
+    },
+    {
+      "id": "global-library-catalog",
+      "title": {
+        "ko": "Global_Library",
+        "en": "Global_Library"
+      },
+      "children": [
+        {
+          "title": {
+            "ko": "Overview",
+            "en": "Overview"
+          },
+          "href": "global-library/overview.html"
+        },
+        {
+          "title": {
+            "ko": "IP-XACT Component (IP)",
+            "en": "IP-XACT Component (IP)"
+          },
+          "href": "global-library/ip-xact-component.html"
+        },
+        {
+          "title": {
+            "ko": "IP-XACT Bus(IO)",
+            "en": "IP-XACT Bus(IO)"
+          },
+          "href": "global-library/ip-xact-bus-io.html"
+        }
+      ]
+    },
+    {
+      "id": "asicland-bus-model",
+      "title": {
+        "ko": "Asicland Bus Model",
+        "en": "Asicland Bus Model"
+      },
+      "children": [
+        {
+          "title": {
+            "ko": "Overview",
+            "en": "Overview"
+          },
+          "href": "asicland-bus-model/overview.html"
+        },
+        {
+          "title": {
+            "ko": "If_pad",
+            "en": "If_pad"
+          },
+          "href": "asicland-bus-model/if-pad.html"
+        },
+        {
+          "title": {
+            "ko": "If_reset",
+            "en": "If_reset"
+          },
+          "href": "asicland-bus-model/if-reset.html"
+        },
+        {
+          "title": {
+            "ko": "If_clock",
+            "en": "If_clock"
+          },
+          "href": "asicland-bus-model/if-clock.html"
+        },
+        {
+          "title": {
+            "ko": "If_intr",
+            "en": "If_intr"
+          },
+          "href": "asicland-bus-model/if-intr.html"
+        },
+        {
+          "title": {
+            "ko": "If_ahb",
+            "en": "If_ahb"
+          },
+          "href": "asicland-bus-model/if-ahb.html"
+        },
+        {
+          "title": {
+            "ko": "If_apb",
+            "en": "If_apb"
+          },
+          "href": "asicland-bus-model/if-apb.html"
+        }
+      ]
     }
   ]
 };

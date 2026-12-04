@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If_clock — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="if-clock.html">
+  <link rel="alternate" hreflang="en" href="if-clock.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_clock</nav>
+    <article>
+      <h1>If_clock</h1>
+      <p class="error-toc">
+        <a href="#purpose">용도</a>
+        <a href="#busdef">busDef</a>
+        <a href="#absdef">absDef 패턴</a>
+        <a href="#usage">설계에서 쓰는 법</a>
+        <a href="#catalog">카탈로그</a>
+      </p>
+
+      <h2 id="purpose"><span class="section-num">1.</span> 용도</h2>
+      <p><code>if_clock</code>은 <strong>클록</strong> interconnection용 공통 버스입니다.
+        샘플 SoC에서는 블록 클록을 이 버스로 묶고, enable 핀이 없으면 <code>clk_en</code>을 portMap하지 않습니다.</p>
+
+      <h2 id="busdef"><span class="section-num">2.</span> busDef</h2>
+
+        <p>공통 busDef: <code>asicland:if_clock:clock:1.0</code></p>
+
+      <h2 id="absdef"><span class="section-num">3.</span> absDef 패턴</h2>
+
+        <table>
+          <thead><tr><th>VLNV</th><th>Desc</th></tr></thead>
+          <tbody>
+            <tr><td><code>asicland:if_clock:wire_1ch:1.0</code></td><td>1채널. logical <code>clk</code>(master out), <code>clk_en</code>(master in)</td></tr>
+            <tr><td><code>asicland:if_clock:gpio:1.0</code> 등</td><td>블록별 absDef</td></tr>
+            <tr><td><code>asicland:if_clock:absdef_system:1.0</code> 등</td><td>시스템/CPU/IP용 공통 absDef</td></tr>
+          </tbody>
+        </table>
+        <p>
+          클록을 여러 갈래로 나누거나 합칠 때는 <code>ip_clock</code>의 combiner / splitter를 사용합니다.
+        </p>
+
+      <p>
+        아래 그림은 이 라이브러리에 있는 absDef의 extends 관계입니다.
+        화살표는 부모에서 자식으로 상속한다는 뜻입니다.
+        화살표가 없는 상자는 다른 absDef를 상속하지 않습니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-AbsDef-Extend-if_clock.svg"
+             alt="if_clock absDef extends 관계">
+        <figcaption>if_clock absDef 상속. 노란 상자는 위에서 아래로 상속하고, 오른쪽 묶음은 마지막 노란 상자를 extends합니다. 파란 상자는 다른 absDef를 상속하지 않습니다.</figcaption>
+      </figure>
+
+      <h2 id="usage"><span class="section-num">4.</span> 설계에서 쓰는 법</h2>
+
+        <p>
+          블록 쪽은 보통 slave이고, 클록 소스가 master입니다.
+          RTL에 enable 포트가 없으면 <code>clk_en</code>용 포트를 만들지 말고, 연결하지 않은 사실을 component description에 남깁니다.
+          <code>riscv_clk</code> 같은 새 busDef를 만들지 않습니다.
+        </p>
+
+      <h2 id="catalog"><span class="section-num">5.</span> 카탈로그</h2>
+      <p>
+        전체 VLNV 목록은 <a href="../global-library/ip-xact-bus-io.html">IP-XACT Bus(IO)</a>의 <code>if_clock</code> 구간을 참고하세요.
+        상위 개념은 <a href="overview.html">Overview</a>에 있습니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120403"></script>
+</body>
+</html>

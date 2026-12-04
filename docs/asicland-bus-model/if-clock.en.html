@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If_clock — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="if-clock.html">
+  <link rel="alternate" hreflang="en" href="if-clock.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_clock</nav>
+    <article>
+      <h1>If_clock</h1>
+      <p class="error-toc">
+        <a href="#purpose">Purpose</a>
+        <a href="#busdef">busDef</a>
+        <a href="#absdef">absDef pattern</a>
+        <a href="#usage">How designs use it</a>
+        <a href="#catalog">Catalog</a>
+      </p>
+
+      <h2 id="purpose"><span class="section-num">1.</span> Purpose</h2>
+      <p><code>if_clock</code> is the shared bus for <strong>clock</strong> interconnections.
+        In the sample SoC, block clocks use this bus; if there is no enable pin, do not portMap <code>clk_en</code>.</p>
+
+      <h2 id="busdef"><span class="section-num">2.</span> busDef</h2>
+
+        <p>Shared busDef: <code>asicland:if_clock:clock:1.0</code></p>
+
+      <h2 id="absdef"><span class="section-num">3.</span> absDef pattern</h2>
+
+        <table>
+          <thead><tr><th>VLNV</th><th>Desc</th></tr></thead>
+          <tbody>
+            <tr><td><code>asicland:if_clock:wire_1ch:1.0</code></td><td>One channel. Logicals <code>clk</code> (master out), <code>clk_en</code> (master in)</td></tr>
+            <tr><td><code>asicland:if_clock:gpio:1.0</code> and similar</td><td>Per-block absDefs</td></tr>
+            <tr><td><code>asicland:if_clock:absdef_system:1.0</code> and similar</td><td>Shared system / CPU / IP absDefs</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Use <code>ip_clock</code> combiner / splitter IPs to fan out or merge clocks.
+        </p>
+
+      <p>
+        The figure below is the extends relationship of the absDefs in this library.
+        An arrow means the child absDef extends the parent.
+        A box with no arrow does not extend another absDef.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-AbsDef-Extend-if_clock.svg"
+             alt="if_clock absDef extends relationship">
+        <figcaption>if_clock absDef inheritance. Amber boxes extend downward. The group on the right extends the last amber box. Blue boxes do not extend another absDef.</figcaption>
+      </figure>
+
+      <h2 id="usage"><span class="section-num">4.</span> How designs use it</h2>
+
+        <p>
+          The block side is usually the slave; the clock source is the master.
+          If RTL has no enable port, do not invent a <code>clk_en</code> port; note the unmapped logical in the component description.
+          Do not create a new busDef such as <code>riscv_clk</code>.
+        </p>
+
+      <h2 id="catalog"><span class="section-num">5.</span> Catalog</h2>
+      <p>
+        For the full VLNV list, see the <code>if_clock</code> block in
+        <a href="../global-library/ip-xact-bus-io.en.html">IP-XACT Bus(IO)</a>.
+        For the overall model, see <a href="overview.en.html">Overview</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120403"></script>
+</body>
+</html>

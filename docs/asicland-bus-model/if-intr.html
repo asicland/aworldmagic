@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If_intr — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="if-intr.html">
+  <link rel="alternate" hreflang="en" href="if-intr.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_intr</nav>
+    <article>
+      <h1>If_intr</h1>
+      <p class="error-toc">
+        <a href="#purpose">용도</a>
+        <a href="#busdef">busDef</a>
+        <a href="#absdef">absDef 패턴</a>
+        <a href="#usage">설계에서 쓰는 법</a>
+        <a href="#catalog">카탈로그</a>
+      </p>
+
+      <h2 id="purpose"><span class="section-num">1.</span> 용도</h2>
+      <p><code>if_intr</code>은 <strong>인터럽트 소스</strong>를 버스로 표현합니다.
+        인터럽트를 내는 쪽이 master이고, 받는 쪽(또는 집선 블록)이 slave입니다.</p>
+
+      <h2 id="busdef"><span class="section-num">2.</span> busDef</h2>
+
+        <p>공통 busDef 성격의 항목: <code>asicland:if_intr:intr:1.0</code></p>
+
+      <h2 id="absdef"><span class="section-num">3.</span> absDef 패턴</h2>
+
+        <table>
+          <thead><tr><th>VLNV</th><th>Desc</th></tr></thead>
+          <tbody>
+            <tr><td><code>asicland:if_intr:gpio:1.0</code></td><td>GPIO 인터럽트(예: <code>gpio0</code>)</td></tr>
+            <tr><td><code>asicland:if_intr:uart:1.0</code></td><td>UART 인터럽트(예: <code>uart0</code>)</td></tr>
+            <tr><td><code>asicland:if_intr:timer_4irq:1.0</code></td><td>타이머 4채널 IRQ</td></tr>
+            <tr><td><code>asicland:if_intr:absdef_ip0:1.0</code> …</td><td>IP 슬롯용 absDef</td></tr>
+          </tbody>
+        </table>
+
+      <p>
+        아래 그림은 이 라이브러리에 있는 absDef의 extends 관계입니다.
+        화살표는 부모에서 자식으로 상속한다는 뜻입니다.
+        화살표가 없는 상자는 다른 absDef를 상속하지 않습니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-AbsDef-Extend-if_intr.svg"
+             alt="if_intr absDef extends 관계">
+        <figcaption>if_intr absDef 상속. 노란 상자는 위에서 아래로 상속하고, 오른쪽 묶음은 마지막 노란 상자를 extends합니다. 파란 상자는 다른 absDef를 상속하지 않습니다.</figcaption>
+      </figure>
+
+      <h2 id="usage"><span class="section-num">4.</span> 설계에서 쓰는 법</h2>
+
+        <p>
+          샘플 SoC에서 GPIO <code>interrupt</code>, UART 이벤트, 타이머 <code>irq_o</code>가 이 버스를 씁니다.
+          CPU로 모으는 인코더나 32비트 벡터 합치는 로직은 glue/ad-hoc로 두고, 소스별 버스는 위 absDef를 유지합니다.
+        </p>
+
+      <h2 id="catalog"><span class="section-num">5.</span> 카탈로그</h2>
+      <p>
+        전체 VLNV 목록은 <a href="../global-library/ip-xact-bus-io.html">IP-XACT Bus(IO)</a>의 <code>if_intr</code> 구간을 참고하세요.
+        상위 개념은 <a href="overview.html">Overview</a>에 있습니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120403"></script>
+</body>
+</html>

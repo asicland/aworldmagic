@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="330" viewBox="0 0 492 330" role="img" aria-label="if_intr absDef extends">
+  <rect width="492" height="330" fill="#f8fafc"/>
+  <text x="246" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f172a">if_intr absDef</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="24" y="48.0" width="168" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="108.0" y="70.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">absdef_ip0:1.0</text>
+  <line x1="108.0" y1="82.0" x2="108.0" y2="91.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="92.0" width="168" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="108.0" y="114.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">absdef_ip1:1.0</text>
+  <line x1="108.0" y1="126.0" x2="108.0" y2="135.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="136.0" width="168" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="108.0" y="158.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">absdef_ip2:1.0</text>
+  <line x1="108.0" y1="170.0" x2="108.0" y2="179.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="180.0" width="168" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="108.0" y="202.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">absdef_ip3:1.0</text>
+  <rect x="276" y="124.0" width="192" height="146" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="288" y="136.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="372.0" y="158.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">gpio:1.0</text>
+  <rect x="288" y="180.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="372.0" y="202.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">timer_4irq:1.0</text>
+  <rect x="288" y="224.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="372.0" y="246.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">uart:1.0</text>
+  <line x1="192" y1="197.0" x2="275" y2="197.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="234.0" y="191.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">extends</text>
+</svg>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="overview.html">
+  <link rel="alternate" hreflang="en" href="overview.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; Overview</nav>
+    <article>
+      <h1>Overview</h1>
+      <p class="error-toc">
+        <a href="#problem">Why it is hard</a>
+        <a href="#approach">Asicland approach</a>
+        <a href="#sample">Sample project</a>
+        <a href="#layers">Layers</a>
+        <a href="#pages">Child pages</a>
+      </p>
+
+      <h2 id="problem"><span class="section-num">1.</span> Why it is hard</h2>
+      <p>
+        When packaging an SoC with IP-XACT, the hardest part is <strong>defining and connecting buses</strong>.
+        In HDL it looks like tying wires together. In IP-XACT, the items below all have to agree before one interconnection is valid.
+      </p>
+      <ul>
+        <li><strong>busDef</strong> — fixes a protocol family (clock, reset, AHB, APB, pad, and so on) as a VLNV.</li>
+        <li><strong>absDef</strong> — sets the logical names, widths, master/slave direction, and presence (required, optional, or illegal) actually used on that bus.</li>
+        <li><strong>portMap</strong> — maps a component's physical ports onto those logicals. If a pin is missing, do not invent a port; record that it was left unmapped.</li>
+        <li><strong>interconnection</strong> — connects interfaces that use the same bus in the design. Signals with opposite directions do not belong on one interface.</li>
+      </ul>
+      <p>
+        If any one of these differs, the connection fails immediately, or it fails later when another block is attached. Common cases:
+      </p>
+      <ul>
+        <li>
+          The shared clock bus uses the logical port name <code>clk</code>. If one block renames that logical to <code>core_clk</code>, it is no longer the same signal as the other block's <code>clk</code>, so the clocks do not connect. An RTL pin may still be named <code>core_clk</code>; map that pin to the logical port <code>clk</code>.
+        </li>
+        <li>
+          Renaming the logical port to <code>rstn</code> because the reset is active-low makes it miss the <code>reset</code> port on other IP that uses the shared reset bus. Record the active-low behavior in the description and keep the port name.
+        </li>
+        <li>
+          A UART receive pin (<code>rx</code>) and transmit pin (<code>tx</code>) point in opposite directions. Putting both on one bus leaves one side an input and the other an output, so they cannot be connected to each other.
+        </li>
+      </ul>
+      <p>
+        AHB and APB have many signals, so each project tends to re-decide whether one absDef holds every signal or each signal is its own absDef.
+        New SoC-only VLNVs such as <code>riscv_clk</code> or <code>uart_serial</code> multiply names and make that IP harder to reuse in the next project.
+      </p>
+
+      <h2 id="approach"><span class="section-num">2.</span> Asicland approach</h2>
+      <p>
+        Asicland provides one shared <strong>busDef</strong> per protocol family and many <strong>absDef</strong>s under it
+        (full signal set, per-IP, or single-signal slices).
+        Designs reference stable <code>asicland:if_*</code> VLNVs instead of inventing SoC-specific bus names.
+      </p>
+      <p>
+        The parent absDef lists every logical port name on that bus and marks each presence <code>illegal</code>.
+        An absDef used on a real connection extends that parent, then sets only the logical ports that interface needs back to <code>required</code>.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-AbsDef-Extend.en.svg"
+             alt="The parent absDef marks every logical port illegal. A child absDef extends it and sets only the ports it needs back to required.">
+        <figcaption>absDef extend — the parent marks every logical port illegal, and each child sets only the ports it needs back to required.</figcaption>
+      </figure>
+
+      <p>
+        The figure below is the path from a bus definition to a design connection.
+        A <strong>busDef</strong> splits into a full-signal <strong>absDef</strong> and a single-signal or per-IP <strong>absDef</strong>.
+        A component picks one of them as its bus interface and maps physical ports to logical ports with a portMap.
+        The design then connects those interfaces with an interconnection.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-Overview.svg"
+             alt="Asicland Bus Model from busDef to absDef, Component bus interface, and Design interconnection">
+        <figcaption>Asicland Bus Model — busDef → absDef → Component → Design interconnection</figcaption>
+      </figure>
+
+      <h2 id="sample"><span class="section-num">3.</span> Sample project</h2>
+      <p>
+        This model is used in the sample SoC
+        <a href="https://github.com/asicland/awm_prj_riscv_verilator_model" target="_blank" rel="noopener">awm_prj_riscv_verilator_model</a>.
+        Bus sources live under
+        <code>rvm_awm/library/asicland</code>
+        in that project.
+      </p>
+
+      <h2 id="layers"><span class="section-num">4.</span> Layers</h2>
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>if_*</code></td>
+            <td>Bus definitions (busDef / absDef). This section’s topic.</td>
+          </tr>
+          <tr>
+            <td><code>ip_*</code></td>
+            <td>Helper IPs that split or combine clock, reset, and pad buses.</td>
+          </tr>
+          <tr>
+            <td>Global_Library catalog</td>
+            <td>For the VLNV list, see <a href="../global-library/ip-xact-bus-io.en.html">IP-XACT Bus(IO)</a>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="pages"><span class="section-num">5.</span> Child pages</h2>
+      <table>
+        <thead>
+          <tr><th>Page</th><th>Topic</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="if-pad.en.html">If_pad</a></td><td>Chip / pad IO buses</td></tr>
+          <tr><td><a href="if-reset.en.html">If_reset</a></td><td>Reset bus and wire absDefs</td></tr>
+          <tr><td><a href="if-clock.en.html">If_clock</a></td><td>Clock bus and wire_1ch</td></tr>
+          <tr><td><a href="if-intr.en.html">If_intr</a></td><td>Interrupt source buses</td></tr>
+          <tr><td><a href="if-ahb.en.html">If_ahb</a></td><td>AHB3-Lite busDef / absDef pattern</td></tr>
+          <tr><td><a href="if-apb.en.html">If_apb</a></td><td>APB4 busDef / absDef pattern</td></tr>
+        </tbody>
+      </table>
+      <p>
+        This set does not give separate pages for <code>if_wire</code>, <code>if_event</code>, <code>if_hw_reset</code>, <code>if_xclk</code>, or <code>if_xrst</code>;
+        they may be mentioned only here.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120403"></script>
+</body>
+</html>

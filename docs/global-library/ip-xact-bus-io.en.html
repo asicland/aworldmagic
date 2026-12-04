@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IP-XACT Bus(IO) — Global_Library — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="ip-xact-bus-io.html">
+  <link rel="alternate" hreflang="en" href="ip-xact-bus-io.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Global_Library &rsaquo; IP-XACT Bus(IO)</nav>
+    <article>
+      <h1>IP-XACT Bus(IO)</h1>
+
+      <p>
+        The following applies only to the <strong>GitHub release</strong>.
+        In the GitHub Global Library, IP-XACT buses include only <strong>Bus Definitions</strong> and <strong>Abstraction Definitions</strong> written by Asicland.
+        Third-party bus definitions are not in this list.
+        An internal release of the Global Library may differ.
+      </p>
+      <p>
+        IP-XACT Bus/IO list from the asicland library.
+        For the role of the Global Library, see <a href="overview.en.html">Overview</a>.
+        For Component (IP) entries, see <a href="ip-xact-component.en.html">IP-XACT Component (IP)</a>.
+      </p>
+      <p>
+        For the Asicland Bus Model, see
+        <a href="../asicland-bus-model/overview.en.html">Asicland Bus Model — Overview</a>.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>VLNV</th>
+            <th>Desc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite:1.0</code></td>
+            <td>AHB3-Lite signals used by RVM. Initiator is master. Clock and reset are not on this bus.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_absdef:1.0</code></td>
+            <td>AHB3-Lite parent abstraction. All logical presence is illegal. Components extend ahb3lite_rtl.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:all</code></td>
+            <td>AHB3-Lite RTL abstraction. Extends ahb3lite_absdef. All logicals are required. Components without HMASTLOCK omit it from portMap.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:haddr</code></td>
+            <td>HADDR only. Extends ahb3lite_absdef. This logical is required. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:hburst</code></td>
+            <td>HBURST only. Extends ahb3lite_absdef. This logical is required. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:hmastlock</code></td>
+            <td>HMASTLOCK only. Extends ahb3lite_absdef. This logical is required. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:hprot</code></td>
+            <td>HPROT only. Extends ahb3lite_absdef. This logical is required. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:hrdata</code></td>
+            <td>HRDATA only. Extends ahb3lite_absdef. This logical is required. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:hready</code></td>
+            <td>HREADY only. Extends ahb3lite_absdef. This logical is required. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:hreadyout</code></td>
+            <td>HREADYOUT only. Extends ahb3lite_absdef. This logical is required. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:hresp</code></td>
+            <td>HRESP only. Extends ahb3lite_absdef. This logical is required. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:hsel</code></td>
+            <td>HSEL only. Extends ahb3lite_absdef. This logical is required. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:hsize</code></td>
+            <td>HSIZE only. Extends ahb3lite_absdef. This logical is required. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:htrans</code></td>
+            <td>HTRANS only. Extends ahb3lite_absdef. This logical is required. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:hwdata</code></td>
+            <td>HWDATA only. Extends ahb3lite_absdef. This logical is required. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_ahb:ahb3lite_rtl:hwrite</code></td>
+            <td>HWRITE only. Extends ahb3lite_absdef. This logical is required. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4:1.0</code></td>
+            <td>APB4 signals from apb4_if.sv. Vendor follows library/ipxact-bus/apb4.md.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_absdef:0</code></td>
+            <td>APB4 numbered abstraction 0. Logical names use the _0 suffix. Presence is illegal. Does not extend apb4_absdef:1.0.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_absdef:1</code></td>
+            <td>APB4 numbered abstraction 1. Extends apb4_absdef:0. Adds the _1 logicals. Presence is illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_absdef:1.0</code></td>
+            <td>APB4 parent abstraction. All logical presence is illegal. Components extend apb4_rtl.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_absdef:2</code></td>
+            <td>APB4 numbered abstraction 2. Extends apb4_absdef:1. Adds the _2 logicals. Presence is illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_absdef:3</code></td>
+            <td>APB4 numbered abstraction 3. Extends apb4_absdef:2. Adds the _3 logicals. Presence is illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_absdef:4</code></td>
+            <td>APB4 numbered abstraction 4. Extends apb4_absdef:3. Adds the _4 logicals. Presence is illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_absdef:5</code></td>
+            <td>APB4 numbered abstraction 5. Extends apb4_absdef:4. Adds the _5 logicals. Presence is illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_absdef:6</code></td>
+            <td>APB4 numbered abstraction 6. Extends apb4_absdef:5. Adds the _6 logicals. Presence is illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_absdef:7</code></td>
+            <td>APB4 numbered abstraction 7. Extends apb4_absdef:6. Adds the _7 logicals. Presence is illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_absdef:8</code></td>
+            <td>APB4 numbered abstraction 8. Extends apb4_absdef:7. Adds the _8 logicals. Presence is illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_absdef:9</code></td>
+            <td>APB4 numbered abstraction 9. Extends apb4_absdef:8. Adds the _9 logicals. Presence is illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_absdef:last</code></td>
+            <td>APB4 numbered abstraction last. Extends apb4_absdef:9. Adds no logicals. Inherited presence stays illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_decode:1.0</code></td>
+            <td>APB decode subset: PSEL, PADDR, PRDATA, PREADY, PSLVERR.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_decode_rtl:1.0</code></td>
+            <td>APB decode abstraction used by ahb3lite_apb_bridge and apb_mux.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:1.0</code></td>
+            <td>Extends apb4_absdef:last. PPROT_n and PSTRB_n are optional. The other signals _0 through _9 are required.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:all</code></td>
+            <td>Extends apb4_absdef:last. Every logical from PSEL_0 through PSLVERR_9 is required.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:core</code></td>
+            <td>Extends apb4_absdef:last. PSEL, PENABLE, PWRITE, PADDR, PWDATA, PRDATA, PREADY, and PSLVERR _0 through _9 are required. PPROT_n and PSTRB_n stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:dec_r</code></td>
+            <td>PSEL_n, PRDATA_n, PREADY_n, and PSLVERR_n for n 0 through 9 are required. Extends apb4_absdef:last. PADDR_n and the other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:dec_r_0</code></td>
+            <td>PSEL_0, PRDATA_0, PREADY_0, and PSLVERR_0 are required. Extends apb4_absdef:last. PADDR_0 and the other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:paddr</code></td>
+            <td>PADDR_0 through PADDR_9 are required. Extends apb4_absdef:last. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:penable</code></td>
+            <td>PENABLE_0 through PENABLE_9 are required. Extends apb4_absdef:last. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:pprot</code></td>
+            <td>PPROT_0 through PPROT_9 are required. Extends apb4_absdef:last. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:prdata</code></td>
+            <td>PRDATA_0 through PRDATA_9 are required. Extends apb4_absdef:last. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:pready</code></td>
+            <td>PREADY_0 through PREADY_9 are required. Extends apb4_absdef:last. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:psel</code></td>
+            <td>PSEL_0 through PSEL_9 are required. Extends apb4_absdef:last. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:pslverr</code></td>
+            <td>PSLVERR_0 through PSLVERR_9 are required. Extends apb4_absdef:last. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:pstrb</code></td>
+            <td>PSTRB_0 through PSTRB_9 are required. Extends apb4_absdef:last. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:pwdata</code></td>
+            <td>PWDATA_0 through PWDATA_9 are required. Extends apb4_absdef:last. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_apb:apb4_rtl:pwrite</code></td>
+            <td>PWRITE_0 through PWRITE_9 are required. Extends apb4_absdef:last. Other logicals stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:absdef_cpu:1.0</code></td>
+            <td>CPU and fabric clocks. Extends absdef_system. Each clock has a paired enable named {clock}_en. cm3_fclk cm3_hclk ahb_bus_hclk apb_ss_hclk apb_ss_pclk_en is an input enable, master out and slave in. Width 1. Presence illegal on master and slave. Default 0. Clock: master out, slave in. Enable: master in, slave out, except apb_ss_pclk_en.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:absdef_ip0:1.0</code></td>
+            <td>Instance 0 clocks. Extends absdef_cpu. Each clock has a paired enable named {clock}_en. Own ports: 19 clocks and 19 enables, 38 total. Inherited ports: 13. Width 1. Presence illegal on master and slave. Default 0. Clock: master out, slave in. Enable: master in, slave out, except wdt0_wdogclk_en (master out, slave in).</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:absdef_ip1:1.0</code></td>
+            <td>Instance 1 clocks. Extends absdef_ip0. Each clock has a paired enable named {clock}_en. Own ports: 19 clocks and 19 enables, 38 total. Inherited ports: 51. Width 1. Presence illegal on master and slave. Default 0. Clock: master out, slave in. Enable: master in, slave out, except wdt1_wdogclk_en (master out, slave in).</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:absdef_ip2:1.0</code></td>
+            <td>Instance 2 clocks. Extends absdef_ip1. Each clock has a paired enable named {clock}_en. Own ports: 19 clocks and 19 enables, 38 total. Inherited ports: 89. Width 1. Presence illegal on master and slave. Default 0. Clock: master out, slave in. Enable: master in, slave out, except wdt2_wdogclk_en (master out, slave in).</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:absdef_system:1.0</code></td>
+            <td>System clocks. Each clock has a paired enable named {clock}_en. sys_main_clk sys_sync_clk Width 1. Presence illegal on master and slave. Default 0. Clock: master out, slave in. Enable: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:ahb_bus:1.0</code></td>
+            <td>AHB bus clock. Extends absdef_ip2. Required: ahb_bus_hclk. Other ports stay illegal. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:apb_ss:1.0</code></td>
+            <td>APB subsystem bus clock. Extends absdef_ip2. Required: apb_ss_hclk, apb_ss_pclk_en. apb_ss_pclk_en is master out, slave in. Other ports stay illegal. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:clock:1.0</code></td>
+            <td>Clock is an output when the interface is a master. Enable is an output when the interface is a slave.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:cm3:1.0</code></td>
+            <td>CM3 clocks. Extends absdef_ip2. Required: cm3_fclk, cm3_hclk. Other ports stay illegal. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:dma:1.0</code></td>
+            <td>DMA clock. Extends absdef_ip2. Required: dma0_hclk. Other ports stay illegal. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:gpio:1.0</code></td>
+            <td>GPIO clocks. Extends absdef_ip2. Required: gpio0_pclk, gpio0_extclk. Other ports stay illegal. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:qspi:1.0</code></td>
+            <td>QSPI clocks. Extends absdef_ip2. Optional: qspi0, qspi1, qspi2 hclk, sclk, and their enables. Other ports stay illegal. Width 1. Default 0. Clock: master out, slave in. Enable: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:roa:1.0</code></td>
+            <td>cpuss boundary clocks present on cpuss_tb_ok.v. Extends absdef_ip2. Required clocks include wdt0_pclk, wdt0_wdogclk, ahb_bus_hclk, and apb_ss_hclk. Required enables wdt0_wdogclk_en and apb_ss_pclk_en are master out, slave in. SPI and QSPI clocks stay illegal. Other enable ports stay illegal. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:roa_cmu_top:1.0</code></td>
+            <td>CMU_TOP boundary clocks and enables. Extends absdef_ip2. All 127 inherited logical ports are required. Width 1. Default 0. Clock: master out, slave in. Enable: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:roa_rst_top:1.0</code></td>
+            <td>rst_top boundary clocks that have an if_clock logical port. Extends absdef_ip2. Twenty-three clocks and two system enables are required. Other enables and other clocks stay illegal. Width 1. Default 0. Clock: master out, slave in. System enable: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:sfr:1.0</code></td>
+            <td>SFR clocks. Extends absdef_ip2. Required: sfr0_pclk, sfr1_pclk. Other ports stay illegal. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:sfr_wrap:1.0</code></td>
+            <td></td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:spi_dual:1.0</code></td>
+            <td>SPI dual clocks. Extends absdef_ip2. Optional: spi_dual0, spi_dual1, spi_dual2 pclk and sclk. Enable ports and other ports stay illegal. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:sram:1.0</code></td>
+            <td>SRAM clock. Extends absdef_ip2. Required: sram0_hclk. Other ports stay illegal. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:timer:1.0</code></td>
+            <td>Timer clocks. Extends absdef_ip2. Required: timer0 and timer1 pclk, pclkg, extin. Other ports stay illegal. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:uart:1.0</code></td>
+            <td>UART clocks. Extends absdef_ip2. Required: uart0_pclk, uart0_uclk. Other ports stay illegal. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:wdt:1.0</code></td>
+            <td>Watchdog clocks. Extends absdef_ip2. Required: wdt0_pclk, wdt0_wdogclk, wdt0_wdogclk_en. wdt0_wdogclk_en is master out, slave in. Other ports stay illegal. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_clock:wire_1ch:1.0</code></td>
+            <td>Each bit is always an output when the interface is a master, and always an input when the interface is a slave.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_event:absdef_ip0:1.0</code></td>
+            <td>Event irq and event ok logicals for instance 0.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_event:absdef_ip1:1.0</code></td>
+            <td>Event irq and event ok logicals for instance 1.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_event:absdef_ip2:1.0</code></td>
+            <td>Event irq and event ok logicals for instance 2.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_event:absdef_ip3:1.0</code></td>
+            <td>Event irq and event ok logicals for instance 3.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_event:event:1.0</code></td>
+            <td>Event-unit irq_i and irq_o. The source is master. Presence is optional.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:absdef_cpu:1.0</code></td>
+            <td>CPU and fabric hardware resets. Width 1. Presence illegal. Default 0. Master out, slave in. cm3_poresetn, cm3_sysresetn, ahb_bus_hresetn, apb_ss_hresetn.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:absdef_ip0:1.0</code></td>
+            <td>Instance 0 hardware resets. Extends absdef_cpu. Own ports stay illegal. sfr0_presetn, uart0_presetn, uart0_urstn, gpio0_presetn, qspi0_hresetn, qspi0_spi_rstn, spi_dual0_presetn, spi_dual0_spi_rstn, timer0_presetn, dma0_hresetn, sram0_hresetn, wdt0_presetn, wdt0_wdogresn.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:absdef_ip1:1.0</code></td>
+            <td>Instance 1 hardware resets. Extends absdef_ip0. Own ports stay illegal. sfr1_presetn, uart1_presetn, uart1_urstn, gpio1_presetn, qspi1_hresetn, qspi1_spi_rstn, spi_dual1_presetn, spi_dual1_spi_rstn, timer1_presetn, dma1_hresetn, sram1_hresetn, wdt1_presetn, wdt1_wdogresn.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:absdef_ip2:1.0</code></td>
+            <td>Instance 2 hardware resets. Extends absdef_ip1. Own ports stay illegal. sfr2_presetn, uart2_presetn, uart2_urstn, gpio2_presetn, qspi2_hresetn, qspi2_spi_rstn, spi_dual2_presetn, spi_dual2_spi_rstn, timer2_presetn, dma2_hresetn, sram2_hresetn, wdt2_presetn, wdt2_wdogresn.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:ahb_bus:1.0</code></td>
+            <td>ahb_bus hardware resets. Extends absdef_ip2. Required: ahb_bus_hresetn. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:apb_ss:1.0</code></td>
+            <td>apb_ss hardware resets. Extends absdef_ip2. Required: apb_ss_hresetn. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:cm3:1.0</code></td>
+            <td>cm3 hardware resets. Extends absdef_ip2. Required: cm3_poresetn, cm3_sysresetn. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:dma:1.0</code></td>
+            <td>dma hardware resets. Extends absdef_ip2. Required: dma0_hresetn. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:gpio:1.0</code></td>
+            <td>gpio hardware resets. Extends absdef_ip2. Required: gpio0_presetn. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:hw_reset:1.0</code></td>
+            <td>Hardware reset is an output when the interface is a master, and an input when the interface is a slave.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:qspi:1.0</code></td>
+            <td>QSPI hardware resets. Extends absdef_ip2. Instance 0, 1, and 2 resets are optional.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:roa:1.0</code></td>
+            <td>cpuss boundary hardware resets. Extends absdef_ip2. These 19 ports are required.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:sfr:1.0</code></td>
+            <td>sfr hardware resets. Extends absdef_ip2. Required: sfr0_presetn, sfr1_presetn. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:spi_dual:1.0</code></td>
+            <td>SPI dual hardware resets. Extends absdef_ip2. Instance 0, 1, and 2 resets are optional.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:sram:1.0</code></td>
+            <td>sram hardware resets. Extends absdef_ip2. Required: sram0_hresetn. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:timer:1.0</code></td>
+            <td>timer hardware resets. Extends absdef_ip2. Required: timer0_presetn, timer1_presetn. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:uart:1.0</code></td>
+            <td>uart hardware resets. Extends absdef_ip2. Required: uart0_presetn, uart0_urstn. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_hw_reset:wdt:1.0</code></td>
+            <td>wdt hardware resets. Extends absdef_ip2. Required: wdt0_presetn, wdt0_wdogresn. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_intr:absdef_ip0:1.0</code></td>
+            <td>Interrupt logicals for instance 0. Presence is illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_intr:absdef_ip1:1.0</code></td>
+            <td>Interrupt logicals for instance 1. Presence is illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_intr:absdef_ip2:1.0</code></td>
+            <td>Interrupt logicals for instance 2. Presence is illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_intr:absdef_ip3:1.0</code></td>
+            <td>Interrupt logicals for instance 3. Presence is illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_intr:gpio:1.0</code></td>
+            <td>gpio interrupts. Extends absdef_ip3. This group is required.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_intr:intr:1.0</code></td>
+            <td>GPIO, UART, and timer interrupt logicals. The source is master.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_intr:timer_4irq:1.0</code></td>
+            <td>Timer interrupts timer{n}_0 through timer{n}_3. Extends absdef_ip3. This group is required.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_intr:uart:1.0</code></td>
+            <td>uart interrupts. Extends absdef_ip3. This group is required.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:absdef_cpu:1.0</code></td>
+            <td>Pads that are not owned by a peripheral IP. boot_mode ext_rstn sw_dbg_io sw_dbg_clk Each group has six logical ports. Width 1. Presence illegal on master and slave. Default 0. _I, _OE, _DS, _PUE, _PDE: master out, slave in. _O: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:absdef_ip0:1.0</code></td>
+            <td>Extends asicland:if_pad:absdef_cpu:1.0. Own ports use instance 0. uart0_sin, uart0_sout, qspi0_clk, qspi0_cs_n, qspi0_miso, qspi0_mosi, qspi0_hold_n, qspi0_wp_n, spi_dual0_clk, spi_dual0_cs_n, spi_dual0_miso, spi_dual0_mosi, can0_rxd, can0_txd, can0_stby. boot_mode, ext_rstn, sw_dbg_io, and sw_dbg_clk are inherited and are not repeated here. GPIO pins 0 to 31 follow those groups. Names are gpio0_0_DS through gpio0_31_PUE. Suffix order per pin is DS, I, O, OE, PDE, PUE. Each own group has six logical ports. Width 1. Presence illegal on master and slave. Default 0. _I, _OE, _DS, _PUE, _PDE: master out, slave in. _O: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:absdef_ip1:1.0</code></td>
+            <td>Extends asicland:if_pad:absdef_ip0:1.0. Same groups as absdef_ip0. Logical port names use instance 1. uart1_sin, uart1_sout, qspi1_clk, qspi1_cs_n, qspi1_miso, qspi1_mosi, qspi1_hold_n, qspi1_wp_n, spi_dual1_clk, spi_dual1_cs_n, spi_dual1_miso, spi_dual1_mosi, can1_rxd, can1_txd, can1_stby. Ports of absdef_cpu and absdef_ip0 are inherited and are not repeated here. GPIO pins 0 to 31 follow those groups. Names are gpio1_0_DS through gpio1_31_PUE. Suffix order per pin is DS, I, O, OE, PDE, PUE. Each own group has six logical ports. Width 1. Presence illegal on master and slave. Default 0. _I, _OE, _DS, _PUE, _PDE: master out, slave in. _O: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:absdef_ip2:1.0</code></td>
+            <td>Extends asicland:if_pad:absdef_ip1:1.0. Same groups as absdef_ip1. Logical port names use instance 2. uart2_sin, uart2_sout, qspi2_clk, qspi2_cs_n, qspi2_miso, qspi2_mosi, qspi2_hold_n, qspi2_wp_n, spi_dual2_clk, spi_dual2_cs_n, spi_dual2_miso, spi_dual2_mosi, can2_rxd, can2_txd, can2_stby. Ports of absdef_cpu, absdef_ip0, and absdef_ip1 are inherited and are not repeated here. GPIO pins 0 to 31 follow those groups. Names are gpio2_0_DS through gpio2_31_PUE. Suffix order per pin is DS, I, O, OE, PDE, PUE. Each own group has six logical ports. Width 1. Presence illegal on master and slave. Default 0. _I, _OE, _DS, _PUE, _PDE: master out, slave in. _O: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:ext_rstn:O</code></td>
+            <td></td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:gpio:1.0</code></td>
+            <td>Supports GPIO0, GPIO1, and GPIO2 on one pad bus. Extends asicland:if_pad:absdef_ip2:1.0. The optional logical ports are gpio0, gpio1, and gpio2. gpio0 gpio1 gpio2 Each is pins 0 to 31. Suffix order per pin is DS, I, O, OE, PDE, PUE. Other ports are inherited from absdef_ip2 and stay illegal. Width 1. Default 0. DS, I, OE, PDE, PUE: master out, slave in. O: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:pad:1.0</code></td>
+            <td>Driver-strength bits are outputs when the interface is a master, and inputs when the interface is a slave. A bidirectional digital pad uses six core-side signals, matching asicland:interface:pad_if:roa. I: data driven from the core onto the pad. Master output, slave input. OE: active-high output enable. Master output, slave input. O: data received from the pad into the core. Master input, slave output. DS: drive strength. 0 is 4 mA, 1 is 8 mA. Master output, slave input. PUE: pull-up enable. 1 turns the pull-up on. Master output, slave input. PDE: pull-down enable. 1 turns the pull-down on. Master output, slave input. qspi_dual uses the same six signals on each pin as *_out, *_oe, *_in, *_ds, *_pue, and *_pde. TSMC PDUW0408CDG uses different pin names. I matches I. OEN is the output enable and is active-low. OE here is active-high. C is data from the pad to the core and matches O. DS matches DS. Pull is a single PE pin. Pull-up versus pull-down is selected by the cell PS parameter, not by separate PUE and PDE pins. IE is an input enable that gates C. pad_if has no IE. PAD is the external pin and is not a core-side logical port.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:qspi:1.0</code></td>
+            <td>Supports QSPI0, QSPI1, and QSPI2 on one pad bus. Extends asicland:if_pad:absdef_ip2:1.0. The optional logical ports are qspi0, qspi1, and qspi2. qspi0 qspi1 qspi2 Each is clk, cs_n, miso, mosi, hold_n, and wp_n: _I, _OE, _O, _DS, _PUE, and _PDE. Other ports are inherited from absdef_ip2 and stay illegal. Width 1. Default 0. _I, _OE, _DS, _PUE, _PDE: master out, slave in. _O: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:qspi_dual:1.0</code></td>
+            <td>Core-side Quad SPI pad bundle. Six pins: clk, cs_n, miso, mosi, hold_n, wp_n. Each pin has out, oe, in, ds, pue, and pde. Direct connection, not an addressable bus.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:qspi_dual.absDef:1.0</code></td>
+            <td>Thirty-six required logical ports for the core side of a Quad SPI pad bundle. Does not extend absdef_ip2.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:roa:1.0</code></td>
+            <td>Supports the cpuss boundary on one pad bus. Extends asicland:if_pad:absdef_ip2:1.0. The optional logical ports are the pad functions present on asicland:platform:cpuss:roa. ext_rstn: DS boot_mode: DS sw_dbg_io: I, OE, O, DS sw_dbg_clk: O, DS qspi0 clk, cs_n, miso, mosi, hold_n, wp_n: I, OE, O, DS gpio0_0, gpio0_1, gpio0_2: I, OE, O, DS, PUE, PDE uart0_sin: O, DS uart0_sout: I, DS can0_rxd, can0_txd, can0_stby: DS spi_dual0_clk, spi_dual0_miso, spi_dual0_mosi: I, OE, O spi_dual0_cs_n: I, OE Other ports are inherited from absdef_ip2 and stay illegal. 68 optional. 802 illegal. 870 total. Width 1. Default 0. _I, _OE, _DS, _PUE, _PDE: master out, slave in. _O: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:roa_io_top:1.0</code></td>
+            <td>IO_top pad bundle. Extends absdef_ip2. The 80 logical ports that replace the IO_top boundary pad buses are required.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:sfr_wrap:1.0</code></td>
+            <td></td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:spi_dual:1.0</code></td>
+            <td>Supports SPI dual 0, SPI dual 1, and SPI dual 2 on one pad bus. Extends asicland:if_pad:absdef_ip2:1.0. The optional logical ports are spi_dual0, spi_dual1, and spi_dual2. spi_dual0 spi_dual1 spi_dual2 Each is clk, cs_n, miso, and mosi: _I, _OE, _O, _DS, _PUE, and _PDE. Other ports are inherited from absdef_ip2 and stay illegal. Width 1. Default 0. _I, _OE, _DS, _PUE, _PDE: master out, slave in. _O: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:sw_dbg:1.0</code></td>
+            <td>Supports sw_dbg_io and sw_dbg_clk on one pad bus. Extends asicland:if_pad:absdef_ip2:1.0. The optional logical ports are sw_dbg_io and sw_dbg_clk. sw_dbg_io: I, OE, O, DS sw_dbg_clk: O, DS Other ports are inherited from absdef_ip2 and stay illegal. 6 optional. 864 illegal. 870 total. Width 1. Default 0. _I, _OE, _DS: master out, slave in. _O: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:uart:1.0</code></td>
+            <td>Supports UART0, UART1, and UART2 on one pad bus. Extends asicland:if_pad:absdef_ip2:1.0. The optional logical ports are uart0, uart1, and uart2. uart0 uart1 uart2 Each is the existing sin and sout pins: _I, _OE, _O, _DS, _PUE, and _PDE. Other ports are inherited from absdef_ip2 and stay illegal. Width 1. Default 0. _I, _OE, _DS, _PUE, _PDE: master out, slave in. _O: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:wire:in</code></td>
+            <td>Input pad wire. Extends absdef_ip2. O, DS, and PUE are required.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:wire:inout</code></td>
+            <td>Bidirectional pad wire. Extends absdef_ip2. I, OE, O, DS, and PUE are required.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_pad:wire:out</code></td>
+            <td>Output pad wire. Extends absdef_ip2. I, DS, and PUE are required.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:absdef_cpu:1.0</code></td>
+            <td>CPU and fabric resets. Extends absdef_system. Width 1. Presence illegal. Default 0. Hardware master out, slave in. Software master in, slave out. cm3_poresetn_hw, cm3_poresetn_sw, cm3_sysresetn_hw, cm3_sysresetn_sw, ahb_bus_hresetn_hw, ahb_bus_hresetn_sw, apb_ss_hresetn_hw, apb_ss_hresetn_sw. Inherited sys_reset_hw and sys_reset_sw stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:absdef_ip0:1.0</code></td>
+            <td>Instance 0 hardware resets. Extends absdef_cpu. Own ports stay illegal. sfr0_presetn_hw, sfr0_presetn_sw, uart0_presetn_hw, uart0_presetn_sw, uart0_urstn_hw, uart0_urstn_sw, gpio0_presetn_hw, gpio0_presetn_sw, qspi0_hresetn_hw, qspi0_hresetn_sw, qspi0_spi_rstn_hw, qspi0_spi_rstn_sw, spi_dual0_presetn_hw, spi_dual0_presetn_sw, spi_dual0_spi_rstn_hw, spi_dual0_spi_rstn_sw, timer0_presetn_hw, timer0_presetn_sw, dma0_hresetn_hw, dma0_hresetn_sw, sram0_hresetn_hw, sram0_hresetn_sw, wdt0_presetn_hw, wdt0_presetn_sw, wdt0_wdogresn_hw, wdt0_wdogresn_sw, can0_hresetn_hw, can0_hresetn_sw, can0_resetn_hw, can0_resetn_sw, can0_timer_rstn_hw, can0_timer_rstn_sw.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:absdef_ip1:1.0</code></td>
+            <td>Instance 1 hardware resets. Extends absdef_ip0. Own ports stay illegal. sfr1_presetn_hw, sfr1_presetn_sw, uart1_presetn_hw, uart1_presetn_sw, uart1_urstn_hw, uart1_urstn_sw, gpio1_presetn_hw, gpio1_presetn_sw, qspi1_hresetn_hw, qspi1_hresetn_sw, qspi1_spi_rstn_hw, qspi1_spi_rstn_sw, spi_dual1_presetn_hw, spi_dual1_presetn_sw, spi_dual1_spi_rstn_hw, spi_dual1_spi_rstn_sw, timer1_presetn_hw, timer1_presetn_sw, dma1_hresetn_hw, dma1_hresetn_sw, sram1_hresetn_hw, sram1_hresetn_sw, wdt1_presetn_hw, wdt1_presetn_sw, wdt1_wdogresn_hw, wdt1_wdogresn_sw, can1_hresetn_hw, can1_hresetn_sw, can1_resetn_hw, can1_resetn_sw, can1_timer_rstn_hw, can1_timer_rstn_sw.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:absdef_ip2:1.0</code></td>
+            <td>Instance 2 hardware resets. Extends absdef_ip1. Own ports stay illegal. sfr2_presetn_hw, sfr2_presetn_sw, uart2_presetn_hw, uart2_presetn_sw, uart2_urstn_hw, uart2_urstn_sw, gpio2_presetn_hw, gpio2_presetn_sw, qspi2_hresetn_hw, qspi2_hresetn_sw, qspi2_spi_rstn_hw, qspi2_spi_rstn_sw, spi_dual2_presetn_hw, spi_dual2_presetn_sw, spi_dual2_spi_rstn_hw, spi_dual2_spi_rstn_sw, timer2_presetn_hw, timer2_presetn_sw, dma2_hresetn_hw, dma2_hresetn_sw, sram2_hresetn_hw, sram2_hresetn_sw, wdt2_presetn_hw, wdt2_presetn_sw, wdt2_wdogresn_hw, wdt2_wdogresn_sw, can2_hresetn_hw, can2_hresetn_sw, can2_resetn_hw, can2_resetn_sw, can2_timer_rstn_hw, can2_timer_rstn_sw.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:absdef_system:1.0</code></td>
+            <td>System resets. Width 1. Presence illegal on master and slave. Default 0. sys_reset_hw: master out, slave in. sys_reset_sw: master in, slave out.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:ahb_bus:1.0</code></td>
+            <td>ahb_bus hardware resets. Extends absdef_ip2. Required: ahb_bus_hresetn_hw, ahb_bus_hresetn_sw. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:apb_ss:1.0</code></td>
+            <td>apb_ss hardware resets. Extends absdef_ip2. Required: apb_ss_hresetn_hw, apb_ss_hresetn_sw. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:cm3:1.0</code></td>
+            <td>cm3 hardware resets. Extends absdef_ip2. Required: cm3_poresetn_hw, cm3_poresetn_sw, cm3_sysresetn_hw, cm3_sysresetn_sw. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:dma:1.0</code></td>
+            <td>dma hardware resets. Extends absdef_ip2. Required: dma0_hresetn_hw, dma0_hresetn_sw. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:gpio:1.0</code></td>
+            <td>gpio hardware resets. Extends absdef_ip2. Required: gpio0_presetn_hw, gpio0_presetn_sw. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:qspi:1.0</code></td>
+            <td>QSPI hardware resets. Extends absdef_ip2. Instance 0, 1, and 2 resets are optional.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:reset:1.0</code></td>
+            <td>Hardware-reset bits are outputs when the interface is a master, and inputs when the interface is a slave. Software-reset bits are inputs when the interface is a master, and outputs when the interface is a slave.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:roa:1.0</code></td>
+            <td>cpuss boundary hardware resets. Extends absdef_ip2. Nineteen hardware resets are required. Nine of them also have a software reset: gpio0_presetn_sw, spi_dual0_presetn_sw, spi_dual0_spi_rstn_sw, timer0_presetn_sw, timer1_presetn_sw, uart0_presetn_sw, uart0_urstn_sw, wdt0_presetn_sw, wdt0_wdogresn_sw. Eight software resets are optional so a leaf that requires them can connect: cm3_poresetn_sw, cm3_sysresetn_sw, ahb_bus_hresetn_sw, apb_ss_hresetn_sw, sram0_hresetn_sw, dma0_hresetn_sw, sfr0_presetn_sw, sfr1_presetn_sw.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:roa_rst_top:1.0</code></td>
+            <td>rst_top boundary resets. Extends absdef_ip2. Required hardware: cm3_poresetn_hw, cm3_sysresetn_hw, ahb_bus_hresetn_hw, apb_ss_hresetn_hw, sram0_hresetn_hw, dma0_hresetn_hw, gpio0_presetn_hw, qspi0_hresetn_hw, qspi0_spi_rstn_hw, spi_dual0_presetn_hw, spi_dual0_spi_rstn_hw, timer0_presetn_hw, timer1_presetn_hw, uart0_presetn_hw, uart0_urstn_hw, sfr0_presetn_hw, sfr1_presetn_hw, wdt0_presetn_hw, wdt0_wdogresn_hw, can0_hresetn_hw, can0_resetn_hw, can0_timer_rstn_hw, sys_reset_hw. Required software: gpio0_presetn_sw, spi_dual0_presetn_sw, spi_dual0_spi_rstn_sw, timer0_presetn_sw, timer1_presetn_sw, uart0_presetn_sw, uart0_urstn_sw, wdt0_presetn_sw, wdt0_wdogresn_sw, can0_hresetn_sw, can0_resetn_sw, can0_timer_rstn_sw, sys_reset_sw. Other inherited ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:roa_rst_top:hw</code></td>
+            <td>Hardware resets of roa_rst_top. Extends absdef_ip2. Required: cm3_poresetn_hw, cm3_sysresetn_hw, ahb_bus_hresetn_hw, apb_ss_hresetn_hw, sram0_hresetn_hw, dma0_hresetn_hw, gpio0_presetn_hw, qspi0_hresetn_hw, qspi0_spi_rstn_hw, spi_dual0_presetn_hw, spi_dual0_spi_rstn_hw, timer0_presetn_hw, timer1_presetn_hw, uart0_presetn_hw, uart0_urstn_hw, sfr0_presetn_hw, sfr1_presetn_hw, wdt0_presetn_hw, wdt0_wdogresn_hw, can0_hresetn_hw, can0_resetn_hw, can0_timer_rstn_hw, sys_reset_hw. Software and other inherited ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:roa_rst_top:sw</code></td>
+            <td>Software resets of roa_rst_top. Extends absdef_ip2. Required: gpio0_presetn_sw, spi_dual0_presetn_sw, spi_dual0_spi_rstn_sw, timer0_presetn_sw, timer1_presetn_sw, uart0_presetn_sw, uart0_urstn_sw, wdt0_presetn_sw, wdt0_wdogresn_sw, can0_hresetn_sw, can0_resetn_sw, can0_timer_rstn_sw, sys_reset_sw. Hardware and other inherited ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:sfr:1.0</code></td>
+            <td>sfr hardware resets. Extends absdef_ip2. Required: sfr0_presetn_hw, sfr0_presetn_sw, sfr1_presetn_hw, sfr1_presetn_sw. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:sfr_wrap_swreset:1.0</code></td>
+            <td>sfr_wrap software resets that match the previous sw_reset bits. Extends absdef_ip2. Required: gpio0_presetn_sw, spi_dual0_presetn_sw, spi_dual0_spi_rstn_sw, timer0_presetn_sw, timer1_presetn_sw, uart0_presetn_sw, uart0_urstn_sw, wdt0_presetn_sw, wdt0_wdogresn_sw. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:sfr_wrap_top:1.0</code></td>
+            <td>sfr_wrap boundary resets. Extends absdef_ip2. Required hardware and software ports that connect to sfr and sfr_wrap_swreset. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:spi_dual:1.0</code></td>
+            <td>SPI dual hardware resets. Extends absdef_ip2. Instance 0, 1, and 2 resets are optional.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:sram:1.0</code></td>
+            <td>sram hardware resets. Extends absdef_ip2. Required: sram0_hresetn_hw, sram0_hresetn_sw. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:sw_reset:1.0</code></td>
+            <td>Each bit is an input when the interface is a master, and an output when the interface is a slave.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:timer:1.0</code></td>
+            <td>timer hardware resets. Extends absdef_ip2. Required: timer0_presetn_hw, timer0_presetn_sw, timer1_presetn_hw, timer1_presetn_sw. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:uart:1.0</code></td>
+            <td>uart hardware resets. Extends absdef_ip2. Required: uart0_presetn_hw, uart0_presetn_sw, uart0_urstn_hw, uart0_urstn_sw. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:wdt:1.0</code></td>
+            <td>wdt hardware resets. Extends absdef_ip2. Required: wdt0_presetn_hw, wdt0_presetn_sw, wdt0_wdogresn_hw, wdt0_wdogresn_sw. Other ports stay illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:wire:1ch</code></td>
+            <td>One-channel reset wire. Extends wire:base. reset_hw and reset_sw are required.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:wire:base</code></td>
+            <td>Single-bit reset wire base. reset_hw is master out and slave in. reset_sw is master in and slave out. Both illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:wire:hw</code></td>
+            <td>Hardware reset wire. Extends wire:base. reset_hw is required. reset_sw stays illegal.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_reset:wire:sw</code></td>
+            <td>Software reset wire. Extends wire:base. reset_sw is required. reset_hw stays illegal.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_signal:signal_bit1:1.0</code></td>
+            <td></td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_signal:signal_bit1.absDef:1.0</code></td>
+            <td></td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_top:qspi_dual:1.0</code></td>
+            <td>Quad SPI package pins. Six inout pins leave the chip: SCLK, active-low CS, MISO, MOSI, active-low HOLD, and active-low WP. The system group is top_system_io.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_top:qspi_dual.absDef:1.0</code></td>
+            <td>Quad SPI package pins. System group top_system_io is inout.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_wire:wire_mosi:1.0</code></td>
+            <td>Each bit is always an output when the interface is a master, and always an input when the interface is a slave.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_wire:wire_mosi_bit1:1.0</code></td>
+            <td>Each bit is always an output when the interface is a master, and always an input when the interface is a slave.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_wire:wire_mosi_bit32:1.0</code></td>
+            <td>Each bit is always an output when the interface is a master, and always an input when the interface is a slave.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_wire:wire_mosi_bit512:1.0</code></td>
+            <td>Each bit is always an output when the interface is a master, and always an input when the interface is a slave.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_wire:wire_mosi_sfr:roa</code></td>
+            <td>Each bit is always an output when the interface is a master, and always an input when the interface is a slave.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_xclk:absdef_system:1.0</code></td>
+            <td>Crystal clocks. Width 1. Presence illegal on master and slave. Default 0. XoCkDig60 XoCkRf10 Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_xclk:roa_clk_gen:1.0</code></td>
+            <td>CLK_GEN_TOP boundary clocks. Extends absdef_system. XoCkDig60 and XoCkRf10 are required. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_xclk:roa_rst_top:1.0</code></td>
+            <td>CLK_GEN_TOP boundary clocks. Extends absdef_system. XoCkDig60 and XoCkRf10 are required. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_xclk:xclk:1.0</code></td>
+            <td>XoCkDig60 and XoCkRf10 are outputs when the interface is a master.</td>
+          </tr>
+          <tr class="vendor-if-odd">
+            <td><code>asicland:if_xclk:xockdig60:1.0</code></td>
+            <td>60 MHz crystal clock. Extends absdef_system. XoCkDig60 is required. XoCkRf10 stays illegal. Width 1. Default 0. Clock: master out, slave in.</td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_xrst:absdef_system:1.0</code></td>
+            <td></td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_xrst:ext_reset:1.0</code></td>
+            <td></td>
+          </tr>
+          <tr class="vendor-if-even">
+            <td><code>asicland:if_xrst:xrst:1.0</code></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120403"></script>
+</body>
+</html>

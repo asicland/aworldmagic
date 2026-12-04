@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If_intr — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="if-intr.html">
+  <link rel="alternate" hreflang="en" href="if-intr.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_intr</nav>
+    <article>
+      <h1>If_intr</h1>
+      <p class="error-toc">
+        <a href="#purpose">Purpose</a>
+        <a href="#busdef">busDef</a>
+        <a href="#absdef">absDef pattern</a>
+        <a href="#usage">How designs use it</a>
+        <a href="#catalog">Catalog</a>
+      </p>
+
+      <h2 id="purpose"><span class="section-num">1.</span> Purpose</h2>
+      <p><code>if_intr</code> models <strong>interrupt sources</strong> as buses.
+        The side that raises the interrupt is the master; the sink (or aggregator) is the slave.</p>
+
+      <h2 id="busdef"><span class="section-num">2.</span> busDef</h2>
+
+        <p>Shared bus-style entry: <code>asicland:if_intr:intr:1.0</code></p>
+
+      <h2 id="absdef"><span class="section-num">3.</span> absDef pattern</h2>
+
+        <table>
+          <thead><tr><th>VLNV</th><th>Desc</th></tr></thead>
+          <tbody>
+            <tr><td><code>asicland:if_intr:gpio:1.0</code></td><td>GPIO interrupt (for example <code>gpio0</code>)</td></tr>
+            <tr><td><code>asicland:if_intr:uart:1.0</code></td><td>UART interrupt (for example <code>uart0</code>)</td></tr>
+            <tr><td><code>asicland:if_intr:timer_4irq:1.0</code></td><td>Timer 4-channel IRQ</td></tr>
+            <tr><td><code>asicland:if_intr:absdef_ip0:1.0</code> …</td><td>absDefs for IP slots</td></tr>
+          </tbody>
+        </table>
+
+      <p>
+        The figure below is the extends relationship of the absDefs in this library.
+        An arrow means the child absDef extends the parent.
+        A box with no arrow does not extend another absDef.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-AbsDef-Extend-if_intr.svg"
+             alt="if_intr absDef extends relationship">
+        <figcaption>if_intr absDef inheritance. Amber boxes extend downward. The group on the right extends the last amber box. Blue boxes do not extend another absDef.</figcaption>
+      </figure>
+
+      <h2 id="usage"><span class="section-num">4.</span> How designs use it</h2>
+
+        <p>
+          In the sample SoC, GPIO <code>interrupt</code>, UART events, and timer <code>irq_o</code> use this bus.
+          Keep per-source absDefs; treat CPU vector encoding or 32-bit aggregation as glue / ad-hoc.
+        </p>
+
+      <h2 id="catalog"><span class="section-num">5.</span> Catalog</h2>
+      <p>
+        For the full VLNV list, see the <code>if_intr</code> block in
+        <a href="../global-library/ip-xact-bus-io.en.html">IP-XACT Bus(IO)</a>.
+        For the overall model, see <a href="overview.en.html">Overview</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120403"></script>
+</body>
+</html>

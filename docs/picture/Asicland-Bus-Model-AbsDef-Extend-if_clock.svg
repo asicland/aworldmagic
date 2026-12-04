@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="852" height="478" viewBox="0 0 852 478" role="img" aria-label="if_clock absDef extends">
+  <rect width="852" height="478" fill="#f8fafc"/>
+  <text x="426" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f172a">if_clock absDef</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="24" y="48.0" width="168" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="108.0" y="70.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">absdef_system:1.0</text>
+  <line x1="108.0" y1="82.0" x2="108.0" y2="91.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="92.0" width="168" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="108.0" y="114.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">absdef_cpu:1.0</text>
+  <line x1="108.0" y1="126.0" x2="108.0" y2="135.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="136.0" width="168" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="108.0" y="158.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">absdef_ip0:1.0</text>
+  <line x1="108.0" y1="170.0" x2="108.0" y2="179.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="180.0" width="168" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="108.0" y="202.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">absdef_ip1:1.0</text>
+  <line x1="108.0" y1="214.0" x2="108.0" y2="223.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="224.0" width="168" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="108.0" y="246.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">absdef_ip2:1.0</text>
+  <rect x="276" y="102.0" width="552" height="278" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="288" y="114.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="372.0" y="136.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb_bus:1.0</text>
+  <rect x="468" y="114.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="552.0" y="136.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb_ss:1.0</text>
+  <rect x="648" y="114.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="732.0" y="136.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">cm3:1.0</text>
+  <rect x="288" y="158.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="372.0" y="180.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">dma:1.0</text>
+  <rect x="468" y="158.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="552.0" y="180.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">gpio:1.0</text>
+  <rect x="648" y="158.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="732.0" y="180.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">qspi:1.0</text>
+  <rect x="288" y="202.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="372.0" y="224.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">roa:1.0</text>
+  <rect x="468" y="202.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="552.0" y="224.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">roa_cmu_top:1.0</text>
+  <rect x="648" y="202.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="732.0" y="224.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">roa_rst_top:1.0</text>
+  <rect x="288" y="246.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="372.0" y="268.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">sfr:1.0</text>
+  <rect x="468" y="246.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="552.0" y="268.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">sfr_wrap:1.0</text>
+  <rect x="648" y="246.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="732.0" y="268.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">spi_dual:1.0</text>
+  <rect x="288" y="290.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="372.0" y="312.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">sram:1.0</text>
+  <rect x="468" y="290.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="552.0" y="312.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">timer:1.0</text>
+  <rect x="648" y="290.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="732.0" y="312.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">uart:1.0</text>
+  <rect x="288" y="334.0" width="168" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="372.0" y="356.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">wdt:1.0</text>
+  <line x1="192" y1="241.0" x2="275" y2="241.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="234.0" y="235.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">extends</text>
+  <rect x="24" y="420.0" width="168" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="108.0" y="442.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">wire_1ch:1.0</text>
+</svg>

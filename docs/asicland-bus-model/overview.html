@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="overview.html">
+  <link rel="alternate" hreflang="en" href="overview.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; Overview</nav>
+    <article>
+      <h1>Overview</h1>
+      <p class="error-toc">
+        <a href="#problem">왜 어려운가</a>
+        <a href="#approach">Asicland 접근</a>
+        <a href="#sample">샘플 프로젝트</a>
+        <a href="#layers">계층</a>
+        <a href="#pages">하위 페이지</a>
+      </p>
+
+      <h2 id="problem"><span class="section-num">1.</span> 왜 어려운가</h2>
+      <p>
+        IP-XACT로 SoC를 설계할 때 가장 까다로운 부분은 <strong>버스를 정의하고 연결하는 일</strong>입니다.
+        HDL에서는 포트끼리 선만 연결하면 되지만, IP-XACT에서는 아래 항목이 서로 맞아야 한 줄의 interconnection이 성립합니다.
+      </p>
+      <ul>
+        <li><strong>busDef</strong> — Clock, Reset, AHB, APB, PAD 처럼 버스 종류마다 IP-XACT BusDefintion VLVN를 1개씩 둡니다..</li>
+        <li><strong>absDef</strong> — 그 버스에서 실제로 쓸 logical 이름, 폭, 방향(master/slave), presence(required / optional / illegal)를 정합니다.</li>
+        <li><strong>portMap</strong> — 컴포넌트의 물리 포트를 그 논리포트에 대응시킵니다. 핀이 없으면 빠졌다는 사실을 사용자에게 알려야 합니다.</li>
+        <li><strong>interconnection</strong> — Design에서 같은 IP-XACT BusDefintion VLNV를 사용하는 인터페이스끼리 연결합니다.</li>
+      </ul>
+      <p>
+        이 중 하나만 달라도 그 자리에서 연결이 안 되거나, 나중에 다른 블록을 붙일 때 오류가 납니다. 흔한 경우는 아래와 같습니다.
+      </p>
+      <ul>
+        <li>
+          한쪽 IP의 Clock 논리포트 이름이  <code>core_clk</code>이고, 다른 IP의 Clock논리포트 이름이 <code>clk</code>인 경우, Physicla Wire는 같은 신호임에도 불구하고 연결되지 않습니다. 
+        </li>
+        <li>
+          리셋이 active-low라고 논리 포트 이름을 <code>rstn</code>으로 바꾸면, 공통 리셋 버스를 쓰는 다른 IP의 <code>reset</code>과 이름이 달라서 붙지 않습니다. 낮을 때 리셋인지는 설명에 적고, 포트 이름은 그대로 둡니다.
+        </li>
+      </ul>
+      <p>
+        AHB·APB는 신호가 많아서, 전체를 하나의 absDef에 넣을지 신호 단위로 나눌지도 매번 다시 정하게 됩니다.
+        프로젝트마다 <code>riscv_clk</code>, <code>uart_serial</code>처럼 SoC 전용 VLNV를 새로 만들면 이름은 늘어나고, 다음 프로젝트에서 그 IP를 다시 쓰기가 더 어려워집니다.
+      </p>
+
+      <h2 id="approach"><span class="section-num">2.</span> Asicland 접근</h2>
+      <p>
+        Asicland는 버스 종류마다 <strong>busDef</strong>를 하나씩 두고, 그 아래에 <strong>absDef</strong>를 여러 개 둡니다. absDef는 전체 신호, IP별 신호, 신호 하나씩으로 나뉩니다.
+        설계할 때는 SoC 전용 버스 이름을 새로 만들지 않고, 이미 있는 <code>asicland:if_*</code> VLNV를 그대로 사용합니다.
+      </p>
+      <p>
+        부모 <strong>absDef</strong>에는 그 버스에서 쓰는 논리 포트 이름을 모두 적고, presence는 <code>illegal</code>로 둡니다.
+        실제로 연결에 쓰는 <strong>absDef</strong>는 이 부모를 상속한 뒤, 그 인터페이스에 필요한 논리 포트만 <code>required</code>로 다시 설정합니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-AbsDef-Extend.svg"
+             alt="부모 absDef는 논리 포트를 모두 illegal로 두고, 자식 absDef는 상속한 뒤 필요한 포트만 required로 다시 설정합니다">
+        <figcaption>absDef 상속 — 부모는 논리 포트를 모두 illegal로 두고, 자식은 필요한 포트만 required로 다시 설정합니다.</figcaption>
+      </figure>
+
+      <p>
+        아래 그림은 버스 정의가 설계 연결까지 이어지는 순서입니다.
+        <strong>busDef</strong>에서 전체 신호 <strong>absDef</strong>와 신호 하나·IP별 <strong>absDef</strong>가 갈라집니다.
+        컴포넌트는 그중 하나를 bus interface로 고르고, 물리 포트는 portMap으로 논리 포트에 대응시킵니다.
+        Design에서는 그 인터페이스를 interconnection으로 연결합니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-Overview.svg"
+             alt="busDef에서 absDef, Component bus interface, Design interconnection으로 이어지는 Asicland Bus Model">
+        <figcaption>Asicland Bus Model — busDef → absDef → Component → Design interconnection</figcaption>
+      </figure>
+
+      <h2 id="sample"><span class="section-num">3.</span> 샘플 프로젝트</h2>
+      <p>
+        이 모델은 샘플 SoC
+        <a href="https://github.com/asicland/awm_prj_riscv_verilator_model" target="_blank" rel="noopener">awm_prj_riscv_verilator_model</a>
+        에서 실제로 쓰입니다. 버스 소스는 프로젝트의
+        <code>rvm_awm/library/asicland</code>
+        아래에 있습니다.
+      </p>
+
+      <h2 id="layers"><span class="section-num">4.</span> 계층</h2>
+      <table>
+        <thead>
+          <tr><th>구분</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>if_*</code></td>
+            <td>버스 정의(busDef / absDef). 이 절의 주제입니다.</td>
+          </tr>
+          <tr>
+            <td><code>ip_*</code></td>
+            <td>클록·리셋·패드 버스를 나누거나 합치는 helper IP(combiner / splitter).</td>
+          </tr>
+          <tr>
+            <td>Global_Library 카탈로그</td>
+            <td>VLNV 목록은 <a href="../global-library/ip-xact-bus-io.html">IP-XACT Bus(IO)</a>를 참고하세요.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="pages"><span class="section-num">5.</span> 하위 페이지</h2>
+      <table>
+        <thead>
+          <tr><th>페이지</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="if-pad.html">If_pad</a></td><td>칩/패드 IO 버스</td></tr>
+          <tr><td><a href="if-reset.html">If_reset</a></td><td>리셋 버스와 wire absDef</td></tr>
+          <tr><td><a href="if-clock.html">If_clock</a></td><td>클록 버스와 wire_1ch</td></tr>
+          <tr><td><a href="if-intr.html">If_intr</a></td><td>인터럽트 소스 버스</td></tr>
+          <tr><td><a href="if-ahb.html">If_ahb</a></td><td>AHB3-Lite busDef / absDef 패턴</td></tr>
+          <tr><td><a href="if-apb.html">If_apb</a></td><td>APB4 busDef / absDef 패턴</td></tr>
+        </tbody>
+      </table>
+      <p>
+        이 문서 묶음에서는 <code>if_wire</code>, <code>if_event</code>, <code>if_hw_reset</code>, <code>if_xclk</code>, <code>if_xrst</code>는
+        Overview에서만 언급하고 별도 페이지는 두지 않습니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120403"></script>
+</body>
+</html>

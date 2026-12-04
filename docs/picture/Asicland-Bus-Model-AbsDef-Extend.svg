@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img" aria-label="부모 absDef를 상속해 필요한 논리 포트만 required로 다시 설정">
+  <rect width="960" height="530" fill="#f8fafc"/>
+  <text x="480" y="36" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f172a">absDef 상속</text>
+
+  <rect x="28" y="64" width="340" height="400" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="198" y="100" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#713f12">부모 absDef</text>
+  <text x="198" y="124" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#854d0e">논리 포트 이름을 모두 기록</text>
+  <text x="198" y="150" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">ahb3lite_absdef</text>
+  <line x1="48" y1="168" x2="348" y2="168" stroke="#eab308" stroke-width="1"/>
+
+  <text x="64" y="196" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#78716c">논리 포트</text>
+  <text x="250" y="196" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#78716c">presence</text>
+
+  <rect x="48" y="210" width="300" height="40" rx="6" fill="#fffbeb"/>
+  <text x="64" y="236" font-family="Consolas, monospace" font-size="14" fill="#1e293b">HADDR</text>
+  <text x="250" y="236" font-family="Consolas, monospace" font-size="14" font-weight="600" fill="#b91c1c">illegal</text>
+
+  <rect x="48" y="258" width="300" height="40" rx="6" fill="#fffbeb"/>
+  <text x="64" y="284" font-family="Consolas, monospace" font-size="14" fill="#1e293b">HWDATA</text>
+  <text x="250" y="284" font-family="Consolas, monospace" font-size="14" font-weight="600" fill="#b91c1c">illegal</text>
+
+  <rect x="48" y="306" width="300" height="40" rx="6" fill="#fffbeb"/>
+  <text x="64" y="332" font-family="Consolas, monospace" font-size="14" fill="#1e293b">HRDATA</text>
+  <text x="250" y="332" font-family="Consolas, monospace" font-size="14" font-weight="600" fill="#b91c1c">illegal</text>
+
+  <rect x="48" y="354" width="300" height="40" rx="6" fill="#fffbeb"/>
+  <text x="64" y="380" font-family="Consolas, monospace" font-size="14" fill="#1e293b">HREADY</text>
+  <text x="250" y="380" font-family="Consolas, monospace" font-size="14" font-weight="600" fill="#b91c1c">illegal</text>
+
+  <text x="198" y="430" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#854d0e">아직 연결에 쓰지 않음</text>
+
+  <rect x="530" y="64" width="400" height="186" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="730" y="98" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#14532d">자식 absDef · 전체 신호</text>
+  <text x="730" y="122" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">ahb3lite_rtl:all</text>
+  <text x="558" y="158" font-family="Consolas, monospace" font-size="13" fill="#1e293b">HADDR</text>
+  <text x="640" y="158" font-family="Consolas, monospace" font-size="13" font-weight="600" fill="#15803d">required</text>
+  <text x="748" y="158" font-family="Consolas, monospace" font-size="13" fill="#1e293b">HWDATA</text>
+  <text x="830" y="158" font-family="Consolas, monospace" font-size="13" font-weight="600" fill="#15803d">required</text>
+  <text x="558" y="186" font-family="Consolas, monospace" font-size="13" fill="#1e293b">HRDATA</text>
+  <text x="640" y="186" font-family="Consolas, monospace" font-size="13" font-weight="600" fill="#15803d">required</text>
+  <text x="748" y="186" font-family="Consolas, monospace" font-size="13" fill="#1e293b">HREADY</text>
+  <text x="830" y="186" font-family="Consolas, monospace" font-size="13" font-weight="600" fill="#15803d">required</text>
+  <text x="730" y="224" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#166534">필요한 포트를 required로 다시 설정</text>
+
+  <rect x="530" y="278" width="400" height="186" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="730" y="312" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#1e3a8a">자식 absDef · 신호 하나</text>
+  <text x="730" y="336" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">ahb3lite_rtl:haddr</text>
+  <text x="558" y="372" font-family="Consolas, monospace" font-size="13" fill="#1e293b">HADDR</text>
+  <text x="640" y="372" font-family="Consolas, monospace" font-size="13" font-weight="600" fill="#15803d">required</text>
+  <text x="558" y="404" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">HWDATA, HRDATA, HREADY</text>
+  <text x="820" y="404" font-family="Consolas, monospace" font-size="13" font-weight="600" fill="#b91c1c">illegal</text>
+  <text x="730" y="438" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#1e40af">바꾸지 않은 포트는 부모의 illegal을 상속</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <line x1="368" y1="150" x2="522" y2="140" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="368" y1="380" x2="522" y2="370" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="430" y="132" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#475569">상속</text>
+  <text x="430" y="360" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#475569">상속</text>
+
+  <text x="480" y="504" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">예: AHB3-Lite. 보이는 신호는 일부입니다.</text>
+</svg>

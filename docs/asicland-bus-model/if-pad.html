@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If_pad — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="if-pad.html">
+  <link rel="alternate" hreflang="en" href="if-pad.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_pad</nav>
+    <article>
+      <h1>If_pad</h1>
+      <p class="error-toc">
+        <a href="#purpose">용도</a>
+        <a href="#busdef">busDef</a>
+        <a href="#absdef">absDef 패턴</a>
+        <a href="#usage">설계에서 쓰는 법</a>
+        <a href="#catalog">카탈로그</a>
+      </p>
+
+      <h2 id="purpose"><span class="section-num">1.</span> 용도</h2>
+      <p><code>if_pad</code>는 칩 바깥으로 나가는 <strong>패드·IO</strong> 신호를 IP-XACT 버스로 묶을 때 씁니다.
+        GPIO, UART, QSPI, 디버그 핀처럼 방향이 정해진 패드 그룹을 absDef로 표현합니다.</p>
+
+      <h2 id="busdef"><span class="section-num">2.</span> busDef</h2>
+
+        <p>대표 busDef는 다음과 같습니다.</p>
+        <ul>
+          <li><code>asicland:if_pad:pad:1.0</code> — 일반 패드 버스</li>
+          <li><code>asicland:if_pad:qspi_dual:1.0</code> — QSPI dual용 패드 버스</li>
+        </ul>
+
+      <h2 id="absdef"><span class="section-num">3.</span> absDef 패턴</h2>
+
+        <p>absDef는 IP·기능별로 나뉩니다. 예:</p>
+        <table>
+          <thead><tr><th>VLNV</th><th>Desc</th></tr></thead>
+          <tbody>
+            <tr><td><code>asicland:if_pad:gpio:1.0</code></td><td>GPIO 패드 그룹</td></tr>
+            <tr><td><code>asicland:if_pad:uart:1.0</code></td><td>UART 패드 그룹</td></tr>
+            <tr><td><code>asicland:if_pad:wire:in</code> / <code>out</code> / <code>inout</code></td><td>단방향·양방향 wire 패드</td></tr>
+            <tr><td><code>asicland:if_pad:qspi_dual:1.0</code></td><td>QSPI dual 패드 absDef</td></tr>
+            <tr><td><code>asicland:if_pad:absdef_cpu:1.0</code> 등</td><td>CPU/IP0–IP2용 공통 absDef</td></tr>
+          </tbody>
+        </table>
+        <p>
+          패드 버스를 나누거나 합칠 때는 같은 트리의 <code>ip_pad</code> combiner / splitter IP를 함께 쓸 수 있습니다.
+        </p>
+
+      <p>
+        아래 그림은 이 라이브러리에 있는 absDef의 extends 관계입니다.
+        화살표는 부모에서 자식으로 상속한다는 뜻입니다.
+        화살표가 없는 상자는 다른 absDef를 상속하지 않습니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-AbsDef-Extend-if_pad.svg"
+             alt="if_pad absDef extends 관계">
+        <figcaption>if_pad absDef 상속. 노란 상자는 위에서 아래로 상속하고, 오른쪽 묶음은 마지막 노란 상자를 extends합니다. 파란 상자는 다른 absDef를 상속하지 않습니다.</figcaption>
+      </figure>
+
+      <h2 id="usage"><span class="section-num">4.</span> 설계에서 쓰는 법</h2>
+
+        <p>
+          Component의 bus interface에 위 absDef를 지정하고, 물리 포트를 logical에 portMap합니다.
+          Design에서는 칩 top 패드와 주변 IP 사이를 같은 VLNV로 interconnection합니다.
+          SoC마다 <code>uart_pad</code> 같은 새 busDef를 만들지 않는 것이 이 모델의 목적입니다.
+        </p>
+
+      <h2 id="catalog"><span class="section-num">5.</span> 카탈로그</h2>
+      <p>
+        전체 VLNV 목록은 <a href="../global-library/ip-xact-bus-io.html">IP-XACT Bus(IO)</a>의 <code>if_pad</code> 구간을 참고하세요.
+        상위 개념은 <a href="overview.html">Overview</a>에 있습니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120403"></script>
+</body>
+</html>

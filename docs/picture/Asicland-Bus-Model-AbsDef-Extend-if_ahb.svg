@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="342" viewBox="0 0 960 342" role="img" aria-label="if_ahb absDef extends">
+  <rect width="960" height="342" fill="#f8fafc"/>
+  <text x="480" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f172a">if_ahb absDef</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="24" y="148.0" width="195" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="121.5" y="170.0" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">ahb3lite_absdef:1.0</text>
+  <rect x="303" y="48" width="633" height="234" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="315" y="60" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="412.5" y="82" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:all</text>
+  <rect x="522" y="60" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="619.5" y="82" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:haddr</text>
+  <rect x="729" y="60" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="826.5" y="82" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:hburst</text>
+  <rect x="315" y="104" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="412.5" y="126" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:hmastlock</text>
+  <rect x="522" y="104" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="619.5" y="126" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:hprot</text>
+  <rect x="729" y="104" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="826.5" y="126" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:hrdata</text>
+  <rect x="315" y="148" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="412.5" y="170" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:hready</text>
+  <rect x="522" y="148" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="619.5" y="170" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:hreadyout</text>
+  <rect x="729" y="148" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="826.5" y="170" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:hresp</text>
+  <rect x="315" y="192" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="412.5" y="214" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:hsel</text>
+  <rect x="522" y="192" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="619.5" y="214" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:hsize</text>
+  <rect x="729" y="192" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="826.5" y="214" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:htrans</text>
+  <rect x="315" y="236" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="412.5" y="258" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:hwdata</text>
+  <rect x="522" y="236" width="195" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="619.5" y="258" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">ahb3lite_rtl:hwrite</text>
+  <line x1="219" y1="165.0" x2="302" y2="165.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="261.0" y="159.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">extends</text>
+</svg>

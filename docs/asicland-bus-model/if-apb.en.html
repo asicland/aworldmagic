@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If_apb — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="if-apb.html">
+  <link rel="alternate" hreflang="en" href="if-apb.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_apb</nav>
+    <article>
+      <h1>If_apb</h1>
+      <p class="error-toc">
+        <a href="#purpose">Purpose</a>
+        <a href="#busdef">busDef</a>
+        <a href="#absdef">absDef pattern</a>
+        <a href="#usage">How designs use it</a>
+        <a href="#catalog">Catalog</a>
+      </p>
+
+      <h2 id="purpose"><span class="section-num">1.</span> Purpose</h2>
+      <p><code>if_apb</code> covers <strong>APB4</strong> and decode buses.
+        Like AHB, it keeps a base absDef plus full / per-signal rtl absDefs and decode absDefs.</p>
+
+      <h2 id="busdef"><span class="section-num">2.</span> busDef</h2>
+
+        <ul>
+          <li><code>asicland:if_apb:apb4:1.0</code> — APB4 busDef in the library tree</li>
+          <li><code>asicland:if_apb:apb4_decode:1.0</code> — decode bus</li>
+        </ul>
+        <p>
+          Some conversion notes use vendor <code>aignacio</code> for a busDef.
+          Match the VLNV that the design actually references against the asicland tree.
+        </p>
+
+      <h2 id="absdef"><span class="section-num">3.</span> absDef pattern</h2>
+
+        <table>
+          <thead><tr><th>VLNV</th><th>Desc</th></tr></thead>
+          <tbody>
+            <tr><td><code>asicland:if_apb:apb4_absdef:1.0</code></td><td>Base absDef</td></tr>
+            <tr><td><code>asicland:if_apb:apb4_absdef:0</code> … <code>9</code> / <code>last</code></td><td>Numbered / slot absDefs</td></tr>
+            <tr><td><code>asicland:if_apb:apb4_rtl:all</code></td><td>Full APB signal set</td></tr>
+            <tr><td><code>asicland:if_apb:apb4_rtl:psel</code> and similar</td><td>Per-signal slices</td></tr>
+            <tr><td><code>asicland:if_apb:apb4_decode_rtl:1.0</code></td><td>Decode RTL absDef</td></tr>
+          </tbody>
+        </table>
+
+      <p>
+        The figure below is the extends relationship of the absDefs in this library.
+        An arrow means the child absDef extends the parent.
+        A box with no arrow does not extend another absDef.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-AbsDef-Extend-if_apb.svg"
+             alt="if_apb absDef extends relationship">
+        <figcaption>if_apb absDef inheritance. Amber boxes extend downward. The group on the right extends the last amber box. Blue boxes do not extend another absDef.</figcaption>
+      </figure>
+
+      <h2 id="usage"><span class="section-num">4.</span> How designs use it</h2>
+
+        <p>
+          Pick the rtl absDef you need for APB master/slave interfaces and portMap the pins.
+          Connect decoder and peripherals with decode-family VLNVs.
+          See the <code>if_apb</code> block in the Bus(IO) catalog for the full list.
+        </p>
+
+      <h2 id="catalog"><span class="section-num">5.</span> Catalog</h2>
+      <p>
+        For the full VLNV list, see the <code>if_apb</code> block in
+        <a href="../global-library/ip-xact-bus-io.en.html">IP-XACT Bus(IO)</a>.
+        For the overall model, see <a href="overview.en.html">Overview</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120403"></script>
+</body>
+</html>

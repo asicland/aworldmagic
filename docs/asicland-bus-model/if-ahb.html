@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If_ahb — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="if-ahb.html">
+  <link rel="alternate" hreflang="en" href="if-ahb.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_ahb</nav>
+    <article>
+      <h1>If_ahb</h1>
+      <p class="error-toc">
+        <a href="#purpose">용도</a>
+        <a href="#busdef">busDef</a>
+        <a href="#absdef">absDef 패턴</a>
+        <a href="#usage">설계에서 쓰는 법</a>
+        <a href="#catalog">카탈로그</a>
+      </p>
+
+      <h2 id="purpose"><span class="section-num">1.</span> 용도</h2>
+      <p><code>if_ahb</code>는 <strong>AHB3-Lite</strong> 연결을 위한 Asicland 버스 묶음입니다.
+        전체 신호를 한 absDef에 몰아넣기보다, 기본 absDef에서 신호를 illegal로 두고 필요한 신호만 required로 여는 패턴을 씁니다.</p>
+
+      <h2 id="busdef"><span class="section-num">2.</span> busDef</h2>
+
+        <p>busDef: <code>asicland:if_ahb:ahb3lite:1.0</code></p>
+
+      <h2 id="absdef"><span class="section-num">3.</span> absDef 패턴</h2>
+
+        <table>
+          <thead><tr><th>VLNV</th><th>Desc</th></tr></thead>
+          <tbody>
+            <tr><td><code>asicland:if_ahb:ahb3lite_absdef:1.0</code></td><td>기준 absDef. 모든 logical presence가 illegal</td></tr>
+            <tr><td><code>asicland:if_ahb:ahb3lite_rtl:all</code></td><td>전체 신호 required. 샘플 SoC AHB 인터페이스에 사용</td></tr>
+            <tr><td><code>asicland:if_ahb:ahb3lite_rtl:haddr</code> 등</td><td>해당 logical만 required인 slice absDef</td></tr>
+          </tbody>
+        </table>
+        <p>
+          slice absDef는 <code>ahb3lite_absdef</code>를 extend합니다. version 이름이 logical 소문자인 항목이 그 신호 전용입니다.
+        </p>
+
+      <p>
+        아래 그림은 이 라이브러리에 있는 absDef의 extends 관계입니다.
+        화살표는 부모에서 자식으로 상속한다는 뜻입니다.
+        화살표가 없는 상자는 다른 absDef를 상속하지 않습니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/Asicland-Bus-Model-AbsDef-Extend-if_ahb.svg"
+             alt="if_ahb absDef extends 관계">
+        <figcaption>if_ahb absDef 상속. 노란 상자는 위에서 아래로 상속하고, 오른쪽 묶음은 마지막 노란 상자를 extends합니다. 파란 상자는 다른 absDef를 상속하지 않습니다.</figcaption>
+      </figure>
+
+      <h2 id="usage"><span class="section-num">4.</span> 설계에서 쓰는 법</h2>
+
+        <p>
+          일반 AHB 포트에는 <code>ahb3lite_rtl:all</code>을 씁니다.
+          물리 포트가 없는 신호(예: 일부 블록의 <code>HMASTLOCK</code>)는 portMap에서 생략하고, absDef presence는 그대로 둡니다.
+        </p>
+
+      <h2 id="catalog"><span class="section-num">5.</span> 카탈로그</h2>
+      <p>
+        전체 VLNV 목록은 <a href="../global-library/ip-xact-bus-io.html">IP-XACT Bus(IO)</a>의 <code>if_ahb</code> 구간을 참고하세요.
+        상위 개념은 <a href="overview.html">Overview</a>에 있습니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120403"></script>
+</body>
+</html>

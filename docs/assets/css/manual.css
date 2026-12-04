@@ -387,6 +387,16 @@ th { background: #f1f5f9; font-weight: 600; }
 
 tr:nth-child(even) { background: #fafbfc; }
 
+/* Vendor groups in IP tables: light green / light yellow alternating */
+tr.vendor-freechip > td,
+tr.vendor-zipcpu > td,
+tr.vendor-asicland > td,
+tr.vendor-if-even > td { background: #f0fdf4; }
+tr.vendor-opencores > td,
+tr.vendor-aignacio > td,
+tr.vendor-if-odd > td { background: #fefce8; }
+td.url-merged { vertical-align: middle; }
+
 /* Code */
 code {
   font-family: Consolas, "Courier New", monospace;

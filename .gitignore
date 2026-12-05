@@ -2,7 +2,6 @@
 *.swp
 ~$*.xlsx
 *.tlog
-*.zip
 *.tar.gz
 .vscode
 .qtcreator

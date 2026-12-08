@@ -1,4 +1,26 @@
 
+[2026.12 | Version 1.5]
+- Create a Design Wrapper from Project > New or a selected component, and save its connections as off-page
+- Double-click a design component to open its child HW Design; press D on a design-tree leaf to open HW Design
+- Open XML in the built-in editor or in an external application
+- Copy VLNV, name, XML path, folder, or project path from trees and document tabs
+- Component Editor shows Instantiations, Memory maps, and Address spaces
+- Configurable elements split Value and f(x); generated Verilog passes parent parameters
+- Abstraction Definition wire ports use local, inherit, and illegal tabs; master and slave may share a name
+- Port Maps show Presence, resolved by parameter name or id
+- HW Design adds All Off-Page and Rearrange Buses; drawing tools follow a torn-off window
+- Text editor: Ctrl+F find bar and Ctrl+G go to line
+- Simulation, test bench, test case, and regression commands load from awm.sim_cfg.json
+- $(REPO_*) and ${REPO_*} resolve to the same project roots
+- Make TestBench can generate Verilog for the selected view into each design XML folder, then write that view's file list
+- Regression starts from a dialog that picks the test bench and test cases
+- Tool server type is Remote, WSL, Local Windows, or Local Linux
+- WSL simulation reads the local log, and Break stops the Windows process tree
+- A WSL run requires Ubuntu as the default distribution
+- A wide interconnection no longer overflows the design canvas
+- Global Library REPO_DESIGN, REPO_AWM, REPO_SIM, REPO_IMPL, and REPO_TOOL resolve beside the component XML, including validation
+- Copy, Excel, and ZIP of Global Library vendors arm.com and andes require a license
+
 [2026.09 | Version 1.4]
 - Metro Dark Theme with Accent (Olive default) and a native title bar
 - New Project is a Metro dialog: folder picker, SOC name, Custom Ver0/Ver1 templates

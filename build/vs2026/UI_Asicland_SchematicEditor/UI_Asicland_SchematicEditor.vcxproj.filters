@@ -1,0 +1,571 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{413c6baa-505d-43fd-9d9e-6a7adf831937}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\SchematicEditor">
+      <UniqueIdentifier>{f6e253e3-70ac-47d0-acc8-f066719a270b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common">
+      <UniqueIdentifier>{2c8b672d-9523-4c44-82aa-54909588134b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\graphicsitems">
+      <UniqueIdentifier>{e6aeface-5d8a-4862-b1b8-19efdf63b82f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\SchematicEditor\_AAAAAA">
+      <UniqueIdentifier>{4153d331-9a6d-4738-a2c6-0e44ff51ddd4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\SchematicEditor\SchematicAutoConnector">
+      <UniqueIdentifier>{44f6f3bc-3847-4213-ab8d-47462e2d9555}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ui_asicland_schematiceditor_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <QtMoc Include="UI_Asicland_SchematicEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <ClCompile Include="UI_Asicland_SchematicEditor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\RouteConnRefIdentityResolver.h">
+      <Filter>UI\Common\graphicsitems</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\AWMKactusComponentResolverBridge.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\Phase4SelectionAuthorityProbe.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAbnormalOverlayItem.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAwmReloadRoundTripVerifier.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAwmWritebackCandidate.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicBlockTitleRenderer.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentBlockItem.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentClipboard.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentInstanceNameResolver.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentVLNVRegistry.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionCreateRequest.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionDirectionRule.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionHandoffPort.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionIdentityCandidate.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionMeaningSnapshot.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionPairValidator.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionRecord.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionRegistry.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionSession.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionUndoCandidate.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionUndoController.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectorInterfaceMap.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignAbnormalIssue.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignAbnormalValidator.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignDiagramColorProfile.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignDiagramColorProfileStore.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignExportSnapshot.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignExportSnapshotBuilder.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignGraphEdge.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignGraphRegistry.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignIsPresentEvaluator.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDl1OpenContext.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditingHandoffPort.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorCommand.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorUndoCommands.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPlacementUndoController.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPlacementUndoCandidate.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPhase5RuntimeLog.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicMoveUndoController.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicMoveUndoCandidate.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactXmlReloadParser.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactXmlPreviewResult.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactXmlPreviewExporter.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactReloadInput.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactDesignObjectBuilder.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactDesignBuildResult.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactControlledWritebackExecutor.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEndpointIdentity.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicExecutionDispatcher.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicExecutionGuard.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicGridRenderer.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicHiddenWirePointItem.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIdentityRole.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInputInterpreter.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceBadgeFormatter.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceBindingModel.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceDescriptor.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceMetadataResolver.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceVisualAnnotationResolver.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterpretationContext.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPortItem.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadInputPolicy.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadPreviewBuilder.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadReconstructionResult.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadSnapshot.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadSnapshotBuilder.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicRoundTripProofChecker.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicRoundTripProofResult.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSceneGraphAdapter.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicScenePhase5Bridge.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\schematicselectablekind.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionAuthority.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionHandoffPort.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionOverlaySync.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionPolicy.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionTargetRef.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicStateController.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicTargetResolver.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicToolResolver.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicTopIoBlockItem.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicVisibilityHandoffPort.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicWireItem.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicWirePresentationState.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAutoConnector\SchematicAutoConnectorContext.h">
+      <Filter>UI\SchematicEditor\SchematicAutoConnector</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\DesignDetailView.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\RouteConnRefIdentityResolver.cpp">
+      <Filter>UI\Common\graphicsitems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\AWMKactusComponentResolverBridge.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\Phase4SelectionAuthorityProbe.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\Phase5RouteProofProbe.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAbnormalOverlayItem.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAwmReloadRoundTripVerifier.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAwmWritebackCandidate.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicBlockTitleRenderer.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentBlockItem.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentClipboard.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentInstanceNameResolver.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentVLNVRegistry.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionDirectionRule.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionHandoffPort.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionIdentityCandidate.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionMeaningSnapshot.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionPairValidator.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionRegistry.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionSession.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionUndoController.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectorInterfaceMap.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignAbnormalValidator.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignDiagramColorProfileStore.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignExportSnapshot.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignExportSnapshotBuilder.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignGraphRegistry.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignIsPresentEvaluator.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDialogCoordinator.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditingHandoffPort.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorCanvasView.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorCommand.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorHostView.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorScene.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorToolbarWidget.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorUndoCommands.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPlacementUndoController.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPhase5RuntimeLog.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicMoveUndoController.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactXmlReloadParser.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactXmlPreviewResult.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactXmlPreviewExporter.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactReloadInput.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactDesignObjectBuilder.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactDesignBuildResult.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEndpointIdentity.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicExecutionDispatcher.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicExecutionGuard.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicGridRenderer.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicHiddenWirePointItem.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInputInterpreter.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceBadgeFormatter.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceBindingModel.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceDescriptor.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceMetadataResolver.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceVisualAnnotationResolver.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactControlledWritebackExecutor.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPortItem.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadInputPolicy.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadPreviewBuilder.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadReconstructionResult.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadSnapshot.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadSnapshotBuilder.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicRoundTripProofChecker.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicRoundTripProofResult.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSceneGraphAdapter.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicScenePhase5Bridge.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionAuthority.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionHandoffPort.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionOverlaySync.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionPolicy.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionTargetRef.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicStateController.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicTargetResolver.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicToolResolver.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicTopIoBlockItem.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicVisibilityHandoffPort.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicWireItem.cpp">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAutoConnector\SchematicAutoConnector.cpp">
+      <Filter>UI\SchematicEditor\SchematicAutoConnector</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\DesignDetailView.h">
+      <Filter>UI\Common</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDialogCoordinator.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorCanvasView.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorHostView.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorScene.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorToolbarWidget.h">
+      <Filter>UI\SchematicEditor\_AAAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAutoConnector\SchematicAutoConnector.h">
+      <Filter>UI\SchematicEditor\SchematicAutoConnector</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

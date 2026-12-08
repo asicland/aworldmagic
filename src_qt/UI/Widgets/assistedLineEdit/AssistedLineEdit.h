@@ -1,0 +1,98 @@
+//-----------------------------------------------------------------------------
+// File: assistedlineedit.h
+//-----------------------------------------------------------------------------
+// Project: Kactus 2
+// Author: Joni-Matti Maatta
+// Date: 8.2.2011
+//
+// Description:
+// Assisted line edit widget.
+//-----------------------------------------------------------------------------
+
+#pragma once
+
+#include <UI/BuildOptionsH.h>
+
+namespace AL_UI
+{
+
+    class ILineContentMatcher;
+    class LineContentAssistWidget;
+
+    //-----------------------------------------------------------------------------
+    //! AssistedLineEdit class.
+    //-----------------------------------------------------------------------------
+    class AL_UI_EXPORT AssistedLineEdit : public QLineEdit
+    {
+        Q_OBJECT
+
+    public:
+
+        /*!
+         *  The constructor.
+         *
+         *      @param [in] parentWnd   The parent window of the line edit. Must not be null.
+         *      @param [in] parent      The parent widget. Can be null.
+         */
+        AssistedLineEdit(QWidget* parentWnd, QWidget* parent = 0);
+
+        /*!
+         *  The destructor.
+         */
+        ~AssistedLineEdit();
+
+        /*!
+         *  Sets the content matcher.
+         *
+         *      @param [in] matcher The matcher to set.
+         */
+        void setContentMatcher(ILineContentMatcher* matcher);
+
+        /*!
+         *  Filters events.
+         *
+         *      @param [in] obj  The event owner.
+         *      @param [in] e    The event.
+         */
+        bool eventFilter(QObject* obj, QEvent* e);
+
+    protected:
+
+        /*!
+         *  Handles the given key press event.
+         *
+         *      @param [in] e The key event.
+         */
+        void keyPressEvent(QKeyEvent* e);
+
+        /*!
+         *  Handles the focus in event.
+         */
+        void focusInEvent(QFocusEvent* e);
+
+        /*!
+         *  Handles the focus out event.
+         */
+        void focusOutEvent(QFocusEvent* e);
+
+    private:
+        // Disable copying.
+        AssistedLineEdit(AssistedLineEdit const& rhs);
+        AssistedLineEdit& operator=(AssistedLineEdit const& rhs);
+
+        //-----------------------------------------------------------------------------
+        // Data.
+        //-----------------------------------------------------------------------------
+
+        //! The main window.
+        QWidget* mainWnd_;
+
+        //! The content matcher.
+        ILineContentMatcher* matcher_;
+
+        //! Content assist list widget.
+        LineContentAssistWidget* contentAssist_;
+    };
+
+}; // end of 'namespace AL_UI'
+

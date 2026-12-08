@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="src_mvvm">
+      <UniqueIdentifier>{1d966d58-a5d2-423b-b500-436aa686fced}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_MainWindow">
+      <UniqueIdentifier>{df92d0f5-2da1-4135-9b14-69692016b5d4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_MainWindow\_AAA">
+      <UniqueIdentifier>{9fc4098d-677e-4a1f-9a1e-2b90d4d16e1c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_MainWindow\DockWidget">
+      <UniqueIdentifier>{ed347182-23bd-4ba4-881a-66e658fa4608}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_MainWindow\DockWidget\RightToolBar">
+      <UniqueIdentifier>{99b99c0d-d3ba-47c1-82ba-9d5a353a164c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_MainWindow\_BuildOptions">
+      <UniqueIdentifier>{e8752444-49f1-403a-bd23-c41c0ada2efe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_MainWindow\MultiWindow">
+      <UniqueIdentifier>{b8e4c1a2-3f5d-4e9b-8c2a-1d7f6e0a4b3c}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="al_mainwindow_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClCompile Include="AL_MainWindow.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="AL_MainWindow.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_MainWindow\BuildOptions.h">
+      <Filter>src_mvvm\AL_MainWindow\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_MainWindow\BuildOptionsH.h">
+      <Filter>src_mvvm\AL_MainWindow\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\TabDragCursor.h">
+      <Filter>src_mvvm\AL_MainWindow\MultiWindow</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\AWMWidget.cpp">
+      <Filter>src_mvvm\AL_MainWindow\_AAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\MainWindow.cpp">
+      <Filter>src_mvvm\AL_MainWindow\_AAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\TabDragController.cpp">
+      <Filter>src_mvvm\AL_MainWindow\MultiWindow</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\TabDragCursor.cpp">
+      <Filter>src_mvvm\AL_MainWindow\MultiWindow</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\DesignTabHostWindow.cpp">
+      <Filter>src_mvvm\AL_MainWindow\MultiWindow</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\DesignTabSession.cpp">
+      <Filter>src_mvvm\AL_MainWindow\MultiWindow</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\SettingManager.cpp">
+      <Filter>src_mvvm\AL_MainWindow\_AAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\utility.cpp">
+      <Filter>src_mvvm\AL_MainWindow\_AAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\WorkspaceSettings.cpp">
+      <Filter>src_mvvm\AL_MainWindow\_AAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\Handler.cpp">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\Base_RightToolBar.cpp">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ConnectionEditor.cpp">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ContextHelp.cpp">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\InterfaceEditor.cpp">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\AdhocPortEditor.cpp">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ComponentInstanceDetail.cpp">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ConfigurationDetail.cpp">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\BuildOptions.cpp">
+      <Filter>src_mvvm\AL_MainWindow\_BuildOptions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\SimulationTestCaseBuild.cpp">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\SimulationMakeTestBench.cpp">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\SimulationTestCaseRegression.cpp">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\AWMWidget.h">
+      <Filter>src_mvvm\AL_MainWindow\_AAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\MainWindow.h">
+      <Filter>src_mvvm\AL_MainWindow\_AAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\TabDragController.h">
+      <Filter>src_mvvm\AL_MainWindow\MultiWindow</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\DesignTabHostWindow.h">
+      <Filter>src_mvvm\AL_MainWindow\MultiWindow</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\DesignTabSession.h">
+      <Filter>src_mvvm\AL_MainWindow\MultiWindow</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\SettingManager.h">
+      <Filter>src_mvvm\AL_MainWindow\_AAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\WorkspaceSettings.h">
+      <Filter>src_mvvm\AL_MainWindow\_AAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\Handler.h">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\AdhocPortEditor.h">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\Base_RightToolBar.h">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ComponentInstanceDetail.h">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ConfigurationDetail.h">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ConnectionEditor.h">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ContextHelp.h">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\InterfaceEditor.h">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\SimulationTestCaseBuild.h">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\SimulationMakeTestBench.h">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\SimulationTestCaseRegression.h">
+      <Filter>src_mvvm\AL_MainWindow\DockWidget\RightToolBar</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\utility.h">
+      <Filter>src_mvvm\AL_MainWindow\_AAA</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

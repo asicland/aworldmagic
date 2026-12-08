@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{CEC96879-4CCF-49B1-8C33-BFAE798AF895}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core;gui;network;xml</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core;gui;network;xml</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+    <Import Project="..\ThirdParty\QXlsxVersion.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+    <Import Project="..\ThirdParty\QXlsxVersion.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalOptions>/D "AL_BEHAVIOR_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>AL_Behavior/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalOptions>/D "AL_BEHAVIOR_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>AL_Behavior/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(QXlsxHeaderRoot);..\..\..\src_qt\Plugins\VerilogImport;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>QXlsx_SHAREDLIB;AL_BEHAVIOR_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(QXlsxHeaderRoot);..\..\..\src_qt\Plugins\VerilogImport;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>QXlsx_SHAREDLIB;AL_BEHAVIOR_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\BuildOptions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\Base_awmsock.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\RealSocket.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirCommand.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirDispatch.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirFileTransfer.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirSocket.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Archive\TarZip.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Archive\ZipCryptoWriter.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Base.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\FileDownload.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUpload.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUploadMulti.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\Base_make.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\impl\Base_impl.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\impl\make_syn.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\Base_sim.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\make_run.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\make_tb.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\make_tc.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\Command.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\FileDownloader.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\FileUploader.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\Wire.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\SendCommand.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Base_simul.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\Base_simul_irun.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\MakeTestBench.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\TestCaseBuild.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\TestCaseRegression.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\SyncProject.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Analyze.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Base_syn.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Compile.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Elaborate.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Utils\TestBench.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_Archive.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_Client.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_IPXact.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_IPXActModels.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_MassMgr.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_Project.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_TextParser.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Design.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\Connection.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ComponentExcelExporter.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\GlobalLibrary.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\CopyGLibToPrjLib.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\CopyGLibToGLib.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\BehaviorComponent.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\BehaviorComponentList.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ComponentTemp.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ComponentExcel.cpp">
+      <ObjectFileName>$(IntDir)ProjectDesignComponentExcel.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\DesignExcelExporter.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\CopyToDesign.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\NewDesign.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ViewsDisplay.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ViewFileList.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\DeleteDesign.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\DesignR.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\Chip.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\Platform.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\System.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\VerilogListFileWriter.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\BusR.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\PrjLibComponentExcel.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\RenameVlnv.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\CopyVlnv.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\ComponentR.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\VerilogGenerator.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Project\Base_prj.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\Base_prjcr.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\Create.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\CreateV1.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\GlobalLibraray\NewBus.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\RunSimulation.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\BuildAndRunTestCase.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\Compile_py.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\MakeTestBench_py.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\Run.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\SyncRemoteProject.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Sdc\IpSdcGenerator.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\TextParser\Simulation\MakeTestBenchLog.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\TextParser\Simulation\TestCaseBuildLog.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\TextParser\Simulation\TestCaseRegressionLog.cpp" />
+    <ClCompile Include="AL_Behavior.cpp" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\BuildOptions.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\BuildOptionsH.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\Base_awmsock.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\RealSocket.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirDispatch.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirHandlers.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirProtocol.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirSocket.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Base.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\FileDownload.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUpload.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUploadMulti.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\Base_make.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\impl\Base_impl.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\impl\make_syn.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\Base_sim.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\make_run.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\make_tb.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\make_tc.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\Command.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\FileDownloader.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\FileUploader.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\Wire.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\SendCommand.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Base_simul.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\Base_simul_irun.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\MakeTestBench.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\TestCaseBuild.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\TestCaseRegression.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\SyncProject.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Analyze.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Base_syn.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Compile.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Elaborate.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Utils\TestBench.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Factory.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Archive\TarZip.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Archive\ZipCryptoWriter.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Design.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\Connection.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ComponentExcelExporter.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\GlobalLibrary.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\CopyGLibToPrjLib.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\CopyGLibToGLib.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\BehaviorComponent.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\BehaviorComponentList.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ComponentTemp.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ComponentExcel.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\DesignExcelExporter.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\CopyToDesign.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\NewDesign.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ViewsDisplay.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ViewFileList.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\DeleteDesign.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\DesignR.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\Chip.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\Platform.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\System.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\VerilogListFileWriter.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\BusR.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\PrjLibComponentExcel.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\RenameVlnv.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\CopyVlnv.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\ComponentR.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\VerilogGenerator.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\Base_prjcr.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Behavior\Project\Base_prj.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\CommonDef.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\Create.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\CreateV1.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\Base_py.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\CreateProject.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\CreateProjectDesign.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\GlobalLibraray\NewBus.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\RunSimulation.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\BuildAndRunTestCase.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\Compile_py.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\MakeTestBench_py.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\Run.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\SyncRemoteProject.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\TestPython.h" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_Python.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\Base_py.cpp">
+      <ObjectFileName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(IntDir)Python\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\CreateProject.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\CreateProjectDesign.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\TestPython.cpp" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Sdc\IpSdcGenerator.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\TextParser\Simulation\MakeTestBenchLog.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\TextParser\Simulation\TestCaseBuildLog.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\TextParser\Simulation\TestCaseRegressionLog.h" />
+    <ClInclude Include="AL_Behavior.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AL_Comm\AL_Comm.vcxproj">
+      <Project>{52f4e646-0176-4f14-864d-62eb7735754d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Interface\AL_Interface.vcxproj">
+      <Project>{1b0ad15e-fc22-4b76-a30b-43cf454c0fba}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Signal2\AL_Signal2.vcxproj">
+      <Project>{a29f44a2-d769-46b9-a160-49decf51146d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Sim\AL_Sim.vcxproj">
+      <Project>{ED9692D4-37C0-4226-842F-FE3BF66D3F79}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AWorldMagicAPI\AWorldMagicAPI.vcxproj">
+      <Project>{4ef79bb4-62c5-49f5-9040-e2e1aa8065d5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\IPXACTmodels\IPXACTmodels.vcxproj">
+      <Project>{e389ef70-8c65-4b67-a993-ce02bfadcc54}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\KactusAPI\KactusAPI.vcxproj">
+      <Project>{78ef3875-840f-4fc8-964d-77262692fbef}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\OpenSource\QXlsx\QXlsx\QXlsx.vcxproj">
+      <Project>{E7F8A9B0-C1D2-4567-8901-ABCDEF123456}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

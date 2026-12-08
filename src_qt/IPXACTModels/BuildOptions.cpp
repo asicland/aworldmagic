@@ -1,0 +1,1 @@
+#include <IPXACTModels/BuildOptions.h>

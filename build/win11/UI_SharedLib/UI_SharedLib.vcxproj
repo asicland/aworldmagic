@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{48CE400A-1D1C-498B-829D-C683671CCE44}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core;gui;widgets;help;printsupport;quickwidgets;svg;xml</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core;gui;widgets;help;printsupport;quickwidgets;svg;xml</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalOptions>/MP /D "AL_UI_DLL"  /D _CRT_SECURE_NO_WARNINGS %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>UI/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>libtcl91.dll.a;libtcl9tk91.dll.a;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalOptions>/MP /D "AL_UI_DLL"  /D _CRT_SECURE_NO_WARNINGS %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>UI/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>UI_SHAREDLIB_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>UI_SHAREDLIB_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\ProjectExporter.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\ProjectImporter.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\ProjectZipDialogPath.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\DesignDiagram.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConnectionEditor\ConnectionEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ActiveViewDelegate.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ActiveViewEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ActiveViewModel.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ConfigurationEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentDesignDiagram.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\BuildOptions.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\BuildOptionsH.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\Association\Associable.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\Association\Association.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\Association\AssociationAddCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\Association\AssociationChangeEndpointCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\Association\AssociationRemoveCommand.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ComponentInstanceEditor.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ConnectionEditor\AdHocBoundColumns.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConnectionEditor\AdHocBoundsModel.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\DesignCompletionModel.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\DesignDiagramResolver.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\DesignWidget.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\DesignWidgetFactory.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\DesignWidgetFactoryImplementation.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\ComponentEditorEx.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\ComponentEditorByProjectDesign.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\DrawingBoard\DrawingBoard.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\CommonGraphicsUndoCommands.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\ComponentItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\ConnectionEndpoint.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\ConnectionUndoCommands.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\ExpandableItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumn.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnAddCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnConstants.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnLayout.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnUndoCommands.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsConnection.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsExpandCollapseItem.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsItemTypes.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsLineEdit.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsRectButton.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\IGraphicsItemStack.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\VisualizerItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\DeleteWorkspaceDialog\DeleteWorkspaceDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfaceEditor.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ImageExporter.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfacePortMapColumns.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfacePortMapDelegate.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfacePortMapModel.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ImportEditorDialog\MetroImportFromRtlDialog.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\LibrarySettingsDialog\LibrarySettingsColumns.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\LibrarySettingsDialog\LibrarySettingsDelegate.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\LibrarySettingsDialog\LibrarySettingsDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\LibraryErrorModel.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ObjectSelectionDialog\ObjectSelectionDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ObjectRemoveDialog\ObjectRemoveDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewWorkspaceDialog\NewWorkspaceDialog.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\ObjectSelectionDialog\ObjectSelectionListItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\FPGATreeWidget\FPGATreeWidget.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\TableViewDialog\TableViewDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\ItemExporter.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Help\HelpSystem\ContextHelpBrowser.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Help\HelpSystem\HelpSearchWidget.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdhocEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdhocPortEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\FPGATreeWidget\FPGATreeFilter.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\FPGATreeWidget\FPGATreeView.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\TextEditor\TextEditorSyntaxHighlighter.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\BusDefinitionEditorEx.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx2\BusDefinitionEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionDefinitionEditor.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Header.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityColumns.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityDelegate.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityModel.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityPolicy.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\AdHocEnabled.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HWComponentItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HWDesignDiagram.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HWDesignWidget.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\LibraryItemSelectionFactory.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizard.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardConclusionPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\WelcomeScreen.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SplashScreen.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\componentPreviewBox\ComponentPreviewBoxQml.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\SystemDesign\SWComponentItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\listManager\DirListManager.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\listManager\DirListManagerModel.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\ProjectEditor\ProjectEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\SnippetTextEdit\SnippetHighlighter.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\SnippetTextEdit\SnippetTextEdit.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\DirectoryListSelector\DirectoryListSelector.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\vlnvEditor\VLNVContentMatcher.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\vlnvEditor\VLNVDataTree.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\vlnvEditor\VLNVEditor.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardDependencyPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardGeneralInfoPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardImportPage.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardIntroPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\TabDocument\TabDocument.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardPages.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardViewsPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ImportEditor.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\ComponentWizard\InstanceData.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ViewListModel.h" />
+    <ClInclude Include="ui_sharedlib_global.h" />
+    <QtMoc Include="UI_SharedLib.h" />
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\Association\Associable.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentDesignDiagram.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ComponentInstanceEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ActiveViewDelegate.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ActiveViewEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ActiveViewModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ConfigurationEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConnectionEditor\AdHocBoundsModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConnectionEditor\ConnectionEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\DesignCompletionModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\DesignDiagram.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\DesignDiagramResolver.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\DesignWidget.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\DesignWidgetFactoryImplementation.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\CommonGraphicsUndoCommands.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\ComponentItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\ConnectionEndpoint.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\ConnectionUndoCommands.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\ExpandableItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumn.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnAddCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnLayout.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnUndoCommands.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsConnection.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsExpandCollapseItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsLineEdit.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsRectButton.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\VisualizerItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ImageExporter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfaceEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfacePortMapDelegate.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfacePortMapModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\DeleteWorkspaceDialog\DeleteWorkspaceDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ImportEditorDialog\MetroImportFromRtlDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\LibrarySettingsDialog\LibrarySettingsDelegate.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\LibrarySettingsDialog\LibrarySettingsDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewWorkspaceDialog\NewWorkspaceDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ObjectRemoveDialog\ObjectRemoveDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ObjectSelectionDialog\ObjectSelectionDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ObjectSelectionDialog\ObjectSelectionListItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\TableViewDialog\TableViewDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\DrawingBoard\DrawingBoard.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionDefinitionEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx2\BusDefinitionEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\BusDefinitionEditorEx.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\ComponentEditorByProjectDesign.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\ComponentEditorEx.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\ComponentEditorShellContext.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\TextEditor\TextEditorSyntaxHighlighter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\FPGATreeWidget\FPGATreeFilter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\FPGATreeWidget\FPGATreeView.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\FPGATreeWidget\FPGATreeWidget.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Help\HelpSystem\ContextHelpBrowser.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Help\HelpSystem\HelpSearchWidget.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdhocEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdhocPortEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityDelegate.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityPolicy.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdHocEnabled.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWComponentItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWDesignDiagram.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWDesignWidget.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\ItemExporter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\LibraryErrorModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\LibraryItemSelectionFactory.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\ProjectExporter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\ProjectImporter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SplashScreen.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SystemDesign\SWComponentItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\WelcomeScreen.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\componentPreviewBox\ComponentPreviewBoxQml.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\DirectoryListSelector\DirectoryListSelector.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\listManager\DirListManager.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\listManager\DirListManagerModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\ProjectEditor\ProjectEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\SnippetTextEdit\SnippetHighlighter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\SnippetTextEdit\SnippetTextEdit.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\TabDocument\TabDocument.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\vlnvEditor\VLNVContentMatcher.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\vlnvEditor\VLNVDataTree.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\vlnvEditor\VLNVEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizard.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardConclusionPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardDependencyPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardGeneralInfoPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardImportPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardIntroPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardViewsPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ImportEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ViewListModel.cpp" />
+    <ClCompile Include="UI_SharedLib.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AL_Behavior\AL_Behavior.vcxproj">
+      <Project>{CEC96879-4CCF-49B1-8C33-BFAE798AF895}</Project>
+      <LinkLibraryDependencies>true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Interface\AL_Interface.vcxproj">
+      <Project>{1b0ad15e-fc22-4b76-a30b-43cf454c0fba}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Theme\AL_Theme.vcxproj">
+      <Project>{EFF0B987-8F60-4F7E-97C6-7CDF58BD9211}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Comm\AL_Comm.vcxproj">
+      <Project>{52f4e646-0176-4f14-864d-62eb7735754d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Signal2\AL_Signal2.vcxproj">
+      <Project>{a29f44a2-d769-46b9-a160-49decf51146d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AWorldMagicAPI\AWorldMagicAPI.vcxproj">
+      <Project>{4ef79bb4-62c5-49f5-9040-e2e1aa8065d5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\IPXACTmodels\IPXACTmodels.vcxproj">
+      <Project>{e389ef70-8c65-4b67-a993-ce02bfadcc54}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\KactusAPI\KactusAPI.vcxproj">
+      <Project>{78ef3875-840f-4fc8-964d-77262692fbef}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI\UI.vcxproj">
+      <Project>{6c337f1d-9a14-4cee-bb25-00a513c3fb0c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_Common\UI_Common.vcxproj">
+      <Project>{448a97b2-8588-4cdc-9bd4-f54817d6e7b9}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_Editor\UI_Editor.vcxproj">
+      <Project>{a6a2e9ce-a795-418d-9a2a-0886390add2c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_HWDesign\UI_HWDesign.vcxproj">
+      <Project>{aaf0f3e9-a0e3-4b7b-8b21-214bc5fa67cf}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_View\UI_View.vcxproj">
+      <Project>{ad85b91c-a28c-4c89-8326-56bb151a014c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_Widgets\UI_Widgets.vcxproj">
+      <Project>{e941cb63-1999-4275-ade5-4e5bcb622ccf}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_Views\UI_Views.vcxproj">
+      <Project>{c04b8499-c83f-445e-bb1a-2d554c7ddc95}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_Settings\UI_Settings.vcxproj">
+      <Project>{e1df6a65-1b7a-4723-9d39-3b7c86afb0f1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_HierarchyWidget\UI_HierarchyWidget.vcxproj">
+      <Project>{28c3dc11-de23-4ec0-8c01-232de35a63a1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_Validators\UI_Validators.vcxproj">
+      <Project>{ad70c1b8-f7e8-4f80-aaa8-16835b42a81e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_SystemDesign\UI_SystemDesign.vcxproj">
+      <Project>{51afd177-12ce-4396-a8fc-3a37abfe6f55}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_Delegates\UI_Delegates.vcxproj">
+      <Project>{3c5ad7c5-94a3-4165-a518-3cb76d0bb54c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_Dialogs\UI_Dialogs.vcxproj">
+      <Project>{6c795158-4c56-4bb2-b997-a41e3196466d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_wizards\UI_wizards.vcxproj">
+      <Project>{1c1851cf-d8da-4d2a-9d7e-e0a26809f537}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_SynthesisDialog\UI_SynthesisDialog.vcxproj">
+      <Project>{370989bd-d485-4bfa-a42a-69acc18b3985}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\OpenSource\QXlsx\QXlsx\QXlsx.vcxproj">
+      <Project>{e7f8a9b0-c1d2-4567-8901-abcdef123456}</Project>
+      <LinkLibraryDependencies>true</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\src_qt\UI\Help\Kactus2Help-CentOS7.qch" />
+    <None Include="..\..\..\src_qt\UI\Help\Kactus2Help-CentOS7.qhc" />
+    <None Include="..\..\..\src_qt\UI\Help\AwmHelp.qhc" />
+    <None Include="..\..\..\src_qt\UI\Help\kactus2help.qhcp" />
+    <CustomBuild Include="..\..\..\src_qt\UI\Help\Awmhelp.qhp">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">"C:\QT\6.9.3\debug\bin\qhelpgenerator.exe" "%(FullPath)" -o "$(OutDir)AwmHelp.qch"</Command>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Generating Qt Help Collection: %(Filename)</Message>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(OutDir)AwmHelp.qch</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(FullPath)</AdditionalInputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">"C:\QT\6.9.3\release\bin\qhelpgenerator.exe" "%(FullPath)" -o "$(OutDir)AwmHelp.qch"</Command>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Generating Qt Help Collection: %(Filename)</Message>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)AwmHelp.qch</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(FullPath)</AdditionalInputs>
+    </CustomBuild>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

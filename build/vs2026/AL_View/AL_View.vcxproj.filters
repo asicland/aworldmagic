@@ -1,0 +1,412 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="src_mvvm">
+      <UniqueIdentifier>{8f83ff63-70db-404e-bbc7-4b4fe5e1aea7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View">
+      <UniqueIdentifier>{074de3a7-d9b4-4456-84b8-2c68515bfc5a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\GlobalLibrary">
+      <UniqueIdentifier>{77527bb1-f394-4160-8115-0f87e5ccd8c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\ToolBar">
+      <UniqueIdentifier>{429d78c0-9969-47cf-8cc3-b8102cbcd38d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\Project">
+      <UniqueIdentifier>{ef41c8fc-c064-45c4-ae9a-fa94130a6383}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData">
+      <UniqueIdentifier>{b09f8657-4f7a-4e91-a611-20395f937568}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\ini">
+      <UniqueIdentifier>{f73cd450-f80c-4086-b274-4b108c2a5a64}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\ini\Asicland">
+      <UniqueIdentifier>{96341bff-6233-4000-9263-f424d76e7122}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\_CommonQml">
+      <UniqueIdentifier>{5c26d1e6-b199-4c2a-b0be-38e3e9cdcbc9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\_Base">
+      <UniqueIdentifier>{57ba63ed-b629-47b9-bea7-94c6614f7d72}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\TextArea">
+      <UniqueIdentifier>{bfda0617-b664-434e-8499-4ecf4d069977}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\Main">
+      <UniqueIdentifier>{a645349f-03b7-477c-a59d-815fff79ebae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\Resource">
+      <UniqueIdentifier>{c47de586-ffaa-4cae-951e-588d4c538fc0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\Resource\_main_menubar">
+      <UniqueIdentifier>{b312a06a-45a3-4596-ae2c-9f77603debdd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\Resource\_main_toolbar">
+      <UniqueIdentifier>{41212340-a433-4016-8fcf-da3b7d0864f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\Resource\_design_toolbar">
+      <UniqueIdentifier>{660391e8-ffbc-478a-8813-96e35699989c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\ToolBar\_Main">
+      <UniqueIdentifier>{868b9202-5349-488d-b405-bc6ec31cc24b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\ToolBar\_Right">
+      <UniqueIdentifier>{f709b042-fcbf-4110-9887-26d0c50a5527}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\Resource\_right_toolbar">
+      <UniqueIdentifier>{aabb0f02-3082-4e55-a1e1-4ee0d3abd51d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\Resource\_symbol">
+      <UniqueIdentifier>{f536a709-58b5-4394-9cc1-fa22b0683b9c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\Project\_Library">
+      <UniqueIdentifier>{9c4403e7-0ad2-4d59-aec4-83afa3e6c16b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\Project\_Design">
+      <UniqueIdentifier>{171501f5-93e7-4d4a-807b-4d83f4dee799}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\Project\_NewProject">
+      <UniqueIdentifier>{2ec95e04-3f78-4159-ab4e-e364af230249}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\_BuildOptions">
+      <UniqueIdentifier>{ac008aa4-57b6-41c7-8233-2657bb2d62c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\Simulation">
+      <UniqueIdentifier>{c471870a-1c11-4952-844c-7708b5a8e9db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_View\Project\_File">
+      <UniqueIdentifier>{0fa0b6fe-4b00-4d62-b807-a1163965823e}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="al_view_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClCompile Include="AL_View.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\..\src_mvvm\AL_View\Main\Window.h">
+      <Filter>src_mvvm\AL_View\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="AL_View.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_View\BuildOptions.h">
+      <Filter>src_mvvm\AL_View\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_View\BuildOptionsH.h">
+      <Filter>src_mvvm\AL_View\_BuildOptions</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\GlobalLibrary\GlobalLibraryTree.cpp">
+      <Filter>src_mvvm\AL_View\GlobalLibrary</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Project\Design.cpp">
+      <Filter>src_mvvm\AL_View\Project\_Design</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Project\LibraryTree.cpp">
+      <Filter>src_mvvm\AL_View\Project\_Library</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Base.cpp">
+      <Filter>src_mvvm\AL_View\_Base</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\TextArea\Log.cpp">
+      <Filter>src_mvvm\AL_View\TextArea</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\TextArea\DesignerShell.cpp">
+      <Filter>src_mvvm\AL_View\TextArea</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Main\MenuBar.cpp">
+      <Filter>src_mvvm\AL_View\Main</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Main\Window.cpp">
+      <Filter>src_mvvm\AL_View\Main</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\TextArea\Base1.cpp">
+      <Filter>src_mvvm\AL_View\TextArea</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\TextArea\ClipboardHelper.cpp">
+      <Filter>src_mvvm\AL_View\TextArea</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\ToolBar\MainToolBar.cpp">
+      <Filter>src_mvvm\AL_View\ToolBar\_Main</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\ToolBar\RightToolBar.cpp">
+      <Filter>src_mvvm\AL_View\ToolBar\_Right</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Project\NewProjectDlg.cpp">
+      <Filter>src_mvvm\AL_View\Project\_NewProject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\QmlDialog.cpp">
+      <Filter>src_mvvm\AL_View\_Base</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\BaseDlg.cpp">
+      <Filter>src_mvvm\AL_View\_Base</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\BuildOptions.cpp">
+      <Filter>src_mvvm\AL_View\_BuildOptions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Simulation\TestCaseSelectDlg.cpp">
+      <Filter>src_mvvm\AL_View\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Project\File.cpp">
+      <Filter>src_mvvm\AL_View\Project\_File</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\GlobalLibrary\GlobalLibraryTree.h">
+      <Filter>src_mvvm\AL_View\GlobalLibrary</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\Project\Design.h">
+      <Filter>src_mvvm\AL_View\Project\_Design</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\Project\LibraryTree.h">
+      <Filter>src_mvvm\AL_View\Project\_Library</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\Base.h">
+      <Filter>src_mvvm\AL_View\_Base</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\TextArea\Log.h">
+      <Filter>src_mvvm\AL_View\TextArea</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\TextArea\DesignerShell.h">
+      <Filter>src_mvvm\AL_View\TextArea</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\TextArea\Base1.h">
+      <Filter>src_mvvm\AL_View\TextArea</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\TextArea\ClipboardHelper.h">
+      <Filter>src_mvvm\AL_View\TextArea</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\ToolBar\MainToolBar.h">
+      <Filter>src_mvvm\AL_View\ToolBar\_Main</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\ToolBar\RightToolBar.h">
+      <Filter>src_mvvm\AL_View\ToolBar\_Right</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\Project\NewProjectDlg.h">
+      <Filter>src_mvvm\AL_View\Project\_NewProject</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\QmlDialog.h">
+      <Filter>src_mvvm\AL_View\_Base</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\BaseDlg.h">
+      <Filter>src_mvvm\AL_View\_Base</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\Simulation\TestCaseSelectDlg.h">
+      <Filter>src_mvvm\AL_View\Simulation</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\Project\File.h">
+      <Filter>src_mvvm\AL_View\Project\_File</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\Main\MenuBar.h">
+      <Filter>src_mvvm\AL_View\Main</Filter>
+    </QtMoc>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\src_mvvm\AL_View\GlobalLibrary\GlobalLibraryTree.qml">
+      <Filter>src_mvvm\AL_View\GlobalLibrary</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\AwmTreeView.qml">
+      <Filter>src_mvvm\AL_View\_CommonQml</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Project\DesignTree.qml">
+      <Filter>src_mvvm\AL_View\Project\_Design</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Project\LibraryTree.qml">
+      <Filter>src_mvvm\AL_View\Project\_Library</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutWin_hthwang.ini">
+      <Filter>AWorldMagicData\ini\Asicland</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\TextArea\Log.qml">
+      <Filter>src_mvvm\AL_View\TextArea</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\TextArea\DesignerShell.qml">
+      <Filter>src_mvvm\AL_View\TextArea</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_close.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_configure.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_export.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_global_library_configure.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_import.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_new.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_open.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_save.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_quit.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_run_fpga.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_run_simulate.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_run_synthesis.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_system_about.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_system_edit_textfile.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_system_help.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_system_manual_reload.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_system_preference.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_menubar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_toolbar_edit.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_toolbar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_toolbar_global_library_configure.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_toolbar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_toolbar_manual_reload.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_toolbar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_toolbar_project_configure.svg">
+      <Filter>src_mvvm\AL_View\Resource\_main_toolbar</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\ToolBar\MainToolBar.qml">
+      <Filter>src_mvvm\AL_View\ToolBar\_Main</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\ToolBar\ToolButtonDesignIcon.qml">
+      <Filter>src_mvvm\AL_View\ToolBar\_Main</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\ToolBar\ToolButtonMain.qml">
+      <Filter>src_mvvm\AL_View\ToolBar\_Main</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\ToolBar\RightToolBar.qml">
+      <Filter>src_mvvm\AL_View\ToolBar\_Right</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\symbol_ip.svg">
+      <Filter>src_mvvm\AL_View\Resource\_symbol</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\symbol_io.svg">
+      <Filter>src_mvvm\AL_View\Resource\_symbol</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Project\NewProjectDlg.qml">
+      <Filter>src_mvvm\AL_View\Project\_NewProject</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Project\Design.qml">
+      <Filter>src_mvvm\AL_View\Project\_Design</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Simulation\TestCaseSelectDlg.qml">
+      <Filter>src_mvvm\AL_View\Simulation</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\TextArea\LogFast.qml">
+      <Filter>src_mvvm\AL_View\TextArea</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Project\File.qml">
+      <Filter>src_mvvm\AL_View\Project\_File</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\AL_View\Project\FileTree.qml">
+      <Filter>src_mvvm\AL_View\Project\_File</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_balloon.png">
+      <Filter>src_mvvm\AL_View\Resource\_design_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_diagram_add_column.png">
+      <Filter>src_mvvm\AL_View\Resource\_design_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_tool_drafting.png">
+      <Filter>src_mvvm\AL_View\Resource\_design_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_tool_interconnection.png">
+      <Filter>src_mvvm\AL_View\Resource\_design_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_tool_interface.png">
+      <Filter>src_mvvm\AL_View\Resource\_design_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_tool_select.png">
+      <Filter>src_mvvm\AL_View\Resource\_design_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_tool_toggle_offpage.png">
+      <Filter>src_mvvm\AL_View\Resource\_design_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_verilogGenerator.png">
+      <Filter>src_mvvm\AL_View\Resource\_design_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_view_fit_best.png">
+      <Filter>src_mvvm\AL_View\Resource\_design_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_view_zoom_in.png">
+      <Filter>src_mvvm\AL_View\Resource\_design_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_view_zoom_original.png">
+      <Filter>src_mvvm\AL_View\Resource\_design_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_view_zoom_out.png">
+      <Filter>src_mvvm\AL_View\Resource\_design_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\right_toolbar_adhoc.png">
+      <Filter>src_mvvm\AL_View\Resource\_right_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\right_toolbar_hierarchy_blue.png">
+      <Filter>src_mvvm\AL_View\Resource\_right_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\right_toolbar_hw_component_edit.png">
+      <Filter>src_mvvm\AL_View\Resource\_right_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\right_toolbar_system_help.png">
+      <Filter>src_mvvm\AL_View\Resource\_right_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\right_toolbar_tool_interconnection.png">
+      <Filter>src_mvvm\AL_View\Resource\_right_toolbar</Filter>
+    </Image>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\right_toolbar_tool_interface.png">
+      <Filter>src_mvvm\AL_View\Resource\_right_toolbar</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <QtRcc Include="..\..\..\src_mvvm\AL_View\qml.qrc">
+      <Filter>Resource Files</Filter>
+    </QtRcc>
+  </ItemGroup>
+</Project>

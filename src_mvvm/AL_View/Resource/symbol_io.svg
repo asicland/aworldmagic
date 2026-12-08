@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- Bus representation: 3 curved cable lines from top-left to bottom-right -->
+  
+  <!-- Top cable line (curved) -->
+  <path d="M 4 6 Q 12 8 20 10" 
+        stroke="currentColor" 
+        stroke-width="2" 
+        stroke-linecap="round"
+        fill="none"/>
+  
+  <!-- Middle cable line (curved) -->
+  <path d="M 5 12 Q 12 12 19 12" 
+        stroke="currentColor" 
+        stroke-width="2.5" 
+        stroke-linecap="round"
+        fill="none"/>
+  
+  <!-- Bottom cable line (curved) -->
+  <path d="M 4 18 Q 12 16 20 14" 
+        stroke="currentColor" 
+        stroke-width="2" 
+        stroke-linecap="round"
+        fill="none"/>
+  
+  <!-- Connection points at start (top-left) -->
+  <circle cx="4" cy="6" r="1.5" 
+          fill="currentColor" 
+          opacity="0.8"/>
+  <circle cx="5" cy="12" r="1.5" 
+          fill="currentColor" 
+          opacity="0.8"/>
+  <circle cx="4" cy="18" r="1.5" 
+          fill="currentColor" 
+          opacity="0.8"/>
+  
+  <!-- Connection points at end (bottom-right) -->
+  <circle cx="20" cy="10" r="1.5" 
+          fill="currentColor" 
+          opacity="0.8"/>
+  <circle cx="19" cy="12" r="1.5" 
+          fill="currentColor" 
+          opacity="0.8"/>
+  <circle cx="20" cy="14" r="1.5" 
+          fill="currentColor" 
+          opacity="0.8"/>
+</svg>
+

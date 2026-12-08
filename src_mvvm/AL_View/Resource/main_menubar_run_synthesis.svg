@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- Circuit/synthesis icon - showing connected components -->
+  <rect x="4" y="8" width="6" height="8" rx="1" 
+        fill="none" 
+        stroke="currentColor" 
+        stroke-width="2"/>
+  <rect x="14" y="8" width="6" height="8" rx="1" 
+        fill="none" 
+        stroke="currentColor" 
+        stroke-width="2"/>
+  <!-- Connection lines -->
+  <line x1="10" y1="12" x2="14" y2="12" 
+        stroke="currentColor" 
+        stroke-width="2" 
+        stroke-linecap="round"/>
+  <!-- Input/output arrows -->
+  <path d="M 2 12 L 4 12" 
+        stroke="currentColor" 
+        stroke-width="2" 
+        stroke-linecap="round"/>
+  <path d="M 20 12 L 22 12" 
+        stroke="currentColor" 
+        stroke-width="2" 
+        stroke-linecap="round"/>
+</svg>
+

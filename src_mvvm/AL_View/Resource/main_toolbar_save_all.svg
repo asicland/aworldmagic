@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- Back floppy (slightly offset, lower opacity = "all" / stack) -->
+  <g opacity="0.6" transform="translate(2, 2)">
+    <path d="M 7 3 L 17 3 Q 19 3 19 5 L 19 20 L 5 20 L 5 5 Q 5 3 7 3 Z M 5 14 L 5 20 L 13 20 L 13 14 Z"
+          fill="none" stroke="#1B65AF" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="16" cy="15" r="2.5" fill="none" stroke="#1B65AF" stroke-width="1.2"/>
+    <line x1="6" y1="16" x2="12" y2="16" stroke="#1B65AF" stroke-width="0.9" opacity="0.8"/>
+  </g>
+  <!-- Front floppy (primary save icon) -->
+  <g transform="translate(5, 4)">
+    <path d="M 7 3 L 17 3 Q 19 3 19 5 L 19 20 L 5 20 L 5 5 Q 5 3 7 3 Z M 5 14 L 5 20 L 13 20 L 13 14 Z"
+          fill="none" stroke="#1B65AF" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="16" cy="15" r="2.5" fill="none" stroke="#1B65AF" stroke-width="1.5"/>
+    <line x1="6" y1="16" x2="12" y2="16" stroke="#1B65AF" stroke-width="1" opacity="0.6"/>
+  </g>
+</svg>

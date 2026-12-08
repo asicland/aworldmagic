@@ -1,0 +1,47 @@
+//-----------------------------------------------------------------------------
+// File: HelpSearchWidget.cpp
+//-----------------------------------------------------------------------------
+// Project: Kactus 2
+// Author: Joni-Matti Maatta
+// Date: 8.8.2012
+//
+// Description:
+// Help search widget.
+//-----------------------------------------------------------------------------
+#include <UI/BuildOptions.h>
+#include <UI/Help/HelpSystem/HelpSearchWidget.h>
+
+namespace AL_UI
+{
+
+    //-----------------------------------------------------------------------------
+    // Function: HelpSearchWidget::HelpSearchWidget()
+    //-----------------------------------------------------------------------------
+    HelpSearchWidget::HelpSearchWidget(QHelpSearchEngine* searchEngine, QWidget* parent /*= 0*/)
+        : QWidget(parent),
+        searchEngine_(searchEngine)
+    {
+        QVBoxLayout* layout = new QVBoxLayout(this);
+        layout->addWidget(searchEngine->queryWidget());
+        layout->addWidget(searchEngine->resultWidget(), 1);
+
+        connect(searchEngine->queryWidget(), SIGNAL(search()), this, SLOT(onSearch()), Qt::UniqueConnection);
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: HelpSearchWidget::~HelpSearchWidget()
+    //-----------------------------------------------------------------------------
+    HelpSearchWidget::~HelpSearchWidget()
+    {
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: HelpSearchWidget::onSearch()
+    //-----------------------------------------------------------------------------
+    void HelpSearchWidget::onSearch()
+    {
+        auto query = searchEngine_->queryWidget()->searchInput();
+        searchEngine_->search(query);
+    }
+
+}

@@ -1,0 +1,388 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{5fcaba14-bb29-4dfe-a9e2-76fdad548b1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common">
+      <UniqueIdentifier>{aa5bcde1-4a84-4a02-a4a1-da7d43f7a1f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\ComponentInstanceEditor">
+      <UniqueIdentifier>{dddea8f2-8791-4164-82e3-66ed42fd8a99}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\ConnectionEditor">
+      <UniqueIdentifier>{b1c4e8a2-6f31-4d7a-9c12-8e5a0b3d7f41}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\layouts">
+      <UniqueIdentifier>{c2d5f9b3-7a42-4e8b-8d23-9f6b1c4e8a52}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\graphicsItems">
+      <UniqueIdentifier>{d3e6a0c4-8b53-4f9c-9e34-a07c2d5f9b63}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\StickyNote">
+      <UniqueIdentifier>{e4f7b1d5-9c64-40ad-af45-b18d3e6a0c74}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\Association">
+      <UniqueIdentifier>{f508c2e6-ad75-41be-b056-c29e4f7b1d85}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\ComponentItemAutoConnector">
+      <UniqueIdentifier>{688d7753-ffac-4561-8998-e3874494b548}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ui_common_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <QtMoc Include="UI_Common.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\EditorConfigurableElement.h">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ConfigurableElementsColumns.h">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\AutoConnectorFactorySelector.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\AutoConnectorItem.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\BusInterfaceItemMatcher.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\BusInterfaceListFiller.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\BusInterfaceTableAutoConnector.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\ComponentConnectionFactory.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\DesignConnectionFactory.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\HierarchicalBusInterfaceItemMatcher.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\HierarchicalBusInterfaceTableAutoConnector.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\HierarchicalPortItemMatcher.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\HierarchicalPortTableAutoConnector.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\ListFiller.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\PortItemMatcher.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\PortListFiller.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\PortTableAutoConnector.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\TableAutoConnector.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\TableItemMatcher.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ComponentInstanceConfigurableElementsModel.h">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ComponentInstanceConfigurableElementsEditor.h">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ComponentInstanceConfigurableElementsFilter.h">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ConfigurableElementsFilter.h">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ConfigurableElementDelegate.h">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ConfigurableElementEditor.h">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ConfigurableElementsModel.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ConfigurableElementsView.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\MissingConfigurableElementsFilter.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ParameterConfigurableElementsFilter.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\AutoConnector.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\AutoConnectorConnectionDelegate.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\AutoConnectorConnectionTable.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\AutoConnectorListFilter.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\ComponentItemAutoConnector.h">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </QtMoc>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ComponentInstanceConfigurableElementsEditor.cpp">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ComponentInstanceConfigurableElementsFilter.cpp">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ComponentInstanceConfigurableElementsModel.cpp">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ConfigurableElementsModel.cpp">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ConfigurableElementsView.cpp">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\EditorConfigurableElement.cpp">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\MissingConfigurableElementsFilter.cpp">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ParameterConfigurableElementsFilter.cpp">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ConfigurableElementsFilter.cpp">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ConfigurableElementDelegate.cpp">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ConfigurableElementEditor.cpp">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\DefaultRouting.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\GenericEditProvider.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\PortUtilities.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\NamelabelWidth.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\GraphicsItemLabel.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\TopComponentParameterFinder.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConnectionEditor\AdHocBoundsModel.cpp">
+      <Filter>UI\Common\ConnectionEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConnectionEditor\ConnectionEditor.cpp">
+      <Filter>UI\Common\ConnectionEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\Association\Association.cpp">
+      <Filter>UI\Common\Association</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\Association\AssociationAddCommand.cpp">
+      <Filter>UI\Common\Association</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\Association\AssociationChangeEndpointCommand.cpp">
+      <Filter>UI\Common\Association</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\Association\AssociationRemoveCommand.cpp">
+      <Filter>UI\Common\Association</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\StickyNote\ColorFillTextItem.cpp">
+      <Filter>UI\Common\StickyNote</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\StickyNote\StickyNote.cpp">
+      <Filter>UI\Common\StickyNote</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\StickyNote\StickyNoteAddCommand.cpp">
+      <Filter>UI\Common\StickyNote</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\StickyNote\StickyNoteEditCommand.cpp">
+      <Filter>UI\Common\StickyNote</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\StickyNote\StickyNoteMoveCommand.cpp">
+      <Filter>UI\Common\StickyNote</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\StickyNote\StickyNoteRemoveCommand.cpp">
+      <Filter>UI\Common\StickyNote</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\DefaultRouting.h">
+      <Filter>UI\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\PortUtilities.h">
+      <Filter>UI\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\NamelabelWidth.h">
+      <Filter>UI\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\TopComponentParameterFinder.h">
+      <Filter>UI\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ConnectionEditor\AdHocBoundColumns.h">
+      <Filter>UI\Common\ConnectionEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\layouts\HCollisionLayout.h">
+      <Filter>UI\Common\layouts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\layouts\HStackedLayout.h">
+      <Filter>UI\Common\layouts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\layouts\IHGraphicsLayout.h">
+      <Filter>UI\Common\layouts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\layouts\IVGraphicsLayout.h">
+      <Filter>UI\Common\layouts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\layouts\VCollisionLayout.h">
+      <Filter>UI\Common\layouts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\layouts\VStackedLayout.h">
+      <Filter>UI\Common\layouts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\layouts\VStaticLayout.h">
+      <Filter>UI\Common\layouts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\CommonGraphicsUndoCommands.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\StickyNote\StickyNoteEditCommand.h">
+      <Filter>UI\Common\StickyNote</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\StickyNote\StickyNoteMoveCommand.h">
+      <Filter>UI\Common\StickyNote</Filter>
+    </ClInclude>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\GenericEditProvider.h">
+      <Filter>UI\Common</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\IEditProvider.h">
+      <Filter>UI\Common</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConnectionEditor\AdHocBoundsModel.h">
+      <Filter>UI\Common\ConnectionEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConnectionEditor\ConnectionEditor.h">
+      <Filter>UI\Common\ConnectionEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\StickyNote\ColorFillTextItem.h">
+      <Filter>UI\Common\StickyNote</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\StickyNote\StickyNote.h">
+      <Filter>UI\Common\StickyNote</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\StickyNote\StickyNoteAddCommand.h">
+      <Filter>UI\Common\StickyNote</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\StickyNote\StickyNoteRemoveCommand.h">
+      <Filter>UI\Common\StickyNote</Filter>
+    </QtMoc>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\AutoConnector.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\AutoConnectorConnectionDelegate.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\AutoConnectorConnectionTable.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\AutoConnectorFactorySelector.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\AutoConnectorItem.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\AutoConnectorListFilter.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\BusInterfaceItemMatcher.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\BusInterfaceListFiller.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\BusInterfaceTableAutoConnector.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\ComponentConnectionFactory.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\ComponentItemAutoConnector.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\DesignConnectionFactory.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\HierarchicalBusInterfaceItemMatcher.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\HierarchicalBusInterfaceTableAutoConnector.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\HierarchicalPortItemMatcher.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\HierarchicalPortTableAutoConnector.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\PortItemMatcher.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\PortListFiller.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\PortTableAutoConnector.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\TableAutoConnector.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentItemAutoConnector\TableItemMatcher.cpp">
+      <Filter>UI\Common\ComponentItemAutoConnector</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

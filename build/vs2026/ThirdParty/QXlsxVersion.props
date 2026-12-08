@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    QXlsx upstream version path (Pattern A SSOT).
+    Upgrade: change QXlsxVersionDir only (e.g. QXlsx-1.6.0).
+    Added: 02.09.2026
+  -->
+  <PropertyGroup>
+    <AwmRepoRoot>$(MSBuildThisFileDirectory)..\..\..\</AwmRepoRoot>
+    <QXlsxVersionDir>QXlsx-1.5.1</QXlsxVersionDir>
+    <QXlsxPackageRoot>$(AwmRepoRoot)opensource\$(QXlsxVersionDir)\</QXlsxPackageRoot>
+    <QXlsxRoot>$(QXlsxPackageRoot)QXlsx\</QXlsxRoot>
+    <QXlsxHeaderRoot>$(QXlsxRoot)header\</QXlsxHeaderRoot>
+    <QXlsxSourceRoot>$(QXlsxRoot)source\</QXlsxSourceRoot>
+    <QXlsxHelloWorldRoot>$(QXlsxPackageRoot)HelloWorld\</QXlsxHelloWorldRoot>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,326 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{02C26616-4C29-48A0-BBBC-3140C3C36290}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)'=='Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="QtSettings">
+    <QtInstall>6.2.4</QtInstall>
+    <QtModules>core;gui;qml;widgets;printsupport;svg;xml</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core;gui;qml;quick;widgets;printsupport;quickwidgets;svg;xml</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'" Label="QtSettings">
+    <QtInstall>6.2.4</QtInstall>
+    <QtModules>core;gui;widgets</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core;gui;qml;quick;widgets;printsupport;quickwidgets;svg;xml</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(Project_Dir)..\..\..\src_qt\;$(Project_Dir)..\..\..\src_qt\Build;C:\QT\6.2.4\install\include\QtXml;C:\QT\6.2.4\install\include\QtWidgets;C:\QT\6.2.4\install\include\QtGui;C:\QT\6.2.4\install\include\QtSvg;C:\QT\6.2.4\install\include\QtPrintSupport;C:\QT\Win-Package\tcltk90-9.1a0.0.Win10.nightly.20250712\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>C:\QT\Win-Package\tcltk90-9.1a0.0.Win10.nightly.20250712\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/MP %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>Global/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libtcl91.dll.a;libtcl9tk91.dll.a;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>echo Copy HelpCollectionFile to Output Path
+xcopy /Y /V $(SolutionDir)..\..\src_qt\UI\Help\AwmHelp.qhc  $(OutputPath)
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Link>
+      <AdditionalDependencies>libtcl91.dll.a;libtcl9tk91.dll.a;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>set  AWM_PATH=$(SolutionDir)..\..\..\AWorldMagicData\bin\win\awm\
+
+echo Copy HelpCollectionFile to Output Path
+xcopy /Y /V $(SolutionDir)..\..\src_qt\UI\Help\AwmHelp.qhc  $(OutputPath)
+
+echo Deploying Qt libraries...
+C:\QT\6.9.3\release\bin\windeployqt.exe --release --dir %AWM_PATH% --qmlimport C:\QT\6.9.3\release\qml --qmldir $(SolutionDir)..\..\src_mvvm\AL_View $(TargetPath)
+
+echo Copy AWorldMagic.exe to Release Folder
+copy $(TargetPath) %AWM_PATH%
+
+echo Copy DLLs from referenced projects...
+if exist "$(SolutionDir)x64\Release\*.dll" (
+    copy /Y "$(SolutionDir)x64\Release\*.dll" %AWM_PATH%
+)
+
+echo Copy HelpCollectionFile to Release Path
+xcopy /Y /V $(SolutionDir)..\..\src_qt\UI\Help\AwmHelp.qhc  %AWM_PATH%
+
+echo Copy HelpCompressFile to Release Path
+xcopy /Y /V $(SolutionDir)x64\Release\AwmHelp.qch  %AWM_PATH%
+
+echo Copy TCL Lib to Release Folder
+copy C:\QT\Win-Package\tcltk90-9.1a0.0.Win10.nightly.20250712\bin\*.dll  %AWM_PATH%</Command>
+    </PostBuildEvent>
+    <ClCompile>
+      <AdditionalOptions>/MP %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>Global/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <QtRcc Include="..\..\..\src_qt\myres.qrc" />
+    <QtRcc Include="..\..\..\src_qt\resource.qrc" />
+    <QtRcc Include="AWorldMagic.qrc" />
+    <ClCompile Include="..\..\..\src_qt\main.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AL_Comm\AL_Comm.vcxproj">
+      <Project>{52f4e646-0176-4f14-864d-62eb7735754d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Factory\AL_Factory.vcxproj">
+      <Project>{2222a0b9-ba29-41eb-a30c-237e853868b2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Interface\AL_Interface.vcxproj">
+      <Project>{1b0ad15e-fc22-4b76-a30b-43cf454c0fba}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_MainWindow\AL_MainWindow.vcxproj">
+      <Project>{28c4cd74-0f5e-4f08-8fde-a0afd17d9401}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Theme\AL_Theme.vcxproj">
+      <Project>{eff0b987-8f60-4f7e-97c6-7cdf58bd9211}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\.cursorignore" />
+    <None Include="..\..\..\.gitignore" />
+    <None Include="..\..\..\AWorldMagic.code-workspace" />
+    <None Include="..\..\linux\centos7\debug\awm_common.pri" />
+    <None Include="..\..\linux\centos7\debug\awm_qmake_defaults.pri" />
+    <None Include="..\..\linux\centos7\debug\AWorldMagic.pro" />
+    <None Include="..\..\linux\centos7\release\awm_common.pri" />
+    <None Include="..\..\linux\centos7\release\awm_qmake_defaults.pri" />
+    <None Include="..\..\linux\centos7\release\AWorldMagic.pro" />
+    <None Include="..\..\linux\common\AL_Behavior.pri" />
+    <None Include="..\..\linux\common\AL_Comm.pri" />
+    <None Include="..\..\linux\common\AL_Factory.pri" />
+    <None Include="..\..\linux\common\AL_Interface.pri" />
+    <None Include="..\..\linux\common\AL_MainWindow.pri" />
+    <None Include="..\..\linux\common\AL_Model.pri" />
+    <None Include="..\..\linux\common\AL_Signal.pri" />
+    <None Include="..\..\linux\common\AL_Signal2.pri" />
+    <None Include="..\..\linux\common\AL_View.pri" />
+    <None Include="..\..\linux\common\AL_ViewModel.pri" />
+    <None Include="..\..\linux\common\awm_common_base.pri" />
+    <None Include="..\..\linux\common\awm_qmake_debug.pri" />
+    <None Include="..\..\linux\common\awm_qmake_release.pri" />
+    <None Include="..\..\linux\common\AWorldMagic.subdirs.pri" />
+    <None Include="..\..\linux\common\AWorldMagicAPI.pri" />
+    <None Include="..\..\linux\common\BaseLayOut.pri" />
+    <None Include="..\..\linux\common\build_config.default.sh" />
+    <None Include="..\..\linux\common\cleanup_mode_trees.py" />
+    <None Include="..\..\linux\common\fix_backslashes.py" />
+    <None Include="..\..\linux\common\IPXACTModels.pri" />
+    <None Include="..\..\linux\common\KactusAPI.pri" />
+    <None Include="..\..\linux\common\qmake" />
+    <None Include="..\..\linux\common\setup_platform_wrappers.py" />
+    <None Include="..\..\linux\common\sync_pro_from_vcxproj.py" />
+    <None Include="..\..\linux\common\UI.pri" />
+    <None Include="..\..\linux\common\UI_View.pri" />
+    <None Include="..\.gitignore" />
+    <None Include="..\Directory.Build.props" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtUic Include="..\..\..\src_qt\mainwindow.ui" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\doc\__MY_COMMAND.txt" />
+    <Text Include="..\..\..\src_qt\Res\UpdateLog.txt" />
+    <Text Include="..\..\..\src_qt\Res\UpdateLogOld.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\inc\AwmQT\BuildOptions.h" />
+    <ClInclude Include="..\..\..\inc\AwmQT\BuildOptions_Class.h" />
+    <ClInclude Include="..\..\..\inc\AwmQT\BuildOptions_DLL.h" />
+    <ClInclude Include="..\..\..\inc\AwmQT\BuildOptions_Enum.h" />
+    <ClInclude Include="..\..\..\inc\AwmQT\BuildOptions_Include.h" />
+    <ClInclude Include="..\..\..\inc\AwmQT\BuildOptions_Struct.h" />
+    <ClInclude Include="..\..\..\inc\Global\BitByteOper.h" />
+    <ClInclude Include="..\..\..\inc\Global\BuildOptions.h" />
+    <ClInclude Include="..\..\..\inc\Global\BuildOptionsH.h" />
+    <ClInclude Include="..\..\..\inc\Global\OS\BuildOptions.h" />
+    <ClInclude Include="..\..\..\inc\Global\OS\Linux\BuildOptions.h" />
+    <ClInclude Include="..\..\..\inc\Global\OS\Win\BuildOptions.h" />
+    <ClInclude Include="..\..\..\inc\Global\Platform\BuildOptions.h" />
+    <ClInclude Include="..\..\..\inc\Global\Platform\CentOS7\BuildOptions.h" />
+    <ClInclude Include="..\..\..\inc\Global\Platform\Rocky8\BuildOptions.h" />
+    <ClInclude Include="..\..\..\inc\Global\Platform\Ubuntu22\BuildOptions.h" />
+    <ClInclude Include="..\..\..\inc\Global\Platform\Win11\BuildOptions.h" />
+    <ClInclude Include="..\..\..\inc\Global\TemplateList.hpp" />
+    <ClInclude Include="..\..\..\inc\Global\Types.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

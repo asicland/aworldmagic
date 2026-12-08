@@ -1,0 +1,39 @@
+## ignore file ##
+
+*.opendb
+*.suo
+*.obj
+*.exe
+*.dll
+
+*.pyd.3.8
+*.pyd.3.9
+*.pyd.3.10
+*.pyd.3.11
+*.o
+
+## ignore dir name ##
+.awm_remote_sync/
+.vs/
+x86/
+x64/
+obj/
+bin/
+Debug/
+Debug-64/
+Release/
+publish/
+Listings
+Objects/
+RTE/
+
+__pycache__
+
+## ignore file ##
+.qmake.stash
+Makefile
+moc*.cpp
+moc*.h
+qrc_myres.cpp
+BaseLayOut
+enc_temp_folder

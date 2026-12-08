@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="src_mvvm">
+      <UniqueIdentifier>{eab8217a-3435-4d10-9224-6c3c6647bdd6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Interface">
+      <UniqueIdentifier>{5dab5ad9-7225-43fd-a404-152d08115608}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Interface\Model">
+      <UniqueIdentifier>{9b1a9f64-606a-48bf-b324-d71cf9d9862a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Interface\View">
+      <UniqueIdentifier>{2fe0570d-5c69-49f2-9e99-d365444caf10}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Interface\ViewModel">
+      <UniqueIdentifier>{e9f5c340-e720-4c7a-91ed-2eb7f6bdbd23}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Interface\_Include">
+      <UniqueIdentifier>{26eb88ac-8995-4c21-8449-45044c1c96c0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Interface\Behavior">
+      <UniqueIdentifier>{9f745afc-cea6-496e-a851-1a6e4fbc0ff6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Interface\_BuildOptions">
+      <UniqueIdentifier>{eda347ed-2f55-4ec4-b3fd-9fe763844996}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="al_interface_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClCompile Include="AL_Interface.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="AL_Interface.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Interface\BuildOptions.h">
+      <Filter>src_mvvm\AL_Interface\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Interface\BuildOptionsH.h">
+      <Filter>src_mvvm\AL_Interface\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Interface\Behavior_IPXact.h">
+      <Filter>src_mvvm\AL_Interface\_Include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Interface\Behavior_Archive.h">
+      <Filter>src_mvvm\AL_Interface\_Include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Interface\Behavior_TextParser.h">
+      <Filter>src_mvvm\AL_Interface\_Include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Interface\Behavior_IPXActModels.h">
+      <Filter>src_mvvm\AL_Interface\_Include</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Model\ModelBase.cpp">
+      <Filter>src_mvvm\AL_Interface\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Model\ModelGlobalLibrary.cpp">
+      <Filter>src_mvvm\AL_Interface\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Model\ModelMain.cpp">
+      <Filter>src_mvvm\AL_Interface\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\View\View.cpp">
+      <Filter>src_mvvm\AL_Interface\View</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\ViewModel\ViewModel.cpp">
+      <Filter>src_mvvm\AL_Interface\ViewModel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Model\ModelProject.cpp">
+      <Filter>src_mvvm\AL_Interface\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\View\MainMenuBar.cpp">
+      <Filter>src_mvvm\AL_Interface\View</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Model\ModelWindow.cpp">
+      <Filter>src_mvvm\AL_Interface\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Model\ModelTextAreaLog.cpp">
+      <Filter>src_mvvm\AL_Interface\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\View\MainWindow.cpp">
+      <Filter>src_mvvm\AL_Interface\View</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Behavior\Archive.cpp">
+      <Filter>src_mvvm\AL_Interface\Behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Behavior\Behavior.cpp">
+      <Filter>src_mvvm\AL_Interface\Behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Behavior\Python.cpp">
+      <Filter>src_mvvm\AL_Interface\Behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Model\ModelFpga.cpp">
+      <Filter>src_mvvm\AL_Interface\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\BuildOptions.cpp">
+      <Filter>src_mvvm\AL_Interface\_BuildOptions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Behavior\IPXact.cpp">
+      <Filter>src_mvvm\AL_Interface\Behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Behavior\Client.cpp">
+      <Filter>src_mvvm\AL_Interface\Behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Behavior\TextParser.cpp">
+      <Filter>src_mvvm\AL_Interface\Behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Interface\Behavior\Project.cpp">
+      <Filter>src_mvvm\AL_Interface\Behavior</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Interface\Model.h">
+      <Filter>src_mvvm\AL_Interface\_Include</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Interface\View.h">
+      <Filter>src_mvvm\AL_Interface\_Include</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Interface\ViewModel.h">
+      <Filter>src_mvvm\AL_Interface\_Include</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Interface\Behavior.h">
+      <Filter>src_mvvm\AL_Interface\_Include</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Interface\Behavior_DesignToIPXact.h">
+      <Filter>src_mvvm\AL_Interface\_Include</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

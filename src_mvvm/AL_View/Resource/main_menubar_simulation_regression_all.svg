@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- Triple play = Regression All TestCase -->
+  <path d="M 3 7 L 3 17 L 9 12 Z"
+        fill="currentColor"/>
+  <path d="M 10 7 L 10 17 L 16 12 Z"
+        fill="currentColor"/>
+  <path d="M 17 7 L 17 17 L 23 12 Z"
+        fill="currentColor"/>
+</svg>

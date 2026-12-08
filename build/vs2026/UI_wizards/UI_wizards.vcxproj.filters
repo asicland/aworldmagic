@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{F753492F-B18C-4724-9A3E-FCB233A16076}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\wizards">
+      <UniqueIdentifier>{6D7E014C-B963-43EA-8AC8-35437F80DCD7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\wizards\BusInterfaceWizard">
+      <UniqueIdentifier>{9B57DD5F-32DF-41EC-96C2-8D6C5D41CED5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\wizards\common">
+      <UniqueIdentifier>{6D030F4E-30FC-4595-A997-155643A0F9CD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\wizards\ComponentWizard">
+      <UniqueIdentifier>{77BA1B77-5181-4568-A6B5-7CF2965BCDF0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\wizards\common\ComponentComparator">
+      <UniqueIdentifier>{AAD52B08-4BF2-4DBF-A933-1CF89D2415D1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\wizards\common\ComponentDiffWidget">
+      <UniqueIdentifier>{35451BC4-1AC8-41E2-B584-7313915D31B6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\wizards\common\ModuleParameterComparator">
+      <UniqueIdentifier>{A4DFF6B3-953F-41FE-9AD0-44A34355DBDE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\wizards\common\ParameterComparator">
+      <UniqueIdentifier>{5321C302-A9EE-43D8-9794-109AC9B87B62}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\wizards\common\PortComparator">
+      <UniqueIdentifier>{32CE841E-DA33-43AC-BDCC-DA6206D28E3C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\wizards\common\ViewComparator">
+      <UniqueIdentifier>{1B60B674-5D8F-4317-BE24-4FD8064998DF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\wizards\common\VLNVComparator">
+      <UniqueIdentifier>{03DD613F-2D21-48C5-89A1-53DA02975EF8}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\ComponentWizard\InstanceData.h">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\common\ComponentComparator\ComponentComparator.h">
+      <Filter>UI\wizards\common\ComponentComparator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\common\ModuleParameterComparator\ModuleParameterComparator.h">
+      <Filter>UI\wizards\common\ModuleParameterComparator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\common\ParameterComparator\ParameterComparator.h">
+      <Filter>UI\wizards\common\ParameterComparator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\common\PortComparator\PortComparator.h">
+      <Filter>UI\wizards\common\PortComparator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\common\VLNVComparator\VLNVComparator.h">
+      <Filter>UI\wizards\common\VLNVComparator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\common\ViewComparator\ViewComparator.h">
+      <Filter>UI\wizards\common\ViewComparator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\common\IPXactDiff.h">
+      <Filter>UI\wizards\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\common\IPXactElementComparator.h">
+      <Filter>UI\wizards\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\common\ListComparator.h">
+      <Filter>UI\wizards\common</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizard.cpp">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizardAbsDefinitionPage.cpp">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizardBusDefinitionPage.cpp">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizardConclusionPage.cpp">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizardGeneralOptionsPage.cpp">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizardIntroPage.cpp">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizardPortMapPage.cpp">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\common\ComponentComparator\ComponentComparator.cpp">
+      <Filter>UI\wizards\common\ComponentComparator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\common\ComponentDiffWidget\ComponentDiffWidget.cpp">
+      <Filter>UI\wizards\common\ComponentDiffWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\common\ModuleParameterComparator\ModuleParameterComparator.cpp">
+      <Filter>UI\wizards\common\ModuleParameterComparator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\common\ParameterComparator\ParameterComparator.cpp">
+      <Filter>UI\wizards\common\ParameterComparator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\common\PortComparator\PortComparator.cpp">
+      <Filter>UI\wizards\common\PortComparator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\common\VLNVComparator\VLNVComparator.cpp">
+      <Filter>UI\wizards\common\VLNVComparator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\common\ViewComparator\ViewComparator.cpp">
+      <Filter>UI\wizards\common\ViewComparator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\common\IPXactDiff.cpp">
+      <Filter>UI\wizards\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizard.h">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizardAbsDefinitionPage.h">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizardBusDefinitionPage.h">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizardConclusionPage.h">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizardGeneralOptionsPage.h">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizardIntroPage.h">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\BusInterfaceWizard\BusInterfaceWizardPortMapPage.h">
+      <Filter>UI\wizards\BusInterfaceWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\common\ComponentDiffWidget\ComponentDiffWidget.h">
+      <Filter>UI\wizards\common\ComponentDiffWidget</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

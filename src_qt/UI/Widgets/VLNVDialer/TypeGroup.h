@@ -1,0 +1,125 @@
+//-----------------------------------------------------------------------------
+// File: TypeGroup.h
+//-----------------------------------------------------------------------------
+// Project: Kactus 2
+// Author: Antti Kamppi
+// Date: 11.07.2011
+//
+// Description:
+// Contains the check boxes to set the type options for VLNVDialer.
+//-----------------------------------------------------------------------------
+
+#pragma once
+
+#include "FilterGroup.h"
+
+
+
+
+
+
+namespace AL_UI
+{
+
+//-----------------------------------------------------------------------------
+//! Contains the check boxes to set the type options for VLNVDialer.
+//-----------------------------------------------------------------------------
+class TypeGroup : public FilterGroup
+{
+	Q_OBJECT
+
+public:
+
+	/*!
+     *  The constructor
+	 *
+	 *      @param [in] parent The owner of this widget.
+	 */
+	TypeGroup(QWidget *parent);
+	
+	/*!
+     *  The destructor
+     */
+	virtual ~TypeGroup() = default;
+
+    //! No copying. No assignment.
+    TypeGroup(const TypeGroup& other) = delete;
+    TypeGroup& operator=(const TypeGroup& other) = delete;
+
+    /*!
+     *  Sets new type options.
+     *
+     *      @param [in] options   The options to set.
+     */
+    void setTypes(AL_KactusAPI::Utils::TypeOptions options);
+
+    /*!
+     *  Gets the selected type options.
+     *
+     *      @return Selected type options.
+     */
+    AL_KactusAPI::Utils::TypeOptions getTypes() const;
+
+
+    void selectAll(bool select) override final;
+
+signals:
+
+	/*!
+     *  Emitted when type settings change.
+     */
+	void optionsChanged(const AL_KactusAPI::Utils::TypeOptions& options);
+
+private slots:
+
+	/*!
+     *  Handler for componentBox state changes.
+     */
+    void onComponentChange(bool checked);
+
+	/*!
+     *  Handler for busApiBox state changes.
+     */
+    void onBusChange(bool checked);
+
+    /*!
+     *  Handler for catalog state changes.
+     */
+    void onCatalogChange(bool checked);
+
+    /*!
+     *  Handler for Api/Com state changes.
+     */
+    void onApiComChange(bool checked);
+
+    /*!
+     *  Handler for advancedBox state changes.
+     */
+    void onAdvancedChange(bool checked);
+
+private:
+
+    //! Setup the widget layout.
+    void setupLayout();
+
+	//! Check box to select components in/out of search results.
+	QPushButton componentBox_;
+
+	//! Check box to select buses/APIs in/out of search results.
+    QPushButton busBox_;
+
+    //! Check box to select buses/APIs in/out of search results.
+    QPushButton catalogBox_;
+
+    //! Check box to select buses/APIs in/out of search results.
+    QPushButton apiComBox_;
+
+	//! Check box to select other IP-Xact types in/out of search results.
+    QPushButton advancedBox_;
+
+	//! Contains the current search settings for type.
+	AL_KactusAPI::Utils::TypeOptions options_;
+};
+
+}; // end of 'namespace AL_UI'
+

@@ -1,0 +1,1030 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="KactusAPI">
+      <UniqueIdentifier>{d6b8c9cb-58f3-4b06-913c-c8223819206c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins">
+      <UniqueIdentifier>{e9b5f7a2-f8c2-47d3-98ed-5139322a9dab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator">
+      <UniqueIdentifier>{631492e5-1072-4c98-b5e5-78fd287e8d22}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_BuildOptions">
+      <UniqueIdentifier>{7b0a117c-5fd6-4da5-b7c2-a0edb4e20df5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogWriterFactory">
+      <UniqueIdentifier>{57a43fee-75eb-4d34-8362-8ed201f23939}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\PluginSystem">
+      <UniqueIdentifier>{73e9e971-baa6-4203-be9f-3a0402201830}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\PluginSystem\GeneratorPlugin">
+      <UniqueIdentifier>{5c251291-44c1-4920-8ad9-38333943a715}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogImport">
+      <UniqueIdentifier>{8bb6f108-4e94-48a7-96c2-1f526a48453f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_Bus">
+      <UniqueIdentifier>{c66900cd-06fa-48f7-94d4-704563c37733}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_Component">
+      <UniqueIdentifier>{00f6ceb8-ff11-4201-9729-8afce0892add}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_Expression">
+      <UniqueIdentifier>{de44e72d-c0d4-4f66-b7e5-92634d5ae0cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_Address">
+      <UniqueIdentifier>{abcba357-7b04-4b7e-a94a-bc9eee5e4c3e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_File">
+      <UniqueIdentifier>{1498ac1d-7715-4d22-92d5-1bc07b8fbd6f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_Import">
+      <UniqueIdentifier>{fe9ff5ec-f86c-4588-9971-355b30e64a88}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_Memory">
+      <UniqueIdentifier>{b5aa2b5c-8c25-4ef4-9546-209186246b36}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_Port">
+      <UniqueIdentifier>{baa3c68f-1794-4160-9ec1-02e0592b1783}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_Document">
+      <UniqueIdentifier>{0ef1f7f3-b01e-4b96-9acd-13dccc0971cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_Abstract">
+      <UniqueIdentifier>{34b1e371-88d1-45bc-8792-e96481a48e04}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_Register">
+      <UniqueIdentifier>{da611f08-8b89-4bc5-bc02-244f0275d80d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_Other">
+      <UniqueIdentifier>{93119adc-727d-4bc8-bc15-d5e1500bec53}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\Validators">
+      <UniqueIdentifier>{8d9d26d4-2a7f-4904-a17a-14386c232531}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\Validators\Component">
+      <UniqueIdentifier>{c92983af-7a32-482d-ad20-3cde397468c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\Validators\common">
+      <UniqueIdentifier>{d9dc436f-0da4-4555-b900-6f1bdebc15c0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\Validators\AbstractionDefinition">
+      <UniqueIdentifier>{45734f74-562f-4343-a7de-2cbf2fa93d15}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\Validators\BusDefinition">
+      <UniqueIdentifier>{0ff33504-de8b-40b2-b25a-e83b9db6089c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\Validators\Catalog">
+      <UniqueIdentifier>{7ec6c313-cb40-4730-8e3a-1e84680a9706}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\Validators\Design">
+      <UniqueIdentifier>{a9b42e0e-be58-4269-b4fe-1bc1b9059a4f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\Validators\designConfiguration">
+      <UniqueIdentifier>{95270ee2-ca11-47b0-915e-7856c5a6699a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\Validators\Document">
+      <UniqueIdentifier>{fa1326e6-4c84-4343-b4cc-46a9c18cb2d8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\Validators\kactusExtensions">
+      <UniqueIdentifier>{78956c75-6334-48fc-b51f-f6a8929c732c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\Utilities">
+      <UniqueIdentifier>{c1a54c97-cd80-4f5b-b727-45f7c1ea726a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_ProjectDesignHandler">
+      <UniqueIdentifier>{f3782e5c-2ec7-4fcb-9119-7a1693ff2cbf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusAPI\_GlobalLibrarryHandler">
+      <UniqueIdentifier>{c6b60da6-ac34-4cc5-b27f-a3426bd65cd4}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogSourceHighlight.h">
+      <Filter>Plugins\VerilogGenerator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\BuildOptions.h">
+      <Filter>KactusAPI\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\BuildOptionsH.h">
+      <Filter>KactusAPI\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Header.h">
+      <Filter>KactusAPI\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogWriterFactory\VerilogWriterFactory.h">
+      <Filter>Plugins\VerilogWriterFactory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogWriterFactory\VerilogDocument.h">
+      <Filter>Plugins\VerilogWriterFactory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogInstanceParser.h">
+      <Filter>Plugins\VerilogImport</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogParameterParser.h">
+      <Filter>Plugins\VerilogImport</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogPortParser.h">
+      <Filter>Plugins\VerilogImport</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogSyntax.h">
+      <Filter>Plugins\VerilogImport</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\BusInterfaceInterface.h">
+      <Filter>KactusAPI\_Bus</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\BusInterfaceInterfaceFactory.h">
+      <Filter>KactusAPI\_Bus</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\BusInterfaceUtilities.h">
+      <Filter>KactusAPI\_Bus</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ComponentAndInstantiationsParameterFinder.h">
+      <Filter>KactusAPI\_Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ComponentInstanceInterface.h">
+      <Filter>KactusAPI\_Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ComponentInstantiationInterface.h">
+      <Filter>KactusAPI\_Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ComponentInstantiationParameterFinder.h">
+      <Filter>KactusAPI\_Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ComponentParameterFinder.h">
+      <Filter>KactusAPI\_Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ExpressionFormatter.h">
+      <Filter>KactusAPI\_Expression</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ExpressionFormatterFactory.h">
+      <Filter>KactusAPI\_Expression</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ExpressionFormatterFactoryImplementation.h">
+      <Filter>KactusAPI\_Expression</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ExpressionParser.h">
+      <Filter>KactusAPI\_Expression</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ExpressionSupport.h">
+      <Filter>KactusAPI\_Expression</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\AddressBlockExpressionsGatherer.h">
+      <Filter>KactusAPI\_Address</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\AddressBlockInterface.h">
+      <Filter>KactusAPI\_Address</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\AddressSpaceExpressionsGatherer.h">
+      <Filter>KactusAPI\_Address</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\FileBuilderInterface.h">
+      <Filter>KactusAPI\_File</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\FileHandler.h">
+      <Filter>KactusAPI\_File</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\FileInterface.h">
+      <Filter>KactusAPI\_File</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\FileSetInterface.h">
+      <Filter>KactusAPI\_File</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ImportColors.h">
+      <Filter>KactusAPI\_Import</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ImportPlugin.h">
+      <Filter>KactusAPI\_Import</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\LibraryInterface.h">
+      <Filter>KactusAPI\_GlobalLibrarryHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\LibraryLoader.h">
+      <Filter>KactusAPI\_GlobalLibrarryHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ListParameterFinder.h">
+      <Filter>KactusAPI\_GlobalLibrarryHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MemoryBlockInterface.h">
+      <Filter>KactusAPI\_Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MemoryMapExpressionsGatherer.h">
+      <Filter>KactusAPI\_Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MemoryMapInterface.h">
+      <Filter>KactusAPI\_Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MemoryRemapExpressionGatherer.h">
+      <Filter>KactusAPI\_Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Project.h">
+      <Filter>KactusAPI\_ProjectDesignHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ProjectInterface.h">
+      <Filter>KactusAPI\_ProjectDesignHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ProjectLoader.h">
+      <Filter>KactusAPI\_ProjectDesignHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\PortAbstractionInterface.h">
+      <Filter>KactusAPI\_Port</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\PortMapInterface.h">
+      <Filter>KactusAPI\_Port</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\PortsInterface.h">
+      <Filter>KactusAPI\_Port</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\DocumentFileAccess.h">
+      <Filter>KactusAPI\_Document</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\AbstractionTypeInterface.h">
+      <Filter>KactusAPI\_Abstract</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\AbstractParameterInterface.h">
+      <Filter>KactusAPI\_Abstract</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\RegisterExpressionsGatherer.h">
+      <Filter>KactusAPI\_Register</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\RegisterFileExpressionsGatherer.h">
+      <Filter>KactusAPI\_Register</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\RegisterInterface.h">
+      <Filter>KactusAPI\_Register</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\AdHocConnectionInterface.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\CLIGenerator.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\CommonInterface.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ConsoleMediator.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\DesignParameterFinder.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\FieldExpressionsGatherer.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\FieldInterface.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Highlighter.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\HighlightSource.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\IGeneratorPlugin.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\IncludeImportPlugin.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\InterconnectionInterface.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\IPlugin.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\IPluginUtility.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\IPXactSystemVerilogParser.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ISourceAnalyzerPlugin.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\KactusAPI.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\KactusAPIGlobal.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\KactusColors.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MasterPortInterface.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MessageMediator.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ModelParameterSource.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ModelParameterVisualizer.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ModuleParameterInterface.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MultipleParameterFinder.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\NameGroupInterface.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\NullParser.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ParameterFinder.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ParameterizableInterface.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ParametersInterface.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\PluginManager.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\PluginSettingsModel.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\PluginUtilityAdapter.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ResetInterface.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\SubspaceMapInterface.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\SystemVerilogExpressionParser.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\SystemVerilogSyntax.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\TagManager.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\TransparentBridgeInterface.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\utils.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\version.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\VersionHelper.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Header.h">
+      <Filter>KactusAPI\Validators</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\CPUValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\EnumeratedValueValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\FieldValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\FileSetValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\FileValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\IndirectInterfaceValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\InstantiationsValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryBlockValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryMapBaseValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryMapValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryReserve.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\OtherClockDriverValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\PortMapValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\PortTypeValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\PortValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\RegisterBaseValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\RegisterFileValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\RegisterValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\RemapStateValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\SubspaceMapValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\ViewValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\AbstractionTypeValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\AddressBlockValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\AddressSpaceValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\BusInterfaceValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\ChannelValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\ChoiceValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\ComponentGeneratorValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\ComponentValidator.h">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\common\ValueFormatter.h">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\common\AssertionValidator.h">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\common\CellSpecificationValidator.h">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\common\ParameterValidator.h">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\common\ProtocolValidator.h">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\common\TimingConstraintValidator.h">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\AbstractionDefinition\AbstractionDefinitionValidator.h">
+      <Filter>KactusAPI\Validators\AbstractionDefinition</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\BusDefinition\BusDefinitionValidator.h">
+      <Filter>KactusAPI\Validators\BusDefinition</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Catalog\CatalogValidator.h">
+      <Filter>KactusAPI\Validators\Catalog</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Design\InterconnectionValidator.h">
+      <Filter>KactusAPI\Validators\Design</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Design\AdHocConnectionValidator.h">
+      <Filter>KactusAPI\Validators\Design</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Design\ComponentInstanceValidator.h">
+      <Filter>KactusAPI\Validators\Design</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Design\DesignValidator.h">
+      <Filter>KactusAPI\Validators\Design</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\designConfiguration\ViewConfigurationValidator.h">
+      <Filter>KactusAPI\Validators\designConfiguration</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\designConfiguration\DesignConfigurationValidator.h">
+      <Filter>KactusAPI\Validators\designConfiguration</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\designConfiguration\InterconnectionConfigurationValidator.h">
+      <Filter>KactusAPI\Validators\designConfiguration</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Document\DocumentValidator.h">
+      <Filter>KactusAPI\Validators\Document</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\SystemViewConfigurationValidator.h">
+      <Filter>KactusAPI\Validators\kactusExtensions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\ApiDefinitionValidator.h">
+      <Filter>KactusAPI\Validators\kactusExtensions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\ComDefinitionValidator.h">
+      <Filter>KactusAPI\Validators\kactusExtensions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\SystemDesignConfigurationValidator.h">
+      <Filter>KactusAPI\Validators\kactusExtensions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\utilities\BusDefinitionUtils.h">
+      <Filter>KactusAPI\Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\ValidateAliases.h">
+      <Filter>KactusAPI\Validators</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogGenerator.cpp">
+      <Filter>Plugins\VerilogGenerator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogSourceHighlight.cpp">
+      <Filter>Plugins\VerilogGenerator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\BuildOptions.cpp">
+      <Filter>KactusAPI\_BuildOptions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogWriterFactory\VerilogDocument.cpp">
+      <Filter>Plugins\VerilogWriterFactory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogWriterFactory\VerilogWriterFactory.cpp">
+      <Filter>Plugins\VerilogWriterFactory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\MessagePasser.cpp">
+      <Filter>Plugins\PluginSystem\GeneratorPlugin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogImporter.cpp">
+      <Filter>Plugins\VerilogImport</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogInstanceParser.cpp">
+      <Filter>Plugins\VerilogImport</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogParameterParser.cpp">
+      <Filter>Plugins\VerilogImport</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogPortParser.cpp">
+      <Filter>Plugins\VerilogImport</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogSyntax.cpp">
+      <Filter>Plugins\VerilogImport</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\BusInterfaceInterface.cpp">
+      <Filter>KactusAPI\_Bus</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\BusInterfaceInterfaceFactory.cpp">
+      <Filter>KactusAPI\_Bus</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\BusInterfaceUtilities.cpp">
+      <Filter>KactusAPI\_Bus</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ComponentAndInstantiationsParameterFinder.cpp">
+      <Filter>KactusAPI\_Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ComponentInstanceInterface.cpp">
+      <Filter>KactusAPI\_Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ComponentInstanceParameterFinder.cpp">
+      <Filter>KactusAPI\_Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ComponentInstantiationInterface.cpp">
+      <Filter>KactusAPI\_Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ComponentInstantiationParameterFinder.cpp">
+      <Filter>KactusAPI\_Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ComponentParameterFinder.cpp">
+      <Filter>KactusAPI\_Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ExpressionFormatter.cpp">
+      <Filter>KactusAPI\_Expression</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ExpressionFormatterFactoryImplementation.cpp">
+      <Filter>KactusAPI\_Expression</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\AddressBlockExpressionsGatherer.cpp">
+      <Filter>KactusAPI\_Address</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\AddressBlockInterface.cpp">
+      <Filter>KactusAPI\_Address</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\AddressSpaceExpressionsGatherer.cpp">
+      <Filter>KactusAPI\_Address</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\FileBuilderInterface.cpp">
+      <Filter>KactusAPI\_File</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\FileHandler.cpp">
+      <Filter>KactusAPI\_File</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\FileInterface.cpp">
+      <Filter>KactusAPI\_File</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\FileSetInterface.cpp">
+      <Filter>KactusAPI\_File</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ImportHighlighter.cpp">
+      <Filter>KactusAPI\_Import</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ImportRunner.cpp">
+      <Filter>KactusAPI\_Import</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\GlobalLibraryHandler.cpp">
+      <Filter>KactusAPI\_GlobalLibrarryHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\LibraryItem.cpp">
+      <Filter>KactusAPI\_GlobalLibrarryHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\LibraryLoader.cpp">
+      <Filter>KactusAPI\_GlobalLibrarryHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\LibraryTreeModel.cpp">
+      <Filter>KactusAPI\_GlobalLibrarryHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ListParameterFinder.cpp">
+      <Filter>KactusAPI\_GlobalLibrarryHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\MemoryBlockInterface.cpp">
+      <Filter>KactusAPI\_Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\MemoryMapExpressionsGatherer.cpp">
+      <Filter>KactusAPI\_Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\MemoryMapInterface.cpp">
+      <Filter>KactusAPI\_Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\MemoryRemapExpressionGatherer.cpp">
+      <Filter>KactusAPI\_Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Project.cpp">
+      <Filter>KactusAPI\_ProjectDesignHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ProjectDesignHandler.cpp">
+      <Filter>KactusAPI\_ProjectDesignHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ProjectItem.cpp">
+      <Filter>KactusAPI\_ProjectDesignHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ProjectLoader.cpp">
+      <Filter>KactusAPI\_ProjectDesignHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ProjectTreeExModel.cpp">
+      <Filter>KactusAPI\_ProjectDesignHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ProjectTreeModel.cpp">
+      <Filter>KactusAPI\_ProjectDesignHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\PortAbstractionInterface.cpp">
+      <Filter>KactusAPI\_Port</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\PortMapInterface.cpp">
+      <Filter>KactusAPI\_Port</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\PortsInterface.cpp">
+      <Filter>KactusAPI\_Port</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\DocumentFileAccess.cpp">
+      <Filter>KactusAPI\_Document</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\AbstractionTypeInterface.cpp">
+      <Filter>KactusAPI\_Abstract</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\AbstractParameterInterface.cpp">
+      <Filter>KactusAPI\_Abstract</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\RegisterExpressionsGatherer.cpp">
+      <Filter>KactusAPI\_Register</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\RegisterFileExpressionsGatherer.cpp">
+      <Filter>KactusAPI\_Register</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\RegisterInterface.cpp">
+      <Filter>KactusAPI\_Register</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\AdHocConnectionInterface.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\CommonInterface.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ConsoleMediator.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\DesignParameterFinder.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\FieldExpressionsGatherer.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\FieldInterface.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\hierarchyitem.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\hierarchymodel.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\InterconnectionInterface.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\IPXactSystemVerilogParser.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\KactusAPI.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\MasterPortInterface.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ModuleParameterInterface.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\MultipleParameterFinder.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\NameGroupInterface.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\NullParser.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ParameterCache.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ParameterizableInterface.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ParametersInterface.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\PluginManager.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\PluginUtilityAdapter.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ResetInterface.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\SubspaceMapInterface.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\SystemVerilogExpressionParser.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\TagManager.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\TransparentBridgeInterface.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\utils.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\VersionHelper.cpp">
+      <Filter>KactusAPI\_Other</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\CPUValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\EnumeratedValueValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\FieldValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\FileSetValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\FileValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\IndirectInterfaceValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\InstantiationsValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryBlockValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryMapBaseValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryMapValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryReserve.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\OtherClockDriverValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\PortMapValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\PortTypeValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\PortValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\RegisterBaseValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\RegisterFileValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\RegisterValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\RemapStateValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\SubspaceMapValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\ViewValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\AbstractionTypeValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\AddressBlockValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\AddressSpaceValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\BusInterfaceValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\ChannelValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\ChoiceValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\ComponentGeneratorValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\ComponentValidator.cpp">
+      <Filter>KactusAPI\Validators\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\AssertionValidator.cpp">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\CellSpecificationValidator.cpp">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\namevalidator.cpp">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\NMTokenValidator.cpp">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\ParameterValidator.cpp">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\ProtocolValidator.cpp">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\TimingConstraintValidator.cpp">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\ValueFormatter.cpp">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\AbstractionDefinition\AbstractionDefinitionValidator.cpp">
+      <Filter>KactusAPI\Validators\AbstractionDefinition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\BusDefinition\BusDefinitionValidator.cpp">
+      <Filter>KactusAPI\Validators\BusDefinition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Catalog\CatalogValidator.cpp">
+      <Filter>KactusAPI\Validators\Catalog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Design\AdHocConnectionValidator.cpp">
+      <Filter>KactusAPI\Validators\Design</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Design\ComponentInstanceValidator.cpp">
+      <Filter>KactusAPI\Validators\Design</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Design\DesignValidator.cpp">
+      <Filter>KactusAPI\Validators\Design</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Design\InterconnectionValidator.cpp">
+      <Filter>KactusAPI\Validators\Design</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\designConfiguration\DesignConfigurationValidator.cpp">
+      <Filter>KactusAPI\Validators\designConfiguration</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\designConfiguration\InterconnectionConfigurationValidator.cpp">
+      <Filter>KactusAPI\Validators\designConfiguration</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\designConfiguration\ViewConfigurationValidator.cpp">
+      <Filter>KactusAPI\Validators\designConfiguration</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Document\DocumentValidator.cpp">
+      <Filter>KactusAPI\Validators\Document</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\ApiDefinitionValidator.cpp">
+      <Filter>KactusAPI\Validators\kactusExtensions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\ComDefinitionValidator.cpp">
+      <Filter>KactusAPI\Validators\kactusExtensions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\SystemDesignConfigurationValidator.cpp">
+      <Filter>KactusAPI\Validators\kactusExtensions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\SystemViewConfigurationValidator.cpp">
+      <Filter>KactusAPI\Validators\kactusExtensions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\utilities\BusDefinitionUtils.cpp">
+      <Filter>KactusAPI\Utilities</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogGenerator.h">
+      <Filter>Plugins\VerilogGenerator</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\MessagePasser.h">
+      <Filter>Plugins\PluginSystem\GeneratorPlugin</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogImporter.h">
+      <Filter>Plugins\VerilogImport</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ComponentInstanceParameterFinder.h">
+      <Filter>KactusAPI\_Component</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ImportHighlighter.h">
+      <Filter>KactusAPI\_Import</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ImportRunner.h">
+      <Filter>KactusAPI\_Import</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\GlobalLibraryHandler.h">
+      <Filter>KactusAPI\_GlobalLibrarryHandler</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\LibraryItem.h">
+      <Filter>KactusAPI\_GlobalLibrarryHandler</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\LibraryTreeModel.h">
+      <Filter>KactusAPI\_GlobalLibrarryHandler</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ProjectDesignHandler.h">
+      <Filter>KactusAPI\_ProjectDesignHandler</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ProjectItem.h">
+      <Filter>KactusAPI\_ProjectDesignHandler</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ProjectTreeExModel.h">
+      <Filter>KactusAPI\_ProjectDesignHandler</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ProjectTreeModel.h">
+      <Filter>KactusAPI\_ProjectDesignHandler</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\hierarchyitem.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\hierarchymodel.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ParameterCache.h">
+      <Filter>KactusAPI\_Other</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\Validators\common\namevalidator.h">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\Validators\common\NMTokenValidator.h">
+      <Filter>KactusAPI\Validators\common</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

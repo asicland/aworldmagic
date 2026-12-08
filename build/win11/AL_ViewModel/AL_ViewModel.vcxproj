@@ -1,0 +1,370 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{80DEB108-69AF-42EC-9D2C-22D61B6FBBF9}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core;qml;quick;quickwidgets</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core;qml;quick;quickwidgets</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalOptions>/MP /D "AL_VIEWMODEL_DLL" /D "_CRT_SECURE_NO_WARNINGS" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>..\..\..\src_qt\Plugins\VerilogImport;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>AL_ViewModel/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>libtcl91.dll.a;libtcl9tk91.dll.a;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalOptions>/MP /D "AL_VIEWMODEL_DLL" /D "_CRT_SECURE_NO_WARNINGS" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>..\..\..\src_qt\Plugins\VerilogImport;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>AL_ViewModel/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>libtcl91.dll.a;libtcl9tk91.dll.a;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>AL_VIEWMODEL_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>AL_VIEWMODEL_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\GlobalLibrary\GlobalLibraryTree.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\Project\Design.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\Project\LibraryTree.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\Project\DesignFilter.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\Base.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\Project\LibraryTreeFilter.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\ToolBar\MainToolBar.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\MenuBar\MainMenuBar.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\Log.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerShell.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\Project\NewProjectDlg.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\BaseDlg.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\BuildOptions.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\BuildOptionsH.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\Project\File.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\ArgParse.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\BaseTa.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\Manager.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\Request.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\Response.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\AddTop.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\AutoTop.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Client\Base_cli.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Client\FileDownloadTest.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Client\FileUpload.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Client\SendCommand.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Client\TbList.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Client\RegressionSelect.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\BusInterface\ComponentEditor_businterface.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\BusInterface\PortMaps\ComponentEditor_portmap.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\BusInterface\PortMaps\ComponentEditor_portmap_show.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\ComponentEditor.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\ComponentEditorCur.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\ComponentEditorCurContext.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Close.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Connect.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\DebugTcl.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibrary.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryCreate.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryComponentWizard.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryList.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryRemove.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXAct.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_adhoc_connection.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_bus_connection.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesignContext.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActFList.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Open.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\Project.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectClose.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectComponentWizard.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\PrjLib\PrjLib.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\PrjLib\PrjLibRename.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\PrjLib\PrjLibCopy.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectCreate.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Design\DesignCmd.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Design\DesignCreate.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Design\DesignLog.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Design\DesignViewsDisplay.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Design\DesignViewsFiles.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectDesignNew.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectExport.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectGet.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectImport.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectList.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectOpen.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectRemove.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\PutLib.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Reload.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Run\Run.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Run\RunFPGA.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Run\RunSim.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Run\RunSynth.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Run\RunTcl.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Save.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\SaveAll.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Synthesis\Base_syn.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Synthesis\TestSynthesis.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\HDL\HDL.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\HDL\Verilog\Verilog.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\HDL\Verilog\VerilogImport.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Help\HelpCommand.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Settings\Settings.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Settings\SettingsAll.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Settings\SettingsFileTypes.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\Base.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\Regression.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\TestBench.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\TestCase.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\System.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\SystemInfo.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\SystemUserID.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\TestPython.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\ToolBar\RightToolBar.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\TextEditor\TextEditor.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\TextEditor\TextEditorGoto.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\LogFilter.h" />
+    <ClInclude Include="al_viewmodel_global.h" />
+    <ClInclude Include="AL_ViewModel.h" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\Base.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\BaseDlg.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\BuildOptions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\GlobalLibrary\GlobalLibraryTree.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\MenuBar\MainMenuBar.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\Project\Design.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\Project\File.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\Project\LibraryTree.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\Project\DesignFilter.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\Project\LibraryTreeFilter.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\Project\NewProjectDlg.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\ArgParse.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\BaseTa.cpp">
+      <ObjectFileName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(IntDir)TextArea\DesignerCommand\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\Manager.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\Request.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\ResponseR.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\ResponseW.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\AddTop.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\AutoTop.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Client\Base_cli.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Client\FileDownloadTest.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Client\FileUpload.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Client\SendCommand.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Client\TbList.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Client\RegressionSelect.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\BusInterface\ComponentEditor_businterface.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\BusInterface\PortMaps\ComponentEditor_portmap.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\BusInterface\PortMaps\ComponentEditor_portmap_show.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\ComponentEditor.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\ComponentEditorCur.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\ComponentEditorCurContext.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Close.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Connect.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\DebugTcl.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibrary.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryCreate.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryComponentWizard.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryList.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryRemove.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXAct.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_adhoc_connection.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_bus_connection.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesignContext.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActFList.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Open.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\Project.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectClose.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectComponentWizard.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\PrjLib\PrjLib.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\PrjLib\PrjLibRename.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\PrjLib\PrjLibCopy.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectCreate.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Design\DesignCmd.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Design\DesignCreate.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Design\DesignLog.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Design\DesignViewsDisplay.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Design\DesignViewsFiles.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectDesignNew.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectExport.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectGet.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectImport.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectList.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectOpen.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectRemove.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\PutLib.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Reload.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Run\Run.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Run\RunFPGA.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Run\RunSim.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Run\RunSynth.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Run\RunTcl.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Save.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\SaveAll.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Synthesis\Base_syn.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Synthesis\TestSynthesis.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\HDL\HDL.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\HDL\Verilog\Verilog.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\HDL\Verilog\VerilogImport.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Help\HelpCommand.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Settings\Settings.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Settings\SettingsAll.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Settings\SettingsFileTypes.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\Base_designcmd_sim.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\Regression_designcmd_sim.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\TestBench_designcmd_sim.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\TestCase_designcmd_sim.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\System.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\SystemInfo.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\SystemUserID.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\TestPython.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\TextEditor\TextEditor.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\TextEditor\TextEditorGoto.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerShell.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\Log.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\LogFilter.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\ToolBar\MainToolBar.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\ToolBar\RightToolBar.cpp" />
+    <ClCompile Include="AL_ViewModel.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AL_Behavior\AL_Behavior.vcxproj">
+      <Project>{cec96879-4ccf-49b1-8c33-bfae798af895}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Comm\AL_Comm.vcxproj">
+      <Project>{52f4e646-0176-4f14-864d-62eb7735754d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Interface\AL_Interface.vcxproj">
+      <Project>{1b0ad15e-fc22-4b76-a30b-43cf454c0fba}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Sim\AL_Sim.vcxproj">
+      <Project>{ED9692D4-37C0-4226-842F-FE3BF66D3F79}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Signal2\AL_Signal2.vcxproj">
+      <Project>{a29f44a2-d769-46b9-a160-49decf51146d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AWorldMagicAPI\AWorldMagicAPI.vcxproj">
+      <Project>{4ef79bb4-62c5-49f5-9040-e2e1aa8065d5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\IPXACTmodels\IPXACTmodels.vcxproj">
+      <Project>{e389ef70-8c65-4b67-a993-ce02bfadcc54}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\KactusAPI\KactusAPI.vcxproj">
+      <Project>{78ef3875-840f-4fc8-964d-77262692fbef}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_SharedLib2\UI_SharedLib2.vcxproj">
+      <Project>{acc3f713-45e3-410d-a072-c307eaee3c64}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_SharedLib\UI_SharedLib.vcxproj">
+      <Project>{48ce400a-1d1c-498b-829d-c683671cce44}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\DesignerCommand.md" />
+    <None Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_adhoc_connection.md" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

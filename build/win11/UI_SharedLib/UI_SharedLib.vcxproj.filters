@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{2d81c3f4-0088-4e70-a372-a07fb95c27ce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs">
+      <UniqueIdentifier>{2f500a05-10d7-405c-80dd-dd8c9ff1b88a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\wizards">
+      <UniqueIdentifier>{9a4cf3c4-4c41-44f6-addc-61b76022e571}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\wizards\ComponentWizard">
+      <UniqueIdentifier>{ed5b35a2-8c5f-4057-8040-80fb5d199609}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common">
+      <UniqueIdentifier>{77fb2596-a009-4ada-9d49-7d38654e2c5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Editor">
+      <UniqueIdentifier>{dc6af745-5163-46b5-9594-e9a5122388dd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Editor\ComponentEditorEx">
+      <UniqueIdentifier>{54b13d42-2803-4a89-b65d-c00e9296b83e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Editor\TextEditor">
+      <UniqueIdentifier>{953df736-a18b-475d-8166-cf4458e898e3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\DrawingBoard">
+      <UniqueIdentifier>{1694b594-94d9-4563-97e4-cad1d097c6fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ObjectSelectionDialog">
+      <UniqueIdentifier>{2642ba29-c1f0-457a-af50-e6fb407b9a9f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\ObjectRemoveDialog">
+      <UniqueIdentifier>{a4384d9e-1fcd-4509-ad9a-fad695bd10ef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\FPGATreeWidget">
+      <UniqueIdentifier>{39c0ca50-2705-4f4c-b826-d5ec1bf2d73e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets">
+      <UniqueIdentifier>{f4e878fa-46ae-46a7-b065-37adbcd3c5dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\TableViewDialog">
+      <UniqueIdentifier>{9eaa108c-6f58-43fa-b2d0-a27ce59e8b8c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\graphicsItems">
+      <UniqueIdentifier>{18bc06eb-9ba1-43fd-a9c7-ef7e8f95246a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\NewWorkspaceDialog">
+      <UniqueIdentifier>{a456268a-2cdb-4456-8947-6ba2e941168e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\DeleteWorkspaceDialog">
+      <UniqueIdentifier>{72faf5f5-8803-42d6-aed7-1557572b8650}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\InterfaceEditor">
+      <UniqueIdentifier>{b148be55-1eb5-4acd-a876-22a9f056b435}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\ConnectionEditor">
+      <UniqueIdentifier>{5d917596-3a1a-426d-944a-eff45f65c611}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Help">
+      <UniqueIdentifier>{8aa78c2b-c5a9-4fd0-b8b7-506e4161547a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Help\HelpSystem">
+      <UniqueIdentifier>{49b29153-c294-4dd3-be1c-96a4f485907d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\HWDesign">
+      <UniqueIdentifier>{7b6a02d8-51bd-47eb-b335-630544de50b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\HWDesign\AdHocEditor">
+      <UniqueIdentifier>{f231fdd4-77b6-4ab8-9fc7-def2ffcfd818}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\ConfigurationEditor">
+      <UniqueIdentifier>{8a807312-2cb5-4ea7-9639-002d2d757314}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\Association">
+      <UniqueIdentifier>{5adf8026-c5b9-4ca2-ae57-d20b3c8782f5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\LibrarySettingsDialog">
+      <UniqueIdentifier>{cf169d2d-b67f-4d59-a8a0-c4843117987b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\__Root">
+      <UniqueIdentifier>{65dceb53-91cc-4a28-a69f-1c420fca1869}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\componentPreviewBox">
+      <UniqueIdentifier>{200d17fe-0389-4d40-8196-c1a138e48317}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\SystemDesign">
+      <UniqueIdentifier>{424b9212-c5f0-479b-b6e9-42486c8ecb4f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\ImportEditorDialog">
+      <UniqueIdentifier>{481b28e9-b85f-47ca-8ad8-3f1d423ef6c5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\listManager">
+      <UniqueIdentifier>{010702bf-0ce8-4d4f-af5e-f35890f1ce5d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Editor\BusDefinitionEditorEx">
+      <UniqueIdentifier>{bcf5c91d-49c2-4eea-a4a0-ecd6a3e9431f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\vlnvEditor">
+      <UniqueIdentifier>{5bfde167-c3dc-41bb-92b1-3b8b4816950c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\ProjectEditor">
+      <UniqueIdentifier>{6734f0e9-08aa-44f8-9726-fff9d34f0056}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\TabDocument">
+      <UniqueIdentifier>{2ce6a1ab-f12f-4ca7-9ef7-133aab0f5358}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\SnippetTextEdit">
+      <UniqueIdentifier>{da29e1af-9ead-4741-a36d-a8e76c57b9ef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\DirectoryListSelector">
+      <UniqueIdentifier>{d0201ef4-e39b-4e69-b1bf-8a5383fe5aa0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Editor\BusDefinitionEditorEx2">
+      <UniqueIdentifier>{9273581b-246d-44ee-b052-6304b5eca68d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Editor\AbstractionDefinitionEditorEx2">
+      <UniqueIdentifier>{ea5b1541-9d62-4a09-ab69-ea7a9865b055}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Common\ComponentInstanceEditor">
+      <UniqueIdentifier>{0e00f3a8-20bc-4f29-b2c8-2b9d5523a2f7}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ui_sharedlib_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <QtMoc Include="UI_SharedLib.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <ClCompile Include="UI_SharedLib.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardPages.h">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\ComponentWizard\InstanceData.h">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\DesignWidgetFactoryImplementation.h">
+      <Filter>UI\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardIntroPage.h">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardDependencyPage.h">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\LibraryItemSelectionFactory.h">
+      <Filter>UI\__Root</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\ObjectSelectionDialog\ObjectSelectionListItem.h">
+      <Filter>UI\ObjectSelectionDialog</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\TableViewDialog\TableViewDialog.h">
+      <Filter>UI\Dialogs\TableViewDialog</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\CommonGraphicsUndoCommands.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\ConnectionUndoCommands.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnAddCommand.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnConstants.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnUndoCommands.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsItemTypes.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\IGraphicsItemStack.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\SplashScreen.h">
+      <Filter>UI\__Root</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfacePortMapColumns.h">
+      <Filter>UI\Common\InterfaceEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ConnectionEditor\AdHocBoundColumns.h">
+      <Filter>UI\Common\ConnectionEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityModel.h">
+      <Filter>UI\HWDesign\AdHocEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityPolicy.h">
+      <Filter>UI\HWDesign\AdHocEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityColumns.h">
+      <Filter>UI\HWDesign\AdHocEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\DesignDiagramResolver.h">
+      <Filter>UI\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\DesignWidgetFactory.h">
+      <Filter>UI\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\ImageExporter.h">
+      <Filter>UI\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\Association\Associable.h">
+      <Filter>UI\Common\Association</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\Association\Association.h">
+      <Filter>UI\Common\Association</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\Association\AssociationAddCommand.h">
+      <Filter>UI\Common\Association</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\Association\AssociationChangeEndpointCommand.h">
+      <Filter>UI\Common\Association</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Common\Association\AssociationRemoveCommand.h">
+      <Filter>UI\Common\Association</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\LibrarySettingsDialog\LibrarySettingsColumns.h">
+      <Filter>UI\Dialogs\LibrarySettingsDialog</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\AdHocEnabled.h">
+      <Filter>UI\HWDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\BuildOptions.h">
+      <Filter>UI\__Root</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\BuildOptionsH.h">
+      <Filter>UI\__Root</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Header.h">
+      <Filter>UI\__Root</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\vlnvEditor\VLNVDataTree.h">
+      <Filter>UI\Widgets\vlnvEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\vlnvEditor\VLNVContentMatcher.h">
+      <Filter>UI\Widgets\vlnvEditor</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardConclusionPage.cpp">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardDependencyPage.cpp">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardGeneralInfoPage.cpp">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardImportPage.cpp">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardIntroPage.cpp">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardViewsPage.cpp">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ImportEditor.cpp">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ViewListModel.cpp">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizard.cpp">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\TabDocument\TabDocument.cpp">
+      <Filter>UI\Widgets\TabDocument</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ProjectExporter.cpp">
+      <Filter>UI\__Root</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ProjectImporter.cpp">
+      <Filter>UI\__Root</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\DesignWidgetFactoryImplementation.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\ComponentEditorEx.cpp">
+      <Filter>UI\Editor\ComponentEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\ComponentEditorByProjectDesign.cpp">
+      <Filter>UI\Editor\ComponentEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\ComponentEditorShellContext.cpp">
+      <Filter>UI\Editor\ComponentEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\DrawingBoard\DrawingBoard.cpp">
+      <Filter>UI\DrawingBoard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\WelcomeScreen.cpp">
+      <Filter>UI\__Root</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\LibraryErrorModel.cpp">
+      <Filter>UI\__Root</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ObjectSelectionDialog\ObjectSelectionDialog.cpp">
+      <Filter>UI\ObjectSelectionDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\LibraryItemSelectionFactory.cpp">
+      <Filter>UI\__Root</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ObjectSelectionDialog\ObjectSelectionListItem.cpp">
+      <Filter>UI\ObjectSelectionDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ObjectRemoveDialog\ObjectRemoveDialog.cpp">
+      <Filter>UI\Dialogs\ObjectRemoveDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\FPGATreeWidget\FPGATreeWidget.cpp">
+      <Filter>UI\FPGATreeWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\TableViewDialog\TableViewDialog.cpp">
+      <Filter>UI\Dialogs\TableViewDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ItemExporter.cpp">
+      <Filter>UI\__Root</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\CommonGraphicsUndoCommands.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\ComponentItem.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\ConnectionEndpoint.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\ConnectionUndoCommands.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\ExpandableItem.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumn.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnAddCommand.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnLayout.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnUndoCommands.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsConnection.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsExpandCollapseItem.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsLineEdit.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsRectButton.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\VisualizerItem.cpp">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\DesignDiagram.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewWorkspaceDialog\NewWorkspaceDialog.cpp">
+      <Filter>UI\Dialogs\NewWorkspaceDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\DeleteWorkspaceDialog\DeleteWorkspaceDialog.cpp">
+      <Filter>UI\Dialogs\DeleteWorkspaceDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SplashScreen.cpp">
+      <Filter>UI\__Root</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfacePortMapModel.cpp">
+      <Filter>UI\Common\InterfaceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfaceEditor.cpp">
+      <Filter>UI\Common\InterfaceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfacePortMapDelegate.cpp">
+      <Filter>UI\Common\InterfaceEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConnectionEditor\AdHocBoundsModel.cpp">
+      <Filter>UI\Common\ConnectionEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConnectionEditor\ConnectionEditor.cpp">
+      <Filter>UI\Common\ConnectionEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Help\HelpSystem\ContextHelpBrowser.cpp">
+      <Filter>UI\Help\HelpSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Help\HelpSystem\HelpSearchWidget.cpp">
+      <Filter>UI\Help\HelpSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdhocEditor.cpp">
+      <Filter>UI\HWDesign\AdHocEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdhocPortEditor.cpp">
+      <Filter>UI\HWDesign\AdHocEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityEditor.cpp">
+      <Filter>UI\HWDesign\AdHocEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityModel.cpp">
+      <Filter>UI\HWDesign\AdHocEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityPolicy.cpp">
+      <Filter>UI\HWDesign\AdHocEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityDelegate.cpp">
+      <Filter>UI\HWDesign\AdHocEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ConfigurationEditor.cpp">
+      <Filter>UI\Common\ConfigurationEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ActiveViewDelegate.cpp">
+      <Filter>UI\Common\ConfigurationEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ActiveViewEditor.cpp">
+      <Filter>UI\Common\ConfigurationEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ActiveViewModel.cpp">
+      <Filter>UI\Common\ConfigurationEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentDesignDiagram.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\DesignCompletionModel.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\DesignDiagramResolver.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\DesignWidget.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ImageExporter.cpp">
+      <Filter>UI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\Association\Associable.cpp">
+      <Filter>UI\Common\Association</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\LibrarySettingsDialog\LibrarySettingsDelegate.cpp">
+      <Filter>UI\Dialogs\LibrarySettingsDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\LibrarySettingsDialog\LibrarySettingsDialog.cpp">
+      <Filter>UI\Dialogs\LibrarySettingsDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdHocEnabled.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWComponentItem.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWDesignDiagram.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWDesignWidget.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\componentPreviewBox\ComponentPreviewBoxQml.cpp">
+      <Filter>UI\componentPreviewBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SystemDesign\SWComponentItem.cpp">
+      <Filter>UI\SystemDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <Filter>UI\__Root</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ImportEditorDialog\MetroImportFromRtlDialog.cpp">
+      <Filter>UI\Dialogs\ImportEditorDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\FPGATreeWidget\FPGATreeView.cpp">
+      <Filter>UI\FPGATreeWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\FPGATreeWidget\FPGATreeFilter.cpp">
+      <Filter>UI\FPGATreeWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\TextEditor\TextEditorSyntaxHighlighter.cpp">
+      <Filter>UI\Editor\TextEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\listManager\DirListManager.cpp">
+      <Filter>UI\Widgets\listManager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\listManager\DirListManagerModel.cpp">
+      <Filter>UI\Widgets\listManager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\BusDefinitionEditorEx.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\vlnvEditor\VLNVEditor.cpp">
+      <Filter>UI\Widgets\vlnvEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\vlnvEditor\VLNVDataTree.cpp">
+      <Filter>UI\Widgets\vlnvEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\vlnvEditor\VLNVContentMatcher.cpp">
+      <Filter>UI\Widgets\vlnvEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\ProjectEditor\ProjectEditor.cpp">
+      <Filter>UI\Widgets\ProjectEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\SnippetTextEdit\SnippetTextEdit.cpp">
+      <Filter>UI\Widgets\SnippetTextEdit</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\SnippetTextEdit\SnippetHighlighter.cpp">
+      <Filter>UI\Widgets\SnippetTextEdit</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\DirectoryListSelector\DirectoryListSelector.cpp">
+      <Filter>UI\Widgets\DirectoryListSelector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx2\BusDefinitionEditor.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionDefinitionEditor.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ComponentInstanceEditor.cpp">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizard.h">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardConclusionPage.h">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardGeneralInfoPage.h">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardImportPage.h">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ComponentWizardViewsPage.h">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ImportEditor.h">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\wizards\ComponentWizard\ViewListModel.h">
+      <Filter>UI\wizards\ComponentWizard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\TabDocument\TabDocument.h">
+      <Filter>UI\Widgets\TabDocument</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ProjectExporter.h">
+      <Filter>UI\__Root</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ProjectImporter.h">
+      <Filter>UI\__Root</Filter>
+    </QtMoc>
+    <ClInclude Include="..\..\..\src_qt\UI\ProjectZipDialogPath.h">
+      <Filter>UI\__Root</Filter>
+    </ClInclude>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\ComponentEditorEx.h">
+      <Filter>UI\Editor\ComponentEditorEx</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\ComponentEditorByProjectDesign.h">
+      <Filter>UI\Editor\ComponentEditorEx</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\DrawingBoard\DrawingBoard.h">
+      <Filter>UI\DrawingBoard</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\WelcomeScreen.h">
+      <Filter>UI\__Root</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\LibraryErrorModel.h">
+      <Filter>UI\__Root</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ObjectSelectionDialog\ObjectSelectionDialog.h">
+      <Filter>UI\ObjectSelectionDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ObjectRemoveDialog\ObjectRemoveDialog.h">
+      <Filter>UI\Dialogs\ObjectRemoveDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\FPGATreeWidget\FPGATreeWidget.h">
+      <Filter>UI\FPGATreeWidget</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ItemExporter.h">
+      <Filter>UI\__Root</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumnLayout.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\ComponentItem.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\ConnectionEndpoint.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\ExpandableItem.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsColumn.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsConnection.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsExpandCollapseItem.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsLineEdit.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\GraphicsRectButton.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\graphicsItems\VisualizerItem.h">
+      <Filter>UI\Common\graphicsItems</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\DesignDiagram.h">
+      <Filter>UI\Common</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewWorkspaceDialog\NewWorkspaceDialog.h">
+      <Filter>UI\Dialogs\NewWorkspaceDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\DeleteWorkspaceDialog\DeleteWorkspaceDialog.h">
+      <Filter>UI\Dialogs\DeleteWorkspaceDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfaceEditor.h">
+      <Filter>UI\Common\InterfaceEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfacePortMapDelegate.h">
+      <Filter>UI\Common\InterfaceEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\InterfaceEditor\InterfacePortMapModel.h">
+      <Filter>UI\Common\InterfaceEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConnectionEditor\ConnectionEditor.h">
+      <Filter>UI\Common\ConnectionEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConnectionEditor\AdHocBoundsModel.h">
+      <Filter>UI\Common\ConnectionEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Help\HelpSystem\ContextHelpBrowser.h">
+      <Filter>UI\Help\HelpSystem</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Help\HelpSystem\HelpSearchWidget.h">
+      <Filter>UI\Help\HelpSystem</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdhocEditor.h">
+      <Filter>UI\HWDesign\AdHocEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdhocPortEditor.h">
+      <Filter>UI\HWDesign\AdHocEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityEditor.h">
+      <Filter>UI\HWDesign\AdHocEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\AdhocEditor\AdHocVisibilityDelegate.h">
+      <Filter>UI\HWDesign\AdHocEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ConfigurationEditor.h">
+      <Filter>UI\Common\ConfigurationEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ActiveViewDelegate.h">
+      <Filter>UI\Common\ConfigurationEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ActiveViewEditor.h">
+      <Filter>UI\Common\ConfigurationEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ConfigurationEditor\ActiveViewModel.h">
+      <Filter>UI\Common\ConfigurationEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentDesignDiagram.h">
+      <Filter>UI\Common</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\DesignCompletionModel.h">
+      <Filter>UI\Common</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\DesignWidget.h">
+      <Filter>UI\Common</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\LibrarySettingsDialog\LibrarySettingsDelegate.h">
+      <Filter>UI\Dialogs\LibrarySettingsDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\LibrarySettingsDialog\LibrarySettingsDialog.h">
+      <Filter>UI\Dialogs\LibrarySettingsDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HWComponentItem.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HWDesignDiagram.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HWDesignWidget.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\componentPreviewBox\ComponentPreviewBoxQml.h">
+      <Filter>UI\componentPreviewBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\SystemDesign\SWComponentItem.h">
+      <Filter>UI\SystemDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ImportEditorDialog\MetroImportFromRtlDialog.h">
+      <Filter>UI\Dialogs\ImportEditorDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\FPGATreeWidget\FPGATreeFilter.h">
+      <Filter>UI\FPGATreeWidget</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\FPGATreeWidget\FPGATreeView.h">
+      <Filter>UI\FPGATreeWidget</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\TextEditor\TextEditorSyntaxHighlighter.h">
+      <Filter>UI\Editor\TextEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\listManager\DirListManager.h">
+      <Filter>UI\Widgets\listManager</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\listManager\DirListManagerModel.h">
+      <Filter>UI\Widgets\listManager</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\BusDefinitionEditorEx.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\vlnvEditor\VLNVEditor.h">
+      <Filter>UI\Widgets\vlnvEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\ProjectEditor\ProjectEditor.h">
+      <Filter>UI\Widgets\ProjectEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\SnippetTextEdit\SnippetTextEdit.h">
+      <Filter>UI\Widgets\SnippetTextEdit</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\SnippetTextEdit\SnippetHighlighter.h">
+      <Filter>UI\Widgets\SnippetTextEdit</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\DirectoryListSelector\DirectoryListSelector.h">
+      <Filter>UI\Widgets\DirectoryListSelector</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx2\BusDefinitionEditor.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionDefinitionEditor.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\ComponentInstanceEditor\ComponentInstanceEditor.h">
+      <Filter>UI\Common\ComponentInstanceEditor</Filter>
+    </QtMoc>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\src_qt\UI\Help\kactus2help.qhcp">
+      <Filter>UI\Help</Filter>
+    </None>
+    <None Include="..\..\..\src_qt\UI\Help\AwmHelp.qhc">
+      <Filter>UI\Help</Filter>
+    </None>
+    <None Include="..\..\..\src_qt\UI\Help\Kactus2Help-CentOS7.qch">
+      <Filter>UI\Help</Filter>
+    </None>
+    <None Include="..\..\..\src_qt\UI\Help\Kactus2Help-CentOS7.qhc">
+      <Filter>UI\Help</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="..\..\..\src_qt\UI\Help\Awmhelp.qhp">
+      <Filter>UI\Help</Filter>
+    </CustomBuild>
+  </ItemGroup>
+</Project>

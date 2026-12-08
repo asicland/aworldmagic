@@ -1,0 +1,1753 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{c5c96ad2-55b3-40f5-9103-8c77b84b0749}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor">
+      <UniqueIdentifier>{ca1567f2-1986-4b40-93c7-ee439b3d8b96}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\businterfaces">
+      <UniqueIdentifier>{e3fcd4f0-c94f-4ece-be6b-5e54e8632c8d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\businterfaces\general">
+      <UniqueIdentifier>{438f4d1e-21b7-4b2a-836f-bf1663aceb30}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\businterfaces\portmaps">
+      <UniqueIdentifier>{35b10010-38b5-40f5-93a7-0f41abd174b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\ports">
+      <UniqueIdentifier>{04623631-24bf-4269-9a7e-4bffc8c25292}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\treeStructure">
+      <UniqueIdentifier>{fbb18a23-d2d2-4cf3-8eb1-767f891912c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\fileSet">
+      <UniqueIdentifier>{413288bd-6ec0-44ee-ace9-53124e70431b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\fileSet\file">
+      <UniqueIdentifier>{4ff01b73-afb2-4a18-ae46-ef56253e502e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\fileSet\dependencyAnalysis">
+      <UniqueIdentifier>{785ca0bb-0cf6-43f5-8e29-c75e12c5b9e1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\addressSpaces">
+      <UniqueIdentifier>{b7cd579a-476f-4e76-9ccc-08dc1fcef9b2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\addressSpaces\addressSpaceVisualizer">
+      <UniqueIdentifier>{9424c7b0-bfe3-43ac-94b8-ae96c85e506a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\addressSpaces\localMemoryMap">
+      <UniqueIdentifier>{4ced221d-e5ff-44b6-ad94-0f6c680fe6e5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\memoryMaps\memoryMapsExpressionCalculators">
+      <UniqueIdentifier>{18370ca2-f240-477d-b675-32c76760c484}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\memoryMaps">
+      <UniqueIdentifier>{551cfc5f-9cdd-460f-bb56-76b360f9dc31}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\memoryMaps\memoryMapsVisualizer">
+      <UniqueIdentifier>{cbf2b8d3-2dcd-4a9f-8c8f-c6477927188c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\__AAAAA">
+      <UniqueIdentifier>{64e19a65-6b1b-480f-a5dc-64bf5bb1d1db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\common">
+      <UniqueIdentifier>{877fd02f-710d-401d-a8f4-59d688416fed}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\common\ReferenceSelector">
+      <UniqueIdentifier>{c199b5c0-45ac-46e5-b1d7-b327954ae3de}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\parameters">
+      <UniqueIdentifier>{a8e54c47-76b9-491f-abbf-ff0e91a468cd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\parameters\Array">
+      <UniqueIdentifier>{fe8a6490-236d-46e8-b579-421c61fd2d28}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\fileBuilders">
+      <UniqueIdentifier>{56e7a356-05ed-42cf-acfb-e67354d29f45}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\general">
+      <UniqueIdentifier>{466acf29-f9f7-49bf-8037-e15a893ec879}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\instantiations">
+      <UniqueIdentifier>{8af650cb-c24b-4569-841a-cfc9262002e9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\parameterReferenceTree">
+      <UniqueIdentifier>{bfefdf58-3682-4ce8-9129-4e2aa8171765}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\referenceCounter">
+      <UniqueIdentifier>{837d0a93-bf18-4655-878b-95ff03cd5c76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\software">
+      <UniqueIdentifier>{2c43309d-8606-4650-b8d1-e9fa5043c153}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\views">
+      <UniqueIdentifier>{34dc1617-e55b-4327-9fc4-b8badd5a2455}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\visualization">
+      <UniqueIdentifier>{7ca24b9f-eb88-4e04-a7c6-8bc4dd17c093}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\parameters\__AAAAA">
+      <UniqueIdentifier>{f325e9af-71c3-4ece-9d3c-57b7e7891c90}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ComponentEditor\__AAAAAA">
+      <UniqueIdentifier>{f3050442-47fd-4984-9cf4-34dc7ce97d2f}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ui_componenteditor_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <QtMoc Include="UI_ComponentEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <ClCompile Include="UI_ComponentEditor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\AbstractionTypesConstants.h">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\BusInterfaceColumns.h">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BridgeColumns.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceMirroredMaster.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\JaroWinklerAlgorithm.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMapHeaderView.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMappingColumns.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMapsColumns.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMapSortFilter.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\common\ConfigurableElementFinder.h">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\common\DesignConfigurationInstantiationParameterFinder.h">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\common\MasterExpressionEditor.h">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\common\ParameterizableTable.h">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\common\RepoMacroPathResolve.h">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\parameters\Array\ArrayColumns.h">
+      <Filter>UI\ComponentEditor\parameters\Array</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\fileBuilders\FileBuilderColumns.h">
+      <Filter>UI\ComponentEditor\fileBuilders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ComponentInstantiationDisplayer.h">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ComponentInstantiationsColumns.h">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignInstantiationColumns.h">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ModuleParameterColumns.h">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ModuleParameterHeaderView.h">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\views\EnvIdentifiersColumns.h">
+      <Filter>UI\ComponentEditor\views</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\views\ViewColumns.h">
+      <Filter>UI\ComponentEditor\views</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\FileSetColumns.h">
+      <Filter>UI\ComponentEditor\fileSet</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsEditorConstructor.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortTypeDefinitionDelegate.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortWireTypeColumns.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\ports\TransactionalPortColumns.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\ports\TransactionalPortsEditorConstructor.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\ports\WirePortColumns.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\ports\WirePortsEditorConstructor.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ComponentParameterColumns.h">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ParameterColumns.h">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ParameterEditorHeaderView.h">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\AbstractionTypesDelegate.cpp">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\AbstractionTypesEditor.cpp">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\AbstractionTypesModel.cpp">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\BusInterfacesFilter_AL.cpp">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\BusInterfaceView_AL.cpp">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\BusInterfaceEditor.cpp">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\BusInterfacesDelegate.cpp">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\BusInterfacesEditor.cpp">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\BusInterfacesModel.cpp">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BridgesDelegate.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BridgesEditor.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BridgesModel.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfGeneralDetails.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfGeneralTab.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceMaster.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceMirroredMaster.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceModeEditor.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceMonitor.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceMSlave.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceSlave.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceSystem.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\InterfaceModeStack.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\BusInterfacePortMapTab.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\JaroWinklerAlgorithm.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PhysicalPortMappingTableModel.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PhysicalPortMappingTableView.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortListSortProxyModel.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMapAutoConnector.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMapDelegate.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMapHeaderView.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMapModel.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMappingTableModel.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMappingTableView.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMapSortFilter.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMapView.cpp">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorAddrBlockItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorBusInterfaceItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorBusInterfacesItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorFieldItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorFileItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorFileSetItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorFileSetsItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorGeneralItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorGroupSlot.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorParametersItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorPortsItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorRegisterFileItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorRegisterItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorRootItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorTreeDelegate.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorTreeModel.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorTreeSortProxyModel.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorViewItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorViewsItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentInstantiationsItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\InstantiationsItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentTreeView.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\DesignConfigurationInstantiationsItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\DesignInstantiationsItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ParameterizableItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\SingleComponentInstantiationItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\SingleDesignConfigurationInstantiationItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\SingleDesignInstantiationItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\SubspaceMapItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FilesEditor.cpp">
+      <Filter>UI\ComponentEditor\fileSet\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FilesModel.cpp">
+      <Filter>UI\ComponentEditor\fileSet\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FilesView.cpp">
+      <Filter>UI\ComponentEditor\fileSet\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FilesView_AL_Component.cpp">
+      <Filter>UI\ComponentEditor\fileSet\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\MemoryBlockGraphItem.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressspaceeditor.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressspacegeneraleditor.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressspacesdelegate.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressspaceseditor.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressspacesmodel.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\AddressSpaceConflictedItem.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\addressspacegapitem.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\addressspacescene.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\addressspacevisualizationitem.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\addressspacevisualizer.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\localaddrblockgraphitem.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\segmentgraphitem.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\localMemoryMap\localmemorymapeditor.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces\localMemoryMap</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\localMemoryMap\localMemoryMapGraphItem.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces\localMemoryMap</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\SegmentDelegate.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\segmenteditor.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\segmentsmodel.cpp">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\MemoryAlignScene.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\AddressBlockDelegate.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\AddressBlockEditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\AddressBlockModel.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\EnumeratedValueDelegate.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\EnumeratedValueModel.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\ExpressionProxyModel.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\FieldEditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryBlockDelegate.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryBlockFilter.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryBlockModel.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryMapDelegate.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryMapEditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryMapModel.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memorymapsdelegate.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memorymapseditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memorymapsmodel.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryMapsView.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\AddressBlockGraphItem.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\FieldGraphItem.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\MemoryMapGraphItem.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\MemoryMapScene.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\MemoryMapsVisualizer.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\MemoryMapView.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\RegisterFileGraphItem.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\RegisterGraphItem.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\SubspaceMapGraphItem.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterDelegate.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterEditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterFileDelegate.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterFileEditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterFileModel.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterTableModel.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\ResetsDelegate.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\ResetsEditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\ResetsModel.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SingleAddressBlockEditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SingleFieldEditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SingleMemoryMapEditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SingleRegisterEditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SingleRegisterFileEditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SingleSubspaceMapEditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SubspaceMapDelegate.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SubspaceMapModel.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SubspaceMapsEditor.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\WriteValueConstraintComboBox.cpp">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorAddrSpaceItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorAddrSpacesItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorMemMapItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorMemMapsItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\MemoryRemapItem.cpp">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\visualization\AddressableItem.cpp">
+      <Filter>UI\ComponentEditor\visualization</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <Filter>UI\__AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\AbstractParameterModel.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\CompleterPopupTable.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\ConfigurableElementFinder.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\DesignConfigurationInstantiationParameterFinder.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\EnumerationEditorConstructorDelegate.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\ExpressionDelegate.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\ExpressionEditor.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\ExpressionLineEditor.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\InstantiationConfigurableElementEditor.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\MasterExpressionEditor.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\MultilineDescriptionDelegate.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\ParameterCompleter.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\ParameterizableTable.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\ReferencingTableModel.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\RepoMacroPathResolve.cpp">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\common\ReferenceSelector\ReferenceSelector.cpp">
+      <Filter>UI\ComponentEditor\common\ReferenceSelector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\parameters\Array\ArrayDelegate.cpp">
+      <Filter>UI\ComponentEditor\parameters\Array</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\parameters\Array\ArrayView.cpp">
+      <Filter>UI\ComponentEditor\parameters\Array</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\parameters\Array\ParameterArrayModel.cpp">
+      <Filter>UI\ComponentEditor\parameters\Array</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileBuilders\FileBuildersDelegate.cpp">
+      <Filter>UI\ComponentEditor\fileBuilders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileBuilders\FileBuildersEditor.cpp">
+      <Filter>UI\ComponentEditor\fileBuilders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileBuilders\FileBuildersModel.cpp">
+      <Filter>UI\ComponentEditor\fileBuilders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\general\GeneralEditor.cpp">
+      <Filter>UI\ComponentEditor\general</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ComponentInstantiationDisplayer.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ComponentInstantiationEditor.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ComponentInstantiationsEditor.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ComponentInstantiationsModel.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignConfigurationInstantiationEditor.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignConfigurationInstantiationsEditor.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignConfigurationInstantiationsModel.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignInstantiationEditor.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignInstantiationsDelegate.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignInstantiationsEditor.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignInstantiationsModel.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\FileSetRefEditor.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\FileSetRefEditorDelegate.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\FileSetRefModel.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\InstantiationsEditor.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ModuleParameterDelegate.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ModuleParameterEditor.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ModuleParameterHeaderView.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ModuleParameterModel.cpp">
+      <Filter>UI\ComponentEditor\instantiations</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\parameterReferenceTree\ComponentParameterReferenceTree.cpp">
+      <Filter>UI\ComponentEditor\parameterReferenceTree</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\parameterReferenceTree\ParameterReferenceTree.cpp">
+      <Filter>UI\ComponentEditor\parameterReferenceTree</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\parameterReferenceTree\ParameterReferenceTreeWindow.cpp">
+      <Filter>UI\ComponentEditor\parameterReferenceTree</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\referenceCounter\ComponentParameterReferenceCounter.cpp">
+      <Filter>UI\ComponentEditor\referenceCounter</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\referenceCounter\ParameterReferenceCounter.cpp">
+      <Filter>UI\ComponentEditor\referenceCounter</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\software\PropertyValueDelegate.cpp">
+      <Filter>UI\ComponentEditor\software</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\software\PropertyValueEditor.cpp">
+      <Filter>UI\ComponentEditor\software</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\software\PropertyValueModel.cpp">
+      <Filter>UI\ComponentEditor\software</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\views\EnvIdentifierEditor.cpp">
+      <Filter>UI\ComponentEditor\views</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\views\EnvIdentifiersModel.cpp">
+      <Filter>UI\ComponentEditor\views</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\views\ViewEditor.cpp">
+      <Filter>UI\ComponentEditor\views</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\views\ViewsDelegate.cpp">
+      <Filter>UI\ComponentEditor\views</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\views\ViewsEditor.cpp">
+      <Filter>UI\ComponentEditor\views</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\views\ViewsModel.cpp">
+      <Filter>UI\ComponentEditor\views</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\visualization\FieldGapItem.cpp">
+      <Filter>UI\ComponentEditor\visualization</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\visualization\MemoryGapItem.cpp">
+      <Filter>UI\ComponentEditor\visualization</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\visualization\MemoryVisualizationItem.cpp">
+      <Filter>UI\ComponentEditor\visualization</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\FileSetEditor.cpp">
+      <Filter>UI\ComponentEditor\fileSet</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\FileSetsDelegate.cpp">
+      <Filter>UI\ComponentEditor\fileSet</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\FileSetsEditor.cpp">
+      <Filter>UI\ComponentEditor\fileSet</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\FileSetsModel.cpp">
+      <Filter>UI\ComponentEditor\fileSet</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\GroupManager.cpp">
+      <Filter>UI\ComponentEditor\fileSet</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\GroupManagerDelegate.cpp">
+      <Filter>UI\ComponentEditor\fileSet</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\MasterPortsEditor.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsDelegate.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsEditor.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsFilter.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsModel.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsView.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsViewTransaction.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsViewWire.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortTagEditorDelegate.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortTypeDefinitionDelegate.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortTypeDefinitionEditor.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortWireTypeDelegate.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortWireTypeEditor.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortWireTypeModel.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortWireTypeView.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\TransactionalPortsDelegate.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\TransactionalPortsEditorConstructor.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\TransactionalPortsFilter.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\TransactionalPortsModel.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\WirePortsDelegate.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\WirePortsEditorConstructor.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\WirePortsFilter.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ports\WirePortsModel.cpp">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ItemEditor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ParameterItemEditor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FileBuildCommand.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FileGeneralEditor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FileNameEditor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FilesDelegate.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FileTypeEditor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FileTypeEditorDelegate.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencySortFilter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsExpressionCalculators\ReferenceCalculator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyDelegate.cpp">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyEditor.cpp">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyGraphView.cpp">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyGraphWidget.cpp">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyInfoWidget.cpp">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyItem.cpp">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyModel.cpp">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencySourceEditor.cpp">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FileEditor.cpp">
+      <Filter>UI\ComponentEditor\fileSet\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ChoiceCreatorDelegate.cpp">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ComponentParameterModel.cpp">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ParameterDelegate.cpp">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ParameterEditorHeaderView.cpp">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ParametersEditor.cpp">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ParametersModel.cpp">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ParametersView.cpp">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ComponentEditor.cpp">
+      <Filter>UI\ComponentEditor\__AAAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\ComponentEditor\ItemVisualizer.cpp">
+      <Filter>UI\ComponentEditor\__AAAAAA</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\AbstractionTypesDelegate.h">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\AbstractionTypesEditor.h">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\AbstractionTypesModel.h">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\BusInterfaceView_AL.h">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\BusInterfaceEditor.h">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\BusInterfacesDelegate.h">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\BusInterfacesEditor.h">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\BusInterfacesModel.h">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\BusInterfacesFilter_AL.h">
+      <Filter>UI\ComponentEditor\businterfaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BridgesDelegate.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BridgesEditor.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BridgesModel.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfGeneralDetails.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfGeneralTab.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceMaster.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceModeEditor.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceMonitor.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceMSlave.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceSlave.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\BusIfInterfaceSystem.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\general\InterfaceModeStack.h">
+      <Filter>UI\ComponentEditor\businterfaces\general</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\BusInterfacePortMapTab.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PhysicalPortMappingTableModel.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PhysicalPortMappingTableView.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortListSortProxyModel.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMapAutoConnector.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMapDelegate.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMapModel.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMappingTableModel.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMappingTableView.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\busInterfaces\portmaps\PortMapView.h">
+      <Filter>UI\ComponentEditor\businterfaces\portmaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorAddrBlockItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorBusInterfaceItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorBusInterfacesItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorFieldItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorFileItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorFileSetItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorFileSetsItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorGeneralItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorGroupSlot.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorParametersItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorPortsItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorRegisterFileItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorRegisterItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorRootItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorTreeDelegate.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorTreeModel.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorTreeSortProxyModel.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorViewItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorViewsItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentInstantiationsItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\InstantiationsItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentTreeView.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\DesignConfigurationInstantiationsItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\DesignInstantiationsItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ParameterizableItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\SingleComponentInstantiationItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\SingleDesignConfigurationInstantiationItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\SingleDesignInstantiationItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\SubspaceMapItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FilesEditor.h">
+      <Filter>UI\ComponentEditor\fileSet\file</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FilesModel.h">
+      <Filter>UI\ComponentEditor\fileSet\file</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FilesView.h">
+      <Filter>UI\ComponentEditor\fileSet\file</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FilesView_AL_Component.h">
+      <Filter>UI\ComponentEditor\fileSet\file</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\MemoryBlockGraphItem.h">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressspaceeditor.h">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressspacegeneraleditor.h">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressspacesdelegate.h">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressspaceseditor.h">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressspacesmodel.h">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\AddressSpaceConflictedItem.h">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\addressspacegapitem.h">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\addressspacescene.h">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\addressspacevisualizationitem.h">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\addressspacevisualizer.h">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\localaddrblockgraphitem.h">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\addressSpaceVisualizer\segmentgraphitem.h">
+      <Filter>UI\ComponentEditor\addressSpaces\addressSpaceVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\localMemoryMap\localmemorymapeditor.h">
+      <Filter>UI\ComponentEditor\addressSpaces\localMemoryMap</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\localMemoryMap\localMemoryMapGraphItem.h">
+      <Filter>UI\ComponentEditor\addressSpaces\localMemoryMap</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\SegmentDelegate.h">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\segmenteditor.h">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\segmentsmodel.h">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\common\MemoryAlignScene.h">
+      <Filter>UI\ComponentEditor\common</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\AddressBlockDelegate.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\AddressBlockEditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\AddressBlockModel.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\EnumeratedValueDelegate.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\EnumeratedValueModel.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\ExpressionProxyModel.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\FieldEditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryBlockDelegate.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryBlockFilter.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryBlockModel.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryMapDelegate.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryMapEditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryMapModel.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memorymapsdelegate.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memorymapseditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memorymapsmodel.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryMapsView.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\AddressBlockGraphItem.h">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\FieldGraphItem.h">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\MemoryMapGraphItem.h">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\MemoryMapScene.h">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\MemoryMapsVisualizer.h">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\MemoryMapView.h">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\RegisterGraphItem.h">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\SubspaceMapGraphItem.h">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterDelegate.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterEditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterFileDelegate.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterFileEditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterFileModel.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterTableModel.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\ResetsDelegate.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\ResetsEditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\ResetsModel.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SingleAddressBlockEditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SingleFieldEditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SingleMemoryMapEditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SingleRegisterEditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SingleRegisterFileEditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SingleSubspaceMapEditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SubspaceMapDelegate.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SubspaceMapModel.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SubspaceMapsEditor.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\WriteValueConstraintComboBox.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorAddrSpaceItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorAddrSpacesItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorMemMapItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\ComponentEditorMemMapsItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\treeStructure\MemoryRemapItem.h">
+      <Filter>UI\ComponentEditor\treeStructure</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\visualization\AddressableItem.h">
+      <Filter>UI\ComponentEditor\visualization</Filter>
+    </QtMoc>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\AddressSpaceColumns.h">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\addressSpaces\SegmentColumns.h">
+      <Filter>UI\ComponentEditor\addressSpaces</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\AddressBlockColumns.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\EnumeratedValueColumns.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryMapColumns.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\MemoryMapsColumns.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsExpressionCalculators\ReferenceCalculator.h">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsExpressionCalculators</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\memoryMapsVisualizer\RegisterFileGraphItem.h">
+      <Filter>UI\ComponentEditor\memoryMaps\memoryMapsVisualizer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterColumns.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\RegisterFileColumns.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\ResetColumns.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\ComponentEditor\memoryMaps\SubspaceMapColumns.h">
+      <Filter>UI\ComponentEditor\memoryMaps</Filter>
+    </ClInclude>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\FileSetEditor.h">
+      <Filter>UI\ComponentEditor\fileSet</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\FileSetsDelegate.h">
+      <Filter>UI\ComponentEditor\fileSet</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\FileSetsEditor.h">
+      <Filter>UI\ComponentEditor\fileSet</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\FileSetsModel.h">
+      <Filter>UI\ComponentEditor\fileSet</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\GroupManager.h">
+      <Filter>UI\ComponentEditor\fileSet</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\GroupManagerDelegate.h">
+      <Filter>UI\ComponentEditor\fileSet</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\MasterPortsEditor.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsDelegate.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsEditor.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsFilter.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsModel.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsView.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsViewTransaction.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortsViewWire.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortTagEditorDelegate.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortTypeDefinitionEditor.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortWireTypeDelegate.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortWireTypeEditor.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortWireTypeModel.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\PortWireTypeView.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\TransactionalPortsDelegate.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\TransactionalPortsFilter.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\TransactionalPortsModel.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\WirePortsDelegate.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\WirePortsFilter.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ports\WirePortsModel.h">
+      <Filter>UI\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileBuilders\FileBuildersDelegate.h">
+      <Filter>UI\ComponentEditor\fileBuilders</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileBuilders\FileBuildersEditor.h">
+      <Filter>UI\ComponentEditor\fileBuilders</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileBuilders\FileBuildersModel.h">
+      <Filter>UI\ComponentEditor\fileBuilders</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ItemEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ParameterItemEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FileBuildCommand.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FileGeneralEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FileNameEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FilesDelegate.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FileTypeEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FileTypeEditorDelegate.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\common\AbstractParameterModel.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\common\CompleterPopupTable.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\common\EnumerationEditorConstructorDelegate.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\common\ExpressionDelegate.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\common\ExpressionEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\common\ExpressionLineEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\common\InstantiationConfigurableElementEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\common\MultilineDescriptionDelegate.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\common\ParameterCompleter.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\common\ReferenceSelector\ReferenceSelector.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\common\ReferencingTableModel.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\general\GeneralEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ComponentInstantiationEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ComponentInstantiationsEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ComponentInstantiationsModel.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignConfigurationInstantiationEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignConfigurationInstantiationsEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignConfigurationInstantiationsModel.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignInstantiationEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignInstantiationsDelegate.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignInstantiationsEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\DesignInstantiationsModel.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\FileSetRefEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\FileSetRefEditorDelegate.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\FileSetRefModel.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\InstantiationsEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ModuleParameterDelegate.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ModuleParameterEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\instantiations\ModuleParameterModel.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\parameterReferenceTree\ComponentParameterReferenceTree.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\parameterReferenceTree\ParameterReferenceTree.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\parameterReferenceTree\ParameterReferenceTreeWindow.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\referenceCounter\ComponentParameterReferenceCounter.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\referenceCounter\ParameterReferenceCounter.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\referenceCounter\ReferenceCounter.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\software\PropertyValueDelegate.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\software\PropertyValueEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\software\PropertyValueModel.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\views\EnvIdentifierEditor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\visualization\FieldGapItem.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\visualization\MemoryGapItem.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\visualization\MemoryVisualizationItem.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyDelegate.h">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyEditor.h">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyGraphView.h">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyGraphWidget.h">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyInfoWidget.h">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyItem.h">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencyModel.h">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\dependencyAnalysis\FileDependencySourceEditor.h">
+      <Filter>UI\ComponentEditor\fileSet\dependencyAnalysis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\fileSet\file\FileEditor.h">
+      <Filter>UI\ComponentEditor\fileSet\file</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\parameters\Array\ArrayDelegate.h">
+      <Filter>UI\ComponentEditor\parameters\Array</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\parameters\Array\ArrayView.h">
+      <Filter>UI\ComponentEditor\parameters\Array</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\parameters\Array\ParameterArrayModel.h">
+      <Filter>UI\ComponentEditor\parameters\Array</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ChoiceCreatorDelegate.h">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ComponentParameterModel.h">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ParameterDelegate.h">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ParametersEditor.h">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ParametersModel.h">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\parameters\ParametersView.h">
+      <Filter>UI\ComponentEditor\parameters\__AAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ComponentEditor.h">
+      <Filter>UI\ComponentEditor\__AAAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\ItemVisualizer.h">
+      <Filter>UI\ComponentEditor\__AAAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\views\ViewsModel.h">
+      <Filter>UI\ComponentEditor\views</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\views\ViewsEditor.h">
+      <Filter>UI\ComponentEditor\views</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\views\ViewsDelegate.h">
+      <Filter>UI\ComponentEditor\views</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\views\ViewEditor.h">
+      <Filter>UI\ComponentEditor\views</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\ComponentEditor\views\EnvIdentifiersModel.h">
+      <Filter>UI\ComponentEditor\views</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

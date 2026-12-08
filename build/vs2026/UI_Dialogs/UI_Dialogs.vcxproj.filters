@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{2BBABA1F-7A58-4EE7-8B78-20295003B187}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs">
+      <UniqueIdentifier>{945B99F1-38A9-4A25-8A95-C3B5811595A0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\AddComponentToLibrary">
+      <UniqueIdentifier>{3F1DC94A-0B9A-49E2-9C2E-69C13F51D069}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\comboSelector">
+      <UniqueIdentifier>{7556A4CA-40A9-4210-919C-E6F2EAA21110}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\CopyProgressDialog">
+      <UniqueIdentifier>{C03C1C83-5C80-4B99-9C4A-14953AC3D092}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\createConfigurationDialog">
+      <UniqueIdentifier>{C76956A1-55E7-4127-9C8F-A5C3A6B24CDA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\ImportSelectionDialog">
+      <UniqueIdentifier>{0BAF1F9C-8678-4014-9F1E-F2A11FA47663}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\LibrarySettingsDialog">
+      <UniqueIdentifier>{00774DB5-0E22-4FED-B83C-4CFB5AB47C6E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\newObjectDialog">
+      <UniqueIdentifier>{314D94B3-520B-4730-B2AC-602D484AE484}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\ObjectExportDialog">
+      <UniqueIdentifier>{DC6F7683-CE83-430F-A7EC-F4A875FBEC8F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\ProjectExportDialog">
+      <UniqueIdentifier>{764D2D74-9F04-4C21-8BCA-1F9E2A468BA4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\ProjectImportDialog">
+      <UniqueIdentifier>{25326E84-FCF5-488B-B3ED-EFD51FE49391}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\ProjectSelectionDialog">
+      <UniqueIdentifier>{861211C3-857A-416D-8591-9D810B447FD7}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\LibrarySettingsDialog\LibrarySettingsColumns.h">
+      <Filter>UI\Dialogs\LibrarySettingsDialog</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\ProjectSelectionDialog\ProjectSelectionListItem.h">
+      <Filter>UI\Dialogs\ProjectSelectionDialog</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\ImportSelectionDialog\ImportSelectionListItem.h">
+      <Filter>UI\Dialogs\ImportSelectionDialog</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\AddComponentToLibrary\MetroAddComponentToLibraryDialog.cpp">
+      <Filter>UI\Dialogs\AddComponentToLibrary</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\newObjectDialog\NewObjectDialog.cpp">
+      <Filter>UI\Dialogs\newObjectDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\comboSelector\ComboSelector.cpp">
+      <Filter>UI\Dialogs\comboSelector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\createConfigurationDialog\CreateConfigurationDialog.cpp">
+      <Filter>UI\Dialogs\createConfigurationDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ObjectExportDialog\ObjectExportDialog.cpp">
+      <Filter>UI\Dialogs\ObjectExportDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ProjectExportDialog\ProjectExportDialog.cpp">
+      <Filter>UI\Dialogs\ProjectExportDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ProjectSelectionDialog\ProjectSelectionListItem.cpp">
+      <Filter>UI\Dialogs\ProjectSelectionDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ProjectSelectionDialog\ProjectSelectionDialog.cpp">
+      <Filter>UI\Dialogs\ProjectSelectionDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ProjectImportDialog\ProjectImportDialog.cpp">
+      <Filter>UI\Dialogs\ProjectImportDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ImportSelectionDialog\ImportSelectionListItem.cpp">
+      <Filter>UI\Dialogs\ImportSelectionDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ImportSelectionDialog\ImportSelectionDialog.cpp">
+      <Filter>UI\Dialogs\ImportSelectionDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyProgressDialog\CopyProgressDialog.cpp">
+      <Filter>UI\Dialogs\CopyProgressDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\AddComponentToLibrary\MetroAddComponentToLibraryDialog.h">
+      <Filter>UI\Dialogs\AddComponentToLibrary</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\newObjectDialog\NewObjectDialog.h">
+      <Filter>UI\Dialogs\newObjectDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\comboSelector\ComboSelector.h">
+      <Filter>UI\Dialogs\comboSelector</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\createConfigurationDialog\CreateConfigurationDialog.h">
+      <Filter>UI\Dialogs\createConfigurationDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ObjectExportDialog\ObjectExportDialog.h">
+      <Filter>UI\Dialogs\ObjectExportDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ProjectExportDialog\ProjectExportDialog.h">
+      <Filter>UI\Dialogs\ProjectExportDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ProjectSelectionDialog\ProjectSelectionDialog.h">
+      <Filter>UI\Dialogs\ProjectSelectionDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ProjectImportDialog\ProjectImportDialog.h">
+      <Filter>UI\Dialogs\ProjectImportDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ImportSelectionDialog\ImportSelectionDialog.h">
+      <Filter>UI\Dialogs\ImportSelectionDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\CopyProgressDialog\CopyProgressDialog.h">
+      <Filter>UI\Dialogs\CopyProgressDialog</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

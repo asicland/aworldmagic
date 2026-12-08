@@ -1,0 +1,314 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{a5810d47-a1ff-40a1-b04c-1eaa34c3b9a9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\HWDesign">
+      <UniqueIdentifier>{29e45338-e9f1-4803-86f2-5957f2c9aa0f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\HWDesign\undoCommands">
+      <UniqueIdentifier>{ff0de1b8-0872-4412-bfaf-d7a3fd247c13}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\HWDesign\columnview">
+      <UniqueIdentifier>{ff926dd9-e7cc-472e-b183-62d76071b8da}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\__AAAAA">
+      <UniqueIdentifier>{a140cdab-b126-4f62-816e-af669eccce89}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ui_hwdesign_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <QtMoc Include="UI_HWDesign.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ComponentInstancePasteCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ComponentInstancePasteCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <Filter>UI\__AAAAA</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\ActiveBusInterfaceItem.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\ActivePortItem.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\AdHocConnectionItem.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\AdHocItem.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\BusInterfaceDialog.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\BusInterfaceEndPoint.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\columnview\ColumnEditDialog.h">
+      <Filter>UI\HWDesign\columnview</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\columnview\HWColumn.h">
+      <Filter>UI\HWDesign\columnview</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HierarchicalBusInterfaceItem.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HierarchicalPortItem.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HWChangeCommands.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HWConnection.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HWConnectionEndpoint.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\OffPageConnectorItem.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\SelectItemTypeDialog.h">
+      <Filter>UI\HWDesign</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocBoundsChangeCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTieOffChangeCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ComponentDeleteCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ConfigurableElementChangeCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ConfigurableElementRemoveCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\HWComponentAddCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\InterfaceDeleteCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ReplaceComponentCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </QtMoc>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\HWAddCommands.h">
+      <Filter>UI\HWDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\HWMoveCommands.h">
+      <Filter>UI\HWDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\InterfaceGraphics.h">
+      <Filter>UI\HWDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\PortmapDialog.h">
+      <Filter>UI\HWDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocConnectionAddCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocConnectionDeleteCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTiedValueCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTieOffBoundsChangeCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTieOffConnectionDeleteCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocVisibilityChangeCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ColumnDeleteCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ComponentItemMoveCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ConnectionDeleteCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\HWColumnAddCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\PhysicalPortDeleteCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\PortDeleteCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\PortPasteCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\TopAdHocVisibilityChangeCommand.h">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\WarningSymbol.h">
+      <Filter>UI\HWDesign</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\ActiveBusInterfaceItem.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\ActivePortItem.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdHocConnectionItem.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdHocItem.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\BusInterfaceDialog.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\BusInterfaceEndPoint.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\columnview\ColumnEditDialog.cpp">
+      <Filter>UI\HWDesign\columnview</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\columnview\HWColumn.cpp">
+      <Filter>UI\HWDesign\columnview</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HierarchicalBusInterfaceItem.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HierarchicalPortItem.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWAddCommands.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWChangeCommands.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWConnection.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWConnectionEndpoint.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWMoveCommands.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\OffPageConnectorItem.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\PortmapDialog.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\SelectItemTypeDialog.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocBoundsChangeCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocConnectionAddCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocConnectionDeleteCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTiedValueCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTieOffBoundsChangeCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTieOffChangeCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTieOffConnectionDeleteCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocVisibilityChangeCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ColumnDeleteCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ComponentDeleteCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ComponentItemMoveCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ConfigurableElementChangeCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ConfigurableElementRemoveCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ConnectionDeleteCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\HWColumnAddCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\HWComponentAddCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\InterfaceDeleteCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\PhysicalPortDeleteCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\PortDeleteCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\PortPasteCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ReplaceComponentCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\TopAdHocVisibilityChangeCommand.cpp">
+      <Filter>UI\HWDesign\undoCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\WarningSymbol.cpp">
+      <Filter>UI\HWDesign</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

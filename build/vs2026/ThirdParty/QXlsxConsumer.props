@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    QXlsx consumer settings (import). Import after QXlsxVersion.props.
+    Added: 02.09.2026
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)QXlsxVersion.props" Condition="'$(QXlsxVersionDir)' == ''" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(QXlsxHeaderRoot);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>QXlsx_SHAREDLIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+  </ItemDefinitionGroup>
+</Project>

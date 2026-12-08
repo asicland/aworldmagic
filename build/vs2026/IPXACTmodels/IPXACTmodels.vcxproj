@@ -1,0 +1,628 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{E389EF70-8C65-4B67-A993-CE02BFADCC54}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)'=='Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+    <ProjectName>IPXACTModels</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="QtSettings">
+    <QtInstall>6.2.4</QtInstall>
+    <QtModules>core</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core;gui;xml</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'" Label="QtSettings">
+    <QtInstall>6.2.4</QtInstall>
+    <QtModules>core</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core;gui;xml</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\..\src_qt\;C:\QT\6.2.4\install\include\QtXml;C:\QT\6.2.4\install\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\..\src_qt\;C:\QT\6.2.4\install\include\QtXml;C:\QT\6.2.4\install\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/MP /D "AL_IPXACTModels_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>IPXACTmodels/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalOptions>/MP /D "AL_IPXACTModels_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>IPXACTmodels/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>IPXACTMODELS_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>IPXACTMODELS_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>IPXACTMODELS_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>IPXACTMODELS_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\AbstractionDefinition.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\AbstractionDefinitionReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\AbstractionDefinitionWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\PortAbstraction.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\TransactionalAbstraction.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\TransactionalAbstractionReader.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\TransactionalAbstractionWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\TransactionalPort.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\WireAbstraction.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\WireAbstractionReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\WireAbstractionWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\WirePort.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\BuildOptions.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\BuildOptionsH.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\File.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Header.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\BusDefinition\BusDefinition.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\BusDefinition\BusDefinitionReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\BusDefinition\BusDefinitionWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Catalog\Catalog.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Catalog\CatalogReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Catalog\CatalogWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Catalog\IpxactFile.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\AccessTypes.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\Array.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\Assertion.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\BooleanValue.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\BuildModel.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\CellSpecification.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\ClockUnit.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\CommonItemsReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\CommonItemsWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\ConfigurableElementValue.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\ConfigurableVLNVReference.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\DirectionTypes.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\Document.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\DocumentReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\DocumentWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\Enumeration.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\Extendable.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\FileBuilder.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\FileBuilderReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\FileBuilderWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\FileTypes.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\GenericVendorExtension.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\ModuleParameter.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\common\ModuleParameterReader.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\common\ModuleParameterWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\NameGroup.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\common\NameGroupReader.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\common\NameGroupWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\NameValuePair.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\common\ParameterReader.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\common\ParameterWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\Parameter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\PartSelect.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\PresenceTypes.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\Protocol.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\common\ProtocolReader.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\common\ProtocolWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\Qualifier.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\Range.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\TagData.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\TimingConstraint.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\TransactionalTypes.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\Vector.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\common\VendorExtension.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\AbstractionType.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\AddressBlock.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\AddressBlockReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\AddressBlockWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\AddressSpace.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\AddressSpaceReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\AddressSpaceWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\AlternateRegister.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\BuildCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\BusInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\BusInterfaceReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\BusInterfaceWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\Channel.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\ChannelReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\ChannelWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\Choice.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\Component\ChoiceReader.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\Component\ChoiceWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\Component.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\ComponentGenerator.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\ComponentGeneratorReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\ComponentGeneratorWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\ComponentInstantiation.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\ComponentReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\ComponentWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\Cpu.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\CPUReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\CPUWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\DesignConfigurationInstantiation.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\DesignInstantiation.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\EnumeratedValue.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\EnumeratedValueReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\EnumeratedValueWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\Field.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\FieldReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\FieldReset.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\FieldWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\FileReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\FileSet.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\FileSetReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\FileSetWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\FileWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\Function.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\IndirectInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\IndirectInterfaceReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\IndirectInterfaceWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\InstantiationsReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\InstantiationsWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\MasterInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryBlockBase.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryBlockBaseReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryBlockBaseWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryMap.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryMapBase.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryMapBaseReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryMapBaseWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryMapReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryMapWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryRemap.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\MirroredSlaveInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\Model.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\OtherClockDriver.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\Component\OtherClockDriverReader.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\Component\OtherClockDriverWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\Port.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\PortMap.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\PortReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\PortWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\Register.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\RegisterBase.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\RegisterDefinition.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\RegisterFile.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\RegisterReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\RegisterWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\RemapPort.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\RemapState.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\Component\RemapStateReader.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\Component\RemapStateWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\ResetType.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\Segment.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\SlaveInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\SubSpaceMap.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\SubspaceMapReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\SubSpaceMapWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\Transactional.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\TransparentBridge.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\View.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\Component\ViewReader.h" />
+    <QtMoc Include="..\..\..\src_qt\IPXACTmodels\Component\ViewWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\Wire.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\WireTypeDef.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Component\WriteValueConstraint.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\AbstractorInstance.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\DesignConfiguration.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\DesignConfigurationReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\DesignConfigurationWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\InterconnectionConfiguration.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\InterfaceRef.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\MultipleAbstractorInstances.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\ViewConfiguration.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Design\ActiveInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Design\AdHocConnection.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Design\ComponentInstance.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Design\ComponentInstanceReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Design\ComponentInstanceWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Design\Design.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Design\DesignReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Design\DesignWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Design\HierInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Design\Interconnection.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Design\MonitorInterconnection.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Design\MonitorInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\Design\PortReference.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\generaldeclarations.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\ipxactmodels_global.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiDefinition.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiDefinitionReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiDefinitionWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiFunction.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiFunctionParameter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiInterconnection.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ColumnDesc.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ColumnTypes.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ComDefinition.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ComDefinitionReader.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ComDefinitionWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ComInterconnection.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ComInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ComProperty.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ConnectionRoute.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\FileDependency.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\HierApiInterconnection.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\HierComInterconnection.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\InterfaceGraphicsData.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\Kactus2Array.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\Kactus2Group.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\Kactus2Placeholder.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\Kactus2Position.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\Kactus2Value.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\KactusAttribute.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\SystemView.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\utilities\ComponentSearch.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\utilities\Search.h" />
+    <ClInclude Include="..\..\..\src_qt\IPXACTmodels\utilities\XmlUtils.h" />
+    <ClInclude Include="ipxactmodels_global.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\AbstractionDefinition.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\AbstractionDefinitionReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\AbstractionDefinitionWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\PortAbstraction.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\TransactionalAbstraction.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\TransactionalAbstractionReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\TransactionalAbstractionWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\TransactionalPort.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\WireAbstraction.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\WireAbstractionReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\WireAbstractionWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\AbstractionDefinition\WirePort.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\BuildOptions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\BusDefinition\BusDefinition.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\BusDefinition\BusDefinitionReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\BusDefinition\BusDefinitionWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Catalog\Catalog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Catalog\CatalogReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Catalog\CatalogWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Catalog\IpxactFile.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\AccessTypes.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\Array.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\Assertion.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\BooleanValue.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\BuildModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\CellSpecification.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\ClockUnit.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\CommonItemsReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\CommonItemsWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\ConfigurableElementValue.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\ConfigurableVLNVReference.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\DirectionTypes.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\Document.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\DocumentReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\DocumentWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\Enumeration.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\Extendable.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\FileBuilder.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\FileBuilderReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\FileBuilderWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\FileTypes.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\GenericVendorExtension.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\ModuleParameter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\ModuleParameterReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\ModuleParameterWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\NameGroup.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\NameGroupReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\NameGroupWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\NameValuePair.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\Parameter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\ParameterReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\ParameterWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\PartSelect.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\PresenceTypes.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\Protocol.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\ProtocolReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\ProtocolWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\Qualifier.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\Range.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\TimingConstraint.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\TransactionalTypes.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\common\Vector.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\AbstractionType.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\AddressBlock.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\AddressBlockReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\AddressBlockWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\AddressSpace.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\AddressSpaceReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\AddressSpaceWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\AlternateRegister.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\BuildCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\BusInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\BusInterfaceReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\BusInterfaceWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\Channel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\ChannelReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\ChannelWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\Choice.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\ChoiceReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\ChoiceWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\Component.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\ComponentGenerator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\ComponentGeneratorReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\ComponentGeneratorWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\ComponentInstantiation.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\ComponentReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\ComponentWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\Cpu.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\CPUReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\CPUWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\DesignConfigurationInstantiation.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\DesignInstantiation.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\EnumeratedValue.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\EnumeratedValueReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\EnumeratedValueWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\Field.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\FieldReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\FieldReset.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\FieldWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\File.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\FileReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\FileSet.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\FileSetReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\FileSetWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\FileWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\Function.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\IndirectInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\IndirectInterfaceReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\IndirectInterfaceWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\InstantiationsReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\InstantiationsWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\MasterInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryBlockBase.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryBlockBaseReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryBlockBaseWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryMap.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryMapBase.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryMapBaseReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryMapBaseWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryMapReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryMapWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\MemoryRemap.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\MirroredSlaveInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\Model.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\OtherClockDriver.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\OtherClockDriverReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\OtherClockDriverWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\Port.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\PortMap.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\PortReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\PortWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\Register.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\RegisterBase.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\RegisterDefinition.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\RegisterFile.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\RegisterReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\RegisterWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\RemapPort.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\RemapState.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\RemapStateReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\RemapStateWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\Segment.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\SlaveInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\SubSpaceMap.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\SubspaceMapReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\SubSpaceMapWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\Transactional.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\TransparentBridge.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\View.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\ViewReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\ViewWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\Wire.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\WireTypeDef.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Component\WriteValueConstraint.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\AbstractorInstance.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\DesignConfiguration.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\DesignConfigurationReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\DesignConfigurationWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\InterconnectionConfiguration.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\InterfaceRef.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\MultipleAbstractorInstances.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\designConfiguration\ViewConfiguration.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Design\ActiveInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Design\AdHocConnection.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Design\ComponentInstance.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Design\ComponentInstanceReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Design\ComponentInstanceWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Design\Design.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Design\DesignReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Design\DesignWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Design\HierInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Design\Interconnection.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Design\MonitorInterconnection.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Design\MonitorInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\Design\PortReference.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\generaldeclarations.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiDefinition.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiDefinitionReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiDefinitionWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiFunction.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiFunctionParameter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiInterconnection.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ApiInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ColumnDesc.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ComDefinition.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ComDefinitionReader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ComDefinitionWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ComInterconnection.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ComInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ComProperty.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\ConnectionRoute.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\FileDependency.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\HierApiInterconnection.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\HierComInterconnection.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\InterfaceGraphicsData.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\Kactus2Array.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\Kactus2Group.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\Kactus2Placeholder.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\Kactus2Position.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\Kactus2Value.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\KactusAttribute.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\kactusExtensions\SystemView.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\utilities\ComponentSearch.cpp" />
+    <ClCompile Include="..\..\..\src_qt\IPXACTmodels\utilities\XmlUtils.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AL_Comm\AL_Comm.vcxproj">
+      <Project>{52f4e646-0176-4f14-864d-62eb7735754d}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,508 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{52F4E646-0176-4F14-864D-62EB7735754D}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core;widgets</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core;widgets</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalOptions>/D "AL_COMM_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>AL_Comm/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalOptions>/D "AL_COMM_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>AL_Comm/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>AL_COMM_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>AL_COMM_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input\GPIO.c">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input\main.c">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output\GPIO.c">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output\main.c">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset\GPIO.c">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset\main.c">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\GPIO.c">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\main.c">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\UART.c">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmAppLifecycle.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmClass.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConsole.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConsole_Linux.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConsole_LinuxTerminalHost.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConsole_Win.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmSignal.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\BuildOptions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\AwmProperties.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\AwmPropertiesProjectDefault.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\AwmPropertiesProjectRemote.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\AwmProperties_Linux.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\AwmProperties_Win.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\RepoMacroPathResolve.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Base_prj.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Origin.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_awm.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_design.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_doc.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_impl.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_sim.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_tool.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Synopsys\Verdi\HierarchyNode.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Synopsys\Verdi\HierarchyTree.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Utils\AL_QWidget.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Utils\CopyPathToClipboard.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Utils\OpenContainingFolder.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Utils\OpenLocalFile.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Utils\String\Filter.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Validation\Project\Create_Project.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Validation\Design\Create_Design.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Verilog\Naja\VerilogPreprocessor.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Verilog\Naja\VerilogTypes.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\VLNV.cpp" />
+    <ClCompile Include="AL_Comm.cpp" />
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input\GPIO.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input\roa.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output\GPIO.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output\roa.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset\GPIO.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset\roa.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\GPIO.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\roa.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\UART.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include\Decoders.h" />
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include\DevParam.h" />
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include\PLRSDetectors.h" />
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include\StackDecoder.h" />
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include\TimingData.h" />
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include\UserData.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmAppLifecycle.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmClass.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConsole.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConsole_Linux.hpp" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConsole_LinuxTerminalHost.hpp" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConsole_Win.hpp" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConst.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConst_Linux.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConst_Win.hpp" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Comm\AwmSignal.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\BuildOptions.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\BuildOptionsH.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Comm\Props\AwmProperties.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\AwmPropertiesDefine.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\RepoMacroPathResolve.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\AwmProperties_Linux.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Comm\Props\AwmProperties_Win.hpp" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Base_prj.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Origin.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_awm.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_design.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_doc.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_impl.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_sim.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_tool.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Define.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Validation\Project\Create.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Validation\Design\Create.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Synopsys\Verdi\HierarchyNode.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Synopsys\Verdi\HierarchyTree.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Utils\AL_QWidget.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Utils\CopyPathToClipboard.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Utils\OpenContainingFolder.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Utils\OpenLocalFile.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Utils\String\Filter.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Verilog\Naja\VerilogPreprocessor.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Verilog\Naja\VerilogTypes.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\VLNV.h" />
+    <ClInclude Include="AL_Comm.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Behavior\Base.hpp" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Behavior\ClsBehavior_Linux.hpp" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Behavior\ClsBehavior_Win.hpp" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\expressions\utilities.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\NameGenerationPolicy.h" />
+    <ClCompile Include="..\..\..\src\BuildOptions_CentOS7.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\BuildOptions_Ubuntu22.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\BuildOptions_Win.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConst.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConst_Linux.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConst_Win.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Behavior\Base.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Behavior\ClsBehavior_Linux.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Behavior\ClsBehavior_Win.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\expressions\utilities.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\NameGenerationPolicy.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3\1.0\chip_for_template_cm3.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3\1.0\platform_for_template_cm3.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3\1.0\system_for_template_cm3.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\andes\ip\macro\gck.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_bus_matrix.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_bit_master.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_decode_dap.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_decode_dcore.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_decode_icore.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_defs.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_input_stage_dap.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_input_stage_dcore.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_input_stage_icore.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_output_stage_dcode.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_output_stage_icode.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_output_stage_ppb.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_output_stage_sys.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_undefs.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog\cm3_dap_ahb_ap.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog\cm3_dap_ahb_ap_defs.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog\cm3_dap_ahb_ap_mst.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog\cm3_dap_ahb_ap_slv.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog\cm3_dap_ahb_ap_sync.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog\cm3_dap_ahb_ap_undefs.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_ahbif_ctrl.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_arbiter.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_async_fifo_clr.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_ctrl.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_eilmif_ctrl.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_fifo.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_qspiif.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_reg.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_regif.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_regif_ctrl.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_sync.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_sync_l2l.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_sync_p2p.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\shared\alclqspi0100_cfg.vh" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\shared\alclqspi0100_defs.vh" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_ahbif_ctrl.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_arbiter.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_async_fifo_clr.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_ctrl.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_eilmif_ctrl.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_fifo.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_reg.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_regif.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_regif_ctrl.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_spiif.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_sync.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_sync_l2l.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_sync_p2p.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\shared\alclspi0100_cfg.vh" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\shared\alclspi0100_defs.vh" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\clk_gen_for_chip\1.0\native\hdl\clk_gen_for_chip.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\dump\1.0\native\hdl\dump.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0\native\hdl\uart_rx.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0\native\hdl\uart_sim_top.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0\native\hdl\uart_tx.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\simulation\maketestbench.config" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\simulation\testcasebuild.config" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\simulation\testcaseregression.config" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\analyze.config" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\analyze.tcl" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\compile.config" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\compile.tcl" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\dc_main.tcl" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\elaborate.config" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\elaborate.tcl" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\synopsys.config" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input\Makefile">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output\Makefile">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset\Makefile">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\synthesis\analyze\system_rtl.f" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_awm\library\asicland\model\uart_sim_top\1.0\native\hdl\uart_rx.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_awm\library\asicland\model\uart_sim_top\1.0\native\hdl\uart_sim_top.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_awm\library\asicland\model\uart_sim_top\1.0\native\hdl\uart_tx.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\Makefile" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl\lib_alcluart0100.tcl" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl\lib_alcluart0100_wrapper.tcl" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl\lib_common.tcl" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl\lib_main.tcl" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl\lib_ROA_TOP.tcl" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\library\uart\dv\models\cmsdk_uart_capture.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\sim\Makefile" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\sim\project_roa.json" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\Make.rules" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\Make.vars" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\Makefile" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\main.lst">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\makefile">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\dc_main.tcl" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\doverdi.py" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\regress.py" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\run_impl.py" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\sdc_generation\generate_sdc.py" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\sdc_generation\_gen.py" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\tb_compile.py" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\tb_run.py" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa\1.0\chip_for_roa.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa\1.0\platform_for_roa.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa\1.0\system_for_roa.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\N25Qxxx-merge.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\N25Qxxx.v" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\output\synthesis\list\system_rtl.f" />
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\platform_rtl.f" />
+    <None Include="..\..\..\..\AWorldMagicData\bin\.gitignore" />
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOut.ini" />
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutLinux_hthwang.ini" />
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutWin_FEAU71A.ini" />
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutWin_hthwang.ini" />
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutWin_Kactus2.ini" />
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutWin_V42K018.ini" />
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutWin_V7O3CF1.ini" />
+    <None Include="..\..\..\.gitignore" />
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3\1.0\chip_for_template_cm3.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3\1.0\chip_for_template_cm3.design.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3\1.0\chip_for_template_cm3.designcfg.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3\1.0\platform_for_template_cm3.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3\1.0\platform_for_template_cm3.design.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3\1.0\platform_for_template_cm3.designcfg.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3\1.0\system_for_template_cm3.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3\1.0\system_for_template_cm3.design.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3\1.0\system_for_template_cm3.designcfg.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\alclspi0100.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\clk_gen_for_chip\1.0\clk_gen_for_chip.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\dump\1.0\dump.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0\uart_sim_top.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_awm\library\asicland\model\uart_sim_top\1.0\uart_sim_top.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\sim\test_case.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1_1\template_cm3_awm\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\CORTEXM3INTEGRATION.r2p1.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa\1.0\chip_for_roa.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa\1.0\chip_for_roa.design.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa\1.0\chip_for_roa.designcfg.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa\1.0\platform_for_roa.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa\1.0\platform_for_roa.design.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa\1.0\platform_for_roa.designcfg.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa\1.0\system_for_roa.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa\1.0\system_for_roa.design.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa\1.0\system_for_roa.designcfg.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0\org_system_for_tut_fi.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0\org_system_for_tut_fi.design.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0\org_system_for_tut_fi.designcfg.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0\system_for_tut_fi.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0\system_for_tut_fi.design.1.0.xml" />
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0\system_for_tut_fi.designcfg.1.0.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\..\AWorldMagicData\AMagic\core\awm_package_version.txt" />
+    <Text Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\synthesis\output\dcshell\analyze.log" />
+    <Text Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\synthesis\output\dcshell\compile.log" />
+    <Text Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\synthesis\output\dcshell\elaborate.log" />
+    <Text Include="..\..\..\..\AWorldMagicData\AMagic\library\amba.com\awm_package_version.txt" />
+    <Text Include="..\..\..\..\AWorldMagicData\AMagic\library\asicland\awm_package_version.txt" />
+    <Text Include="..\..\..\..\AWorldMagicData\bin\win\awm\awm_package_version.txt" />
+    <Text Include="..\..\..\src_mvvm\AL_Comm\Verilog\Naja\README.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input\gpio_signal_rtl.rc">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ResourceCompile>
+    <ResourceCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output\gpio_signal_rtl.rc">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ResourceCompile>
+    <ResourceCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset\signal.rc">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ResourceCompile>
+    <ResourceCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\gpio_signal_rtl.rc">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ResourceCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

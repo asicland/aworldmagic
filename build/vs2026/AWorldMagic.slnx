@@ -1,0 +1,121 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/MainApplication/" />
+  <Folder Name="/MainApplication/AppQt/">
+    <Project Path="AWorldMagic/AWorldMagic.vcxproj" Id="02c26616-4c29-48a0-bbbc-3140c3c36290" />
+  </Folder>
+  <Folder Name="/MainApplication/Models/">
+    <Project Path="AWorldMagicAPI/AWorldMagicAPI.vcxproj" Id="4ef79bb4-62c5-49f5-9040-e2e1aa8065d5" />
+    <Project Path="IPXACTmodels/IPXACTmodels.vcxproj" Id="e389ef70-8c65-4b67-a993-ce02bfadcc54" />
+    <Project Path="KactusAPI/KactusAPI.vcxproj" Id="78ef3875-840f-4fc8-964d-77262692fbef" />
+    <Project Path="Plugins/Plugins.vcxproj" Id="c3356738-03c5-44aa-905c-ec947ce5a3c7" />
+  </Folder>
+  <Folder Name="/MainApplication/MVVM/">
+    <Project Path="AL_Behavior/AL_Behavior.vcxproj" Id="cec96879-4ccf-49b1-8c33-bfae798af895">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="AL_Comm/AL_Comm.vcxproj" Id="52f4e646-0176-4f14-864d-62eb7735754d">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="AL_Factory/AL_Factory.vcxproj" Id="2222a0b9-ba29-41eb-a30c-237e853868b2">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="AL_Interface/AL_Interface.vcxproj" Id="1b0ad15e-fc22-4b76-a30b-43cf454c0fba">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="AL_MainWindow/AL_MainWindow.vcxproj" Id="28c4cd74-0f5e-4f08-8fde-a0afd17d9401">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="AL_Model/AL_Model.vcxproj" Id="adffd434-94f3-4fd1-9b1a-dc9876c62342">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="AL_Signal2/AL_Signal2.vcxproj" Id="a29f44a2-d769-46b9-a160-49decf51146d">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="AL_Theme/AL_Theme.vcxproj" Id="eff0b987-8f60-4f7e-97c6-7cdf58bd9211">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="AL_View/AL_View.vcxproj" Id="87dd3ec6-daca-411b-adfe-fc5207320d7d">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="AL_ViewModel/AL_ViewModel.vcxproj" Id="80deb108-69af-42ec-9d2c-22d61b6fbbf9">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_View/UI_View.vcxproj" Id="ad85b91c-a28c-4c89-8326-56bb151a014c">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/MainApplication/UI/">
+    <Project Path="UI/UI.vcxproj" Id="6c337f1d-9a14-4cee-bb25-00a513c3fb0c" />
+    <Project Path="UI_Asicland_SchematicEditor/UI_Asicland_SchematicEditor.vcxproj" Id="ec3ca6be-02bc-4c67-8814-d00d25028895">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_Common/UI_Common.vcxproj" Id="448a97b2-8588-4cdc-9bd4-f54817d6e7b9">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_ComponentEditor/UI_ComponentEditor.vcxproj" Id="1c9e9bb5-109d-4958-b5fc-19298b12271e">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_Editor/UI_Editor.vcxproj" Id="a6a2e9ce-a795-418d-9a2a-0886390add2c">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_HWDesign/UI_HWDesign.vcxproj" Id="aaf0f3e9-a0e3-4b7b-8b21-214bc5fa67cf">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_SharedLib/UI_SharedLib.vcxproj" Id="48ce400a-1d1c-498b-829d-c683671cce44">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_SharedLib2/UI_SharedLib2.vcxproj" Id="acc3f713-45e3-410d-a072-c307eaee3c64">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_BusDefinitionEditor/UI_BusDefinitionEditor.vcxproj" Id="4e8c1a72-9b35-4d16-a8f0-6c2e7d91b4a3">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_Widgets/UI_Widgets.vcxproj" Id="e941cb63-1999-4275-ade5-4e5bcb622ccf">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_Views/UI_Views.vcxproj" Id="c04b8499-c83f-445e-bb1a-2d554c7ddc95">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_Settings/UI_Settings.vcxproj" Id="e1df6a65-1b7a-4723-9d39-3b7c86afb0f1">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_HierarchyWidget/UI_HierarchyWidget.vcxproj" Id="28c3dc11-de23-4ec0-8c01-232de35a63a1">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_Validators/UI_Validators.vcxproj" Id="ad70c1b8-f7e8-4f80-aaa8-16835b42a81e">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_SystemDesign/UI_SystemDesign.vcxproj" Id="51afd177-12ce-4396-a8fc-3a37abfe6f55">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_Delegates/UI_Delegates.vcxproj" Id="3c5ad7c5-94a3-4165-a518-3cb76d0bb54c">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_Dialogs/UI_Dialogs.vcxproj" Id="6c795158-4c56-4bb2-b997-a41e3196466d">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_wizards/UI_wizards.vcxproj" Id="1c1851cf-d8da-4d2a-9d7e-e0a26809f537">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_AbstractionDefinitionEditor/UI_AbstractionDefinitionEditor.vcxproj" Id="ce1927d0-dada-4cef-bfbd-5e1c319f11af">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UI_SynthesisDialog/UI_SynthesisDialog.vcxproj" Id="370989bd-d485-4bfa-a42a-69acc18b3985">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/OpenSource/" />
+  <Folder Name="/OpenSource/QXlsx/">
+    <Project Path="OpenSource/QXlsx/HelloWorld/HelloWorld.vcxproj" Id="f8a9b0c1-d2e3-4567-8901-bcdef1234567">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="OpenSource/QXlsx/QXlsx/QXlsx.vcxproj" Id="e7f8a9b0-c1d2-4567-8901-abcdef123456">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+</Solution>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <!-- Direct approach - set AdditionalIncludeDirectories directly -->
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+        <ClCompile>
+            <AdditionalIncludeDirectories>
+                $(ProjectDir)..\..\..\inc;
+                $(ProjectDir)..\..\..\src_qt;
+                $(ProjectDir)..\..\..\src_mvvm;
+                $(ProjectDir)..\..\..\inc;
+                $(ProjectDir)..\..\..\src_qml;
+                C:\QT\win-package\tcltk90-9.1a0.0.Win10.nightly.20250712\include;
+                C:\QT\6.9.3\debug\include\QtXml;
+                C:\QT\6.9.3\debug\include\QtWidgets;
+                C:\QT\6.9.3\debug\include\QtGui;
+                C:\QT\6.9.3\debug\include\QtPrintSupport;
+                C:\QT\6.9.3\debug\include\QtSvg;
+                %(AdditionalIncludeDirectories)
+            </AdditionalIncludeDirectories>
+        </ClCompile>
+  </ItemDefinitionGroup>
+
+    <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+        <ClCompile>
+            <AdditionalIncludeDirectories>
+                $(ProjectDir)..\..\..\inc;
+                $(ProjectDir)..\..\..\src_qt;
+                $(ProjectDir)..\..\..\src_mvvm;
+                $(ProjectDir)..\..\..\inc;
+                $(ProjectDir)..\..\..\src_qml;
+                C:\QT\win-package\tcltk90-9.1a0.0.Win10.nightly.20250712\include;
+                C:\QT\6.9.3\release\include\QtXml;
+                C:\QT\6.9.3\release\include\QtWidgets;
+                C:\QT\6.9.3\release\include\QtGui;
+                C:\QT\6.9.3\release\include\QtPrintSupport;
+                C:\QT\6.9.3\release\include\QtSvg;
+                %(AdditionalIncludeDirectories)
+            </AdditionalIncludeDirectories>
+        </ClCompile>
+    </ItemDefinitionGroup>
+    
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PreprocessorDefinitions>
+          ASICLAND_QT_APP;
+          WIN_PLATFORM_WIN11;
+          %(PreprocessorDefinitions)
+      </PreprocessorDefinitions>
+        
+    </ClCompile>
+      
+    <Link>
+      <AdditionalLibraryDirectories>
+        C:\QT\win-package\tcltk90-9.1a0.0.Win10.nightly.20250712\lib;
+        %(AdditionalLibraryDirectories)
+      </AdditionalLibraryDirectories>
+    </Link>
+      
+  </ItemDefinitionGroup>
+  
+        
+</Project>
+

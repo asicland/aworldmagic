@@ -1,0 +1,658 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="src_mvvm">
+      <UniqueIdentifier>{7478edf8-1d3d-42f8-b0a9-e78c2b67ea59}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior">
+      <UniqueIdentifier>{52ea04b9-f8d6-4e4d-9aed-7d6a5b5aad00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\_Factory">
+      <UniqueIdentifier>{6daa3892-0bb3-4ebd-8a5b-b3dbf0c8eae5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Archive">
+      <UniqueIdentifier>{c8f2a41d-6e9b-4d73-a1f0-5b7c8e2d9041}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Python">
+      <UniqueIdentifier>{589b0100-c4a4-44dd-a851-671c7e3439a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\_BuildOptions">
+      <UniqueIdentifier>{9c57629e-4719-4017-9ca7-d7a8e799bafd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\IPXact">
+      <UniqueIdentifier>{58376fb9-a666-4cd8-b2f3-a8aca64ebb58}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Python\Simulation">
+      <UniqueIdentifier>{be1f588e-c499-4074-8686-5d2d2fec7b0b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Python\GlobalLibrary">
+      <UniqueIdentifier>{dace6491-9f50-45d1-bdf5-a99d61c8adc9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Client">
+      <UniqueIdentifier>{12571932-e2a7-4bde-85cf-323555664d79}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\IPXact\ProjectDesign">
+      <UniqueIdentifier>{7779828c-5e21-4b1f-b6c6-4953e8103ce8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\IPXact\ProjectLibrary">
+      <UniqueIdentifier>{0427d789-9d0d-4580-ab55-ca41fae7bd77}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Sdc">
+      <UniqueIdentifier>{5b9c1d47-6f28-4a3e-9c05-7d41ea6b38f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\TextParser">
+      <UniqueIdentifier>{2f7b47d8-9e1a-4450-889f-08c94d3ecbf4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\TextParser\Simulation">
+      <UniqueIdentifier>{4e981eff-f249-47d0-9560-8dd77201b96d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Project">
+      <UniqueIdentifier>{813318af-8442-467c-8bf8-c3f988b9f60f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Client\Protocol">
+      <UniqueIdentifier>{8000adf6-53d7-40b6-891b-dcb40cac744c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Client\Synthesis">
+      <UniqueIdentifier>{93042dde-d1a6-4ffa-8e62-fd269c088ecd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library">
+      <UniqueIdentifier>{30c90a41-9985-4d57-bcaf-149ab3ce8f6f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Client\Simulation">
+      <UniqueIdentifier>{81f36aa0-b132-470b-bc18-e566cdc69227}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun">
+      <UniqueIdentifier>{a5787a53-c00e-4df7-8454-6cbc69edcea2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Client\Simulation\Synopsys_vcs">
+      <UniqueIdentifier>{2dea3018-bce4-429b-b761-fef054ea4383}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Client\Make">
+      <UniqueIdentifier>{2d20ef46-d81c-4c72-864f-5e8d1a6f5f10}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Client\Make\impl">
+      <UniqueIdentifier>{88595a03-88c1-48e8-baac-2bd7792d7b81}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Client\Make\sim">
+      <UniqueIdentifier>{34893501-7cb1-4b30-b256-58f08f4ef17b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Project\Create">
+      <UniqueIdentifier>{77737615-6382-4737-b96a-a4c8f056824e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Project\_AAAA">
+      <UniqueIdentifier>{ba8ec658-1d45-45ea-bf6e-734d7023d365}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\IPXActModels">
+      <UniqueIdentifier>{2c74effe-912f-4e52-ad7a-d0152efc968a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Client\AwmSocket">
+      <UniqueIdentifier>{a1479a60-296f-4cca-a2ef-c32f640c588e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Client\Utils">
+      <UniqueIdentifier>{e4007d14-9882-4a5b-9c8e-7b4c5ec0c622}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\Base_py.h">
+      <Filter>src_mvvm\AL_Behavior\Python</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\CreateProject.h">
+      <Filter>src_mvvm\AL_Behavior\Python</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Factory.h">
+      <Filter>src_mvvm\AL_Behavior\_Factory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Archive\TarZip.h">
+      <Filter>src_mvvm\AL_Behavior\Archive</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Archive\ZipCryptoWriter.h">
+      <Filter>src_mvvm\AL_Behavior\Archive</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\TestPython.h">
+      <Filter>src_mvvm\AL_Behavior\Python</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\CreateProjectDesign.h">
+      <Filter>src_mvvm\AL_Behavior\Python</Filter>
+    </ClInclude>
+    <ClInclude Include="AL_Behavior.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\BuildOptions.h">
+      <Filter>src_mvvm\AL_Behavior\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\RunSimulation.h">
+      <Filter>src_mvvm\AL_Behavior\Python</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\BuildOptionsH.h">
+      <Filter>src_mvvm\AL_Behavior\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\Connection.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\Compile_py.h">
+      <Filter>src_mvvm\AL_Behavior\Python\Simulation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\MakeTestBench_py.h">
+      <Filter>src_mvvm\AL_Behavior\Python\Simulation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\SyncRemoteProject.h">
+      <Filter>src_mvvm\AL_Behavior\Python\Simulation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\Run.h">
+      <Filter>src_mvvm\AL_Behavior\Python\Simulation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\VerilogGenerator.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\BuildAndRunTestCase.h">
+      <Filter>src_mvvm\AL_Behavior\Python\Simulation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\GlobalLibraray\NewBus.h">
+      <Filter>src_mvvm\AL_Behavior\Python\GlobalLibrary</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\GlobalLibrary.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\CopyGLibToPrjLib.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\CopyGLibToGLib.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ComponentExcelExporter.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\SendCommand.h">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Base.h">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\FileDownload.h">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUpload.h">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\SyncProject.h">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ComponentTemp.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ComponentExcel.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\DesignExcelExporter.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\CopyToDesign.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\NewDesign.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ViewsDisplay.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ViewFileList.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\DeleteDesign.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\DesignR.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\ComponentR.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectLibrary</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\PrjLibComponentExcel.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectLibrary</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\RenameVlnv.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectLibrary</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\CopyVlnv.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectLibrary</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\BusR.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectLibrary</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Sdc\IpSdcGenerator.h">
+      <Filter>src_mvvm\AL_Behavior\Sdc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\TextParser\Simulation\TestCaseRegressionLog.h">
+      <Filter>src_mvvm\AL_Behavior\TextParser\Simulation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\TextParser\Simulation\MakeTestBenchLog.h">
+      <Filter>src_mvvm\AL_Behavior\TextParser\Simulation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\TextParser\Simulation\TestCaseBuildLog.h">
+      <Filter>src_mvvm\AL_Behavior\TextParser\Simulation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\Command.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\Wire.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\FileDownloader.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\FileUploader.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess.h">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUploadMulti.h">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Analyze.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Synthesis</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Elaborate.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Synthesis</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Compile.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Synthesis</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Base_syn.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Synthesis</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\System.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\Chip.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\Platform.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\BehaviorComponentList.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\BehaviorComponent.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Base_simul.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Simulation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\Base_simul_irun.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\MakeTestBench.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\TestCaseBuild.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\TestCaseRegression.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\Base_make.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Make</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\impl\make_syn.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Make\impl</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\impl\Base_impl.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Make\impl</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\make_tb.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Make\sim</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\Base_sim.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Make\sim</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\make_run.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Make\sim</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\CreateV1.h">
+      <Filter>src_mvvm\AL_Behavior\Project\Create</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\CommonDef.h">
+      <Filter>src_mvvm\AL_Behavior\Project\Create</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\Create.h">
+      <Filter>src_mvvm\AL_Behavior\Project\Create</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\VerilogListFileWriter.h">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\make_tc.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Make\sim</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Design.h">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirSocket.h">
+      <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\Base_awmsock.h">
+      <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\RealSocket.h">
+      <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirDispatch.h">
+      <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirHandlers.h">
+      <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirProtocol.h">
+      <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Utils\TestBench.h">
+      <Filter>src_mvvm\AL_Behavior\Client\Utils</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\Base_py.cpp">
+      <Filter>src_mvvm\AL_Behavior\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\CreateProject.cpp">
+      <Filter>src_mvvm\AL_Behavior\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_Python.cpp">
+      <Filter>src_mvvm\AL_Behavior\_Factory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\TestPython.cpp">
+      <Filter>src_mvvm\AL_Behavior\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\CreateProjectDesign.cpp">
+      <Filter>src_mvvm\AL_Behavior\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="AL_Behavior.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\BuildOptions.cpp">
+      <Filter>src_mvvm\AL_Behavior\_BuildOptions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\RunSimulation.cpp">
+      <Filter>src_mvvm\AL_Behavior\Python</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\Connection.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_IPXact.cpp">
+      <Filter>src_mvvm\AL_Behavior\_Factory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_IPXActModels.cpp">
+      <Filter>src_mvvm\AL_Behavior\_Factory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\Compile_py.cpp">
+      <Filter>src_mvvm\AL_Behavior\Python\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\MakeTestBench_py.cpp">
+      <Filter>src_mvvm\AL_Behavior\Python\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\SyncRemoteProject.cpp">
+      <Filter>src_mvvm\AL_Behavior\Python\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\Run.cpp">
+      <Filter>src_mvvm\AL_Behavior\Python\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\VerilogGenerator.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\Simulation\BuildAndRunTestCase.cpp">
+      <Filter>src_mvvm\AL_Behavior\Python\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Python\GlobalLibraray\NewBus.cpp">
+      <Filter>src_mvvm\AL_Behavior\Python\GlobalLibrary</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\GlobalLibrary.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\CopyGLibToPrjLib.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\CopyGLibToGLib.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ComponentExcelExporter.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Base.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\FileDownload.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUpload.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\SendCommand.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_Archive.cpp">
+      <Filter>src_mvvm\AL_Behavior\_Factory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_Client.cpp">
+      <Filter>src_mvvm\AL_Behavior\_Factory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Archive\TarZip.cpp">
+      <Filter>src_mvvm\AL_Behavior\Archive</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Archive\ZipCryptoWriter.cpp">
+      <Filter>src_mvvm\AL_Behavior\Archive</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\SyncProject.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ComponentTemp.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ComponentExcel.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\DesignExcelExporter.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\CopyToDesign.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\NewDesign.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ViewsDisplay.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\ViewFileList.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\DeleteDesign.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\DesignR.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\ComponentR.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectLibrary</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\PrjLibComponentExcel.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectLibrary</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\RenameVlnv.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectLibrary</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\CopyVlnv.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectLibrary</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectLibrary\BusR.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectLibrary</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Sdc\IpSdcGenerator.cpp">
+      <Filter>src_mvvm\AL_Behavior\Sdc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\TextParser\Simulation\MakeTestBenchLog.cpp">
+      <Filter>src_mvvm\AL_Behavior\TextParser\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\TextParser\Simulation\TestCaseBuildLog.cpp">
+      <Filter>src_mvvm\AL_Behavior\TextParser\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\TextParser\Simulation\TestCaseRegressionLog.cpp">
+      <Filter>src_mvvm\AL_Behavior\TextParser\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_TextParser.cpp">
+      <Filter>src_mvvm\AL_Behavior\_Factory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_Project.cpp">
+      <Filter>src_mvvm\AL_Behavior\_Factory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_MassMgr.cpp">
+      <Filter>src_mvvm\AL_Behavior\_Factory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\Command.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Protocol</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\Wire.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Protocol</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\FileUploader.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Protocol</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\FileDownloader.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Protocol</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUploadMulti.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Analyze.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Synthesis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Elaborate.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Synthesis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Compile.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Synthesis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Synthesis\Base_syn.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Synthesis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\Chip.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\Platform.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\System.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\BehaviorComponent.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\BehaviorComponentList.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Base_simul.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\Base_simul_irun.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\MakeTestBench.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\TestCaseBuild.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun\TestCaseRegression.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Simulation\Cadence_irun</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\Base_make.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Make</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\impl\Base_impl.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Make\impl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\impl\make_syn.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Make\impl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\Base_sim.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Make\sim</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\make_tb.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Make\sim</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\make_run.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Make\sim</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\Create.cpp">
+      <Filter>src_mvvm\AL_Behavior\Project\Create</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\CreateV1.cpp">
+      <Filter>src_mvvm\AL_Behavior\Project\Create</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\Base_prjcr.cpp">
+      <Filter>src_mvvm\AL_Behavior\Project\Create</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Project\Base_prj.cpp">
+      <Filter>src_mvvm\AL_Behavior\Project\_AAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library\VerilogListFileWriter.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXact\ProjectDesign\Library</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\sim\make_tc.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Make\sim</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Design.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\Base_awmsock.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\RealSocket.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirSocket.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirCommand.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirDispatch.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirFileTransfer.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Utils\TestBench.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\Utils</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Behavior\Project\Create\Base_prjcr.h">
+      <Filter>src_mvvm\AL_Behavior\Project\Create</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Behavior\Project\Base_prj.h">
+      <Filter>src_mvvm\AL_Behavior\Project\_AAAA</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

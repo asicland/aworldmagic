@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{AAF0F3E9-A0E3-4B7B-8B21-214BC5FA67CF}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PrecompiledHeaderFile>UI/BuildOptions.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/MP /D "AL_UI_DLL"  /D _CRT_SECURE_NO_WARNINGS %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeaderFile>UI/BuildOptions.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/MP /D "AL_UI_DLL"  /D _CRT_SECURE_NO_WARNINGS %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>UI_HWDESIGN_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>UI_HWDESIGN_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ComponentInstancePasteCommand.h" />
+    <ClInclude Include="ui_hwdesign_global.h" />
+    <QtMoc Include="UI_HWDesign.h" />
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ComponentInstancePasteCommand.cpp" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\ActiveBusInterfaceItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\ActivePortItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\AdHocConnectionItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\AdHocItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\BusInterfaceDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\BusInterfaceEndPoint.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\columnview\ColumnEditDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\columnview\HWColumn.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HierarchicalBusInterfaceItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HierarchicalPortItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HWChangeCommands.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HWConnection.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\HWConnectionEndpoint.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\OffPageConnectorItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\SelectItemTypeDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocBoundsChangeCommand.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTieOffChangeCommand.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ComponentDeleteCommand.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ConfigurableElementChangeCommand.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ConfigurableElementRemoveCommand.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\HWComponentAddCommand.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\InterfaceDeleteCommand.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ReplaceComponentCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\HWAddCommands.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\HWMoveCommands.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\InterfaceGraphics.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\PortmapDialog.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocConnectionAddCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocConnectionDeleteCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTiedValueCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTieOffBoundsChangeCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTieOffConnectionDeleteCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocVisibilityChangeCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ColumnDeleteCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ComponentItemMoveCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ConnectionDeleteCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\HWColumnAddCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\PhysicalPortDeleteCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\PortDeleteCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\PortPasteCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\undoCommands\TopAdHocVisibilityChangeCommand.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\HWDesign\WarningSymbol.h" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\ActiveBusInterfaceItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\ActivePortItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdHocConnectionItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\AdHocItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\BusInterfaceDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\BusInterfaceEndPoint.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\columnview\ColumnEditDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\columnview\HWColumn.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HierarchicalBusInterfaceItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HierarchicalPortItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWAddCommands.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWChangeCommands.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWConnection.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWConnectionEndpoint.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\HWMoveCommands.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\OffPageConnectorItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\PortmapDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\SelectItemTypeDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocBoundsChangeCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocConnectionAddCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocConnectionDeleteCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTiedValueCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTieOffBoundsChangeCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTieOffChangeCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocTieOffConnectionDeleteCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\AdHocVisibilityChangeCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ColumnDeleteCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ComponentDeleteCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ComponentItemMoveCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ConfigurableElementChangeCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ConfigurableElementRemoveCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ConnectionDeleteCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\HWColumnAddCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\HWComponentAddCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\InterfaceDeleteCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\PhysicalPortDeleteCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\PortDeleteCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\PortPasteCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\ReplaceComponentCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\undoCommands\TopAdHocVisibilityChangeCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\HWDesign\WarningSymbol.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

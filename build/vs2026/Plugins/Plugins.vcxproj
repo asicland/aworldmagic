@@ -1,0 +1,285 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{C3356738-03C5-44AA-905C-EC947CE5A3C7}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)'=='Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+    <ProjectName>KactusAPI_Plugins</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="QtSettings">
+    <QtInstall>6.2.4</QtInstall>
+    <QtModules>core;widgets</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core;widgets</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'" Label="QtSettings">
+    <QtInstall>6.2.4</QtInstall>
+    <QtModules>core;widgets</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core;widgets</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(Project_Dir)..\..\..\src_qt\;C:\QT\6.2.4\install\include\QtXml;C:\QT\6.2.4\install\include\QtWidgets;C:\QT\6.2.4\install\include\QtGui;$(Project_Dir)..\..\..\src_qt\Build;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(Project_Dir)..\..\..\src_qt\;C:\QT\6.2.4\install\include\QtXml;C:\QT\6.2.4\install\include\QtWidgets;C:\QT\6.2.4\install\include\QtGui;$(Project_Dir)..\..\..\src_qt\Build;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/MP /D "AL_KactusAPI_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>KactusAPI/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalOptions>/MP /D "AL_KactusAPI_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>KactusAPI/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>PLUGINS_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>PLUGINS_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>PLUGINS_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>PLUGINS_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <!-- Common Plugins -->
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\ConfigurationManager.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\CSourceWriter.h" />
+    <QtMoc Include="..\..\..\src_qt\Plugins\common\LanguageHighlighter.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\PluginConfigurationManager.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\SourceHighlightStyle.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\PortSorter\InterfaceDirectionNameSorter.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\PortSorter\PortSorter.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\HDLParser\HDLCommandLineParser.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\HDLParser\HDLParserCommon.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\HDLParser\MetaComponent.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\HDLParser\MetaDesign.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\HDLParser\MetaInstance.h" />
+    <!-- CppSourceAnalyzer -->
+    <QtMoc Include="..\..\..\src_qt\Plugins\CppSourceAnalyzer\CppSourceAnalyzer.h" />
+    <!-- PluginSystem -->
+    <QtMoc Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\FileOutputWidget.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\GenerationControl.h" />
+    <QtMoc Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\HDLGenerationDialog.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\IWriterFactory.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\OutputControl.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\ViewSelection.h" />
+    <QtMoc Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\ViewSelectionWidget.h" />
+    <!-- VerilogGenerator -->
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\common\Writer.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\common\WriterGroup.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\CommentWriter\CommentWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\ComponentInstanceVerilogWriter\ComponentInstanceVerilogWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\ComponentVerilogWriter\ComponentVerilogWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\ModelParameterVerilogWriter\ModelParameterVerilogWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\TextBodyWriter\TextBodyWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogAssignmentWriter\VerilogAssignmentWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogHeaderWriter\VerilogHeaderWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogInterconnectionWriter\VerilogInterconnectionWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogPortWriter\VerilogPortWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogPortWriter\VerilogTopDefaultWriter.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogWireWriter\VerilogWireWriter.h" />
+    <!-- VerilogImport -->
+    <!-- VerilogIncludeImport -->
+    <QtMoc Include="..\..\..\src_qt\Plugins\VerilogIncludeImport\VerilogIncludeImport.h" />
+    <!-- VerilogSourceAnalyzer -->
+    <QtMoc Include="..\..\..\src_qt\Plugins\VerilogSourceAnalyzer\VerilogSourceAnalyzer.h" />
+    <!-- Global -->
+    <ClInclude Include="plugins_global.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Common Plugins -->
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\BuildOptions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\ConfigurationManager.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\CSourceWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\LanguageHighlighter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\PluginConfigurationManager.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\SourceHighlightStyle.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\PortSorter\InterfaceDirectionNameSorter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\HDLParser\HDLCommandLineParser.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\HDLParser\MetaComponent.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\HDLParser\MetaDesign.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\HDLParser\MetaInstance.cpp" />
+    <!-- CppSourceAnalyzer -->
+    <ClCompile Include="..\..\..\src_qt\Plugins\CppSourceAnalyzer\CppSourceAnalyzer.cpp" />
+    <!-- PluginSystem -->
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\FileOutputWidget.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\GenerationControl.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\HDLGenerationDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\OutputControl.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\ViewSelection.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\ViewSelectionWidget.cpp" />
+    <!-- VerilogGenerator -->
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\common\WriterGroup.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\CommentWriter\CommentWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\ComponentInstanceVerilogWriter\ComponentInstanceVerilogWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\ComponentVerilogWriter\ComponentVerilogWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\ModelParameterVerilogWriter\ModelParameterVerilogWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\TextBodyWriter\TextBodyWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogAssignmentWriter\VerilogAssignmentWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogHeaderWriter\VerilogHeaderWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogInterconnectionWriter\VerilogInterconnectionWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogPortWriter\VerilogPortWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogPortWriter\VerilogTopDefaultWriter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogWireWriter\VerilogWireWriter.cpp" />
+    <!-- VerilogImport -->
+    <!-- VerilogIncludeImport -->
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogIncludeImport\VerilogIncludeImport.cpp" />
+    <!-- VerilogSourceAnalyzer -->
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogSourceAnalyzer\VerilogSourceAnalyzer.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

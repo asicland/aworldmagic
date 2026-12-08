@@ -1,0 +1,42 @@
+#pragma once
+
+
+
+#include <AL_ViewModel/TextArea/DesignerCommand/BaseTa.h>
+
+
+
+namespace AL_ViewModel
+{
+    namespace TextArea
+    {
+        namespace DesignerCommand
+        {
+            class Manager;
+
+            class Run : public Base
+            {
+                friend class Manager;
+
+            public:
+                QString Help();
+
+            private:
+                Run(Tcl_Interp* tcl_Interp, QSharedPointer<AL_Interface::ModelMain> modelMain);
+
+                Tcl_Interp* _TCL_Interp;
+                QSharedPointer<AL_Interface::ModelMain> _ModelMain;
+
+                QSharedPointer<AL_KactusAPI::GlobalLibraryHandler> _GlobalLibraryHandler;
+                QSharedPointer<AL_KactusAPI::ProjectDesignHandler> _ProjectDesignHandler;
+                QSharedPointer<AL_AwmApi::ProjectLibraryHandler> _ProjectLibraryHandler;
+
+                QPair<int, QString> _Result;
+
+            protected:
+                virtual QSharedPointer<ResponseR> CmdProc(int argc, const char* argv[]) override;
+                virtual void CmdDeleteProc() override;
+            };
+        }
+    }
+}

@@ -1,0 +1,271 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{1e789c5f-b19c-4861-bb11-6d20817397da}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Editor">
+      <UniqueIdentifier>{7ff3480a-c7e8-4344-bd07-4d279d5d078c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Editor\BusDefinitionEditorEx">
+      <UniqueIdentifier>{0e7ace39-b969-4538-93d4-07c96ab3eb1b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Editor\BusDefinitionEditorEx\treeStructure">
+      <UniqueIdentifier>{7d7028e9-431a-4536-97da-4a8a1f313c84}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Editor\AbstractionDefinitionEditorEx2">
+      <UniqueIdentifier>{0f92af91-a4f3-45d0-9d7c-64237fff3f4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Editor\BusDefinitionEditorEx2">
+      <UniqueIdentifier>{66b66f8a-bfbe-4cd7-9025-f798704bdcdb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Editor\ComponentEditorEx">
+      <UniqueIdentifier>{8B2E4C1A-6F55-4D3E-A1C7-9E0B4D2F6A18}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Editor\ComponentEditorEx\GeneralEx">
+      <UniqueIdentifier>{3C7A91E4-2B68-4F15-8D9A-5E1C0B7A4D32}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ui_editor_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <QtMoc Include="UI_Editor.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\treeStructure\BusDefinitionEditorTreeDelegate.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx\treeStructure</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\treeStructure\BusDefinitionEditorTreeModel.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx\treeStructure</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\treeStructure\BusDefinitionEditorTreeSortProxyModel.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx\treeStructure</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionDefinitionPortsSortFilterEx.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionDefinitionSignalRowEx.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionWirePortsSortFilterEx.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\LogicalPortColumns.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\SystemGroupListEditorEx.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionDefinitionPortsSortFilter.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionDefinitionSignalRow.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionTransactionalPortsSortFilter.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionWirePortsSortFilter.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\LogicalPortColumns.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\QualifierData.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\treeStructure\BusDefinitionEditorTreeDelegate.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\treeStructure\BusDefinitionEditorTreeModel.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\treeStructure\BusDefinitionEditorTreeSortProxyModel.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx\treeStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbsDefGroupEx.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionDefinitionPortsSortFilterEx.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionDefinitionSignalRowEx.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionPortsDelegateEx.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionPortsEditorEx.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionPortsModelEx.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionPortsViewEx.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionWirePortsDelegateEx.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionWirePortsSortFilterEx.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\BusDefGroupEx.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\SystemGroupListEditorEx.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbsDefGroup.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbsDefParameterReferenceCounter.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbsDefParameterReferenceTree.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionDefinitionPortsSortFilter.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionDefinitionSignalRow.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionPortsDelegate.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionPortsEditor.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionPortsModel.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionPortsView.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionTransactionalPortsDelegate.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionTransactionalPortsSortFilter.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionWirePortsDelegate.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionWirePortsSortFilter.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\QualifierEditor.cpp">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx2\BusDefGroup.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx2\BusDefinitionParameterReferenceTree.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx2\SystemGroupListEditor.cpp">
+      <Filter>UI\Editor\BusDefinitionEditorEx2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\ItemEditorEx.cpp">
+      <Filter>UI\Editor\ComponentEditorEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\GeneralEx\GeneralEditorEx.cpp">
+      <Filter>UI\Editor\ComponentEditorEx\GeneralEx</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbsDefGroupEx.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionPortsDelegateEx.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionPortsEditorEx.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionPortsModelEx.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionPortsViewEx.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\AbstractionWirePortsDelegateEx.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx\BusDefGroupEx.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbsDefGroup.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbsDefParameterReferenceCounter.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbsDefParameterReferenceTree.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionPortsDelegate.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionPortsEditor.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionPortsModel.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionPortsView.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionTransactionalPortsDelegate.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\AbstractionWirePortsDelegate.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\AbstractionDefinitionEditorEx2\QualifierEditor.h">
+      <Filter>UI\Editor\AbstractionDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx2\SystemGroupListEditor.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx2\BusDefGroup.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\BusDefinitionEditorEx2\BusDefinitionParameterReferenceTree.h">
+      <Filter>UI\Editor\BusDefinitionEditorEx2</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\ItemEditorEx.h">
+      <Filter>UI\Editor\ComponentEditorEx</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Editor\ComponentEditorEx\GeneralEx\GeneralEditorEx.h">
+      <Filter>UI\Editor\ComponentEditorEx\GeneralEx</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

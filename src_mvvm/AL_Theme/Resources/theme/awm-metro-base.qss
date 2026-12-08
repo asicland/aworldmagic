@@ -1,0 +1,806 @@
+/* Avoid QWidget catch-all: it overrides QStatusBar Accent fill. Changed: 31.08.2026 */
+QMainWindow, QDialog {
+    background-color: @BG@;
+    color: @FG@;
+}
+
+QWidget#centralWidget,
+QWidget#MetroTopChrome {
+    background-color: @BG@;
+    color: @FG@;
+}
+
+/* MahApps Menu / MenuItem (TopLevelHeader + Submenu). Changed: 31.08.2026 */
+QMenuBar {
+    background-color: @BG@;
+    color: @FG@;
+    border: none;
+    padding: 5px;
+    font-size: 14px;
+}
+
+QMenuBar::item {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 5px 8px 6px 7px;
+    color: @FG@;
+}
+
+/* Qt uses :selected for hover and open; fill matches Demo Focus screenshot. */
+QMenuBar::item:selected,
+QMenuBar::item:pressed {
+    background-color: @MENU_SELECTION@;
+    border: 1px solid @MENU_STROKE_PRESSED@;
+}
+
+QMenu {
+    background-color: @BG@;
+    color: @FG@;
+    border: 1px solid @MENU_STROKE_PRESSED@;
+    padding: 2px 0px;
+    font-size: 14px;
+}
+
+QMenu::item {
+    background: transparent;
+    padding: 6px 24px 6px 8px;
+    color: @FG@;
+}
+
+QMenu::item:selected {
+    background-color: @MENU_SELECTION@;
+    color: @FG@;
+}
+
+QMenu::item:disabled {
+    color: @DISABLED_FG@;
+}
+
+/* Hide check glyph only on Theme/Accent (swatch icon is the selection cue). */
+QMenu#MetroThemeMenu::indicator,
+QMenu#MetroAccentMenu::indicator {
+    width: 0px;
+    height: 0px;
+}
+
+QMenu::icon {
+    padding-left: 8px;
+    padding-right: 6px;
+}
+
+QMenu::separator {
+    height: 1px;
+    background: @BORDER@;
+    margin: 6px 8px 4px 20px;
+}
+
+/* Tab chrome uses theme BG only — never Accent. Changed: 31.08.2026 */
+QTabWidget {
+    background-color: @BG@;
+    border: none;
+}
+
+QTabWidget::pane {
+    border: 1px solid @BORDER@;
+    background: @BG@;
+    top: -1px;
+}
+
+QTabBar {
+    background: @BG@;
+    qproperty-drawBase: 0;
+}
+
+QTabBar::tab {
+    background: @TAB_BG@;
+    color: @MUTED_FG@;
+    border: none;
+    padding: 8px 16px;
+    margin-right: 2px;
+}
+
+QTabBar::tab:selected {
+    color: @ACCENT@;
+    border-bottom: 2px solid @ACCENT@;
+    background: @BG@;
+}
+
+QScrollArea {
+    border: none;
+    background: @BG@;
+}
+
+QLabel#sectionHeader_ {
+    font-size: 22px;
+    font-weight: bold;
+    color: @FG@;
+    qproperty-alignment: AlignCenter;
+}
+
+QPushButton {
+    min-width: 100px;
+    min-height: 28px;
+    padding: 4px 12px;
+    background-color: @CONTROL_BG@;
+    color: @FG@;
+    border: 1px solid @CONTROL_BORDER@;
+    border-radius: 2px;
+    outline: none;
+}
+
+QPushButton:hover {
+    border-color: @ACCENT@;
+}
+
+QPushButton:pressed {
+    background-color: @TAB_BG@;
+}
+
+QPushButton:disabled {
+    color: @DISABLED_FG@;
+    border-color: @BORDER@;
+}
+
+/* Keyboard focus ring. Accent-filled roles use white+FG (see below). Added: 10.09.2026
+   Changed: 10.09.2026 — Stronger Accent-fill focus; native PE_FrameFocusRect suppressed in AwmMetroStyle. */
+QPushButton:focus {
+    border: 2px solid @ACCENT@;
+}
+
+QPushButton[awmRole="square"] {
+    border-radius: 0px;
+}
+
+QPushButton[awmRole="squareAccent"] {
+    border-radius: 0px;
+    background-color: @ACCENT@;
+    color: white;
+    border: 1px solid @ACCENT@;
+}
+
+QPushButton[awmRole="squareAccent"]:disabled {
+    background-color: @TAB_BG@;
+    color: @DISABLED_FG@;
+    border-color: @BORDER@;
+}
+
+QPushButton[awmRole="squareAccent"]:focus,
+QPushButton[awmRole="squareAccent"]:focus:hover {
+    /* Changed: 10.09.2026 — White inner edge + FG outer contrast on Accent fill. */
+    border: 3px solid white;
+    padding: 2px 10px;
+    background-color: @ACCENT@;
+}
+
+QPushButton[awmRole="flat"] {
+    background: transparent;
+    border: none;
+}
+
+QPushButton[awmRole="flat"]:hover {
+    background-color: @TAB_BG@;
+}
+
+QPushButton[awmRole="flat"]:focus {
+    border: 2px solid @ACCENT@;
+}
+
+QPushButton[awmRole="circle"],
+QPushButton[awmRole="circleAccent"] {
+    min-width: 48px;
+    max-width: 48px;
+    min-height: 48px;
+    max-height: 48px;
+    border-radius: 24px;
+    padding: 0px;
+}
+
+QPushButton[awmRole="circleAccent"] {
+    color: @ACCENT@;
+}
+
+QPushButton[awmRole="circleAccent"]:hover {
+    border: 1px solid @ACCENT@;
+}
+
+QPushButton[awmRole="circleAccent"]:focus {
+    border: 2px solid @ACCENT@;
+}
+
+QPushButton:checked {
+    background-color: @ACCENT@;
+    color: white;
+    border: 1px solid @ACCENT@;
+}
+
+QPushButton:checked:focus {
+    border: 3px solid white;
+    padding: 2px 10px;
+}
+
+QPushButton[awmRole="flat"]:checked {
+    background-color: @ACCENT@;
+    color: white;
+}
+
+QToolButton {
+    min-height: 28px;
+    padding: 4px 10px;
+    background-color: @CONTROL_BG@;
+    color: @FG@;
+    border: 1px solid @CONTROL_BORDER@;
+    border-radius: 2px;
+    outline: none;
+}
+
+QToolButton:hover {
+    border-color: @ACCENT@;
+}
+
+QToolButton:focus {
+    border: 2px solid @ACCENT@;
+}
+
+QToolButton::menu-indicator {
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    width: 12px;
+}
+
+QCheckBox,
+QRadioButton {
+    spacing: 8px;
+    color: @FG@;
+}
+
+/* Size only so QStyleSheetStyle falls through to AwmMetroStyle PE_IndicatorCheckBox.
+   Changed: 11.09.2026 — Drop Fusion-overridden Accent fills; win10 vs standard in style.
+   Changed: 11.09.2026 — Do not set border/background here: border:none makes hasDrawable()
+   true and QSS draws an empty indicator, hiding the Accent check/box paint. */
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+}
+
+QCheckBox[awmStyle="win10"]::indicator {
+    width: 18px;
+    height: 18px;
+}
+
+QRadioButton::indicator {
+    width: 18px;
+    height: 18px;
+    border: 1px solid @CONTROL_BORDER@;
+    border-radius: 9px;
+    background: @CONTROL_BG@;
+}
+
+QRadioButton[awmStyle="win10"]::indicator {
+    border: 1px solid @CONTROL_BORDER@;
+    border-radius: 9px;
+    background: @CONTROL_BG@;
+}
+
+QRadioButton[awmStyle="win10"]::indicator:checked,
+QRadioButton::indicator:checked {
+    background-color: @CONTROL_BG@;
+    border: 5px solid @ACCENT@;
+}
+
+QCheckBox[awmRole="toggleSwitch"] {
+    spacing: 10px;
+}
+
+QCheckBox[awmRole="toggleSwitch"]::indicator {
+    width: 44px;
+    height: 20px;
+}
+
+QLabel#badgeLabel_ {
+    background-color: @ACCENT@;
+    color: white;
+    border-radius: 8px;
+    padding: 1px 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* MahApps-style frameless chrome (TitleBar + Accent StatusBar). Added: 27.08.2026 */
+/* Changed: 31.08.2026 — TitleBar WindowTitleBrush (= Accent), IdealForeground text. */
+#MetroTitleBar {
+    background-color: @ACCENT@;
+    color: white;
+    border: none;
+}
+
+#MetroTitleLabel {
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+#MetroWindowCommand {
+    color: @FG@;
+    background: transparent;
+    border: none;
+    min-width: 0px;
+    min-height: 24px;
+    padding: 4px 8px;
+}
+
+#MetroWindowCommand:hover {
+    background-color: @TAB_BG@;
+}
+
+#MetroChromeMinimize,
+#MetroChromeMaximize,
+#MetroChromeClose {
+    color: @FG@;
+    background: transparent;
+    border: none;
+    min-width: 46px;
+    max-width: 46px;
+    min-height: 32px;
+    padding: 0px;
+}
+
+#MetroChromeMinimize:hover,
+#MetroChromeMaximize:hover {
+    background-color: @TAB_BG@;
+}
+
+#MetroChromeClose:hover {
+    background-color: #E81123;
+    color: white;
+}
+
+/* MahApps StatusBar uses WindowTitleBrush (= Accent). Changed: 31.08.2026 */
+QStatusBar {
+    background-color: @ACCENT@;
+    color: white;
+    border: none;
+    min-height: 22px;
+    padding: 0px;
+}
+
+QStatusBar::item {
+    border: none;
+}
+
+QStatusBar QLabel {
+    color: white;
+    background: transparent;
+    padding-left: 6px;
+}
+
+/* Compact Tag editor (Component Editor Tags). Added: 28.08.2026 */
+#TagDisplay {
+    background-color: @CONTROL_BG@;
+    color: @FG@;
+    border: 1px solid @BORDER@;
+}
+
+#TagDisplay QLineEdit,
+#TagDisplay QComboBox {
+    min-height: 17px;
+    max-height: 19px;
+    padding: 0px 2px;
+}
+
+#TagDisplay QPushButton#TagDeleteButton,
+#TagDisplay QPushButton#TagAcceptButton {
+    min-width: 20px;
+    max-width: 20px;
+    min-height: 19px;
+    max-height: 19px;
+    padding: 0px;
+    margin: 0px;
+}
+
+#TagDisplay QFrame#ColorBox {
+    min-width: 20px;
+    max-width: 20px;
+    min-height: 19px;
+    max-height: 19px;
+}
+
+/* Compact Accept/Cancel icons on the enumeration popup. Added: 29.10.2026
+   Half of QPushButton min-width 100px and two thirds of min-height 28px, so the
+   check and cross stay inside the view-reference editor. */
+#EnumerationEditor QPushButton#EnumerationAcceptButton,
+#EnumerationEditor QPushButton#EnumerationCancelButton {
+    min-width: 50px;
+    max-width: 50px;
+    min-height: 19px;
+    max-height: 19px;
+    padding: 0px;
+    margin: 0px;
+}
+
+/* MahApps MetroLineEdit / autocomplete. Added: 28.08.2026 */
+QLineEdit,
+QTextEdit {
+    background-color: @CONTROL_BG@;
+    color: @FG@;
+    border: 1px solid @CONTROL_BORDER@;
+    border-radius: 2px;
+    padding: 4px 6px;
+    selection-background-color: @ACCENT@;
+    selection-color: white;
+}
+
+QLineEdit:focus,
+QTextEdit:focus {
+    border-color: @ACCENT@;
+}
+
+/* Changed: 01.09.2026 — Read-only uses MUTED_FG on TAB_BG so it is distinct from
+   both editable (FG on CONTROL_BG) and disabled (DISABLED_FG). :!disabled keeps
+   Disable winning when both states apply. */
+QLineEdit:read-only:!disabled,
+QTextEdit:read-only:!disabled {
+    background-color: @TAB_BG@;
+    color: @MUTED_FG@;
+    border-color: @BORDER@;
+}
+
+QLineEdit:read-only:!disabled:focus,
+QTextEdit:read-only:!disabled:focus {
+    border-color: @MUTED_FG@;
+}
+
+QLineEdit:disabled,
+QTextEdit:disabled {
+    color: @DISABLED_FG@;
+    background-color: @TAB_BG@;
+    border-color: @BORDER@;
+}
+
+QLineEdit[awmRole="search"] {
+    padding-left: 24px;
+}
+
+QLineEdit[awmState="waiting"],
+QTextEdit[awmState="waiting"] {
+    color: @MUTED_FG@;
+}
+
+QLineEdit[awmState="error"] {
+    border-color: #E81123;
+}
+
+#MetroFloatingWatermark,
+QLabel[awmRole="floatingWatermark"] {
+    color: @ACCENT@;
+    font-size: 11px;
+    background: transparent;
+}
+
+#MetroClearButton,
+#MetroSideButton {
+    background: transparent;
+    border: none;
+    color: @MUTED_FG@;
+    min-width: 20px;
+    max-width: 28px;
+    padding: 0px;
+}
+
+#MetroClearButton:hover,
+#MetroSideButton:hover {
+    color: @ACCENT@;
+    background-color: @TAB_BG@;
+}
+
+/* Changed: 31.08.2026 — Popup host is the Accent ring; the list stays CONTROL_BG. */
+#MetroSuggestionPopup {
+    background-color: @ACCENT@;
+    border: none;
+}
+
+#MetroSuggestionPopup QListWidget {
+    background-color: @CONTROL_BG@;
+    color: @FG@;
+    border: none;
+    outline: none;
+}
+
+#MetroSuggestionPopup QListWidget::item {
+    padding: 4px 8px;
+}
+
+#MetroSuggestionPopup QListWidget::item:selected {
+    background-color: @ACCENT@;
+    color: white;
+}
+
+/* CheckableListBox (sample Check-ListBox). Added: 08.10.2026
+   Size-only indicator is omitted: border/background would paint an empty
+   box over AwmMetroStyle PE_IndicatorCheckBox. */
+#CheckableListBox {
+    background-color: @CONTROL_BG@;
+    color: @FG@;
+    border: 1px solid @BORDER@;
+    outline: none;
+}
+
+#CheckableListBox::item {
+    padding: 4px 6px;
+}
+
+#CheckableListBox::item:selected {
+    background-color: @ACCENT@;
+    color: white;
+}
+
+#CheckableListBox::item:alternate {
+    background-color: @TAB_BG@;
+}
+
+#CheckableListBox:disabled {
+    color: @DISABLED_FG@;
+}
+
+/* MetroListBox (sample selection/ListBox QListWidget). Added: 12.10.2026 */
+#MetroListBox {
+    background-color: @CONTROL_BG@;
+    color: @FG@;
+    border: 1px solid @BORDER@;
+    outline: none;
+}
+
+#MetroListBox::item {
+    padding: 4px 6px;
+}
+
+/* Changed: 17.11.2026 — Selected alternate rows keep the accent fill.
+   :alternate alone was winning the background and leaving white text on #F5F5F5. */
+#MetroListBox::item:alternate {
+    background-color: @TAB_BG@;
+    color: @FG@;
+}
+
+#MetroListBox::item:selected,
+#MetroListBox::item:alternate:selected {
+    background-color: @ACCENT@;
+    color: white;
+}
+
+#MetroListBox:disabled {
+    color: @DISABLED_FG@;
+}
+
+/* MetroComboBox (sample Selection ComboBox type 4). Added: 31.08.2026 */
+QComboBox {
+    background-color: @CONTROL_BG@;
+    color: @FG@;
+    border: 1px solid @CONTROL_BORDER@;
+    border-radius: 2px;
+    padding: 4px 6px;
+    min-height: 24px;
+}
+
+QComboBox:hover {
+    border-color: @ACCENT@;
+}
+
+/* Keyboard focus ring (match QLineEdit:focus). Added: 11.09.2026 */
+QComboBox:focus,
+QComboBox[awmRole="comboFloating"]:focus {
+    border-color: @ACCENT@;
+    outline: none;
+}
+
+QComboBox:disabled {
+    color: @DISABLED_FG@;
+    background-color: @TAB_BG@;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+}
+
+/* Arrow glyph is painted by MetroComboBoxInner (QSS image optional). Changed: 10.09.2026 */
+QComboBox::down-arrow {
+    width: 10px;
+    height: 10px;
+}
+
+QComboBox[awmRole="comboFloating"] {
+    min-height: 36px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
+QComboBox::placeholder {
+    color: @MUTED_FG@;
+}
+
+QComboBox QAbstractItemView {
+    background-color: @CONTROL_BG@;
+    color: @FG@;
+    border: 1px solid @BORDER@;
+    selection-background-color: @ACCENT@;
+    selection-color: white;
+}
+
+/* Overlay dim is painted in MetroDimLayer (animated alpha). Card chrome below. Added: 31.08.2026 */
+
+QWidget#MetroBaseDialog {
+    background-color: @BG@;
+    color: @FG@;
+}
+
+QLabel#MetroDialogTitle {
+    font-size: 26px;
+    color: @FG@;
+    background: transparent;
+}
+
+QLabel#MetroDialogMessage {
+    font-size: 15px;
+    color: @FG@;
+    background: transparent;
+}
+
+QPushButton[awmRole="dialog"] {
+    min-width: 80px;
+    min-height: 35px;
+    border-radius: 0px;
+}
+
+QPushButton[awmRole="dialog"]:focus {
+    border: 2px solid @ACCENT@;
+}
+
+QPushButton[awmRole="dialogAccent"] {
+    min-width: 80px;
+    min-height: 35px;
+    border-radius: 0px;
+    background-color: @ACCENT@;
+    color: white;
+    border: 1px solid @ACCENT@;
+}
+
+QPushButton[awmRole="dialogAccent"]:hover {
+    border-color: @FG@;
+}
+
+/* Accent fill: thick white focus ring (QSS; native focus rect off). Changed: 10.09.2026 */
+QPushButton[awmRole="dialogAccent"]:focus,
+QPushButton[awmRole="dialogAccent"]:focus:hover {
+    border: 3px solid white;
+    padding: 2px 14px;
+    background-color: @ACCENT@;
+}
+
+/* ProgressDialog bottom bar (MahApps MetroProgressBar). Added: 03.09.2026 */
+QProgressBar#MetroDialogProgress {
+    border: none;
+    min-height: 8px;
+    max-height: 8px;
+    background: @TAB_BG@;
+    text-align: center;
+}
+
+QProgressBar#MetroDialogProgress::chunk {
+    background-color: @ACCENT@;
+}
+
+/* RightToolBar Qt-widget docks only (AwmRightToolBarDock). Added: 05.09.2026
+   Do not use QDockWidget#… QWidget — it overrides QLineEdit/QComboBox CONTROL_BG. */
+QDockWidget#AwmRightToolBarDock {
+    background-color: @BG@;
+    color: @FG@;
+    titlebar-close-icon: url(:resources/Res/close.png);
+    titlebar-normal-icon: url(:resources/Res/float.png);
+}
+
+QDockWidget#AwmRightToolBarDock::title {
+    background-color: @TAB_BG@;
+    color: @FG@;
+    padding: 5px;
+    border: none;
+    border-bottom: 1px solid @BORDER@;
+}
+
+QDockWidget#AwmRightToolBarDock::close-button,
+QDockWidget#AwmRightToolBarDock::float-button {
+    background-color: transparent;
+    border: none;
+    padding: 2px;
+}
+
+QDockWidget#AwmRightToolBarDock::close-button:hover,
+QDockWidget#AwmRightToolBarDock::float-button:hover {
+    background-color: @CONTROL_BG@;
+    border: 1px solid @CONTROL_BORDER@;
+}
+
+QWidget#AwmRightToolBarPanel {
+    background-color: @BG@;
+    color: @FG@;
+}
+
+QDockWidget#AwmRightToolBarDock QGroupBox {
+    background-color: @BG@;
+    color: @FG@;
+    border: 1px solid @BORDER@;
+    border-radius: 0px;
+    margin-top: 12px;
+    padding-top: 8px;
+}
+
+QDockWidget#AwmRightToolBarDock QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 8px;
+    padding: 0px 4px;
+    color: @FG@;
+    background-color: @BG@;
+}
+
+QDockWidget#AwmRightToolBarDock QLabel {
+    color: @FG@;
+    background: transparent;
+}
+
+QDockWidget#AwmRightToolBarDock QPlainTextEdit {
+    background-color: @CONTROL_BG@;
+    color: @FG@;
+    border: 1px solid @CONTROL_BORDER@;
+    border-radius: 2px;
+    padding: 4px 6px;
+    selection-background-color: @ACCENT@;
+    selection-color: white;
+}
+
+QDockWidget#AwmRightToolBarDock QPlainTextEdit:focus {
+    border-color: @ACCENT@;
+}
+
+QDockWidget#AwmRightToolBarDock QPlainTextEdit:read-only:!disabled {
+    background-color: @TAB_BG@;
+    color: @MUTED_FG@;
+    border-color: @BORDER@;
+}
+
+QDockWidget#AwmRightToolBarDock QPlainTextEdit:read-only:!disabled:focus {
+    border-color: @MUTED_FG@;
+}
+
+QDockWidget#AwmRightToolBarDock QPlainTextEdit:disabled {
+    color: @DISABLED_FG@;
+    background-color: @TAB_BG@;
+    border-color: @BORDER@;
+}
+
+QDockWidget#AwmRightToolBarDock QTableView,
+QDockWidget#AwmRightToolBarDock QTableWidget {
+    background-color: @CONTROL_BG@;
+    color: @FG@;
+    alternate-background-color: @TAB_BG@;
+    gridline-color: @BORDER@;
+    border: 1px solid @BORDER@;
+    selection-background-color: @ACCENT@;
+    selection-color: white;
+    outline: none;
+}
+
+QDockWidget#AwmRightToolBarDock QTableView::item:selected,
+QDockWidget#AwmRightToolBarDock QTableWidget::item:selected {
+    background-color: @ACCENT@;
+    color: white;
+}
+
+QDockWidget#AwmRightToolBarDock QHeaderView::section {
+    background-color: @TAB_BG@;
+    color: @FG@;
+    border: none;
+    border-right: 1px solid @BORDER@;
+    border-bottom: 1px solid @BORDER@;
+    padding: 4px 6px;
+}

@@ -1,0 +1,484 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{dc0301c7-235e-46cb-b509-689edbbcfe17}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets">
+      <UniqueIdentifier>{c4d235b4-bb03-4c68-8dff-21e2450a57bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\componentPreviewBox">
+      <UniqueIdentifier>{22a1698b-769b-42d6-a1dd-e4452e45f6c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\__AAAAA">
+      <UniqueIdentifier>{b912c018-c577-43df-9125-a6c76c15a923}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\TabDocument">
+      <UniqueIdentifier>{6997cb67-9b76-4166-8629-150a91854c64}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\accessComboBox">
+      <UniqueIdentifier>{491cc1a7-ebc1-43e7-8222-b9072c7c445c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\assistedLineEdit">
+      <UniqueIdentifier>{1e3710da-e450-4614-bbe8-40cd57ff1d0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\booleanComboBox">
+      <UniqueIdentifier>{56654ad9-cea5-4f37-8e95-fb098f78a3f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\busReferenceComboBox">
+      <UniqueIdentifier>{deb2705c-8b08-48f2-8709-7e5062b2a247}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\colorBox">
+      <UniqueIdentifier>{0f53f762-9fda-4061-9ebe-9e3760e39759}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\fileTypeSelector">
+      <UniqueIdentifier>{0f97a296-1f41-47f7-a954-fd70bbb29b9c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\listManager">
+      <UniqueIdentifier>{5506c802-b310-4d12-a40c-67700ec6bc75}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\modWriteComboBox">
+      <UniqueIdentifier>{3c212db4-8176-430d-a6dc-33f3d0e9b569}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\nameGroupBox">
+      <UniqueIdentifier>{0dc6fbc7-fbb7-4d67-b753-8d28549976a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\nameGroupEditor">
+      <UniqueIdentifier>{f3fa930e-3159-4ce9-b916-8ae8090d7160}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\readActionComboBox">
+      <UniqueIdentifier>{05308e21-ab87-4fe6-9c51-8f6cbc389fbd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\segmentComboBox">
+      <UniqueIdentifier>{c44e5635-118a-4075-b3ed-872982d12360}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\summaryLabel">
+      <UniqueIdentifier>{39be2ce8-67a8-4e0e-ada3-1dbe2e36f1c5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\EnumCollectionEditor">
+      <UniqueIdentifier>{3b323cf4-e02c-4202-b084-e915a375b469}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\LibrarySelectorWidget">
+      <UniqueIdentifier>{c1ac5119-96d8-4a04-9289-8846766f930b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\LibrarySelectorWidget\LibraryPathEditor">
+      <UniqueIdentifier>{c4e3d735-883e-4cae-b03e-311fba26bb9e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\LibrarySelectorWidget\LibraryPathSelector">
+      <UniqueIdentifier>{83f7d8d8-5c0c-4d66-ab77-87ed49deb2df}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\LineEditEx">
+      <UniqueIdentifier>{0159573e-714c-4218-8a19-84db6a9cae77}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\ParameterGroupBox">
+      <UniqueIdentifier>{e865ec55-934e-431c-8389-c2b1ef235b7e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\interfaceModeSelector">
+      <UniqueIdentifier>{e80c4502-36de-446d-b778-4041c1466c90}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\interfaceSelector">
+      <UniqueIdentifier>{6e5ad855-b92c-49c7-ad11-635944171c8d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\kactusAttributeEditor">
+      <UniqueIdentifier>{ad38c4f4-beea-47bd-8198-fe96482e1452}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\tagEditor">
+      <UniqueIdentifier>{55d29d1b-489b-4aad-8fd9-e04693ee0f19}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\testConstraintComboBox">
+      <UniqueIdentifier>{5d0a6b3a-bf42-4e85-81ae-7ab8d516a649}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\usageComboBox">
+      <UniqueIdentifier>{eadba73b-cd2d-4663-a70b-8955be9bba63}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\vlnvDisplayer">
+      <UniqueIdentifier>{28374744-9bd1-4ccf-9a96-55dbf11a7e07}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\VLNVDialer">
+      <UniqueIdentifier>{8e9b14fc-0be3-43b9-af38-135deafebe0f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\FileSelector">
+      <UniqueIdentifier>{45d336d0-43bb-414c-88c5-09bb57fde23c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\assistedTextEdit">
+      <UniqueIdentifier>{f8ba8628-848c-4871-8774-f3de03217d20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\ProgressWidget">
+      <UniqueIdentifier>{dfa7ebca-f75e-4582-a081-5e2e900c3aa3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ui_widgets_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <QtMoc Include="UI_Widgets.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <ClCompile Include="UI_Widgets.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\componentPreviewBox\ComponentPreviewBox.h">
+      <Filter>UI\Widgets\componentPreviewBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\TabDocument\TabDocument.h">
+      <Filter>UI\Widgets\TabDocument</Filter>
+    </QtMoc>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\componentPreviewBox\ComponentPreviewBox.cpp">
+      <Filter>UI\Widgets\componentPreviewBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <Filter>UI\Widgets\__AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\TabDocument\TabDocument.cpp">
+      <Filter>UI\Widgets\TabDocument</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\accessComboBox\AccessComboBox.h">
+      <Filter>UI\Widgets\accessComboBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\AssistedLineEdit.h">
+      <Filter>UI\Widgets\assistedLineEdit</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\booleanComboBox\BooleanComboBox.h">
+      <Filter>UI\Widgets\booleanComboBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\busReferenceComboBox\BusReferenceComboBox.h">
+      <Filter>UI\Widgets\busReferenceComboBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\colorBox\ColorBox.h">
+      <Filter>UI\Widgets\colorBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\EnumCollectionEditor\EnumCollectionEditor.h">
+      <Filter>UI\Widgets\EnumCollectionEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\EnumCollectionEditor\EnumerationEditor.h">
+      <Filter>UI\Widgets\EnumCollectionEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\FileSelector\FileSelector.h">
+      <Filter>UI\Widgets\FileSelector</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\fileTypeSelector\FileTypeSelector.h">
+      <Filter>UI\Widgets\fileTypeSelector</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\interfaceModeSelector\InterfaceModeSelector.h">
+      <Filter>UI\Widgets\interfaceModeSelector</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\interfaceSelector\InterfaceSelector.h">
+      <Filter>UI\Widgets\interfaceSelector</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\kactusAttributeEditor\KactusAttributeEditor.h">
+      <Filter>UI\Widgets\kactusAttributeEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\LibrarySelectorWidget\LibraryPathEditor\LibraryPathEditor.h">
+      <Filter>UI\Widgets\LibrarySelectorWidget\LibraryPathEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\LibrarySelectorWidget\LibraryPathSelector\LibraryPathSelector.h">
+      <Filter>UI\Widgets\LibrarySelectorWidget\LibraryPathSelector</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\LibrarySelectorWidget\LibrarySelectorWidget.h">
+      <Filter>UI\Widgets\LibrarySelectorWidget</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\LineEditEx\LineEditEx.h">
+      <Filter>UI\Widgets\LineEditEx</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\listManager\ListEditor.h">
+      <Filter>UI\Widgets\listManager</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\listManager\ListManager.h">
+      <Filter>UI\Widgets\listManager</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\listManager\ListManagerModel.h">
+      <Filter>UI\Widgets\listManager</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\modWriteComboBox\ModWriteComboBox.h">
+      <Filter>UI\Widgets\modWriteComboBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\nameGroupBox\NameGroupBox.h">
+      <Filter>UI\Widgets\nameGroupBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\nameGroupEditor\NameGroupEditor.h">
+      <Filter>UI\Widgets\nameGroupEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\ParameterGroupBox\ParameterGroupBox.h">
+      <Filter>UI\Widgets\ParameterGroupBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\ProgressWidget\ProgressWidget.h">
+      <Filter>UI\Widgets\ProgressWidget</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\readActionComboBox\ReadActionComboBox.h">
+      <Filter>UI\Widgets\readActionComboBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\segmentComboBox\SegmentComboBox.h">
+      <Filter>UI\Widgets\segmentComboBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\summaryLabel\SummaryLabel.h">
+      <Filter>UI\Widgets\summaryLabel</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagCompleterModel.h">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagContainer.h">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagDisplay.h">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagEditor.h">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagEditorContainer.h">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagLabel.h">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagSelector.h">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagSelectorContainer.h">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\testConstraintComboBox\TestConstraintComboBox.h">
+      <Filter>UI\Widgets\testConstraintComboBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\usageComboBox\UsageComboBox.h">
+      <Filter>UI\Widgets\usageComboBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\DialerWidget.h">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\FilterWidget.h">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\VLNVDialer.h">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\vlnvDisplayer\VLNVDisplayer.h">
+      <Filter>UI\Widgets\vlnvDisplayer</Filter>
+    </QtMoc>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\BasicLineContentMatcher.h">
+      <Filter>UI\Widgets\assistedLineEdit</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\ILineContentMatcher.h">
+      <Filter>UI\Widgets\assistedLineEdit</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\LineContentAssistWidget.h">
+      <Filter>UI\Widgets\assistedLineEdit</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\AssistedTextEdit.h">
+      <Filter>UI\Widgets\assistedTextEdit</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\HighlightStyleDesc.h">
+      <Filter>UI\Widgets\assistedTextEdit</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\ITextContentMatcher.h">
+      <Filter>UI\Widgets\assistedTextEdit</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\TextContentAssistWidget.h">
+      <Filter>UI\Widgets\assistedTextEdit</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\ToolTipHintWidget.h">
+      <Filter>UI\Widgets\assistedTextEdit</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\tagEditor\FlowLayout.h">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\FilterGroup.h">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\FirmnessGroup.h">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\HierarchyGroup.h">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\ImplementationGroup.h">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\TypeGroup.h">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\accessComboBox\AccessComboBox.cpp">
+      <Filter>UI\Widgets\accessComboBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\AssistedLineEdit.cpp">
+      <Filter>UI\Widgets\assistedLineEdit</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\BasicLineContentMatcher.cpp">
+      <Filter>UI\Widgets\assistedLineEdit</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\LineContentAssistWidget.cpp">
+      <Filter>UI\Widgets\assistedLineEdit</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\AssistedTextEdit.cpp">
+      <Filter>UI\Widgets\assistedTextEdit</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\TextContentAssistWidget.cpp">
+      <Filter>UI\Widgets\assistedTextEdit</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\ToolTipHintWidget.cpp">
+      <Filter>UI\Widgets\assistedTextEdit</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\booleanComboBox\BooleanComboBox.cpp">
+      <Filter>UI\Widgets\booleanComboBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\busReferenceComboBox\BusReferenceComboBox.cpp">
+      <Filter>UI\Widgets\busReferenceComboBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\colorBox\ColorBox.cpp">
+      <Filter>UI\Widgets\colorBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\EnumCollectionEditor\EnumCollectionEditor.cpp">
+      <Filter>UI\Widgets\EnumCollectionEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\EnumCollectionEditor\EnumerationEditor.cpp">
+      <Filter>UI\Widgets\EnumCollectionEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\FileSelector\FileSelector.cpp">
+      <Filter>UI\Widgets\FileSelector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\fileTypeSelector\FileTypeSelector.cpp">
+      <Filter>UI\Widgets\fileTypeSelector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\interfaceModeSelector\InterfaceModeSelector.cpp">
+      <Filter>UI\Widgets\interfaceModeSelector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\interfaceSelector\InterfaceSelector.cpp">
+      <Filter>UI\Widgets\interfaceSelector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\kactusAttributeEditor\KactusAttributeEditor.cpp">
+      <Filter>UI\Widgets\kactusAttributeEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\LibrarySelectorWidget\LibraryPathEditor\LibraryPathEditor.cpp">
+      <Filter>UI\Widgets\LibrarySelectorWidget\LibraryPathEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\LibrarySelectorWidget\LibraryPathSelector\LibraryPathSelector.cpp">
+      <Filter>UI\Widgets\LibrarySelectorWidget\LibraryPathSelector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\LibrarySelectorWidget\LibrarySelectorWidget.cpp">
+      <Filter>UI\Widgets\LibrarySelectorWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\LineEditEx\LineEditEx.cpp">
+      <Filter>UI\Widgets\LineEditEx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\listManager\ListEditor.cpp">
+      <Filter>UI\Widgets\listManager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\listManager\ListManager.cpp">
+      <Filter>UI\Widgets\listManager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\listManager\ListManagerModel.cpp">
+      <Filter>UI\Widgets\listManager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\modWriteComboBox\ModWriteComboBox.cpp">
+      <Filter>UI\Widgets\modWriteComboBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\nameGroupBox\NameGroupBox.cpp">
+      <Filter>UI\Widgets\nameGroupBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\nameGroupEditor\NameGroupEditor.cpp">
+      <Filter>UI\Widgets\nameGroupEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\ParameterGroupBox\ParameterGroupBox.cpp">
+      <Filter>UI\Widgets\ParameterGroupBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\ProgressWidget\ProgressWidget.cpp">
+      <Filter>UI\Widgets\ProgressWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\readActionComboBox\ReadActionComboBox.cpp">
+      <Filter>UI\Widgets\readActionComboBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\segmentComboBox\SegmentComboBox.cpp">
+      <Filter>UI\Widgets\segmentComboBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\summaryLabel\SummaryLabel.cpp">
+      <Filter>UI\Widgets\summaryLabel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\FlowLayout.cpp">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagCompleterModel.cpp">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagContainer.cpp">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagDisplay.cpp">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagEditor.cpp">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagEditorContainer.cpp">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagLabel.cpp">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagSelector.cpp">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagSelectorContainer.cpp">
+      <Filter>UI\Widgets\tagEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\testConstraintComboBox\TestConstraintComboBox.cpp">
+      <Filter>UI\Widgets\testConstraintComboBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\usageComboBox\UsageComboBox.cpp">
+      <Filter>UI\Widgets\usageComboBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\FilterGroup.cpp">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\FilterWidget.cpp">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\FirmnessGroup.cpp">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\HierarchyGroup.cpp">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\ImplementationGroup.cpp">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\TypeGroup.cpp">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\VLNVDialer.cpp">
+      <Filter>UI\Widgets\VLNVDialer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\vlnvDisplayer\VLNVDisplayer.cpp">
+      <Filter>UI\Widgets\vlnvDisplayer</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- Pencil/edit icon -->
+  <path d="M 18 4 L 20 6 L 8 18 L 6 18 L 6 16 Z" 
+        fill="none" 
+        stroke="#1B65AF"
+        stroke-width="2" 
+        stroke-linejoin="round"/>
+  <!-- Paper/document background -->
+  <rect x="3" y="14" width="12" height="7" rx="1" 
+        fill="none" 
+        stroke="#1B65AF"
+        stroke-width="1.5" 
+        opacity="0.5"/>
+  <!-- Edit lines on paper -->
+  <line x1="5" y1="16" x2="13" y2="16" 
+        stroke="#1B65AF"
+        stroke-width="1" 
+        opacity="0.6"/>
+  <line x1="5" y1="18" x2="11" y2="18" 
+        stroke="#1B65AF"
+        stroke-width="1" 
+        opacity="0.6"/>
+</svg>
+

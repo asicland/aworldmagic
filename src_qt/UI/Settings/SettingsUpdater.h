@@ -1,0 +1,74 @@
+//-----------------------------------------------------------------------------
+// File: SettingsUpdater.h
+//-----------------------------------------------------------------------------
+// Project: Kactus 2
+// Author: Joni-Matti Maatta
+// Date: 15.01.2013
+//
+// Description:
+// Settings updater which upgrades Kactus2 settings up-to-date based on a configuration file.
+//-----------------------------------------------------------------------------
+
+#pragma once
+
+namespace AL_UI2
+{
+
+    namespace SettingsUpdater
+    //class SettingsUpdater
+    {
+    //public:
+    //    static SettingsUpdater& getInstance()
+    //    {
+    //        static SettingsUpdater instance; // Guaranteed to be destroyed, instantiated on first use.
+    //        return instance;
+    //    }
+
+    //private:
+    //    SettingsUpdater() {} // Prevent construction
+    //    ~SettingsUpdater() {} // Prevent unwanted destruction
+
+    ////    SettingsUpdater() = default;
+    ////    virtual ~SettingsUpdater() = default;
+
+    //public:
+        /*!
+         *  Upgrades the settings if not up-to-date.
+         */
+        AL_UI2_EXPORT void runUpgrade(QSettings& settings, MessageMediator* mediator);
+
+        namespace Details
+        {
+
+            /*!
+             *  Compares version numbers.
+             *
+             *      @param [in] version     The version to compare.
+             *      @param [in] comparison  The version to compare against.
+             *
+             *      @return True, if the first version is older than the comparison.
+             */
+            bool isVersionOlderThan(QString const& version, QString const& comparison);
+        
+            /*!
+            *  Open the configuration file for reading.
+            *
+            *      @param [in] parent   The parent widget.
+            *
+            *      @return The open configuration file.
+            */
+            QFile* openConfigurationFile(MessageMediator* mediator);
+
+            /*!
+             *  Parses a QVariant from the given text stream.
+             *
+             *      @param [in] lineStream  The source text stream.
+             *
+             *      @return The parsed QVariant.
+             */
+            QVariant parseVariant(QTextStream& lineStream);
+        }
+    };
+
+}; // end of 'namespace AL_UI'
+

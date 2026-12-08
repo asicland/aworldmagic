@@ -1,0 +1,253 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{87DD3EC6-DACA-411B-ADFE-FC5207320D7D}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core;gui;qml;quick;quickwidgets</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+    <QtQMLDebugEnable>true</QtQMLDebugEnable>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core;gui;qml;quick;quickwidgets</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalOptions>/MP /D "AL_VIEW_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>AL_View/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalOptions>/D "AL_VIEW_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>AL_View/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>AL_VIEW_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>AL_VIEW_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\GlobalLibrary\GlobalLibraryTree.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\Base.h">
+      <QtMocFileName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">moc_%(Filename).cpp</QtMocFileName>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\ToolBar\MainToolBar.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\Project\Design.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\Project\LibraryTree.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\TextArea\Log.h">
+      <QtMocFileName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">moc_%(Filename)_AL_View_TextArea.cpp</QtMocFileName>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\TextArea\DesignerShell.h">
+      <QtMocFileName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">moc_%(Filename)_AL_View_TextArea.cpp</QtMocFileName>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\BaseDlg.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_View\BuildOptions.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_View\BuildOptionsH.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\Main\MenuBar.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_View\Main\Window.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\TextArea\Base1.h">
+      <QtMocFileName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">moc_%(Filename)_AL_View_TextArea.cpp</QtMocFileName>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\TextArea\ClipboardHelper.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\ToolBar\RightToolBar.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\Project\NewProjectDlg.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\QmlDialog.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_View\Project\File.h" />
+    <ClInclude Include="al_view_global.h" />
+    <ClInclude Include="AL_View.h" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Base.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\BaseDlg.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\BuildOptions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\GlobalLibrary\GlobalLibraryTree.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Main\MenuBar.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Main\Window.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Project\Design.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Project\File.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Project\LibraryTree.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\Project\NewProjectDlg.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\QmlDialog.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\TextArea\Base1.cpp">
+      <ObjectFileName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(IntDir)AL_View\TextArea\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\TextArea\ClipboardHelper.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\TextArea\DesignerShell.cpp">
+      <ObjectFileName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(IntDir)AL_View\TextArea\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\TextArea\Log.cpp">
+      <ObjectFileName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(IntDir)AL_View\TextArea\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\ToolBar\MainToolBar.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_View\ToolBar\RightToolBar.cpp" />
+    <ClCompile Include="AL_View.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutWin_hthwang.ini" />
+    <None Include="..\..\..\src_mvvm\AL_View\AwmTreeView.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\GlobalLibrary\GlobalLibraryTree.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\Project\Design.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\Project\DesignTree.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\Project\File.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\Project\FileTree.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\Project\LibraryTree.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\Project\NewProjectDlg.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\symbol_io.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\symbol_ip.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_close.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_configure.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_export.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_global_library_configure.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_import.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_new.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_open.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_project_save.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_quit.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_run_fpga.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_run_simulate.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_run_synthesis.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_system_about.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_system_edit_textfile.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_system_help.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_system_manual_reload.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_menubar_system_preference.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_toolbar_edit.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_toolbar_global_library_configure.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_toolbar_manual_reload.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\Resource\main_toolbar_project_configure.svg" />
+    <None Include="..\..\..\src_mvvm\AL_View\TextArea\DesignerShell.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\TextArea\Log.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\TextArea\LogFast.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\ToolBar\RightToolBar.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\ToolBar\ToolButtonDesignIcon.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\ToolBar\MainToolBar.qml" />
+    <None Include="..\..\..\src_mvvm\AL_View\ToolBar\ToolButtonMain.qml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AL_Comm\AL_Comm.vcxproj">
+      <Project>{52f4e646-0176-4f14-864d-62eb7735754d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Interface\AL_Interface.vcxproj">
+      <Project>{1b0ad15e-fc22-4b76-a30b-43cf454c0fba}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Signal2\AL_Signal2.vcxproj">
+      <Project>{a29f44a2-d769-46b9-a160-49decf51146d}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_balloon.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_diagram_add_column.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_tool_drafting.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_tool_interconnection.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_tool_interface.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_tool_select.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_tool_toggle_offpage.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_verilogGenerator.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_view_fit_best.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_view_zoom_in.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_view_zoom_original.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\design_toolbar_view_zoom_out.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\right_toolbar_adhoc.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\right_toolbar_hierarchy_blue.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\right_toolbar_hw_component_edit.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\right_toolbar_system_help.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\right_toolbar_tool_interconnection.png" />
+    <Image Include="..\..\..\src_mvvm\AL_View\Resource\right_toolbar_tool_interface.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtRcc Include="..\..\..\src_mvvm\AL_View\qml.qrc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

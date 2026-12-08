@@ -1,0 +1,311 @@
+#include <KactusAPI/BuildOptions.h>
+//-----------------------------------------------------------------------------
+// File: ViewSelection.cpp
+//-----------------------------------------------------------------------------
+// Project: Kactus2
+// Author: Janne Virtanen
+// Date: 13.09.2016
+//
+// Description:
+// Container class for view selection.
+//-----------------------------------------------------------------------------
+
+#include "ViewSelection.h"
+#include "GenerationControl.h"
+
+
+
+
+
+namespace AL_Plugins
+{
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::ViewSelection()
+//-----------------------------------------------------------------------------
+ViewSelection::ViewSelection(QString const& targetLanguage, 
+    bool saveToFileset, 
+    QString const& targetGroup, 
+	GenerationSettings* settings,
+	QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::View> > > views, 
+	QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::ComponentInstantiation> > > instantiations, 
+	QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::FileSet> > > fileSets) :
+	targetLanguage_(targetLanguage), view_(), saveToFileset_(saveToFileset)
+{
+	// Track the views by name.
+	foreach (QSharedPointer<AL_IPXACTModels::View> currentView, *views)
+	{
+		views_[currentView->name()] = currentView;
+	}
+
+	// Track the instantiations by name.
+	foreach (QSharedPointer<AL_IPXACTModels::ComponentInstantiation> cimp, *instantiations)
+	{
+		instantiations_[cimp->name()] = cimp;
+	}
+
+	// Track the file sets by name.
+	foreach (QSharedPointer<AL_IPXACTModels::FileSet> fileSet, *fileSets)
+	{
+		fileSets_[fileSet->name()] = fileSet;
+	}
+
+    // Try to find the default view from the mapping.
+    view_ = views_.value(settings->lastViewName_);
+
+    if (!view_)
+    {
+        // If not found, try to find a view that has the target language in its instantiation.
+        foreach(QSharedPointer<AL_IPXACTModels::View> view, views_)
+        {
+            QSharedPointer<AL_IPXACTModels::ComponentInstantiation> cimp = instantiations_.value(view->getComponentInstantiationRef());
+
+            if (cimp && cimp->getLanguage().toLower() == targetLanguage_.toLower())
+            {
+                // If this is a match, pick both view and instantiation.
+                view_ = view;
+                instantiation_ = cimp;
+                break;
+            }
+        }
+    }
+
+    // If none found, just pick the first one.
+    if (!view_ && views_.size() > 0)
+    {
+        view_ = views_.first();
+    }
+
+    // If view is found, but not the instantiation, try to pick instantiation referenced by the view.
+    if (view_ && !instantiation_)
+    {
+        instantiation_ = instantiations_.value(view_->getComponentInstantiationRef());
+    }
+
+    // Also try find a default file set.
+    fileSet_ = fileSets_.value(settings->lastFileSetName_);
+
+    // If instantiation exists and it has file set references, it may affect the choice.
+    if (instantiation_ && instantiation_->getFileSetReferences()->size() > 0)
+    {
+        // If the default file set exists and is referred by the instantiation, it is a valid choice.
+        if (!fileSet_ || !instantiation_->getFileSetReferences()->contains(fileSet_->name()))
+        {
+            // If not, try to first find one with a matching group identifier.
+            foreach (QString fileSetRef, *instantiation_->getFileSetReferences())
+            {
+                QSharedPointer<AL_IPXACTModels::FileSet> inspect =  fileSets_.value(fileSetRef);
+
+                if (inspect->getGroups()->contains(targetGroup))
+                {
+                    fileSet_ = inspect;
+                }
+            }
+
+            // If none found, pick the first one.
+            if (!fileSet_)
+            {
+                fileSet_ = fileSets_.value(instantiation_->getFileSetReferences()->first());
+            }
+        }
+    }
+    
+    // If no other match, pick the first file set on the mapping.
+    if (!fileSet_ && fileSets_.size() > 0)
+    {
+        fileSet_ = fileSets_.first();
+    }
+
+    // If a file set was found, take its name as the reference.
+    if (fileSet_)
+    {
+        fileSetRef_ = fileSet_->name();
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::~ViewSelection()
+//-----------------------------------------------------------------------------
+ViewSelection::~ViewSelection()
+{
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::validSelections()
+//-----------------------------------------------------------------------------
+bool ViewSelection::validSelections(QString &warning)
+{
+    // Must have a file set, if going to use it.
+    if (saveToFileset_ && fileSetRef_.isEmpty())
+    {
+        warning = QLatin1String("<b>Define the file set.</b>");
+        return false;
+    }
+
+    return true;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::viewNames()
+//-----------------------------------------------------------------------------
+QStringList ViewSelection::viewNames() const
+{
+	return QStringList(views_.keys());
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::instantiationNames()
+//-----------------------------------------------------------------------------
+QStringList ViewSelection::instantiationNames() const
+{
+	return QStringList(instantiations_.keys());
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::fileSetNames()
+//-----------------------------------------------------------------------------
+QStringList ViewSelection::fileSetNames() const
+{
+	return QStringList(fileSets_.keys());
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::setView()
+//-----------------------------------------------------------------------------
+void ViewSelection::setView(QString const& viewName)
+{
+    view_ = views_.value(viewName);
+
+    if (view_)
+    {
+        instantiation_ = instantiations_.value(view_->getComponentInstantiationRef());
+
+        if (instantiation_ && instantiation_->getFileSetReferences()->size() > 0)
+        {
+            QSharedPointer<AL_IPXACTModels::FileSet> newFileSet = fileSets_.value(instantiation_->getFileSetReferences()->first());
+
+            if (newFileSet)
+            {
+                fileSet_ = newFileSet;
+                fileSetRef_ = newFileSet->name();
+            }
+        }
+    }
+    else
+    {
+        instantiation_ = QSharedPointer<AL_IPXACTModels::ComponentInstantiation>();
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::getActiveView()
+//-----------------------------------------------------------------------------
+QSharedPointer<AL_IPXACTModels::View> ViewSelection::getView() const
+{
+    return view_;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::getActiveViewName()
+//-----------------------------------------------------------------------------
+QString ViewSelection::getViewName() const
+{
+    if (!view_)
+    {
+        return "";
+    }
+
+    return view_->name();
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::getInstantiation()
+//-----------------------------------------------------------------------------
+QSharedPointer<AL_IPXACTModels::ComponentInstantiation> ViewSelection::getInstantiation() const
+{
+	return instantiation_;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::getInstantiationName()
+//-----------------------------------------------------------------------------
+QString ViewSelection::getInstantiationName() const
+{
+    if (!view_)
+    {
+        return "";
+    }
+
+	return view_->getComponentInstantiationRef();
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::setFileSetRef()
+//-----------------------------------------------------------------------------
+bool ViewSelection::setFileSet(QString const& fileSetRef)
+{
+	fileSet_ = fileSets_.value(fileSetRef);
+	fileSetRef_ = fileSetRef;
+
+	if (fileSet_)
+	{
+		return true;
+	}
+
+	return false;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::getFileSet()
+//-----------------------------------------------------------------------------
+QSharedPointer<AL_IPXACTModels::FileSet> ViewSelection::getFileSet() const
+{
+	return fileSet_;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::getFileSetRef()
+//-----------------------------------------------------------------------------
+QString ViewSelection::getFileSetName() const
+{
+	return fileSetRef_;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::getAddToFileset()
+//-----------------------------------------------------------------------------
+bool ViewSelection::getSaveToFileset() const
+{
+    return saveToFileset_;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::setAddToFileset()
+//-----------------------------------------------------------------------------
+void ViewSelection::setSaveToFileset(bool shouldSave)
+{
+   saveToFileset_ = shouldSave;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::targetLanguage()
+//-----------------------------------------------------------------------------
+QString ViewSelection::getTargetLanguage() const
+{
+    return targetLanguage_;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ViewSelection::getCurrentLanguage()
+//-----------------------------------------------------------------------------
+QString ViewSelection::getCurrentLanguage() const
+{
+	if (instantiation_)
+	{
+		return instantiation_->getLanguage();
+	}
+
+	return "";
+}
+
+} // namespace AL_Plugins

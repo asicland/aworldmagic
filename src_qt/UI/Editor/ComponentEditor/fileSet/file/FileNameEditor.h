@@ -1,0 +1,94 @@
+//-----------------------------------------------------------------------------
+// File: FileNameEditor.h
+//-----------------------------------------------------------------------------
+// Project: Kactus2
+// Author: Antti Kamppi
+// Date: 5.2.2011
+//
+// Description:
+// FileNameEditor is a widget to display the name element in FileSet.
+//-----------------------------------------------------------------------------
+
+#pragma once
+
+
+
+
+
+
+class File;
+
+
+namespace AL_UI
+{
+
+    //-----------------------------------------------------------------------------
+    //! FileNameEditor is a widget to display the name element in FileSet.
+    //-----------------------------------------------------------------------------
+    class FileNameEditor : public QGroupBox 
+    {
+        Q_OBJECT
+
+    public:
+	
+	    /*!
+         *  The constructor
+	     *
+	     *      @param [in] fileName        Name of to the file being edited.
+         *      @param [in] fileInterface   Interface for accessing files.
+         *      @param [in] parent          Pointer to the owner of this widget     
+	     */
+        FileNameEditor(std::string const& fileName, AL_KactusAPI::FileInterface* fileInterface, QWidget *parent);
+
+	    /*!
+         *  The destructor
+         */
+	    virtual ~FileNameEditor() = default;
+
+	    /*!
+         *  Refresh the editor.
+         */
+	    void refresh();
+
+        /*!
+         *  Handle the name change of the containing file.
+         *
+         *      @param [in] newName     The new name of the file.
+         */
+        void fileRenamed(std::string const& newName);
+
+    signals:
+
+        /*!
+         *  Informs of a change of content in the component.
+         */
+        void contentChanged();
+
+    private slots:
+
+        /*!
+         *  Handles the change of description of file.
+         */
+        void onDescriptionChanged();
+
+    private:
+
+	    //! No copying. No assignment.
+	    FileNameEditor(const FileNameEditor& other);
+	    FileNameEditor& operator=(const FileNameEditor& other);
+	
+	    //! The label to display the file name.
+        QLabel fileNameLabel_;
+
+        //! The editor for description of a file.
+        QPlainTextEdit descriptionEditor_;
+
+	    //! Name of the file being edited.
+        std::string fileName_;
+
+        //! Interface for accessing files.
+        AL_KactusAPI::FileInterface* fileInterface_;
+    };
+
+}; // end of 'namespace AL_UI'
+

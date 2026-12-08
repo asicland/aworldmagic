@@ -1,0 +1,70 @@
+//-----------------------------------------------------------------------------
+// File: FileBuilderWriter.h
+//-----------------------------------------------------------------------------
+// Project: Kactus 2
+// Author: Mikko Teuho
+// Date: 22.09.2015
+//
+// Description:
+// Writer class for fileBuilder element.
+//-----------------------------------------------------------------------------
+
+#pragma once
+
+#include "CommonItemsWriter.h"
+
+
+namespace AL_IPXACTModels
+{
+class FileBuilder;
+
+//-----------------------------------------------------------------------------
+//! Writer class for fileBuilder element.
+//-----------------------------------------------------------------------------
+class AL_IPXACTModels_EXPORT FileBuilderWriter : public CommonItemsWriter
+{
+public:
+
+    /*!
+     *  The constructor.
+     */
+    FileBuilderWriter();
+
+    /*!
+     *  The destructor.
+     */
+    ~FileBuilderWriter();
+
+    /*!
+     *  Write the default file builder.
+     *
+     *      @param [in] writer      The used xml writer.
+     *      @param [in] nameGroup   The selected file builder.
+     */
+    void writeDefaultFileBuilder(QXmlStreamWriter& writer, QSharedPointer<FileBuilder> fileBuilder) const;
+
+private:
+
+    // Disable copying.
+    FileBuilderWriter(FileBuilderWriter const& rhs);
+    FileBuilderWriter& operator=(FileBuilderWriter const& rhs);
+
+    /*!
+     *  Write the file type.
+     *
+     *      @param [in] writer          Used XML writer.
+     *      @param [in] fileBuilder     The selected file builder.
+     */
+    void writeFileType(QXmlStreamWriter& writer, QSharedPointer<FileBuilder> fileBuilder) const;
+
+    /*!
+     *  Write the build model of the file builder.
+     *
+     *      @param [in] writer          Used XML writer.
+     *      @param [in] fileBuilder     The selected file builder.
+     */
+    void writeBuildModel(QXmlStreamWriter& writer, QSharedPointer<FileBuilder> fileBuilder) const;
+};
+
+} // namespace AL_IPXACTModels
+

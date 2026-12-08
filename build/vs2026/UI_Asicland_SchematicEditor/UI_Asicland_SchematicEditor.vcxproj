@@ -1,0 +1,291 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{EC3CA6BE-02BC-4C67-8814-D00D25028895}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>UI_ASICLAND_SCHEMATICEDITOR_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>UI_ASICLAND_SCHEMATICEDITOR_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\Common\DesignDetailView.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Common\graphicsItems\RouteConnRefIdentityResolver.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\AWMKactusComponentResolverBridge.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\Phase4SelectionAuthorityProbe.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAbnormalOverlayItem.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAutoConnector\SchematicAutoConnector.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAutoConnector\SchematicAutoConnectorContext.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAwmReloadRoundTripVerifier.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAwmWritebackCandidate.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicBlockTitleRenderer.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentBlockItem.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentClipboard.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentInstanceNameResolver.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentVLNVRegistry.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionCreateRequest.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionDirectionRule.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionHandoffPort.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionIdentityCandidate.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionMeaningSnapshot.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionPairValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionRecord.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionRegistry.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionSession.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionUndoCandidate.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionUndoController.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectorInterfaceMap.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignAbnormalIssue.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignAbnormalValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignDiagramColorProfile.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignDiagramColorProfileStore.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignExportSnapshot.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignExportSnapshotBuilder.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignGraphEdge.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignGraphRegistry.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignIsPresentEvaluator.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDialogCoordinator.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDl1OpenContext.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditingHandoffPort.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorCanvasView.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorCommand.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorHostView.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorScene.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorToolbarWidget.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorUndoCommands.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEndpointIdentity.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicExecutionDispatcher.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicExecutionGuard.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicGridRenderer.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicHiddenWirePointItem.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIdentityRole.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInputInterpreter.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceBadgeFormatter.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceBindingModel.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceDescriptor.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceMetadataResolver.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceVisualAnnotationResolver.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterpretationContext.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactControlledWritebackExecutor.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactDesignBuildResult.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactDesignObjectBuilder.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactReloadInput.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactXmlPreviewExporter.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactXmlPreviewResult.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactXmlReloadParser.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicMoveUndoCandidate.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicMoveUndoController.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPhase5RuntimeLog.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPlacementUndoCandidate.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPlacementUndoController.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPortItem.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadInputPolicy.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadPreviewBuilder.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadReconstructionResult.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadSnapshot.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadSnapshotBuilder.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicRoundTripProofChecker.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicRoundTripProofResult.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSceneGraphAdapter.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicScenePhase5Bridge.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\schematicselectablekind.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionAuthority.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionHandoffPort.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionOverlaySync.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionPolicy.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionTargetRef.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicStateController.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicTargetResolver.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicToolResolver.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicTopIoBlockItem.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicVisibilityHandoffPort.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicWireItem.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\SchematicEditor\SchematicWirePresentationState.h" />
+    <ClInclude Include="ui_asicland_schematiceditor_global.h" />
+    <QtMoc Include="UI_Asicland_SchematicEditor.h" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\DesignDetailView.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Common\graphicsItems\RouteConnRefIdentityResolver.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\AWMKactusComponentResolverBridge.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\Phase4SelectionAuthorityProbe.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\Phase5RouteProofProbe.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAbnormalOverlayItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAutoConnector\SchematicAutoConnector.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAwmReloadRoundTripVerifier.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicAwmWritebackCandidate.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicBlockTitleRenderer.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentBlockItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentClipboard.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentInstanceNameResolver.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicComponentVLNVRegistry.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionDirectionRule.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionHandoffPort.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionIdentityCandidate.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionMeaningSnapshot.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionPairValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionRegistry.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionSession.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectionUndoController.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicConnectorInterfaceMap.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignAbnormalValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignDiagramColorProfileStore.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignExportSnapshot.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignExportSnapshotBuilder.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignGraphRegistry.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDesignIsPresentEvaluator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicDialogCoordinator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditingHandoffPort.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorCanvasView.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorCommand.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorHostView.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorScene.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorToolbarWidget.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEditorUndoCommands.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicEndpointIdentity.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicExecutionDispatcher.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicExecutionGuard.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicGridRenderer.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicHiddenWirePointItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInputInterpreter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceBadgeFormatter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceBindingModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceDescriptor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceMetadataResolver.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicInterfaceVisualAnnotationResolver.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactControlledWritebackExecutor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactDesignBuildResult.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactDesignObjectBuilder.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactReloadInput.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactXmlPreviewExporter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactXmlPreviewResult.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicIpxactXmlReloadParser.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicMoveUndoController.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPhase5RuntimeLog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPlacementUndoController.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicPortItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadInputPolicy.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadPreviewBuilder.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadReconstructionResult.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadSnapshot.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicReloadSnapshotBuilder.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicRoundTripProofChecker.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicRoundTripProofResult.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSceneGraphAdapter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicScenePhase5Bridge.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionAuthority.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionHandoffPort.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionOverlaySync.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionPolicy.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicSelectionTargetRef.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicStateController.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicTargetResolver.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicToolResolver.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicTopIoBlockItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicVisibilityHandoffPort.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\SchematicEditor\SchematicWireItem.cpp" />
+    <ClCompile Include="UI_Asicland_SchematicEditor.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

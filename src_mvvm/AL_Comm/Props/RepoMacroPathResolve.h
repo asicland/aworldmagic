@@ -50,6 +50,35 @@ namespace AL_Comm
 		 */
 		AL_COMM_EXPORT QString ResolveRepoMacroFilePath(const QString& relPath);
 
+		/*!
+		 * Directory that contains a Global Library component XML file.
+		 * Added: 08.12.2026
+		 *
+		 * This directory is the IP Root. Parents are not searched. Global Library
+		 * REPO_* macros are folders under IP Root/repo. Project roots are not used.
+		 *
+		 * @param [in] componentXmlPath Path of the component XML file.
+		 * @return Absolute directory of that file, or empty when the path is empty.
+		 */
+		AL_COMM_EXPORT QString FindIpRoot(const QString& componentXmlPath);
+
+		/*!
+		 * Resolve a Global Library $(REPO_*) or ${REPO_*} path under the component XML directory.
+		 * Added: 08.12.2026
+		 *
+		 * REPO_DESIGN, REPO_AWM, REPO_SIM, REPO_IMPL, and REPO_TOOL map to
+		 * [IP Root]/repo/design, awm, sim, impl, and tool. A known macro is not
+		 * resolved with Project_Default_*. An unknown prefix returns empty so the
+		 * caller can keep an XML-relative path.
+		 *
+		 * @param [in] componentXmlPath Path of the component XML file. Its directory is the IP Root.
+		 * @param [in] relPath Path that may start with a $(REPO_*) or ${REPO_*} macro.
+		 * @return Absolute path, or empty when the prefix is unknown or the IP Root is unset.
+		 */
+		AL_COMM_EXPORT QString ResolveGlobalLibraryRepoMacroFilePath(
+			const QString& componentXmlPath,
+			const QString& relPath);
+
 		// Changed: 16.11.2026 — Paths under Project_Default_awm encode as $(REPO_AWM).
 		/*!
 		 * Encode an absolute path as $(REPO_DESIGN|SIM|IMPL|TOOL|AWM)/remainder when it

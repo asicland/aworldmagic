@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <!--
+    Shield: stop upward search for build/win11/Directory.Build.props.
+    QXlsx uses ThirdParty/QXlsxCompile.props (stdcpp17) only.
+    ForcedInclude: block xlsxglobal.h stdext macro (MSVC 14.38 iterator C2061).
+    Written by vs2026_solution_sync.py; do not copy from vs2026.
+  -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <ForcedIncludeFiles>$(MSBuildThisFileDirectory)QXlsx_win11_stdext_fix.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+</Project>

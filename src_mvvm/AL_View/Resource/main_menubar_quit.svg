@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- Door/exit icon representing quit -->
+  <rect x="6" y="4" width="12" height="16" rx="1" 
+        fill="none" 
+        stroke="currentColor" 
+        stroke-width="2"/>
+  <!-- Door handle -->
+  <circle cx="15" cy="12" r="1.5" 
+          fill="currentColor"/>
+  <!-- Exit arrow pointing right -->
+  <path d="M 4 12 L 8 12 M 7 9 L 4 12 L 7 15" 
+        stroke="currentColor" 
+        stroke-width="2" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" 
+        fill="none"/>
+</svg>
+

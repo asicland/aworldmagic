@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="AWorldMagicAPI">
+      <UniqueIdentifier>{4df151eb-66ed-4115-bfc9-a5368f7e65ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicAPI\_BuildOptions">
+      <UniqueIdentifier>{0089d7d3-79f2-4ebd-aa0f-36a1508e44ce}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="aworldmagicapi_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\AWorldMagicAPI\ProjectLibrary.h">
+      <Filter>AWorldMagicAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\AWorldMagicAPI\ProjectLibraryLoader.h">
+      <Filter>AWorldMagicAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\AWorldMagicAPI\BuildOptions.h">
+      <Filter>AWorldMagicAPI\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\AWorldMagicAPI\Header.h">
+      <Filter>AWorldMagicAPI\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\AWorldMagicAPI\ProjectLibraryDependencyCompletenessEvaluator.h">
+      <Filter>AWorldMagicAPI</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\AWorldMagicAPI\ProjectLibrary.cpp">
+      <Filter>AWorldMagicAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\AWorldMagicAPI\ProjectLibraryTreeModel.cpp">
+      <Filter>AWorldMagicAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\AWorldMagicAPI\ProjectLibraryLoader.cpp">
+      <Filter>AWorldMagicAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\AWorldMagicAPI\ProjectLibraryHandler.cpp">
+      <Filter>AWorldMagicAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\AWorldMagicAPI\FPGAHandler.cpp">
+      <Filter>AWorldMagicAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\AWorldMagicAPI\FPGATreeModel.cpp">
+      <Filter>AWorldMagicAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\AWorldMagicAPI\LibraryFilter.cpp">
+      <Filter>AWorldMagicAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\AWorldMagicAPI\BuildOptions.cpp">
+      <Filter>AWorldMagicAPI\_BuildOptions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\AWorldMagicAPI\ProjectLibraryDependencyCompletenessEvaluator.cpp">
+      <Filter>AWorldMagicAPI</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\AWorldMagicAPI\FPGAHandler.h">
+      <Filter>AWorldMagicAPI</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\AWorldMagicAPI\ProjectLibraryHandler.h">
+      <Filter>AWorldMagicAPI</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\AWorldMagicAPI\ProjectLibraryTreeModel.h">
+      <Filter>AWorldMagicAPI</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\AWorldMagicAPI\FPGATreeModel.h">
+      <Filter>AWorldMagicAPI</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\AWorldMagicAPI\LibraryFilter.h">
+      <Filter>AWorldMagicAPI</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

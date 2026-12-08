@@ -1,0 +1,376 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="src_mvvm">
+      <UniqueIdentifier>{b14b878b-3cca-4153-b1ff-789101a5921c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model">
+      <UniqueIdentifier>{dcbd98d8-c0c5-4fd7-a7f0-d4fe7374ec8f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\_Main">
+      <UniqueIdentifier>{d5910009-8d5a-48ba-a3ec-2cdbfbda0a72}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\_GlobalLibrary">
+      <UniqueIdentifier>{3a15be34-f763-475e-975c-371ae7a185c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\_Window">
+      <UniqueIdentifier>{267f2f8a-8b77-4e99-89ea-a8abfc49eeca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\TextArea">
+      <UniqueIdentifier>{3ff9ae06-d904-408f-9a46-88c7273e5cc6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\_Fpga">
+      <UniqueIdentifier>{0f380a34-ab82-47f9-bc30-293676d030ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\Enum">
+      <UniqueIdentifier>{87c62b1a-c279-4f7d-99fc-6fde0407fd0d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\_BuildOptions">
+      <UniqueIdentifier>{756273f3-c3db-4f11-9b6e-cb55c11763ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\Project">
+      <UniqueIdentifier>{7a4bcc96-4e03-44cb-a11e-7c138c505f9d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\Project\Model">
+      <UniqueIdentifier>{a54f807b-309d-473e-9383-2c5522277e42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\Project\Model\_File">
+      <UniqueIdentifier>{b7da089e-3614-4da9-a022-d6ac0b366ed2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\Project\Model\Simulation">
+      <UniqueIdentifier>{21551422-b505-41c0-b236-de0902123833}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\Project\Model\_ProjectList">
+      <UniqueIdentifier>{6434ac11-6720-46ad-acff-3715930606b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\Project\Provider">
+      <UniqueIdentifier>{5ec5da16-90f8-4674-b67b-a0ef99118fde}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\Project\_AAAAA">
+      <UniqueIdentifier>{5c9e00f0-9c98-4f8a-ab61-b30dfbc3863f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\Project\Model\_RemoteFileSync">
+      <UniqueIdentifier>{f9ac75dd-fa74-4bf9-a407-0f4ee1a3b9eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\Project\Provider\Simulation">
+      <UniqueIdentifier>{9eddfd1f-b9b7-451c-9a9c-49e1a25b98ea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\Project\Provider\Synthesis">
+      <UniqueIdentifier>{256478e6-063f-468a-95a9-2e12ab45fb69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\Project\Model\ProjectV1">
+      <UniqueIdentifier>{cead3d84-c1dd-481a-b171-3d528604e56b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Model\Project\Provider\__AAAAA">
+      <UniqueIdentifier>{386d0ae4-c1f6-4e9d-92c6-172e9d8e4ebf}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="al_model_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClCompile Include="AL_Model.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Model\Main.h">
+      <Filter>src_mvvm\AL_Model\_Main</Filter>
+    </ClInclude>
+    <ClInclude Include="AL_Model.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Model\BuildOptions.h">
+      <Filter>src_mvvm\AL_Model\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Model\BuildOptionsH.h">
+      <Filter>src_mvvm\AL_Model\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Model\Project\ModelSet.h">
+      <Filter>src_mvvm\AL_Model\Project\_AAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Model\Project\Model\FileSyncItem.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\_RemoteFileSync</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\GraphicalMessageMediator.cpp">
+      <Filter>src_mvvm\AL_Model\_Main</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Main.cpp">
+      <Filter>src_mvvm\AL_Model\_Main</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\GlobalLibrary.cpp">
+      <Filter>src_mvvm\AL_Model\_GlobalLibrary</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Window.cpp">
+      <Filter>src_mvvm\AL_Model\_Window</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\TextArea\Log.cpp">
+      <Filter>src_mvvm\AL_Model\TextArea</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\TextArea\LogData.cpp">
+      <Filter>src_mvvm\AL_Model\TextArea</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Fpga.cpp">
+      <Filter>src_mvvm\AL_Model\_Fpga</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Enum\IPXactType.cpp">
+      <Filter>src_mvvm\AL_Model\Enum</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Enum\MainMenu.cpp">
+      <Filter>src_mvvm\AL_Model\Enum</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Enum\QtItemDataRole.cpp">
+      <Filter>src_mvvm\AL_Model\Enum</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\BuildOptions.cpp">
+      <Filter>src_mvvm\AL_Model\_BuildOptions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Enum\WorkType.cpp">
+      <Filter>src_mvvm\AL_Model\Enum</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Enum\LogType.cpp">
+      <Filter>src_mvvm\AL_Model\Enum</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\FileFilter.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\_File</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\FileModel.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\_File</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\TestCaseList.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\TestCaseSource.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectList.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\_ProjectList</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Facade.cpp">
+      <Filter>src_mvvm\AL_Model\Project\_AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\RemoteFileSync.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\_RemoteFileSync</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseBuild.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\MakeTestBench.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\ModelSet.cpp">
+      <Filter>src_mvvm\AL_Model\Project\_AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseRegression.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\TestCaseFiles.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\FileSyncItem.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\_RemoteFileSync</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\TestBenchFiles.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Analyze.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Elaborate.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Compile.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\Base_prjv1.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ImplFiles.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ToolFiles.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\DesignFiles.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Base_syn.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\make_syn.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_syn_list_f.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_sdc.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\Base_simul.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Base_provider.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\__AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Design.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\__AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Library.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\__AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Loader.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Provider\__AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\SimFiles.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\AwmFiles.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\GraphicalMessageMediator.h">
+      <Filter>src_mvvm\AL_Model\_Main</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\GlobalLibrary.h">
+      <Filter>src_mvvm\AL_Model\_GlobalLibrary</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Window.h">
+      <Filter>src_mvvm\AL_Model\_Window</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\TextArea\Log.h">
+      <Filter>src_mvvm\AL_Model\TextArea</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\TextArea\LogData.h">
+      <Filter>src_mvvm\AL_Model\TextArea</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Fpga.h">
+      <Filter>src_mvvm\AL_Model\_Fpga</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Enum\IPXactType.h">
+      <Filter>src_mvvm\AL_Model\Enum</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Enum\MainMenu.h">
+      <Filter>src_mvvm\AL_Model\Enum</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Enum\QtItemDataRole.h">
+      <Filter>src_mvvm\AL_Model\Enum</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Enum\WorkType.h">
+      <Filter>src_mvvm\AL_Model\Enum</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Enum\LogType.h">
+      <Filter>src_mvvm\AL_Model\Enum</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\FileFilter.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\_File</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\FileModel.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\_File</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\TestCaseSource.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\Simulation</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\TestCaseList.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\Simulation</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectList.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\_ProjectList</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Facade.h">
+      <Filter>src_mvvm\AL_Model\Project\_AAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\RemoteFileSync.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\_RemoteFileSync</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseBuild.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\MakeTestBench.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseRegression.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\TestCaseFiles.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\Simulation</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\TestBenchFiles.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\Simulation</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Analyze.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Elaborate.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Compile.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\Base_prjv1.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ImplFiles.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ToolFiles.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\DesignFiles.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\make_syn.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Base_syn.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_syn_list_f.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_sdc.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\Base_simul.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Base_provider.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\__AAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Design.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\__AAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Library.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\__AAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Loader.h">
+      <Filter>src_mvvm\AL_Model\Project\Provider\__AAAAA</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\SimFiles.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\AwmFiles.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,283 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{ACC3F713-45E3-410D-A072-C307EAEE3C64}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core;gui;widgets;help;printsupport;quickwidgets;svg;xml</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core;gui;widgets;help;printsupport;quickwidgets;svg;xml</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalOptions>/MP /D "AL_UI2_DLL"  /D _CRT_SECURE_NO_WARNINGS %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>UI/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalOptions>/MP /D "AL_UI2_DLL"  /D _CRT_SECURE_NO_WARNINGS %(AdditionalOptions)</AdditionalOptions>
+      <!-- Match Debug: moc/sources need PCH so Qt types resolve (QWidget, AL_UI2_EXPORT). Changed: 08.09.2026 -->
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>UI/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>UI_SHAREDLIB2_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>UI_SHAREDLIB2_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\RenameVLNVDialog\MetroRenameVLNVDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\CopyLibraryDialog\MetroCopyLibraryDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\TestCaseSelectDialog\MetroTestCaseSelectDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\SimRegressionSelectDialog\MetroSimRegressionSelectDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\MakeTestBenchOptionDialog\MetroMakeTestBenchOptionDialog.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\SelectTestBenchDialog\MetroSelectTestBenchDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\CopyPrjDesign\MetroCopyPrjDesignDialog.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignView.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignViewDialog.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\CopyGLibToPrjLibForm.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\MetroCopyGLibComponentToPrjLib.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\MetroCopyGLibBusToPrjLib.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\BuildOptions.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\BuildOptionsH.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewIPDialog\NewIPDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewIPDialog\MetroNewIPDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewBusAbsDefDialog\MetroNewBusAbsDefDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\MessageBox\AWMMessageBox.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewIODialog\NewIODialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewProjectDialog\NewProjectDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewProjectDialog\MetroNewProjectDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewDesignDialog\NewDesignDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewDesignExDialog\NewDesignExDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewDesignExDialog\MetroNewDesignDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewDesignWrapperDialog\MetroNewDesignWrapperDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\ProjectSelectorWidget\ProjectSelectorWidget.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\ProjectSelectorWidget\ProjectPathEditor\ProjectPathEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\ProjectSelectorWidget\ProjectPathSelector\ProjectPathSelector.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Validators\ProjectPathValidator\ProjectPathValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\NewBusDialog\NewBusDialog.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\ProjectSettingsDialog\ProjectSettingsColumns.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ProjectSettingsDialog\ProjectSettingsDelegate.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ProjectSettingsDialog\ProjectSettingsDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewCatalogPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewComponentPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewDesignPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewSWComponentPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewSWDesignPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewSystemPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewComDefinitionPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewApiDefinitionPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewBusDefinitionPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\propertyPageDialog\PropertyPageDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\propertyPageDialog\PropertyPageView.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\SettingsDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\SettingsPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\NamingPolicySettingsPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\ComponentEditorSettingsPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\PluginSettingsPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\NewPluginsDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewProjectPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\GeneralSettingsPage.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Settings\FileTypeColumns.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\FileTypesDelegate.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\FileTypeSettingsPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\FileTypeSettingsDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\FileTypesModel.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\FileTypesView.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\K2EnvVariableSettingsPage.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\K2EnvVarModel.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Settings\PluginInfoWidget.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Settings\SettingsUpdater.h" />
+    <ClInclude Include="ui_sharedlib2_global.h" />
+    <QtMoc Include="UI_SharedLib2.h" />
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <!-- Release PCH create (same as Debug / UI_SharedLib). Changed: 08.09.2026 -->
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\RenameVLNVDialog\MetroRenameVLNVDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyLibraryDialog\MetroCopyLibraryDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\TestCaseSelectDialog\MetroTestCaseSelectDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SimRegressionSelectDialog\MetroSimRegressionSelectDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\MakeTestBenchOptionDialog\MetroMakeTestBenchOptionDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SelectTestBenchDialog\MetroSelectTestBenchDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyPrjDesign\MetroCopyPrjDesignDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignView.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignViewDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\CopyGLibToPrjLibForm.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\MetroCopyGLibComponentToPrjLib.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\MetroCopyGLibBusToPrjLib.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewBusDialog\NewBusDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewDesignDialog\NewDesignDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewDesignExDialog\NewDesignExDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewDesignExDialog\MetroNewDesignDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewDesignWrapperDialog\MetroNewDesignWrapperDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewIODialog\NewIODialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewIPDialog\MetroNewIPDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewBusAbsDefDialog\MetroNewBusAbsDefDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewIPDialog\NewIPDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewProjectDialog\MetroNewProjectDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewProjectDialog\NewProjectDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ProjectSettingsDialog\ProjectSettingsDelegate.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ProjectSettingsDialog\ProjectSettingsDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\propertyPageDialog\PropertyPageDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\propertyPageDialog\PropertyPageView.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\MessageBox\AWMMessageBox.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewApiDefinitionPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewBusDefinitionPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewCatalogPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewComDefinitionPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewComponentPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewDesignPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewProjectPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewSWComponentPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewSWDesignPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewSystemPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\ComponentEditorSettingsPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\FileTypesDelegate.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\FileTypeSettingsPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\FileTypeSettingsDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\FileTypesModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\FileTypesView.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\GeneralSettingsPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\K2EnvVariableSettingsPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\K2EnvVarModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\NamingPolicySettingsPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\NewPluginsDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\PluginInfoWidget.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\PluginSettingsPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\SettingsDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\SettingsPage.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\SettingsUpdater.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Validators\ProjectPathValidator\ProjectPathValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\ProjectSelectorWidget\ProjectPathEditor\ProjectPathEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\ProjectSelectorWidget\ProjectPathSelector\ProjectPathSelector.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\ProjectSelectorWidget\ProjectSelectorWidget.cpp" />
+    <ClCompile Include="UI_SharedLib2.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AL_Behavior\AL_Behavior.vcxproj">
+      <Project>{cec96879-4ccf-49b1-8c33-bfae798af895}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Comm\AL_Comm.vcxproj">
+      <Project>{52f4e646-0176-4f14-864d-62eb7735754d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Signal2\AL_Signal2.vcxproj">
+      <Project>{a29f44a2-d769-46b9-a160-49decf51146d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Theme\AL_Theme.vcxproj">
+      <Project>{eff0b987-8f60-4f7e-97c6-7cdf58bd9211}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AWorldMagicAPI\AWorldMagicAPI.vcxproj">
+      <Project>{4ef79bb4-62c5-49f5-9040-e2e1aa8065d5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\IPXACTmodels\IPXACTmodels.vcxproj">
+      <Project>{e389ef70-8c65-4b67-a993-ce02bfadcc54}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\KactusAPI\KactusAPI.vcxproj">
+      <Project>{78ef3875-840f-4fc8-964d-77262692fbef}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_SharedLib\UI_SharedLib.vcxproj">
+      <Project>{48ce400a-1d1c-498b-829d-c683671cce44}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <QtUic Include="..\..\..\src_qt\UI\Dialogs\NewDesignExDialog\NewDesignExDialog.ui" />
+    <QtUic Include="..\..\..\src_qt\UI\Dialogs\NewIODialog\NewIODialog.ui" />
+    <QtUic Include="..\..\..\src_qt\UI\Dialogs\NewIPDialog\NewIPDialog.ui" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

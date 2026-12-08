@@ -1,0 +1,31 @@
+//-----------------------------------------------------------------------------
+// File: EnumeratedValueColumns.h
+//-----------------------------------------------------------------------------
+// Project: Kactus2
+// Author: Mikko Teuho
+// Date: 10.07.2015
+//
+// Description:
+// Common declarations for editing enumeration values of register fields.
+//-----------------------------------------------------------------------------
+
+#pragma once
+
+namespace AL_UI
+{
+
+    namespace EnumeratedValueColumns
+    {
+        enum columns
+        {
+            NAME_COLUMN = 0,
+            DISPLAY_NAME,
+            VALUE_COLUMN,
+            USAGE_COLUMN,
+            DESCRIPTION,
+            COLUMN_COUNT
+        };
+    }
+
+}; // end of 'namespace AL_UI'
+

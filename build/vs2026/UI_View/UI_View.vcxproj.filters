@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="src_mvvm">
+      <UniqueIdentifier>{cc94ae20-f669-46b1-b2a4-8433c841090a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View">
+      <UniqueIdentifier>{5f3e33f5-ee4a-4e61-8d46-b0598cb76c18}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\_BuildOptions">
+      <UniqueIdentifier>{d367325d-a769-49c2-b591-8700fec771c5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\_Base">
+      <UniqueIdentifier>{23398c9b-3440-4c25-9264-2a009c0ae850}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\Common">
+      <UniqueIdentifier>{8b1e4c27-6a90-4f3d-b5c8-1d2e7a9f0c64}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\Editor">
+      <UniqueIdentifier>{7c2a1e90-4b15-4d8a-9c31-6f0e8a2b1d44}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\Editor\AbstractionDefinition">
+      <UniqueIdentifier>{3e8f6a12-9c47-4b2d-a851-0d7c5e9b3f18}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\ComponentEditor">
+      <UniqueIdentifier>{e2149e20-1025-4579-ba5c-281e99cc55a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\ComponentEditor\ports">
+      <UniqueIdentifier>{5781f6cd-051b-450b-bef6-5b278ffddba4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\ComponentEditor\BusInterfaces">
+      <UniqueIdentifier>{a4380835-1642-4da7-adf3-29f2262972ef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\DockWidget">
+      <UniqueIdentifier>{941c675a-ddcf-46d4-bc9c-ef8da4c64675}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\DockWidget\RightToolBar">
+      <UniqueIdentifier>{50ad25ec-bd69-4505-b99f-0a40c7f6cf39}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\DockWidget\RightToolBar\_Simulation">
+      <UniqueIdentifier>{4c1dac37-50b7-4dea-8a4d-a02eb30f4280}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\DockWidget\RightToolBar\_Simulation\_TestCaseBuild">
+      <UniqueIdentifier>{eeb6e2ff-b22f-4e64-ad9b-e8303c01ec9a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\DockWidget\RightToolBar\_Simulation\_MakeTestBench">
+      <UniqueIdentifier>{cb3ad449-ef6e-4287-aca0-c7572cf32f18}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\UI_View\DockWidget\RightToolBar\_Simulation\_TestCaseRegression">
+      <UniqueIdentifier>{f4c9126c-137a-432e-8bfc-07a453000267}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ui_view_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClCompile Include="UI_View.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\..\src_mvvm\UI_View\BuildOptions.h">
+      <Filter>src_mvvm\UI_View\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\UI_View\BuildOptionsH.h">
+      <Filter>src_mvvm\UI_View\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="UI_View.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_mvvm\UI_View\BuildOptions.cpp">
+      <Filter>src_mvvm\UI_View\_BuildOptions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\UI_View\Base.cpp">
+      <Filter>src_mvvm\UI_View\_Base</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\UI_View\Common\AutoConnectorItemFilterBar.cpp">
+      <Filter>src_mvvm\UI_View\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\UI_View\Editor\AbstractionDefinition\AbsDefWirePortsTableSupport.cpp">
+      <Filter>src_mvvm\UI_View\Editor\AbstractionDefinition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\UI_View\ComponentEditor\ports\WirePortsTableSupport.cpp">
+      <Filter>src_mvvm\UI_View\ComponentEditor\ports</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\UI_View\ComponentEditor\BusInterfaces\BusInterfacesTableSupport.cpp">
+      <Filter>src_mvvm\UI_View\ComponentEditor\BusInterfaces</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\UI_View\DockWidget\RightToolBar\SimulationTestCaseBuild.cpp">
+      <Filter>src_mvvm\UI_View\DockWidget\RightToolBar\_Simulation\_TestCaseBuild</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\UI_View\DockWidget\RightToolBar\SimulationMakeTestBench.cpp">
+      <Filter>src_mvvm\UI_View\DockWidget\RightToolBar\_Simulation\_MakeTestBench</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\UI_View\DockWidget\RightToolBar\SimulationTestCaseRegression.cpp">
+      <Filter>src_mvvm\UI_View\DockWidget\RightToolBar\_Simulation\_TestCaseRegression</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_mvvm\UI_View\Base.h">
+      <Filter>src_mvvm\UI_View\_Base</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\UI_View\Common\AutoConnectorItemFilterBar.h">
+      <Filter>src_mvvm\UI_View\Common</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\UI_View\Editor\AbstractionDefinition\AbsDefWirePortsTableSupport.h">
+      <Filter>src_mvvm\UI_View\Editor\AbstractionDefinition</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\UI_View\ComponentEditor\ports\WirePortsTableSupport.h">
+      <Filter>src_mvvm\UI_View\ComponentEditor\ports</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\UI_View\ComponentEditor\BusInterfaces\BusInterfacesTableSupport.h">
+      <Filter>src_mvvm\UI_View\ComponentEditor\BusInterfaces</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\UI_View\DockWidget\RightToolBar\SimulationTestCaseBuild.h">
+      <Filter>src_mvvm\UI_View\DockWidget\RightToolBar\_Simulation\_TestCaseBuild</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\UI_View\DockWidget\RightToolBar\SimulationMakeTestBench.h">
+      <Filter>src_mvvm\UI_View\DockWidget\RightToolBar\_Simulation\_MakeTestBench</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\UI_View\DockWidget\RightToolBar\SimulationTestCaseRegression.h">
+      <Filter>src_mvvm\UI_View\DockWidget\RightToolBar\_Simulation\_TestCaseRegression</Filter>
+    </QtMoc>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\src_mvvm\UI_View\Common\AutoConnectorItemFilterBar.qml">
+      <Filter>src_mvvm\UI_View\Common</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\UI_View\ComponentEditor\ports\WirePortsTableSupport.qml">
+      <Filter>src_mvvm\UI_View\ComponentEditor\ports</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\UI_View\ComponentEditor\BusInterfaces\BusInterfacesTableSupport.qml">
+      <Filter>src_mvvm\UI_View\ComponentEditor\BusInterfaces</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\UI_View\DockWidget\RightToolBar\SimulationTestCaseBuild.qml">
+      <Filter>src_mvvm\UI_View\DockWidget\RightToolBar\_Simulation\_TestCaseBuild</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\UI_View\DockWidget\RightToolBar\SimulationMakeTestBench.qml">
+      <Filter>src_mvvm\UI_View\DockWidget\RightToolBar\_Simulation\_MakeTestBench</Filter>
+    </None>
+    <None Include="..\..\..\src_mvvm\UI_View\DockWidget\RightToolBar\SimulationTestCaseRegression.qml">
+      <Filter>src_mvvm\UI_View\DockWidget\RightToolBar\_Simulation\_TestCaseRegression</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <QtRcc Include="..\..\..\src_mvvm\UI_View\ui_view.qrc">
+      <Filter>Resource Files</Filter>
+    </QtRcc>
+  </ItemGroup>
+</Project>

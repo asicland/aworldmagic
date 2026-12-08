@@ -1,0 +1,283 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{ADFFD434-94F3-4FD1-9B1A-DC9876C62342}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core;gui;widgets;xml</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core;gui;widgets;xml</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+    <Import Project="..\ThirdParty\QXlsxVersion.props" />
+    <Import Project="..\ThirdParty\QXlsxConsumer.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+    <Import Project="..\ThirdParty\QXlsxVersion.props" />
+    <Import Project="..\ThirdParty\QXlsxConsumer.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalOptions>/MP /D "AL_MODEL_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>AL_Model/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalOptions>/D "AL_MODEL_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>AL_Model/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>AL_MODEL_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>AL_MODEL_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\GlobalLibrary.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\GraphicalMessageMediator.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Fpga.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Enum\IPXactType.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Enum\MainMenu.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Enum\QtItemDataRole.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Model\BuildOptions.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Model\BuildOptionsH.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Enum\WorkType.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Enum\LogType.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Model\Main.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Window.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\TextArea\Log.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\TextArea\LogData.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\FileModel.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\FileFilter.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\TestBench.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\Regression.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\Synthesis.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\ToolServer.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\TestCaseList.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectList.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Library.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Design.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Loader.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Facade.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\RemoteFileSync.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseBuild.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\MakeTestBench.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\FileSync.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Model\Project\ModelSet.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseRegression.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Analyze.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Elaborate.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Compile.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\Base_prjv1.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ImplFiles.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ToolFiles.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\DesignFiles.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Base_syn.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\make_syn.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_syn_list_f.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_sdc.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\FileSync_syn.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\Base_simul.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Base_provider.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\SimFiles.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\AwmFiles.h" />
+    <ClInclude Include="al_model_global.h" />
+    <ClInclude Include="AL_Model.h" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\BuildOptions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Enum\IPXactType.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Enum\LogType.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Enum\MainMenu.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Enum\QtItemDataRole.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Enum\WorkType.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Fpga.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\GlobalLibrary.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\GraphicalMessageMediator.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Main.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Facade.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\ModelSet.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\FileFilter.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\FileModel.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectList.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\AwmFiles.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\Base_prjv1.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\DesignFiles.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ImplFiles.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\SimFiles.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ToolFiles.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\RemoteFileSync.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\Regression.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\Synthesis.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\ToolServer.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\TestBench.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\TestCaseList.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Base_provider.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Design.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Loader.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Library.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\Base_simul.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\MakeTestBench.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\FileSync_prj_provider_sim.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseBuild.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseRegression.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Analyze.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Base_syn.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Compile.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Elaborate.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_syn_list_f.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_sdc.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\FileSync_prj_provider_syn.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\make_syn.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\TextArea\Log.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\TextArea\LogData.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Window.cpp" />
+    <ClCompile Include="AL_Model.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AL_Behavior\AL_Behavior.vcxproj">
+      <Project>{cec96879-4ccf-49b1-8c33-bfae798af895}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Comm\AL_Comm.vcxproj">
+      <Project>{52f4e646-0176-4f14-864d-62eb7735754d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Interface\AL_Interface.vcxproj">
+      <Project>{1b0ad15e-fc22-4b76-a30b-43cf454c0fba}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Signal2\AL_Signal2.vcxproj">
+      <Project>{a29f44a2-d769-46b9-a160-49decf51146d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Sim\AL_Sim.vcxproj">
+      <Project>{ED9692D4-37C0-4226-842F-FE3BF66D3F79}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Theme\AL_Theme.vcxproj">
+      <Project>{EFF0B987-8F60-4F7E-97C6-7CDF58BD9211}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AWorldMagicAPI\AWorldMagicAPI.vcxproj">
+      <Project>{4ef79bb4-62c5-49f5-9040-e2e1aa8065d5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\IPXACTmodels\IPXACTmodels.vcxproj">
+      <Project>{e389ef70-8c65-4b67-a993-ce02bfadcc54}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\KactusAPI\KactusAPI.vcxproj">
+      <Project>{78ef3875-840f-4fc8-964d-77262692fbef}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\OpenSource\QXlsx\QXlsx\QXlsx.vcxproj">
+      <Project>{E7F8A9B0-C1D2-4567-8901-ABCDEF123456}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_SharedLib2\UI_SharedLib2.vcxproj">
+      <Project>{acc3f713-45e3-410d-a072-c307eaee3c64}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_SharedLib\UI_SharedLib.vcxproj">
+      <Project>{48ce400a-1d1c-498b-829d-c683671cce44}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

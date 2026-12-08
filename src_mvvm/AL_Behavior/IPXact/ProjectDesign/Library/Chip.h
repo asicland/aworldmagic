@@ -1,0 +1,47 @@
+#pragma once
+
+#include <AL_Behavior/BuildOptionsH.h>
+#include <AL_Interface/Behavior.h>
+
+namespace AL_Behavior
+{
+    namespace IPXact
+    {
+        namespace ProjectDesign
+        {
+            namespace Library
+            {
+                class Chip : public AL_Interface::BehaviorIPXact_ProjectDesignComponentChip
+                {
+                private:
+                    QSharedPointer<AL_KactusAPI::ProjectDesignHandler> _ProjectDesignHandler;
+                    QSharedPointer<AL_AwmApi::ProjectLibraryHandler> _ProjectLibraryHandler;
+                    QList<QSharedPointer<AL_IPXACTModels::Component const>> _DesignChipComponentList;
+
+                public:
+                    explicit Chip(QSharedPointer<AL_KactusAPI::ProjectDesignHandler> projectDesignHandler,
+                        QSharedPointer<AL_AwmApi::ProjectLibraryHandler> projectLibraryHandler);
+
+                public:
+                    VLNV GetVlnv() const override final;
+                    bool IsValid() const override final;
+                    QList<QSharedPointer<AL_IPXACTModels::Design const>> GetAllDesignList() const override final;
+                    QList<QSharedPointer<AL_IPXACTModels::File const>>  GetAllFileList() const override final;
+                    // Changed: 12.10.2026 — Match the base signature. Defaults keep one-argument calls.
+                    QStringList GetAllVerilogPathFileList(bool isRemote, VLNV const& componentVlnv = VLNV(), QString const& viewName = QString()) const override final;
+                    // Changed: 13.10.2026 — Match the bool return. This override still does not write a list.
+                    bool SimulationGenerateVerilogList(
+                        const QString& rtllistPathFileName,
+                        bool isRemote,
+                        VLNV const& componentVlnv,
+                        QString const& viewName) const override final;
+                    void SynthesisGenerateVerilogList(
+                        const QString& rtllistPathFileName,
+                        bool isRemote) const override final;
+                    bool GenerateVerilog() const override final;
+                };
+            }
+        }
+    }
+};
+

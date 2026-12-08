@@ -1,0 +1,72 @@
+#include <UI/BuildOptions.h>
+//-----------------------------------------------------------------------------
+// File: FileDependencySortFilter.cpp
+//-----------------------------------------------------------------------------
+// Project: Kactus2
+// Author: Joni-Matti Maatta
+// Date: 22.03.2013
+//
+// Description:
+// Sort filter for the file dependency view.
+//-----------------------------------------------------------------------------
+
+#include "FileDependencySortFilter.h"
+
+#include "FileDependencyItem.h"
+
+namespace AL_UI
+{
+
+    //-----------------------------------------------------------------------------
+    // Function: FileDependencySortFilter::FileDependencySortFilter()
+    //-----------------------------------------------------------------------------
+    FileDependencySortFilter::FileDependencySortFilter(QObject* parent)
+        : QSortFilterProxyModel(parent),
+          filters_(FileDependencyGraphView::FILTER_DEFAULT)
+    {
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: FileDependencySortFilter::~FileDependencySortFilter()
+    //-----------------------------------------------------------------------------
+    FileDependencySortFilter::~FileDependencySortFilter()
+    {
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: FileDependencySortFilter::filterAcceptsRow()
+    //-----------------------------------------------------------------------------
+    bool FileDependencySortFilter::filterAcceptsRow(int sourceRow, QModelIndex const& sourceParent) const
+    {
+        QModelIndex index = sourceModel()->index(sourceRow, 0, sourceParent);
+
+        // Root item is always ok.
+        if (!index.isValid())
+        {
+            return true;
+        }
+
+        FileDependencyItem* item = static_cast<FileDependencyItem*>(index.internalPointer());
+        Q_ASSERT(item != 0);
+
+        FileDependencyItem::FileDependencyStatus status = item->getStatus();
+
+        return (status == FileDependencyItem::FILE_DEPENDENCY_STATUS_UNKNOWN) ||
+               ((filters_ & FileDependencyGraphView::FILTER_GREEN) && 
+               status == FileDependencyItem::FILE_DEPENDENCY_STATUS_OK) ||
+               ((filters_ & FileDependencyGraphView::FILTER_YELLOW) && status == 
+               FileDependencyItem::FILE_DEPENDENCY_STATUS_CHANGED) ||
+               ((filters_ & FileDependencyGraphView::FILTER_RED) && status == 
+               FileDependencyItem::FILE_DEPENDENCY_STATUS_CHANGED2);
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: FileDependencySortFilter::setFilters()
+    //-----------------------------------------------------------------------------
+    void FileDependencySortFilter::setFilters(FileDependencyGraphView::DependencyFilters filters)
+    {
+        filters_ = filters;
+        invalidateFilter();
+    }
+
+}; // end of 'namespace AL_UI'

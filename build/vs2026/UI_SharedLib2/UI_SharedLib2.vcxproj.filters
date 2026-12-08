@@ -1,0 +1,468 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{998b39ae-f36e-433c-8277-6db6d42e6b83}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs">
+      <UniqueIdentifier>{efba0ddc-7dd1-4e6c-8ef3-addd9fcc6b95}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\ChangeVLNVDialog">
+      <UniqueIdentifier>{d4f10a47-9062-46d9-9157-b5776fc2009b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\CopyLibraryDialog">
+      <UniqueIdentifier>{b7e21c58-a173-4f8a-8d68-c6887ad3110a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\CopyGLibToPrjLib">
+      <UniqueIdentifier>{a8c3e271-5b14-4d90-9e6f-2c1d8b4a7f01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\CopyPrjDesign">
+      <UniqueIdentifier>{c9d4f382-6c25-5e01-af70-3d2e9c5b8f12}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\SelectDesignView">
+      <UniqueIdentifier>{e1b5a493-7d36-4f12-b081-4e3f0d6c9a23}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\__Root">
+      <UniqueIdentifier>{5ae83f8a-9463-4560-9b19-5133f413d331}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\NewIPDialog">
+      <UniqueIdentifier>{f733ac8c-b943-4d28-ab06-27d1a6a0c697}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\MessageBox">
+      <UniqueIdentifier>{6c890e55-9fdc-4204-a2a3-1897d1fccb87}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\NewIODialog">
+      <UniqueIdentifier>{cc6247a8-dbd9-4b3b-a042-bc0b8df15f92}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\NewBusAbsDefDialog">
+      <UniqueIdentifier>{a7c3e1d2-4b58-4f90-9c11-6e2d8a4b0f17}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\NewProjectDialog">
+      <UniqueIdentifier>{5043f7ec-640a-44f5-bcf3-7a943d1dbfb8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\NewDesignDialog">
+      <UniqueIdentifier>{3a647a45-a1dc-4cc8-943b-dcb9d31f60d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets">
+      <UniqueIdentifier>{76d89993-9ce1-4c33-badf-eec244fe41dd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\ProjectSelectorWidget">
+      <UniqueIdentifier>{279ca5e9-7541-4a1d-853b-4614a2d262b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\ProjectSelectorWidget\ProjectPathEditor">
+      <UniqueIdentifier>{e46e99d4-576c-4f6d-98f2-c6eabe650e42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets\ProjectSelectorWidget\ProjectPathSelector">
+      <UniqueIdentifier>{693b7b93-a4be-45d8-9184-2a6b3e3722a1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Validators">
+      <UniqueIdentifier>{d39765b6-4ca5-4f87-97fe-f88f80606b94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Validators\ProjectPathValidator">
+      <UniqueIdentifier>{672acb92-ca72-4910-9acb-0a27e425cd93}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\ProjectSettingsDialog">
+      <UniqueIdentifier>{4bb1b0f8-c04b-4e6e-a628-491e49f119ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\NewPage">
+      <UniqueIdentifier>{b7796caf-ab34-42f1-8501-f02c48883bb7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\PropertyPageDialog">
+      <UniqueIdentifier>{4c20b561-1dbc-49f4-82bb-b94aa9b35d8f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Settings">
+      <UniqueIdentifier>{6431205e-ca60-4a25-9376-d9ac92c53be8}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ui_sharedlib2_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <QtMoc Include="UI_SharedLib2.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <ClCompile Include="UI_SharedLib2.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\..\src_qt\UI\BuildOptions.h">
+      <Filter>UI\__Root</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\BuildOptionsH.h">
+      <Filter>UI\__Root</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\ProjectSettingsDialog\ProjectSettingsColumns.h">
+      <Filter>UI\Dialogs\ProjectSettingsDialog</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\NewBusDialog\NewBusDialog.h">
+      <Filter>UI\NewPage</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Settings\SettingsUpdater.h">
+      <Filter>UI\Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Settings\PluginInfoWidget.h">
+      <Filter>UI\Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\UI\Settings\FileTypeColumns.h">
+      <Filter>UI\Settings</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ChangeVLNVDialog\MetroChangeVLNVDialog.cpp">
+      <Filter>UI\Dialogs\ChangeVLNVDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyLibraryDialog\MetroCopyLibraryDialog.cpp">
+      <Filter>UI\Dialogs\CopyLibraryDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyPrjDesign\MetroCopyPrjDesignDialog.cpp">
+      <Filter>UI\Dialogs\CopyPrjDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignView.cpp">
+      <Filter>UI\Dialogs\SelectDesignView</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignViewDialog.cpp">
+      <Filter>UI\Dialogs\SelectDesignView</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\CopyGLibToPrjLibForm.cpp">
+      <Filter>UI\Dialogs\CopyGLibToPrjLib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\MetroCopyGLibComponentToPrjLib.cpp">
+      <Filter>UI\Dialogs\CopyGLibToPrjLib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\MetroCopyGLibBusToPrjLib.cpp">
+      <Filter>UI\Dialogs\CopyGLibToPrjLib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <Filter>UI\__Root</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewIPDialog\NewIPDialog.cpp">
+      <Filter>UI\Dialogs\NewIPDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewIPDialog\MetroNewIPDialog.cpp">
+      <Filter>UI\Dialogs\NewIPDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewBusAbsDefDialog\MetroNewBusAbsDefDialog.cpp">
+      <Filter>UI\Dialogs\NewBusAbsDefDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\MessageBox\AWMMessageBox.cpp">
+      <Filter>UI\MessageBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewIODialog\NewIODialog.cpp">
+      <Filter>UI\Dialogs\NewIODialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewProjectDialog\NewProjectDialog.cpp">
+      <Filter>UI\Dialogs\NewProjectDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewProjectDialog\MetroNewProjectDialog.cpp">
+      <Filter>UI\Dialogs\NewProjectDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewDesignDialog\NewDesignDialog.cpp">
+      <Filter>UI\Dialogs\NewDesignDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewDesignExDialog\NewDesignExDialog.cpp">
+      <Filter>UI\Dialogs\NewDesignDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewDesignExDialog\MetroNewDesignDialog.cpp">
+      <Filter>UI\Dialogs\NewDesignDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewDesignWrapperDialog\MetroNewDesignWrapperDialog.cpp">
+      <Filter>UI\Dialogs\NewDesignDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\ProjectSelectorWidget\ProjectSelectorWidget.cpp">
+      <Filter>UI\Widgets\ProjectSelectorWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\ProjectSelectorWidget\ProjectPathEditor\ProjectPathEditor.cpp">
+      <Filter>UI\Widgets\ProjectSelectorWidget\ProjectPathEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\ProjectSelectorWidget\ProjectPathSelector\ProjectPathSelector.cpp">
+      <Filter>UI\Widgets\ProjectSelectorWidget\ProjectPathSelector</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Validators\ProjectPathValidator\ProjectPathValidator.cpp">
+      <Filter>UI\Validators\ProjectPathValidator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ProjectSettingsDialog\ProjectSettingsDelegate.cpp">
+      <Filter>UI\Dialogs\ProjectSettingsDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\ProjectSettingsDialog\ProjectSettingsDialog.cpp">
+      <Filter>UI\Dialogs\ProjectSettingsDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\NewBusDialog\NewBusDialog.cpp">
+      <Filter>UI\NewPage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewApiDefinitionPage.cpp">
+      <Filter>UI\NewPage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewBusDefinitionPage.cpp">
+      <Filter>UI\NewPage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewCatalogPage.cpp">
+      <Filter>UI\NewPage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewComDefinitionPage.cpp">
+      <Filter>UI\NewPage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewComponentPage.cpp">
+      <Filter>UI\NewPage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewDesignPage.cpp">
+      <Filter>UI\NewPage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewPage.cpp">
+      <Filter>UI\NewPage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewSWComponentPage.cpp">
+      <Filter>UI\NewPage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewSWDesignPage.cpp">
+      <Filter>UI\NewPage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewSystemPage.cpp">
+      <Filter>UI\NewPage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\propertyPageDialog\PropertyPageDialog.cpp">
+      <Filter>UI\Dialogs\PropertyPageDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\propertyPageDialog\PropertyPageView.cpp">
+      <Filter>UI\Dialogs\PropertyPageDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\SettingsDialog.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\SettingsUpdater.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\SettingsPage.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\NamingPolicySettingsPage.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\ComponentEditorSettingsPage.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\PluginSettingsPage.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\NewPluginsDialog.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\PluginInfoWidget.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\NewPages\NewProjectPage.cpp">
+      <Filter>UI\NewPage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\GeneralSettingsPage.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\FileTypeSettingsPage.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\FileTypeSettingsDialog.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\FileTypesModel.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\FileTypesDelegate.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\FileTypesView.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\K2EnvVariableSettingsPage.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Settings\K2EnvVarModel.cpp">
+      <Filter>UI\Settings</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ChangeVLNVDialog\MetroChangeVLNVDialog.h">
+      <Filter>UI\Dialogs\ChangeVLNVDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\CopyLibraryDialog\MetroCopyLibraryDialog.h">
+      <Filter>UI\Dialogs\CopyLibraryDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\CopyPrjDesign\MetroCopyPrjDesignDialog.h">
+      <Filter>UI\Dialogs\CopyPrjDesign</Filter>
+    </QtMoc>
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignView.h">
+      <Filter>UI\Dialogs\SelectDesignView</Filter>
+    </ClInclude>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignViewDialog.h">
+      <Filter>UI\Dialogs\SelectDesignView</Filter>
+    </QtMoc>
+    <ClInclude Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\CopyGLibToPrjLibForm.h">
+      <Filter>UI\Dialogs\CopyGLibToPrjLib</Filter>
+    </ClInclude>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\MetroCopyGLibComponentToPrjLib.h">
+      <Filter>UI\Dialogs\CopyGLibToPrjLib</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\MetroCopyGLibBusToPrjLib.h">
+      <Filter>UI\Dialogs\CopyGLibToPrjLib</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewIPDialog\NewIPDialog.h">
+      <Filter>UI\Dialogs\NewIPDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewIPDialog\MetroNewIPDialog.h">
+      <Filter>UI\Dialogs\NewIPDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewBusAbsDefDialog\MetroNewBusAbsDefDialog.h">
+      <Filter>UI\Dialogs\NewBusAbsDefDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\MessageBox\AWMMessageBox.h">
+      <Filter>UI\MessageBox</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewIODialog\NewIODialog.h">
+      <Filter>UI\Dialogs\NewIODialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewProjectDialog\NewProjectDialog.h">
+      <Filter>UI\Dialogs\NewProjectDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewProjectDialog\MetroNewProjectDialog.h">
+      <Filter>UI\Dialogs\NewProjectDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewDesignDialog\NewDesignDialog.h">
+      <Filter>UI\Dialogs\NewDesignDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewDesignExDialog\NewDesignExDialog.h">
+      <Filter>UI\Dialogs\NewDesignDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewDesignExDialog\MetroNewDesignDialog.h">
+      <Filter>UI\Dialogs\NewDesignDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\NewDesignWrapperDialog\MetroNewDesignWrapperDialog.h">
+      <Filter>UI\Dialogs\NewDesignDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\ProjectSelectorWidget\ProjectSelectorWidget.h">
+      <Filter>UI\Widgets\ProjectSelectorWidget</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\ProjectSelectorWidget\ProjectPathEditor\ProjectPathEditor.h">
+      <Filter>UI\Widgets\ProjectSelectorWidget\ProjectPathEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\ProjectSelectorWidget\ProjectPathSelector\ProjectPathSelector.h">
+      <Filter>UI\Widgets\ProjectSelectorWidget\ProjectPathSelector</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Validators\ProjectPathValidator\ProjectPathValidator.h">
+      <Filter>UI\Validators\ProjectPathValidator</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ProjectSettingsDialog\ProjectSettingsDelegate.h">
+      <Filter>UI\Dialogs\ProjectSettingsDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\ProjectSettingsDialog\ProjectSettingsDialog.h">
+      <Filter>UI\Dialogs\ProjectSettingsDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewPage.h">
+      <Filter>UI\NewPage</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewCatalogPage.h">
+      <Filter>UI\NewPage</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewComponentPage.h">
+      <Filter>UI\NewPage</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewDesignPage.h">
+      <Filter>UI\NewPage</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewSWComponentPage.h">
+      <Filter>UI\NewPage</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewSWDesignPage.h">
+      <Filter>UI\NewPage</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewSystemPage.h">
+      <Filter>UI\NewPage</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewComDefinitionPage.h">
+      <Filter>UI\NewPage</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewApiDefinitionPage.h">
+      <Filter>UI\NewPage</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewBusDefinitionPage.h">
+      <Filter>UI\NewPage</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\propertyPageDialog\PropertyPageDialog.h">
+      <Filter>UI\Dialogs\PropertyPageDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\propertyPageDialog\PropertyPageView.h">
+      <Filter>UI\Dialogs\PropertyPageDialog</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\SettingsDialog.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\SettingsPage.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\NamingPolicySettingsPage.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\ComponentEditorSettingsPage.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\PluginSettingsPage.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\NewPluginsDialog.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\NewPages\NewProjectPage.h">
+      <Filter>UI\NewPage</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\GeneralSettingsPage.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\FileTypesDelegate.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\FileTypeSettingsPage.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\FileTypeSettingsDialog.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\FileTypesModel.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\FileTypesView.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\K2EnvVariableSettingsPage.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Settings\K2EnvVarModel.h">
+      <Filter>UI\Settings</Filter>
+    </QtMoc>
+  </ItemGroup>
+  <ItemGroup>
+    <QtUic Include="..\..\..\src_qt\UI\Dialogs\NewIPDialog\NewIPDialog.ui">
+      <Filter>UI\Dialogs\NewIPDialog</Filter>
+    </QtUic>
+    <QtUic Include="..\..\..\src_qt\UI\Dialogs\NewIODialog\NewIODialog.ui">
+      <Filter>UI\Dialogs\NewIODialog</Filter>
+    </QtUic>
+    <QtUic Include="..\..\..\src_qt\UI\Dialogs\NewDesignExDialog\NewDesignExDialog.ui">
+      <Filter>UI\Dialogs\NewDesignDialog</Filter>
+    </QtUic>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+<RCC>
+
+    <qresource prefix="/UI_View">
+        <file>ComponentEditor/ports/WirePortsTableSupport.qml</file>
+        <file>ComponentEditor/BusInterfaces/BusInterfacesTableSupport.qml</file>
+        <file>Common/AutoConnectorItemFilterBar.qml</file>
+        <file>DockWidget/RightToolBar/SimulationTestCaseBuild.qml</file>
+        <file>DockWidget/RightToolBar/SimulationMakeTestBench.qml</file>
+        <file>DockWidget/RightToolBar/SimulationTestCaseRegression.qml</file>
+    </qresource>
+    
+</RCC>

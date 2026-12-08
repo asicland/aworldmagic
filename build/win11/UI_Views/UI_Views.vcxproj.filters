@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{6E6CD88F-BC72-4AA0-975D-FEE2F474E16A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Views">
+      <UniqueIdentifier>{D7378665-ABF0-4E47-9C45-76A4ABF88026}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Views\EditableListView">
+      <UniqueIdentifier>{2EBA4D97-571B-4E78-BC3F-166A3F178989}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Views\EditableTreeView">
+      <UniqueIdentifier>{505C5FB4-35A7-4AD3-BD89-3DA950E7BFE8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Views\ExpandingTreeView">
+      <UniqueIdentifier>{3F02F25B-DA8A-423F-8699-9DA7646FE829}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Views\EditableTableView">
+      <UniqueIdentifier>{36c9fcd0-73bd-4b98-94f8-ab79407ab495}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\Views\EditableListView\EditableListView.cpp">
+      <Filter>UI\Views\EditableListView</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Views\EditableTreeView\EditableTreeSortFilter.cpp">
+      <Filter>UI\Views\EditableTreeView</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Views\EditableTreeView\EditableTreeView.cpp">
+      <Filter>UI\Views\EditableTreeView</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Views\ExpandingTreeView\ExpandingTreeView.cpp">
+      <Filter>UI\Views\ExpandingTreeView</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Views\EditableTableView\EditableTableView.cpp">
+      <Filter>UI\Views\EditableTableView</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\Views\EditableListView\EditableListView.h">
+      <Filter>UI\Views\EditableListView</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Views\EditableTreeView\EditableTreeSortFilter.h">
+      <Filter>UI\Views\EditableTreeView</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Views\EditableTreeView\EditableTreeView.h">
+      <Filter>UI\Views\EditableTreeView</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Views\ExpandingTreeView\ExpandingTreeView.h">
+      <Filter>UI\Views\ExpandingTreeView</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Views\EditableTableView\EditableTableView.h">
+      <Filter>UI\Views\EditableTableView</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

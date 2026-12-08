@@ -1,0 +1,20 @@
+#include <AL_View/BuildOptions.h>
+#include <AL_View/BaseDlg.h>
+
+namespace AL_View
+{
+	BaseDlg::BaseDlg(QUrl qmlUrl, 
+		QSharedPointer<AL_Interface::ViewModel> viewModel, 
+		QWidget* parent, 
+		const QString& name,
+		int dlgWidth, int dlgHeight
+	)
+		: Base(qmlUrl, viewModel, parent, name)
+	{
+		this->setFixedSize(dlgWidth, dlgHeight);
+	}
+
+	
+}; // end of 'namespace AL_View'
+
+

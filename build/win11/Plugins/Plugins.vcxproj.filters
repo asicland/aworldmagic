@@ -1,0 +1,319 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="Plugins">
+      <UniqueIdentifier>{8ae0e1c3-4c1a-4da3-a42b-6470ebb7016c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\Common">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb7016d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\Common\PortSorter">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb7016e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\Common\HDLParser">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb7016f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\CppSourceAnalyzer">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb70170}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\PluginSystem">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb70171}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\PluginSystem\GeneratorPlugin">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb70172}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator">
+      <UniqueIdentifier>{815654c6-095d-4478-8f80-d23fdafdfda6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator\CommentWriter">
+      <UniqueIdentifier>{3de3d043-6b9f-41c9-839b-c633d70579f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator\common">
+      <UniqueIdentifier>{1121f6ed-a41e-4b55-8901-3a4725b3ecbd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator\ComponentInstanceVerilogWriter">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb70173}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator\ComponentVerilogWriter">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb70174}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator\ModelParameterVerilogWriter">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb70175}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator\TextBodyWriter">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb70176}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator\VerilogAssignmentWriter">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb70177}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator\VerilogHeaderWriter">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb70178}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator\VerilogInterconnectionWriter">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb70179}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator\VerilogPortWriter">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb7017a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator\VerilogWireWriter">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb7017b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogGenerator\VerilogWriterFactory">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb7017c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogIncludeImport">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb7017e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\VerilogSourceAnalyzer">
+      <UniqueIdentifier>{9ae0e1c3-4c1a-4da3-a42b-6470ebb7017f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KactusApi">
+      <UniqueIdentifier>{3dd8fd6f-5e8d-4562-a083-d12329538688}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Global -->
+    <ClInclude Include="plugins_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <!-- Common Plugins -->
+    <!-- CppSourceAnalyzer -->
+    <!-- PluginSystem -->
+    <!-- VerilogGenerator -->
+    <!-- VerilogImport -->
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\ConfigurationManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\CSourceWriter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\PluginConfigurationManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\SourceHighlightStyle.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\PortSorter\InterfaceDirectionNameSorter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\PortSorter\PortSorter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\HDLParser\HDLCommandLineParser.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\IWriterFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\OutputControl.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\ViewSelection.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\ComponentVerilogWriter\ComponentVerilogWriter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\ModelParameterVerilogWriter\ModelParameterVerilogWriter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\TextBodyWriter\TextBodyWriter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\CommentWriter\CommentWriter.h">
+      <Filter>Plugins\VerilogGenerator\CommentWriter</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\common\Writer.h">
+      <Filter>Plugins\VerilogGenerator\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\common\WriterGroup.h">
+      <Filter>Plugins\VerilogGenerator\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\ComponentInstanceVerilogWriter\ComponentInstanceVerilogWriter.h">
+      <Filter>Plugins\VerilogGenerator\ComponentInstanceVerilogWriter</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogHeaderWriter\VerilogHeaderWriter.h">
+      <Filter>Plugins\VerilogGenerator\VerilogHeaderWriter</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogAssignmentWriter\VerilogAssignmentWriter.h">
+      <Filter>Plugins\VerilogGenerator\VerilogAssignmentWriter</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogInterconnectionWriter\VerilogInterconnectionWriter.h">
+      <Filter>Plugins\VerilogGenerator\VerilogInterconnectionWriter</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogPortWriter\VerilogPortWriter.h">
+      <Filter>Plugins\VerilogGenerator\VerilogPortWriter</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogPortWriter\VerilogTopDefaultWriter.h">
+      <Filter>Plugins\VerilogGenerator\VerilogPortWriter</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogWireWriter\VerilogWireWriter.h">
+      <Filter>Plugins\VerilogGenerator\VerilogWireWriter</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\HDLParser\MetaDesign.h">
+      <Filter>Plugins\Common\HDLParser</Filter>
+    </ClInclude>
+    <!-- VerilogIncludeImport -->
+    <!-- VerilogSourceAnalyzer -->
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\HDLParser\MetaInstance.h">
+      <Filter>Plugins\Common\HDLParser</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\HDLParser\MetaComponent.h">
+      <Filter>Plugins\Common\HDLParser</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\common\HDLParser\HDLParserCommon.h">
+      <Filter>Plugins\Common\HDLParser</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\GenerationControl.h">
+      <Filter>Plugins\PluginSystem\GeneratorPlugin</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Common Plugins -->
+    <!-- CppSourceAnalyzer -->
+    <!-- PluginSystem -->
+    <!-- VerilogGenerator -->
+    <!-- VerilogImport -->
+    <!-- VerilogIncludeImport -->
+    <!-- VerilogSourceAnalyzer -->
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\ConfigurationManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\CSourceWriter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\LanguageHighlighter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\PluginConfigurationManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\SourceHighlightStyle.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\PortSorter\InterfaceDirectionNameSorter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\HDLParser\HDLCommandLineParser.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\CppSourceAnalyzer\CppSourceAnalyzer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\FileOutputWidget.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\HDLGenerationDialog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\OutputControl.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\ViewSelection.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\ViewSelectionWidget.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\ComponentVerilogWriter\ComponentVerilogWriter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\ModelParameterVerilogWriter\ModelParameterVerilogWriter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\TextBodyWriter\TextBodyWriter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogIncludeImport\VerilogIncludeImport.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\CommentWriter\CommentWriter.cpp">
+      <Filter>Plugins\VerilogGenerator\CommentWriter</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\BuildOptions.cpp">
+      <Filter>KactusApi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogSourceAnalyzer\VerilogSourceAnalyzer.cpp">
+      <Filter>Plugins\VerilogSourceAnalyzer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\common\WriterGroup.cpp">
+      <Filter>Plugins\VerilogGenerator\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\ComponentInstanceVerilogWriter\ComponentInstanceVerilogWriter.cpp">
+      <Filter>Plugins\VerilogGenerator\ComponentInstanceVerilogWriter</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogHeaderWriter\VerilogHeaderWriter.cpp">
+      <Filter>Plugins\VerilogGenerator\VerilogHeaderWriter</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogAssignmentWriter\VerilogAssignmentWriter.cpp">
+      <Filter>Plugins\VerilogGenerator\VerilogAssignmentWriter</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogInterconnectionWriter\VerilogInterconnectionWriter.cpp">
+      <Filter>Plugins\VerilogGenerator\VerilogInterconnectionWriter</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogPortWriter\VerilogPortWriter.cpp">
+      <Filter>Plugins\VerilogGenerator\VerilogPortWriter</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogPortWriter\VerilogTopDefaultWriter.cpp">
+      <Filter>Plugins\VerilogGenerator\VerilogPortWriter</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogWireWriter\VerilogWireWriter.cpp">
+      <Filter>Plugins\VerilogGenerator\VerilogWireWriter</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\HDLParser\MetaDesign.cpp">
+      <Filter>Plugins\Common\HDLParser</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\HDLParser\MetaInstance.cpp">
+      <Filter>Plugins\Common\HDLParser</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\common\HDLParser\MetaComponent.cpp">
+      <Filter>Plugins\Common\HDLParser</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\GenerationControl.cpp">
+      <Filter>Plugins\PluginSystem\GeneratorPlugin</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\Plugins\common\LanguageHighlighter.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\Plugins\CppSourceAnalyzer\CppSourceAnalyzer.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\FileOutputWidget.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\HDLGenerationDialog.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\ViewSelectionWidget.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\Plugins\VerilogIncludeImport\VerilogIncludeImport.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\Plugins\VerilogSourceAnalyzer\VerilogSourceAnalyzer.h">
+      <Filter>Plugins\VerilogSourceAnalyzer</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

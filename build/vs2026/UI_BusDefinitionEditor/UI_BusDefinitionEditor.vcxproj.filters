@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{A1C4E8B2-6F55-4D3E-9C17-0E2B4D6F8A19}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\BusDefinitionEditor">
+      <UniqueIdentifier>{B2D5F9C3-7A66-4E4F-AD28-1F3C5E7A9B20}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\src_qt\UI\BusDefinitionEditor\LogicalPortColumns.h">
+      <Filter>UI\BusDefinitionEditor</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\BusDefinitionEditor\BusDefGroup.cpp">
+      <Filter>UI\BusDefinitionEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\BusDefinitionEditor\BusDefinitionEditor.cpp">
+      <Filter>UI\BusDefinitionEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\BusDefinitionEditor\SystemGroupListEditor.cpp">
+      <Filter>UI\BusDefinitionEditor</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\BusDefinitionEditor\BusDefGroup.h">
+      <Filter>UI\BusDefinitionEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\BusDefinitionEditor\BusDefinitionEditor.h">
+      <Filter>UI\BusDefinitionEditor</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\BusDefinitionEditor\SystemGroupListEditor.h">
+      <Filter>UI\BusDefinitionEditor</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

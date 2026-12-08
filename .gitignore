@@ -6,6 +6,7 @@
 *.tar.gz
 .vscode
 .qtcreator
+*.o
 
 ## ignore directory ##
 x64

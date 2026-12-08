@@ -1,0 +1,295 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="src_qt">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="build">
+      <UniqueIdentifier>{3d081535-9dee-493c-9ad1-fd37c71cfd82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_qt\Res">
+      <UniqueIdentifier>{b4dec5f1-448f-4840-bd4d-d82a62907f46}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc">
+      <UniqueIdentifier>{b5fb685e-275c-4ac2-903b-8e89513d5f1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\Global">
+      <UniqueIdentifier>{ed280094-cfca-43d1-bb5e-33521e93eb68}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\Global\AAAAA">
+      <UniqueIdentifier>{8aedd0e5-cba4-466f-9955-3f37800df564}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\Global\OS">
+      <UniqueIdentifier>{f673dfd2-b227-4ed4-8f1c-a4e1bc038e74}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\Global\OS\Win">
+      <UniqueIdentifier>{e839db1f-4f07-4249-b6d5-62d26c9e6e7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\Global\OS\Linux">
+      <UniqueIdentifier>{a276abb3-fabf-4ed5-89b1-8ae413225164}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\Global\Platform">
+      <UniqueIdentifier>{9688da4e-15f6-40ee-9d15-3dbb329fd71c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\Global\Platform\Win11">
+      <UniqueIdentifier>{cc94c97e-c4a2-41cc-85c9-c55f342b3353}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\Global\Platform\CentOS7">
+      <UniqueIdentifier>{2d99a22f-ee97-4c13-acfd-9c0955073f38}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\Global\Platform\Ubuntu22">
+      <UniqueIdentifier>{3e34cb32-dd92-48ab-be45-3d6a1130d239}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\AwmQT">
+      <UniqueIdentifier>{3721ab94-a717-40d4-8e90-67af25b62e7e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Root">
+      <UniqueIdentifier>{c9385ef8-9e3e-458e-9851-6e7f853230ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="build\linux">
+      <UniqueIdentifier>{406ab62e-f3c9-43eb-bc9e-9b73d88c1785}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="build\linux\centos7">
+      <UniqueIdentifier>{405e8204-d9e6-4721-bd5d-15fbf2e67506}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="build\linux\centos7\debug">
+      <UniqueIdentifier>{f6c288e4-81f0-4f75-8f82-77b111a42229}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="build\linux\centos7\release">
+      <UniqueIdentifier>{1ac41e86-1c4f-43d2-b20f-161495e075ae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="build\linux\common">
+      <UniqueIdentifier>{ee88ecf3-be72-452c-a307-3f615440eb9e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="build\vs2026">
+      <UniqueIdentifier>{29d8a557-69fb-4bbc-a2f1-2fea428456fb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\Global\Platform\Rocky8">
+      <UniqueIdentifier>{6359cfab-0f5d-4dbe-9349-c16e355fb94c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="doc">
+      <UniqueIdentifier>{92593dc8-feed-4553-9834-a706fa7340b6}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <QtRcc Include="AWorldMagic.qrc">
+      <Filter>Resource Files</Filter>
+    </QtRcc>
+    <QtRcc Include="..\..\..\src_qt\myres.qrc">
+      <Filter>Resource Files</Filter>
+    </QtRcc>
+    <QtRcc Include="..\..\..\src_qt\resource.qrc">
+      <Filter>Resource Files</Filter>
+    </QtRcc>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\.gitignore">
+      <Filter>_Root</Filter>
+    </None>
+    <None Include="..\..\..\.cursorignore">
+      <Filter>_Root</Filter>
+    </None>
+    <None Include="..\..\..\AWorldMagic.code-workspace">
+      <Filter>_Root</Filter>
+    </None>
+    <None Include="..\..\linux\centos7\release\AWorldMagic.pro">
+      <Filter>build\linux\centos7\release</Filter>
+    </None>
+    <None Include="..\..\linux\centos7\release\awm_common.pri">
+      <Filter>build\linux\centos7\release</Filter>
+    </None>
+    <None Include="..\..\linux\centos7\release\awm_qmake_defaults.pri">
+      <Filter>build\linux\centos7\release</Filter>
+    </None>
+    <None Include="..\..\linux\centos7\debug\AWorldMagic.pro">
+      <Filter>build\linux\centos7\debug</Filter>
+    </None>
+    <None Include="..\..\linux\centos7\debug\awm_common.pri">
+      <Filter>build\linux\centos7\debug</Filter>
+    </None>
+    <None Include="..\..\linux\centos7\debug\awm_qmake_defaults.pri">
+      <Filter>build\linux\centos7\debug</Filter>
+    </None>
+    <None Include="..\..\linux\common\UI_View.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\AL_Behavior.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\AL_Comm.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\AL_Factory.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\AL_Interface.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\AL_MainWindow.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\AL_Model.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\AL_Signal.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\AL_Signal2.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\AL_View.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\AL_ViewModel.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\awm_common_base.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\awm_qmake_debug.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\awm_qmake_release.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\AWorldMagic.subdirs.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\AWorldMagicAPI.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\BaseLayOut.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\build_config.default.sh">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\cleanup_mode_trees.py">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\fix_backslashes.py">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\IPXACTModels.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\KactusAPI.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\qmake">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\setup_platform_wrappers.py">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\sync_pro_from_vcxproj.py">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\..\linux\common\UI.pri">
+      <Filter>build\linux\common</Filter>
+    </None>
+    <None Include="..\Directory.Build.props">
+      <Filter>build\vs2026</Filter>
+    </None>
+    <None Include="..\.gitignore">
+      <Filter>build\vs2026</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\main.cpp">
+      <Filter>src_qt</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtUic Include="..\..\..\src_qt\mainwindow.ui">
+      <Filter>Form Files</Filter>
+    </QtUic>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\src_qt\Res\UpdateLog.txt">
+      <Filter>src_qt\Res</Filter>
+    </Text>
+    <Text Include="..\..\..\src_qt\Res\UpdateLogOld.txt">
+      <Filter>src_qt\Res</Filter>
+    </Text>
+    <Text Include="..\..\..\doc\__MY_COMMAND.txt">
+      <Filter>doc</Filter>
+    </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\inc\Global\BitByteOper.h">
+      <Filter>inc\Global\AAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\Global\BuildOptions.h">
+      <Filter>inc\Global\AAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\Global\BuildOptionsH.h">
+      <Filter>inc\Global\AAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\Global\TemplateList.hpp">
+      <Filter>inc\Global\AAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\Global\Types.h">
+      <Filter>inc\Global\AAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\Global\OS\BuildOptions.h">
+      <Filter>inc\Global\OS</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\Global\OS\Win\BuildOptions.h">
+      <Filter>inc\Global\OS\Win</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\Global\OS\Linux\BuildOptions.h">
+      <Filter>inc\Global\OS\Linux</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\Global\Platform\BuildOptions.h">
+      <Filter>inc\Global\Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\Global\Platform\Win11\BuildOptions.h">
+      <Filter>inc\Global\Platform\Win11</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\Global\Platform\CentOS7\BuildOptions.h">
+      <Filter>inc\Global\Platform\CentOS7</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\Global\Platform\Ubuntu22\BuildOptions.h">
+      <Filter>inc\Global\Platform\Ubuntu22</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\AwmQT\BuildOptions.h">
+      <Filter>inc\AwmQT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\AwmQT\BuildOptions_Class.h">
+      <Filter>inc\AwmQT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\AwmQT\BuildOptions_DLL.h">
+      <Filter>inc\AwmQT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\AwmQT\BuildOptions_Include.h">
+      <Filter>inc\AwmQT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\AwmQT\BuildOptions_Enum.h">
+      <Filter>inc\AwmQT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\AwmQT\BuildOptions_Struct.h">
+      <Filter>inc\AwmQT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\inc\Global\Platform\Rocky8\BuildOptions.h">
+      <Filter>inc\Global\Platform\Rocky8</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

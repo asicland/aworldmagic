@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="src_mvvm">
+      <UniqueIdentifier>{552a3c7d-c5a9-4744-b14d-04c2d3c53dcd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim">
+      <UniqueIdentifier>{fa6e715f-88b3-4dbc-991e-689766d7486c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\_BuildOptions">
+      <UniqueIdentifier>{2342b8ae-55a3-443e-9dcc-d27b47b835b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\TestCase">
+      <UniqueIdentifier>{e1ca3059-8600-4e50-af0c-5f8f81ff3079}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\Factory">
+      <UniqueIdentifier>{726b5daf-98d9-438c-9e57-f32e6701ec85}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\TestCase\Loader">
+      <UniqueIdentifier>{606aea3f-10c3-4736-9ea0-5b002b9334af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\TestCase\Item">
+      <UniqueIdentifier>{2f710a51-e93b-488c-9e57-9d8352d77e37}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\Config">
+      <UniqueIdentifier>{b7e4c1a2-9d33-4f18-8a60-1c5e7d2b4f91}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\Config\Item">
+      <UniqueIdentifier>{7c1e9a44-2b68-4d15-8f30-6a4c8e1d5b27}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\Config\Loader">
+      <UniqueIdentifier>{54443405-6477-4e4d-bbc7-3674ec85e1c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\TestBench">
+      <UniqueIdentifier>{0d352df6-080c-43d1-9b19-1f2dba3cb84b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\TestBench\LoaderSh">
+      <UniqueIdentifier>{bbb94641-935d-45c8-9e7a-edaf84b0f1ae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\TestBench\Item">
+      <UniqueIdentifier>{d8a951ec-bcfb-49da-870d-e6fed8953bb8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\FileSync">
+      <UniqueIdentifier>{a4c1e8b2-6f37-4d91-9c20-7e5b1a3d8f64}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\FileSync\Item">
+      <UniqueIdentifier>{c9d27f15-3a84-4e62-b1c8-0f6a4e2d9b73}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="al_sim_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <QtMoc Include="AL_Sim.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\BuildOptions.h">
+      <Filter>src_mvvm\AL_Sim\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\BuildOptionsH.h">
+      <Filter>src_mvvm\AL_Sim\_BuildOptions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\Header.h">
+      <Filter>src_mvvm\AL_Sim</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\TestCase\Item\Item.h">
+      <Filter>src_mvvm\AL_Sim\TestCase\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\TestCase\Item\ItemList.h">
+      <Filter>src_mvvm\AL_Sim\TestCase\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\TestCase\Loader\Base.h">
+      <Filter>src_mvvm\AL_Sim\TestCase\Loader</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\TestCase\Loader\Xml.h">
+      <Filter>src_mvvm\AL_Sim\TestCase\Loader</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\Factory\Factory.h">
+      <Filter>src_mvvm\AL_Sim\Factory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\FileSync\Item\Item.h">
+      <Filter>src_mvvm\AL_Sim\FileSync\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\Config\Item\Regression.h">
+      <Filter>src_mvvm\AL_Sim\Config\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\Config\Item\Synthesis.h">
+      <Filter>src_mvvm\AL_Sim\Config\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\Config\Item\ToolServer.h">
+      <Filter>src_mvvm\AL_Sim\Config\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\Config\Item\TestBench.h">
+      <Filter>src_mvvm\AL_Sim\Config\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\Config\Item\TestCase.h">
+      <Filter>src_mvvm\AL_Sim\Config\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\Config\Loader\Base.h">
+      <Filter>src_mvvm\AL_Sim\Config\Loader</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\Config\Loader\Json.h">
+      <Filter>src_mvvm\AL_Sim\Config\Loader</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\TestBench\Item\Sh.h">
+      <Filter>src_mvvm\AL_Sim\TestBench\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\TestBench\LoaderSh\Base.h">
+      <Filter>src_mvvm\AL_Sim\TestBench\LoaderSh</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\TestBench\LoaderSh\Sh.h">
+      <Filter>src_mvvm\AL_Sim\TestBench\LoaderSh</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\BuildOptions.cpp">
+      <Filter>src_mvvm\AL_Sim\_BuildOptions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\TestCase\Item\Item.cpp">
+      <Filter>src_mvvm\AL_Sim\TestCase\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\TestCase\Item\ItemList.cpp">
+      <Filter>src_mvvm\AL_Sim\TestCase\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\TestCase\Loader\Base_sim_testcase.cpp">
+      <Filter>src_mvvm\AL_Sim\TestCase\Loader</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\TestCase\Loader\Xml_sim_testcase.cpp">
+      <Filter>src_mvvm\AL_Sim\TestCase\Loader</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\Factory\Factory.cpp">
+      <Filter>src_mvvm\AL_Sim\Factory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\FileSync\Item\Item_filesync_item.cpp">
+      <Filter>src_mvvm\AL_Sim\FileSync\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\Config\Item\TestBench.cpp">
+      <Filter>src_mvvm\AL_Sim\Config\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\Config\Item\TestCase.cpp">
+      <Filter>src_mvvm\AL_Sim\Config\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\Config\Loader\Json_sim_configloader.cpp">
+      <Filter>src_mvvm\AL_Sim\Config\Loader</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\Config\Loader\Base_sim_configloader.cpp">
+      <Filter>src_mvvm\AL_Sim\Config\Loader</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\TestBench\Item\Sh_sim_testbench_item.cpp">
+      <Filter>src_mvvm\AL_Sim\TestBench\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\TestBench\LoaderSh\Sh_sim_testbench_loadersh.cpp">
+      <Filter>src_mvvm\AL_Sim\TestBench\LoaderSh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\TestBench\LoaderSh\Base_sim_testbench_loadersh.cpp">
+      <Filter>src_mvvm\AL_Sim\TestBench\LoaderSh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\Config\Item\Regression.cpp">
+      <Filter>src_mvvm\AL_Sim\Config\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\Config\Item\Synthesis.cpp">
+      <Filter>src_mvvm\AL_Sim\Config\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\Config\Item\ToolServer.cpp">
+      <Filter>src_mvvm\AL_Sim\Config\Item</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

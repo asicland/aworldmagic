@@ -1,0 +1,175 @@
+#pragma once
+
+#include <UI/BuildOptionsH.h>
+
+
+namespace AL_UI
+{
+
+class ExpressionEditor;
+
+//-----------------------------------------------------------------------------
+// File: addressspacegeneraleditor.h
+//-----------------------------------------------------------------------------
+// Project: Kactus2
+// Author: Antti Kamppi
+// Date: 21.02.2012
+//
+// Description:
+// Editor to set the general settings of an address space.
+//-----------------------------------------------------------------------------
+
+
+
+
+
+//-----------------------------------------------------------------------------
+//! Editor to set the general settings of an address space.
+//-----------------------------------------------------------------------------
+class AddressSpaceGeneralEditor : public QGroupBox
+{
+	Q_OBJECT
+
+public:
+
+	/*!
+	 *  The constructor.
+	 *
+	 *    @param [in] addrSpace           The address space being edited.
+	 *    @param [in] busInterfaceNames   A list of master interface names bound to this address space.
+	 *    @param [in] parameterFinder     The finder for parameters available in expressions.
+	 *    @param [in] expressionParser    The expression parser.
+	 *    @param [in] parent              The owner of the editor.
+	 */
+	AddressSpaceGeneralEditor(QSharedPointer<AL_IPXACTModels::AddressSpace> addrSpace,
+        QStringList busInterfaceNames,
+        QSharedPointer<AL_KactusAPI::ParameterFinder> parameterFinder, 
+        QSharedPointer<AL_KactusAPI::ExpressionParser> expressionParser,
+        QWidget *parent);
+
+	//! The destructor.
+	virtual ~AddressSpaceGeneralEditor();
+
+    //! No copying. No assignment.
+    AddressSpaceGeneralEditor(const AddressSpaceGeneralEditor& other) = delete;
+    AddressSpaceGeneralEditor& operator=(const AddressSpaceGeneralEditor& other) = delete;
+
+	/*!
+     *  Check if the editor is in valid state and can be saved.
+	 *
+	 *    @return True if everything is ok.
+	 */
+	bool isValid() const;
+
+	/*!
+	 *  Read the settings from the address space model to the editor fields.
+	 *
+	 *    @param [in] masterInterfaceNames    A list of master interface names bound to this address space.
+	 */
+	void refresh(QStringList masterInterfaceNames);
+
+signals:
+
+	//! Emitted when the contents of one of the editor fields changes.
+	void signalContentChanged();
+
+    //! Emitted when the change in fields should be reflected in the visualization.
+    void graphicsChanged();
+
+	/*! Emitted when user changes the size of an addressable unit.
+	 *
+	 *    @param units The new addressable unit size.
+	*/
+	void addressableUnitsChanged(int units);
+
+	/*! Emitted when user changes the width of a row in address space.
+	 *
+	 *    @param width The new width of a row.
+	*/
+	void widthChanged(int width);
+
+	/*! Emitted when user changes the range of an address space.
+	 *
+	 *    @param range The new range as number of addressable units.
+	*/
+	void rangeChanged(QString const& range);
+    
+    /*!
+     *  Increase the amount of references to a parameter with a matching id.
+     *
+     *    @param [in] id      Id of the parameter, whose references are being increased.
+     */
+    void increaseReferences(QString id);
+
+    /*!
+     *  Decrease the amount of references to a parameter with a matching id.
+     *
+     *    @param [in] id      Id of the parameter, whose references are being increased.
+     */
+    void decreaseReferences(QString id);
+
+    /*!
+     *  Assign new address unit bits for address blocks.
+     *
+     *    @param [in] newAddressUnitBits  The new address unit bits.
+     */
+    void signalAssignNewAddressUnitBits(QString const&);
+
+private slots:
+
+	//! Handler for changes in addressable unit.
+    void slotAddrUnitChanged();
+
+	//! Handler for changes in width.
+    void slotWidthChanged();
+
+	//! Handler for changes in range.
+    void slotRangeChanged();
+
+    //! Handler for changes in range.
+    void slotIsPresentChanged();
+
+private:
+    
+    /*!
+     *  Set up the layout for the editor.
+     */
+    void setupLayout();
+
+    /*!
+     *  Formats a given expression to human-readable format.
+     *
+     *    @param [in] expression   The expression to format.
+     *
+     *    @return The formatted expression.
+     */
+    QString format(QString const& expression) const;
+
+    //-----------------------------------------------------------------------------
+    // Data.
+    //-----------------------------------------------------------------------------
+
+    //! The address space being edited.
+    QSharedPointer<AL_IPXACTModels::AddressSpace> addrSpace_;
+
+    //! The expression parser to use.
+    QSharedPointer<AL_KactusAPI::ExpressionParser> expressionParser_;
+
+	//! Editor to set the size of an addressable unit.
+	QLineEdit addrUnitEditor_;
+
+    //! Editor to set the range of the address space.
+    ExpressionEditor* rangeEditor_;
+
+	//! Editor to set the width of one row in address space.
+	ExpressionEditor* widthEditor_;
+
+    //! Editor to set the is presence property of address space.
+    ExpressionEditor* isPresentEditor_;
+
+    //! Label for the initiator/master interface binding(s).
+    QLabel* initiatorInterfaceBindingLabel_;
+};
+
+
+} // namespace AL_UI

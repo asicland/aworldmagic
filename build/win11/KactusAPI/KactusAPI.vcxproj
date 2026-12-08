@@ -1,0 +1,518 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{78EF3875-840F-4FC8-964D-77262692FBEF}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)'=='Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="QtSettings">
+    <QtInstall>6.2.4</QtInstall>
+    <QtModules>core</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core;gui;widgets;xml</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'" Label="QtSettings">
+    <QtInstall>6.2.4</QtInstall>
+    <QtModules>core</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core;gui;widgets;xml</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(Project_Dir)..\..\..\src_qt\;C:\QT\6.2.4\install\include\QtXml;C:\QT\6.2.4\install\include\QtWidgets;C:\QT\6.2.4\install\include\QtGui;$(Project_Dir)..\..\..\src_qt\Build;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(Project_Dir)..\..\..\src_qt\;C:\QT\6.2.4\install\include\QtXml;C:\QT\6.2.4\install\include\QtWidgets;C:\QT\6.2.4\install\include\QtGui;$(Project_Dir)..\..\..\src_qt\Build;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/MP /D "AL_KactusAPI_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeaderFile>KactusAPI/BuildOptions.h</PrecompiledHeaderFile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalOptions>/MP /D "AL_KactusAPI_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeaderFile>KactusAPI/BuildOptions.h</PrecompiledHeaderFile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+    </ClCompile>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>KACTUSAPI_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>KACTUSAPI_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>KACTUSAPI_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>KACTUSAPI_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\AbstractionTypeInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\AbstractParameterInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\AddressBlockExpressionsGatherer.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\AddressBlockInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\AddressSpaceExpressionsGatherer.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\BuildOptions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\BusInterfaceInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\BusInterfaceInterfaceFactory.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\BusInterfaceUtilities.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ComponentAndInstantiationsParameterFinder.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ComponentInstanceInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ComponentInstanceParameterFinder.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ComponentInstantiationInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ComponentInstantiationParameterFinder.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ComponentParameterFinder.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\utilities\BusDefinitionUtils.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\AbstractionDefinition\AbstractionDefinitionValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\BusDefinition\BusDefinitionValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Catalog\CatalogValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\AssertionValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\CellSpecificationValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\namevalidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\NMTokenValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\ParameterValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\ProtocolValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\TimingConstraintValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\common\ValueFormatter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\AbstractionTypeValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\AddressBlockValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\AddressSpaceValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\BusInterfaceValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\ChannelValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\ChoiceValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\ComponentGeneratorValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\ComponentValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\CPUValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\EnumeratedValueValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\FieldValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\FileSetValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\FileValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\IndirectInterfaceValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\InstantiationsValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryBlockValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryMapBaseValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryMapValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryReserve.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\OtherClockDriverValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\PortMapValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\PortTypeValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\PortValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\RegisterBaseValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\RegisterFileValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\RegisterValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\RemapStateValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\SubspaceMapValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Component\ViewValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\designConfiguration\DesignConfigurationValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\designConfiguration\InterconnectionConfigurationValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\designConfiguration\ViewConfigurationValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Design\AdHocConnectionValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Design\ComponentInstanceValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Design\DesignValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Design\InterconnectionValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\Document\DocumentValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\ApiDefinitionValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\ComDefinitionValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\SystemDesignConfigurationValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\SystemViewConfigurationValidator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\MessagePasser.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogGenerator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogSourceHighlight.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogWriterFactory\VerilogDocument.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogWriterFactory\VerilogWriterFactory.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogImporter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogInstanceParser.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogParameterParser.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogPortParser.cpp" />
+    <ClCompile Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogSyntax.cpp" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\AbstractionTypeInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\AbstractParameterInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\AddressBlockExpressionsGatherer.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\AddressBlockInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\AddressSpaceExpressionsGatherer.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\AdHocConnectionInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\BuildOptions.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\BuildOptionsH.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\BusInterfaceInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\BusInterfaceInterfaceFactory.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\BusInterfaceUtilities.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\CLIGenerator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\CommonInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ComponentAndInstantiationsParameterFinder.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ComponentInstanceInterface.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ComponentInstanceParameterFinder.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ComponentInstantiationInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ComponentInstantiationParameterFinder.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ComponentParameterFinder.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\utilities\BusDefinitionUtils.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\AbstractionDefinition\AbstractionDefinitionValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\BusDefinition\BusDefinitionValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Catalog\CatalogValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\common\AssertionValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\common\CellSpecificationValidator.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\Validators\common\namevalidator.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\Validators\common\NMTokenValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\common\ParameterValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\common\ProtocolValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\common\TimingConstraintValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\common\ValueFormatter.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\AbstractionTypeValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\AddressBlockValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\AddressSpaceValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\BusInterfaceValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\ChannelValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\ChoiceValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\ComponentGeneratorValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\ComponentValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\CPUValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\EnumeratedValueValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\FieldValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\FileSetValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\FileValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\IndirectInterfaceValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\InstantiationsValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryBlockValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryMapBaseValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryMapValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\MemoryReserve.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\OtherClockDriverValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\PortMapValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\PortTypeValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\PortValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\RegisterBaseValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\RegisterFileValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\RegisterValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\RemapStateValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\SubspaceMapValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Component\ViewValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\designConfiguration\DesignConfigurationValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\designConfiguration\InterconnectionConfigurationValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\designConfiguration\ViewConfigurationValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Design\AdHocConnectionValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Design\ComponentInstanceValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Design\DesignValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Design\InterconnectionValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Document\DocumentValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\Header.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\ApiDefinitionValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\ComDefinitionValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\SystemDesignConfigurationValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\kactusExtensions\SystemViewConfigurationValidator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Validators\ValidateAliases.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogInstanceParser.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogParameterParser.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogPortParser.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogSyntax.h" />
+    <QtMoc Include="..\..\..\src_qt\Plugins\VerilogImport\VerilogImporter.h" />
+    <QtMoc Include="..\..\..\src_qt\Plugins\PluginSystem\GeneratorPlugin\MessagePasser.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogWriterFactory\VerilogDocument.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogWriterFactory\VerilogWriterFactory.h" />
+    <QtMoc Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogGenerator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Header.h" />
+    <ClInclude Include="..\..\..\src_qt\Plugins\VerilogGenerator\VerilogSourceHighlight.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ConsoleMediator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\DesignParameterFinder.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\DocumentFileAccess.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ExpressionFormatter.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ExpressionFormatterFactory.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ExpressionFormatterFactoryImplementation.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ExpressionParser.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ExpressionSupport.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\FieldExpressionsGatherer.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\FieldInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\FileBuilderInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\FileHandler.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\FileInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\FileSetInterface.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\hierarchyitem.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\hierarchymodel.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Highlighter.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\HighlightSource.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\IGeneratorPlugin.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ImportColors.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ImportHighlighter.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ImportPlugin.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ImportRunner.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\IncludeImportPlugin.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\InterconnectionInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\IPlugin.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\IPluginUtility.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\IPXactSystemVerilogParser.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ISourceAnalyzerPlugin.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\KactusAPI.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\KactusAPIGlobal.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\KactusColors.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\GlobalLibraryHandler.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\LibraryInterface.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\LibraryItem.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\LibraryLoader.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\LibraryTreeModel.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ListParameterFinder.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MasterPortInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MemoryBlockInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MemoryMapExpressionsGatherer.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MemoryMapInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MemoryRemapExpressionGatherer.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MessageMediator.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ModelParameterSource.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ModelParameterVisualizer.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ModuleParameterInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\MultipleParameterFinder.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\NameGroupInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\NullParser.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ParameterCache.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ParameterFinder.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ParameterizableInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ParametersInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\PluginManager.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\PluginSettingsModel.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\PluginUtilityAdapter.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\PortAbstractionInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\PortMapInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\PortsInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\Project.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ProjectDesignHandler.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ProjectInterface.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ProjectItem.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ProjectLoader.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ProjectTreeExModel.h" />
+    <QtMoc Include="..\..\..\src_qt\KactusAPI\ProjectTreeModel.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </QtMoc>
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\RegisterExpressionsGatherer.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\RegisterFileExpressionsGatherer.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\RegisterInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\ResetInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\SubspaceMapInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\SystemVerilogExpressionParser.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\SystemVerilogSyntax.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\TagManager.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\TransparentBridgeInterface.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\utils.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\version.h" />
+    <ClInclude Include="..\..\..\src_qt\KactusAPI\VersionHelper.h" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\AdHocConnectionInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\CommonInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ConsoleMediator.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\DesignParameterFinder.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\DocumentFileAccess.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ExpressionFormatter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ExpressionFormatterFactoryImplementation.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\FieldExpressionsGatherer.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\FieldInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\FileBuilderInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\FileHandler.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\FileInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\FileSetInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\hierarchyitem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\hierarchymodel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ImportHighlighter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ImportRunner.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\InterconnectionInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\IPXactSystemVerilogParser.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\KactusAPI.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\GlobalLibraryHandler.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\LibraryItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\LibraryLoader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\LibraryTreeModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ListParameterFinder.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\MasterPortInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\MemoryBlockInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\MemoryMapExpressionsGatherer.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\MemoryMapInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\MemoryRemapExpressionGatherer.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ModuleParameterInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\MultipleParameterFinder.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\NameGroupInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\NullParser.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ParameterCache.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ParameterizableInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ParametersInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\PluginManager.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\PluginUtilityAdapter.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\PortAbstractionInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\PortMapInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\PortsInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\Project.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ProjectDesignHandler.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ProjectItem.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ProjectLoader.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ProjectTreeExModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ProjectTreeModel.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\RegisterExpressionsGatherer.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\RegisterFileExpressionsGatherer.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\RegisterInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\ResetInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\SubspaceMapInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\SystemVerilogExpressionParser.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\TagManager.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\TransparentBridgeInterface.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\utils.cpp" />
+    <ClCompile Include="..\..\..\src_qt\KactusAPI\VersionHelper.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AL_Comm\AL_Comm.vcxproj">
+      <Project>{52f4e646-0176-4f14-864d-62eb7735754d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\IPXACTmodels\IPXACTmodels.vcxproj">
+      <Project>{e389ef70-8c65-4b67-a993-ce02bfadcc54}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Plugins\Plugins.vcxproj">
+      <Project>{c3356738-03c5-44aa-905c-ec947ce5a3c7}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

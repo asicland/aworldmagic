@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    QXlsx consumer settings (import). Import after QXlsxVersion.props.
+    Added: 02.09.2026
+    Changed: 23.09.2026 — win11/MSVC 14.38: define stdext=stdext so QXlsx
+    xlsxglobal.h skips `#define stdext ::std` before <iterator> (C2061).
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)QXlsxVersion.props" Condition="'$(QXlsxVersionDir)' == ''" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(QXlsxHeaderRoot);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>stdext=stdext;QXlsx_SHAREDLIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+  </ItemDefinitionGroup>
+</Project>

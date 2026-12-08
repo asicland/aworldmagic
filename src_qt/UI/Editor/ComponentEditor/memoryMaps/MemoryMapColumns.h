@@ -1,0 +1,36 @@
+//-----------------------------------------------------------------------------
+// File: MemoryMapColumns.h
+//-----------------------------------------------------------------------------
+// Project: Kactus2
+// Author: Esko Pekkarinen
+// Date: 26.02.2015
+//
+// Description:
+// Common declarations for editing memory map table columns.
+//-----------------------------------------------------------------------------
+
+#pragma once
+
+namespace AL_UI
+{
+
+    namespace MemoryMapColumns
+    {
+        //! Defines the columns for the memory map table.
+        enum Column
+        {
+            NAME_COLUMN = 0,
+            BASE_COLUMN,
+            RANGE_COLUMN,
+            WIDTH_COLUMN,
+            USAGE_COLUMN,
+            ACCESS_COLUMN,
+            VOLATILE_COLUMN,
+            IS_PRESENT,
+            DESCRIPTION_COLUMN,
+            COLUMN_COUNT
+        };
+    }
+
+}; // end of 'namespace AL_UI'
+

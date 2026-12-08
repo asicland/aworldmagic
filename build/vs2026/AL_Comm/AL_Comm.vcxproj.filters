@@ -1,0 +1,1330 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{4f95a1b7-d905-4ba4-954c-26b10f6a4b7b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData">
+      <UniqueIdentifier>{9e9b485c-f92c-451d-8a96-3097679f049f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\ini">
+      <UniqueIdentifier>{daa254ed-baef-4433-bba0-334e10649ec8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\ini\Asicland">
+      <UniqueIdentifier>{d1245d77-c154-4336-ae75-5b434dec491e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm">
+      <UniqueIdentifier>{9b9ad915-7d7a-4f9c-9fcd-3e2134adb5af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm">
+      <UniqueIdentifier>{83c8b8e3-575f-41f7-84de-c848614e286e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\Behavior">
+      <UniqueIdentifier>{82ca185c-75f4-4cde-acf5-663c4b3024c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\_AwmConst">
+      <UniqueIdentifier>{a48f0bb9-0a34-4295-9c2e-c0d4f3648d3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\expresssions">
+      <UniqueIdentifier>{ebe99c66-c89f-4058-8804-3cb21332a833}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic">
+      <UniqueIdentifier>{f965dcab-d44d-4ed3-b29b-0a2af3f24169}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core">
+      <UniqueIdentifier>{4f955e68-f229-47cd-819f-c69c34f5e33d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\bin">
+      <UniqueIdentifier>{c8010109-4113-430e-af19-5b00efb38d90}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\_BuildOption">
+      <UniqueIdentifier>{521e76f5-f8d0-47c9-9e91-3c5c41aa18e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project">
+      <UniqueIdentifier>{dfa6d7b9-26a5-486b-ba9b-6d703efa78ab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem">
+      <UniqueIdentifier>{b62cd535-188a-4a6c-bf3f-5ac39c0fe847}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs">
+      <UniqueIdentifier>{67d5d93b-1c7b-4fde-91ed-c2b6664486d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi">
+      <UniqueIdentifier>{f47e1055-4707-4e06-8bd9-ab0fbf8681e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system">
+      <UniqueIdentifier>{71c99235-c695-4311-a17c-61a6270be1bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi">
+      <UniqueIdentifier>{2a95640e-63f1-465e-9fcd-5a0163ca72a2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0">
+      <UniqueIdentifier>{26b797eb-d863-47d1-8f46-a4c0834b36de}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa">
+      <UniqueIdentifier>{71b79085-a28e-40ea-9e0c-7b7e5c85c470}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\library">
+      <UniqueIdentifier>{eb60c921-3dcd-4a83-87f5-2aec8947e3b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\library\micron">
+      <UniqueIdentifier>{74a509c5-6481-4a78-b3fd-fe30cb9376a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\library\micron\model">
+      <UniqueIdentifier>{ef3cace1-ed85-46df-9815-ab2db606f71b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx">
+      <UniqueIdentifier>{58541686-c2d0-488b-a99d-4fcddc536866}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6">
+      <UniqueIdentifier>{10f25a25-9e71-438e-8e9c-4fb5d5802a73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native">
+      <UniqueIdentifier>{22742634-05c8-4bb8-b230-b4f4d55f2dc3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl">
+      <UniqueIdentifier>{de06fe42-dd7d-4ebd-ac27-7ff95c1f4fa5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include">
+      <UniqueIdentifier>{7687d317-8abf-4b0d-8762-6fb6dd819975}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\Utils">
+      <UniqueIdentifier>{a61965d7-d1ef-4a73-8b81-8dd1269b379a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\Utils\String">
+      <UniqueIdentifier>{044e81b5-f45c-438d-8139-5dc67f5ea200}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\output">
+      <UniqueIdentifier>{df5bc9ad-76d9-4347-b847-6a4d09f3e9dd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\output\synthesis">
+      <UniqueIdentifier>{d8ffef9b-85e7-412e-8845-6afe824c2f9e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\output\synthesis\list">
+      <UniqueIdentifier>{1f7f2ee7-d33e-4c6c-870a-7d0bcbcee2af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\_AAAA">
+      <UniqueIdentifier>{201301c5-2f06-40f2-834a-f5b5fb994b7e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\designs">
+      <UniqueIdentifier>{01bc6328-beaf-4377-aaa7-30f5a3867e29}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\designs\roa">
+      <UniqueIdentifier>{891ddb97-e051-4c48-bea3-0814280090e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\designs\roa\platform">
+      <UniqueIdentifier>{386da632-6057-42ee-a260-97a7a835cded}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa">
+      <UniqueIdentifier>{e21584c0-0e73-4b87-93ce-59b46c7112ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa\1.0">
+      <UniqueIdentifier>{1dcecc21-09da-4265-a4fc-a12cfa5ad3c9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\designs\roa\system">
+      <UniqueIdentifier>{359e417c-da5a-4c31-a75a-faec056aabad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa">
+      <UniqueIdentifier>{42990221-f381-402f-8749-12ee43e55516}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa\1.0">
+      <UniqueIdentifier>{147414eb-2a00-481f-9e32-db1fa5cba7d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\designs\roa\chip">
+      <UniqueIdentifier>{001c76f7-5565-452b-a5a1-31977992ca1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa">
+      <UniqueIdentifier>{c2a69f99-bb7c-46d4-b71d-1cf75132ed29}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa\1.0">
+      <UniqueIdentifier>{978c8e4e-32b1-44a9-ad50-e83525faab2e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\bin\win">
+      <UniqueIdentifier>{340830a3-5a85-4ae8-bbe5-3884e242a4c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\bin\win\awm">
+      <UniqueIdentifier>{daad95b6-0318-4aa4-aeaf-a038cd857a36}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\library">
+      <UniqueIdentifier>{76f4262b-e2bd-48a5-bc95-286bf92441bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\library\amba.com">
+      <UniqueIdentifier>{87cf7c22-904a-4dee-a957-6570dc399073}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\library\asicland">
+      <UniqueIdentifier>{011e27ca-7afa-46dd-ad9d-c8008e4fa83b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project">
+      <UniqueIdentifier>{561bb086-a095-4329-8e10-689c382f8901}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3">
+      <UniqueIdentifier>{3416e94e-17ae-48ee-8200-fc5794d64ce3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\simulation">
+      <UniqueIdentifier>{6f4183ba-bf38-4d68-8115-17756dca9d6b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase">
+      <UniqueIdentifier>{3b803ed0-3cb8-4d99-970f-d786a4651ffc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset">
+      <UniqueIdentifier>{526525ae-7232-4b6d-a235-9164a79ec10d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output">
+      <UniqueIdentifier>{0b67ef2f-a0c2-4c3f-83fe-c77f2ef4fcb7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input">
+      <UniqueIdentifier>{95afef45-f60c-476c-a1f9-797d244b365e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\sh">
+      <UniqueIdentifier>{c5b85e04-8be9-454c-baba-47a08fbfe515}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\sh\remote">
+      <UniqueIdentifier>{5da40543-4c7a-44e8-b4ed-02a8c5d3b35f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\simulation">
+      <UniqueIdentifier>{858c103b-8cb5-44fb-a5d6-88aeaa0986b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis">
+      <UniqueIdentifier>{5558ba26-d64c-491f-8732-1133b2895f20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\synthesis">
+      <UniqueIdentifier>{d41295bb-4e02-4f11-935a-c0851235bfc6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\synthesis\analyze">
+      <UniqueIdentifier>{767f4a09-5d7d-4d31-afb5-498be606f626}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\designs">
+      <UniqueIdentifier>{c0a62324-750b-4a34-be75-78f39ea27d25}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3">
+      <UniqueIdentifier>{62165a41-aadf-494f-9929-e3425450d587}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip">
+      <UniqueIdentifier>{ae22601d-ea03-40ee-b510-28b114fb2dc9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3">
+      <UniqueIdentifier>{883626d6-3577-4990-b74e-c2056e0a2cfe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3\1.0">
+      <UniqueIdentifier>{14be0379-58fa-4174-8e61-3acc71489753}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform">
+      <UniqueIdentifier>{43a1a1ef-3c16-4620-92bf-43440aa5abea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3">
+      <UniqueIdentifier>{3e4524a5-e7f0-4d70-969d-b9127d85d043}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3\1.0">
+      <UniqueIdentifier>{34d09c12-c75b-4cb3-b0fd-7aafd76d94df}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system">
+      <UniqueIdentifier>{871bdfa2-3450-4f04-9a91-339a07e5df2d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3">
+      <UniqueIdentifier>{79906571-9480-41da-8c1b-9032816e57bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3\1.0">
+      <UniqueIdentifier>{d8aef48d-7b16-4a8b-b020-8fb0f75c757e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\synthesis\output">
+      <UniqueIdentifier>{beea06b7-1e51-4473-8e7c-1defc80f2e29}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\synthesis\output\dcshell">
+      <UniqueIdentifier>{c4d954cf-0ae5-463c-899b-fb90de2563a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library">
+      <UniqueIdentifier>{af8b5933-9a21-4513-aee3-db6d75989b93}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com">
+      <UniqueIdentifier>{2e6c1374-ec19-4b5f-a6b6-6264c8cfd2b6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu">
+      <UniqueIdentifier>{d602456a-3cf4-4fed-9c41-80b006438db0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION">
+      <UniqueIdentifier>{d0aac9b5-71c1-43f5-a9e0-a115a9066664}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1">
+      <UniqueIdentifier>{28caef38-4679-4282-a753-ff60759d1314}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native">
+      <UniqueIdentifier>{a67e7684-f99e-4817-8f14-aced186b122b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix">
+      <UniqueIdentifier>{39a25055-3985-4c12-8287-5ef5aefe7fb7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog">
+      <UniqueIdentifier>{0cb0caf3-6fc9-4d2d-8bf5-9b5c08ed3d5d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap">
+      <UniqueIdentifier>{fa620b5d-e30f-4c71-99c8-42bcd5e906ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog">
+      <UniqueIdentifier>{786e387c-51cf-42c5-a055-7ec8f8e77972}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland">
+      <UniqueIdentifier>{1d96e2cb-68bb-45b8-b5fc-987ad46b0ab5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip">
+      <UniqueIdentifier>{c77b373f-894e-4f26-9f3b-0e2a6206afa4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100">
+      <UniqueIdentifier>{2e143ae4-5e24-4d63-a3a5-472efd5ab36d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0">
+      <UniqueIdentifier>{8e8e349a-aaa6-41fd-b144-9e6334a6a3d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl">
+      <UniqueIdentifier>{6100be0d-8a53-48ba-9692-f63689c86c4d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\shared">
+      <UniqueIdentifier>{d0f8edb7-4cb2-4b6d-8d46-f63a9a36bd8e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100">
+      <UniqueIdentifier>{e594c770-9d9d-4365-a3d0-50a8ba332988}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0">
+      <UniqueIdentifier>{1b169573-d610-4394-b44c-bf9eb6d3d0d0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl">
+      <UniqueIdentifier>{96cd3ce9-a0f9-4525-83de-5bd86bac2f15}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\shared">
+      <UniqueIdentifier>{4ba1c64c-c041-4f2a-8d4c-0433e71cc43f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\andes">
+      <UniqueIdentifier>{b32a8811-1764-4514-b4ac-dacb699afb6e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\andes\ip">
+      <UniqueIdentifier>{745bb194-b48a-4a20-aa48-26822f1baa0e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\andes\ip\macro">
+      <UniqueIdentifier>{9d4832d5-6471-4060-8b53-ef9e0ae0989f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model">
+      <UniqueIdentifier>{23067b30-ab8e-44d4-b837-55ad3cc948e1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\clk_gen_for_chip">
+      <UniqueIdentifier>{2020be57-f279-494f-b263-e20e42b2d4f5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\clk_gen_for_chip\1.0">
+      <UniqueIdentifier>{902af3f5-08fb-42db-b842-09458e5430c5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\clk_gen_for_chip\1.0\native">
+      <UniqueIdentifier>{ddc36db2-c6b0-4dec-9ef7-a12646c23c4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\clk_gen_for_chip\1.0\native\hdl">
+      <UniqueIdentifier>{99807c43-156b-408c-902e-30008355a2d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\dump">
+      <UniqueIdentifier>{94ddc233-c39c-4b65-8b48-c681a0e90e10}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\dump\1.0">
+      <UniqueIdentifier>{e4b9b31e-bb45-4464-89b2-9c74bee721a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\dump\1.0\native">
+      <UniqueIdentifier>{da879c16-e46f-4a08-a797-f58935f47a8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\dump\1.0\native\hdl">
+      <UniqueIdentifier>{db7934f9-c29b-4048-ba43-28492d121f96}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top">
+      <UniqueIdentifier>{655a6465-31b7-45e6-b2a8-6250fc286376}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0">
+      <UniqueIdentifier>{76de6e7e-7eeb-4a66-878e-cd3cf3c454ce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0\native">
+      <UniqueIdentifier>{9a80035f-8a76-4def-b38f-a65525296b7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0\native\hdl">
+      <UniqueIdentifier>{82bc0be9-212f-480c-9374-240043c685cf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\_AwmConsole">
+      <UniqueIdentifier>{5d776413-0a3f-42ae-a678-742bfa09df21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1">
+      <UniqueIdentifier>{c2873254-a090-4a13-981d-4bbc9b60862e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool">
+      <UniqueIdentifier>{a48c94a5-bd05-4fb1-ae83-0274d29d77f6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin">
+      <UniqueIdentifier>{3a83675f-fd01-499c-b406-f374c175b163}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\sdc_generation">
+      <UniqueIdentifier>{8440ce36-4d56-4def-a365-aaa643561c3d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl">
+      <UniqueIdentifier>{b38aa6c6-d356-4213-8680-5770bae57843}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl">
+      <UniqueIdentifier>{1c6a4b72-e6c3-41cf-83ec-4ca23a07376d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim">
+      <UniqueIdentifier>{9ce23e79-b355-4ae1-951a-0aab80a14673}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\sim">
+      <UniqueIdentifier>{b43340db-1e6b-43c8-8673-d79d3834e027}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source">
+      <UniqueIdentifier>{a72c5934-fd38-41d2-9ee0-9c811c8e32e5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\Props">
+      <UniqueIdentifier>{a28d3662-bd64-4eb9-88fd-583e97e17f43}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\Props\Project">
+      <UniqueIdentifier>{3041bd9a-f14c-41d5-8d92-bd3938bb27e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\Validation">
+      <UniqueIdentifier>{b7e4c2a1-9f3d-4e8a-a1b2-6c5d4e3f2a10}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\Validation\Project">
+      <UniqueIdentifier>{c8f5d3b2-0a4e-5f9b-b2c3-7d6e5f4a3b21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\Validation\Design">
+      <UniqueIdentifier>{d9a6e4c3-1b5f-6a0c-c3d4-8e7f6a5b4c32}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case">
+      <UniqueIdentifier>{fd388dcd-e2cf-4413-953e-86d17dd8f737}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test">
+      <UniqueIdentifier>{6f1d63ef-908b-4129-a62a-28dbea17d256}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\library">
+      <UniqueIdentifier>{c189bc61-f548-43dc-b222-f1424c14ee71}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\library\uart">
+      <UniqueIdentifier>{9b66ea2f-b0be-4a53-a830-054248ab829e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\library\uart\dv">
+      <UniqueIdentifier>{ea50d9da-a7f4-4f02-bcf1-18b3aabe4a6d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\library\uart\dv\models">
+      <UniqueIdentifier>{9598fac1-e51a-47c6-8e42-7a119d371f8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\tempalte_cm3_awm">
+      <UniqueIdentifier>{dff5a0f1-1ea6-4f0a-afe6-140f0b54d278}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\tempalte_cm3_awm\libraray">
+      <UniqueIdentifier>{584baaec-a920-4835-a201-4c55c3c1a6f0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\tempalte_cm3_awm\libraray\asicland">
+      <UniqueIdentifier>{07c258b7-306b-4062-9514-b7c7dc289b0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\tempalte_cm3_awm\libraray\asicland\model">
+      <UniqueIdentifier>{920fb32f-5abf-4780-8bd4-628186f9962f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\tempalte_cm3_awm\libraray\asicland\model\uart_sim_top">
+      <UniqueIdentifier>{7e03e50e-8a14-46e3-bbfb-681e3ec42bc5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\tempalte_cm3_awm\libraray\asicland\model\uart_sim_top\1.0">
+      <UniqueIdentifier>{415090e7-36d9-4291-8725-c7f6012eac7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\tempalte_cm3_awm\libraray\asicland\model\uart_sim_top\1.0\native">
+      <UniqueIdentifier>{0608b668-0e38-41c5-a8ac-e513e3ba87f6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1\tempalte_cm3_awm\libraray\asicland\model\uart_sim_top\1.0\native\hdl">
+      <UniqueIdentifier>{70c43850-14d8-4868-a641-1f09d391ac51}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\Synopsys">
+      <UniqueIdentifier>{d620fefc-efac-4faa-b09a-92b230a70508}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\Synopsys\Verdi">
+      <UniqueIdentifier>{0e85246d-56e6-4ff3-be7c-dadb6f8d87f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1_1">
+      <UniqueIdentifier>{33db4539-d1d7-4e41-b749-93daaf7bb25d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1_1\template_cm3_awm">
+      <UniqueIdentifier>{538d99a5-19a7-4504-a671-0f2e66be51e4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1_1\template_cm3_awm\library">
+      <UniqueIdentifier>{21ed33b5-5cef-4e32-a8de-ce46a43b2db0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1_1\template_cm3_awm\library\arm.com">
+      <UniqueIdentifier>{9da1361c-b9df-4a30-b19e-e09f6ec3c623}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1_1\template_cm3_awm\library\arm.com\cpu">
+      <UniqueIdentifier>{4a7e6c10-a04c-411c-bc14-0e1f6e655cc7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1_1\template_cm3_awm\library\arm.com\cpu\CORTEXM3INTEGRATION">
+      <UniqueIdentifier>{447cb437-ac96-4bea-b714-6656744aa973}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AWorldMagicData\AMagic\core\project\template_cm3_v1_1\template_cm3_awm\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1">
+      <UniqueIdentifier>{f7b6a9c9-4b1c-4c4a-8dce-886c241ef5e5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\Verilog">
+      <UniqueIdentifier>{31dc2127-a4b0-4509-b1af-0a23d7f64ebf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\Verilog\Naja">
+      <UniqueIdentifier>{8cb2d5f5-e93b-40bd-a638-2eb19f2937c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\Utils\_AAAAA">
+      <UniqueIdentifier>{c6571fd0-03be-4955-9bcc-24e76ea1ae8f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Comm\_AwmSignal">
+      <UniqueIdentifier>{6972929d-a3ba-4881-84d3-30b4b26fea43}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Behavior\Base.hpp">
+      <Filter>src_mvvm\AL_Comm\Behavior</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Behavior\ClsBehavior_Linux.hpp">
+      <Filter>src_mvvm\AL_Comm\Behavior</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Behavior\ClsBehavior_Win.hpp">
+      <Filter>src_mvvm\AL_Comm\Behavior</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\expressions\utilities.h">
+      <Filter>src_mvvm\AL_Comm\expresssions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\NameGenerationPolicy.h">
+      <Filter>src_mvvm\AL_Comm</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConst_Linux.hpp">
+      <Filter>src_mvvm\AL_Comm\_AwmConst</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConst_Win.hpp">
+      <Filter>src_mvvm\AL_Comm\_AwmConst</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConst.h">
+      <Filter>src_mvvm\AL_Comm\_AwmConst</Filter>
+    </ClInclude>
+    <ClInclude Include="AL_Comm.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\BuildOptions.h">
+      <Filter>src_mvvm\AL_Comm\_BuildOption</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\VLNV.h">
+      <Filter>src_mvvm\AL_Comm</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include\Decoders.h">
+      <Filter>AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include\DevParam.h">
+      <Filter>AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include\PLRSDetectors.h">
+      <Filter>AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include\StackDecoder.h">
+      <Filter>AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include\TimingData.h">
+      <Filter>AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include\UserData.h">
+      <Filter>AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\BuildOptionsH.h">
+      <Filter>src_mvvm\AL_Comm\_BuildOption</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Utils\String\Filter.h">
+      <Filter>src_mvvm\AL_Comm\Utils\String</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmClass.h">
+      <Filter>src_mvvm\AL_Comm</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset\GPIO.h">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset\roa.h">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output\roa.h">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output\GPIO.h">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input\roa.h">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input\GPIO.h">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConsole.h">
+      <Filter>src_mvvm\AL_Comm\_AwmConsole</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConsole_Win.hpp">
+      <Filter>src_mvvm\AL_Comm\_AwmConsole</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConsole_Linux.hpp">
+      <Filter>src_mvvm\AL_Comm\_AwmConsole</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\AwmProperties_Linux.hpp">
+      <Filter>src_mvvm\AL_Comm\Props</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\AwmPropertiesDefine.h">
+      <Filter>src_mvvm\AL_Comm\Props</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\RepoMacroPathResolve.h">
+      <Filter>src_mvvm\AL_Comm\Props</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Base_prj.h">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default.h">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Origin.h">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_awm.h">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_design.h">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_impl.h">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_sim.h">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_tool.h">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Define.h">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Validation\Project\Create.h">
+      <Filter>src_mvvm\AL_Comm\Validation\Project</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Validation\Design\Create.h">
+      <Filter>src_mvvm\AL_Comm\Validation\Design</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\GPIO.h">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\roa.h">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\UART.h">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Synopsys\Verdi\HierarchyNode.h">
+      <Filter>src_mvvm\AL_Comm\Synopsys\Verdi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Synopsys\Verdi\HierarchyTree.h">
+      <Filter>src_mvvm\AL_Comm\Synopsys\Verdi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Verilog\Naja\VerilogTypes.h">
+      <Filter>src_mvvm\AL_Comm\Verilog\Naja</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Verilog\Naja\VerilogPreprocessor.h">
+      <Filter>src_mvvm\AL_Comm\Verilog\Naja</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_doc.h">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmAppLifecycle.h">
+      <Filter>src_mvvm\AL_Comm</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Utils\AL_QWidget.h">
+      <Filter>src_mvvm\AL_Comm\Utils\_AAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Utils\CopyPathToClipboard.h">
+      <Filter>src_mvvm\AL_Comm\Utils\_AAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Utils\OpenContainingFolder.h">
+      <Filter>src_mvvm\AL_Comm\Utils\_AAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Utils\OpenLocalFile.h">
+      <Filter>src_mvvm\AL_Comm\Utils\_AAAAA</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\AwmConsole_LinuxTerminalHost.hpp">
+      <Filter>src_mvvm\AL_Comm\_AwmConsole</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src\BuildOptions_Win.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\BuildOptions_CentOS7.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\BuildOptions_Ubuntu22.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Behavior\Base.cpp">
+      <Filter>src_mvvm\AL_Comm\Behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Behavior\ClsBehavior_Linux.cpp">
+      <Filter>src_mvvm\AL_Comm\Behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Behavior\ClsBehavior_Win.cpp">
+      <Filter>src_mvvm\AL_Comm\Behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\expressions\utilities.cpp">
+      <Filter>src_mvvm\AL_Comm\expresssions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\NameGenerationPolicy.cpp">
+      <Filter>src_mvvm\AL_Comm</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConst.cpp">
+      <Filter>src_mvvm\AL_Comm\_AwmConst</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConst_Linux.cpp">
+      <Filter>src_mvvm\AL_Comm\_AwmConst</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConst_Win.cpp">
+      <Filter>src_mvvm\AL_Comm\_AwmConst</Filter>
+    </ClCompile>
+    <ClCompile Include="AL_Comm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\BuildOptions.cpp">
+      <Filter>src_mvvm\AL_Comm\_BuildOption</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\VLNV.cpp">
+      <Filter>src_mvvm\AL_Comm</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Utils\String\Filter.cpp">
+      <Filter>src_mvvm\AL_Comm\Utils\String</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Validation\Project\Create_Project.cpp">
+      <Filter>src_mvvm\AL_Comm\Validation\Project</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Validation\Design\Create_Design.cpp">
+      <Filter>src_mvvm\AL_Comm\Validation\Design</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmClass.cpp">
+      <Filter>src_mvvm\AL_Comm</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset\GPIO.c">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset\main.c">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output\GPIO.c">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output\main.c">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input\GPIO.c">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input\main.c">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConsole.cpp">
+      <Filter>src_mvvm\AL_Comm\_AwmConsole</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConsole_Linux.cpp">
+      <Filter>src_mvvm\AL_Comm\_AwmConsole</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConsole_Win.cpp">
+      <Filter>src_mvvm\AL_Comm\_AwmConsole</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\AwmPropertiesProjectRemote.cpp">
+      <Filter>src_mvvm\AL_Comm\Props</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\AwmProperties.cpp">
+      <Filter>src_mvvm\AL_Comm\Props</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\RepoMacroPathResolve.cpp">
+      <Filter>src_mvvm\AL_Comm\Props</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\AwmProperties_Linux.cpp">
+      <Filter>src_mvvm\AL_Comm\Props</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\AwmProperties_Win.cpp">
+      <Filter>src_mvvm\AL_Comm\Props</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\AwmPropertiesProjectDefault.cpp">
+      <Filter>src_mvvm\AL_Comm\Props</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Base_prj.cpp">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default.cpp">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Origin.cpp">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_awm.cpp">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_design.cpp">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_impl.cpp">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_sim.cpp">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_tool.cpp">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\GPIO.c">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\main.c">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\UART.c">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Synopsys\Verdi\HierarchyNode.cpp">
+      <Filter>src_mvvm\AL_Comm\Synopsys\Verdi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Synopsys\Verdi\HierarchyTree.cpp">
+      <Filter>src_mvvm\AL_Comm\Synopsys\Verdi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Verilog\Naja\VerilogTypes.cpp">
+      <Filter>src_mvvm\AL_Comm\Verilog\Naja</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Verilog\Naja\VerilogPreprocessor.cpp">
+      <Filter>src_mvvm\AL_Comm\Verilog\Naja</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_doc.cpp">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmAppLifecycle.cpp">
+      <Filter>src_mvvm\AL_Comm</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Utils\AL_QWidget.cpp">
+      <Filter>src_mvvm\AL_Comm\Utils\_AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Utils\CopyPathToClipboard.cpp">
+      <Filter>src_mvvm\AL_Comm\Utils\_AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Utils\OpenContainingFolder.cpp">
+      <Filter>src_mvvm\AL_Comm\Utils\_AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Utils\OpenLocalFile.cpp">
+      <Filter>src_mvvm\AL_Comm\Utils\_AAAAA</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmConsole_LinuxTerminalHost.cpp">
+      <Filter>src_mvvm\AL_Comm\_AwmConsole</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\AwmSignal.cpp">
+      <Filter>src_mvvm\AL_Comm\_AwmSignal</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutLinux_hthwang.ini">
+      <Filter>AWorldMagicData\ini\Asicland</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutWin_FEAU71A.ini">
+      <Filter>AWorldMagicData\ini\Asicland</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutWin_hthwang.ini">
+      <Filter>AWorldMagicData\ini\Asicland</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutWin_V7O3CF1.ini">
+      <Filter>AWorldMagicData\ini\Asicland</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutWin_V42K018.ini">
+      <Filter>AWorldMagicData\ini\Asicland</Filter>
+    </None>
+    <None Include="..\..\..\.gitignore" />
+    <None Include="..\..\..\..\AWorldMagicData\bin\.gitignore">
+      <Filter>AWorldMagicData\bin</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\N25Qxxx.v">
+      <Filter>AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native\hdl\N25Qxxx-merge.v">
+      <Filter>AWorldMagicData\AMagic\project\roa\library\micron\model\N25Qxxx\1.6\native</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOutWin_Kactus2.ini">
+      <Filter>AWorldMagicData\ini\Asicland</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\output\synthesis\list\system_rtl.f">
+      <Filter>AWorldMagicData\AMagic\project\roa\output\synthesis\list</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\platform_rtl.f">
+      <Filter>AWorldMagicData\AMagic\project\roa\_AAAA</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa\1.0\platform_for_roa.v">
+      <Filter>AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa\1.0</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa\1.0\system_for_roa.v">
+      <Filter>AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa\1.0</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa\1.0\chip_for_roa.v">
+      <Filter>AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa\1.0</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\ini\Asicland\BaseLayOut.ini">
+      <Filter>AWorldMagicData\ini\Asicland</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset\Makefile">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output\Makefile">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input\Makefile">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\simulation\testcaseregression.config">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\simulation</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\simulation\maketestbench.config">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\simulation</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\simulation\testcasebuild.config">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\simulation</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\synopsys.config">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\dc_main.tcl">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\analyze.tcl">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\analyze.config">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\synthesis\analyze\system_rtl.f">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\synthesis\analyze</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3\1.0\chip_for_template_cm3.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3\1.0</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3\1.0\platform_for_template_cm3.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3\1.0</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3\1.0\system_for_template_cm3.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3\1.0</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\elaborate.config">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\elaborate.tcl">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\compile.tcl">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis\compile.config">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\sh\remote\synthesis</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_undefs.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_bus_matrix.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_bit_master.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_decode_dap.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_decode_dcore.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_decode_icore.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_defs.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_input_stage_dap.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_input_stage_dcore.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_input_stage_icore.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_output_stage_dcode.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_output_stage_icode.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_output_stage_ppb.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog\cm3_mtx_output_stage_sys.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_bus_matrix\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog\cm3_dap_ahb_ap_undefs.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog\cm3_dap_ahb_ap.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog\cm3_dap_ahb_ap_defs.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog\cm3_dap_ahb_ap_mst.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog\cm3_dap_ahb_ap_slv.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog\cm3_dap_ahb_ap_sync.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\native\cm3_dap_ahb_ap\verilog</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_sync_p2p.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_ahbif_ctrl.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_arbiter.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_async_fifo_clr.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_ctrl.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_eilmif_ctrl.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_fifo.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_qspiif.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_reg.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_regif.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_regif_ctrl.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_sync.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\alclqspi0100_sync_l2l.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\shared\alclqspi0100_defs.vh">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\shared</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\shared\alclqspi0100_cfg.vh">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclqspi0100\1.0\rtl\shared</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_sync_p2p.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_ahbif_ctrl.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_arbiter.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_async_fifo_clr.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_ctrl.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_eilmif_ctrl.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_fifo.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_reg.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_regif.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_regif_ctrl.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_spiif.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_sync.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\alclspi0100_sync_l2l.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\shared\alclspi0100_defs.vh">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\shared</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\shared\alclspi0100_cfg.vh">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\rtl\shared</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\andes\ip\macro\gck.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\andes\ip\macro</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\clk_gen_for_chip\1.0\native\hdl\clk_gen_for_chip.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\clk_gen_for_chip\1.0\native\hdl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\dump\1.0\native\hdl\dump.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\dump\1.0\native\hdl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0\native\hdl\uart_tx.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0\native\hdl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0\native\hdl\uart_rx.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0\native\hdl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0\native\hdl\uart_sim_top.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0\native\hdl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\tb_run.py">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\dc_main.tcl">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\doverdi.py">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\regress.py">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\run_impl.py">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\tb_compile.py">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\sdc_generation\generate_sdc.py">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\sdc_generation</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\sdc_generation\_gen.py">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_tool\bin\sdc_generation</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\Makefile">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl\lib_ROA_TOP.tcl">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl\lib_alcluart0100.tcl">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl\lib_alcluart0100_wrapper.tcl">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl\lib_common.tcl">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl\lib_main.tcl">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_impl\tcl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\sim\Makefile">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\sim</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\sim\project_roa.json">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\sim</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\Makefile">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\Make.rules">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\Make.vars">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\main.lst">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\makefile">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\library\uart\dv\models\cmsdk_uart_capture.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\library\uart\dv\models</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_awm\library\asicland\model\uart_sim_top\1.0\native\hdl\uart_tx.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\tempalte_cm3_awm\libraray\asicland\model\uart_sim_top\1.0\native\hdl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_awm\library\asicland\model\uart_sim_top\1.0\native\hdl\uart_rx.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\tempalte_cm3_awm\libraray\asicland\model\uart_sim_top\1.0\native\hdl</Filter>
+    </None>
+    <None Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_awm\library\asicland\model\uart_sim_top\1.0\native\hdl\uart_sim_top.v">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\tempalte_cm3_awm\libraray\asicland\model\uart_sim_top\1.0\native\hdl</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0\system_for_tut_fi.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0\system_for_tut_fi.design.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0\system_for_tut_fi.designcfg.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0\org_system_for_tut_fi.designcfg.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0\org_system_for_tut_fi.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0\org_system_for_tut_fi.design.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\tut_fi_cpu_subsystem\designs\tut_fi\system\system_for_tut_fi\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa\1.0\platform_for_roa.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa\1.0\platform_for_roa.design.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa\1.0\platform_for_roa.designcfg.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\roa\designs\roa\platform\platform_for_roa\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa\1.0\system_for_roa.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa\1.0\system_for_roa.design.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa\1.0\system_for_roa.designcfg.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\roa\designs\roa\system\system_for_roa\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa\1.0\chip_for_roa.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa\1.0\chip_for_roa.design.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa\1.0\chip_for_roa.designcfg.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\project\roa\designs\roa\chip\chip_for_roa\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3\1.0\chip_for_template_cm3.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3\1.0\chip_for_template_cm3.design.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3\1.0\chip_for_template_cm3.designcfg.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\chip\chip_for_template_cm3\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3\1.0\platform_for_template_cm3.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3\1.0\platform_for_template_cm3.design.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3\1.0\platform_for_template_cm3.designcfg.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\platform\platform_for_template_cm3\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3\1.0\system_for_template_cm3.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3\1.0\system_for_template_cm3.design.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3\1.0\system_for_template_cm3.designcfg.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\designs\template_cm3\system\system_for_template_cm3\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0\alclspi0100.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\ip\alclspi0100\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\clk_gen_for_chip\1.0\clk_gen_for_chip.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\clk_gen_for_chip\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\dump\1.0\dump.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\dump\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0\uart_sim_top.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\library\asicland\model\uart_sim_top\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\sim\test_case.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\sim</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_awm\library\asicland\model\uart_sim_top\1.0\uart_sim_top.1.0.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\tempalte_cm3_awm\libraray\asicland\model\uart_sim_top\1.0</Filter>
+    </Xml>
+    <Xml Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1_1\template_cm3_awm\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1\CORTEXM3INTEGRATION.r2p1.xml">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1_1\template_cm3_awm\library\arm.com\cpu\CORTEXM3INTEGRATION\r2p1</Filter>
+    </Xml>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\..\AWorldMagicData\bin\win\awm\awm_package_version.txt">
+      <Filter>AWorldMagicData\bin\win\awm</Filter>
+    </Text>
+    <Text Include="..\..\..\..\AWorldMagicData\AMagic\core\awm_package_version.txt">
+      <Filter>AWorldMagicData\AMagic\core</Filter>
+    </Text>
+    <Text Include="..\..\..\..\AWorldMagicData\AMagic\library\amba.com\awm_package_version.txt">
+      <Filter>AWorldMagicData\AMagic\library\amba.com</Filter>
+    </Text>
+    <Text Include="..\..\..\..\AWorldMagicData\AMagic\library\asicland\awm_package_version.txt">
+      <Filter>AWorldMagicData\AMagic\library\asicland</Filter>
+    </Text>
+    <Text Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\synthesis\output\dcshell\elaborate.log">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\synthesis\output\dcshell</Filter>
+    </Text>
+    <Text Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\synthesis\output\dcshell\analyze.log">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\synthesis\output\dcshell</Filter>
+    </Text>
+    <Text Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\synthesis\output\dcshell\compile.log">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\synthesis\output\dcshell</Filter>
+    </Text>
+    <Text Include="..\..\..\src_mvvm\AL_Comm\Verilog\Naja\README.txt">
+      <Filter>src_mvvm\AL_Comm\Verilog\Naja</Filter>
+    </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset\signal.rc">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_reset</Filter>
+    </ResourceCompile>
+    <ResourceCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output\gpio_signal_rtl.rc">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_output</Filter>
+    </ResourceCompile>
+    <ResourceCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input\gpio_signal_rtl.rc">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3\simulation\testcase\top_gpio0_input</Filter>
+    </ResourceCompile>
+    <ResourceCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\gpio_signal_rtl.rc">
+      <Filter>AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Comm\Props\AwmProperties.h">
+      <Filter>src_mvvm\AL_Comm\Props</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Comm\Props\AwmProperties_Win.hpp">
+      <Filter>src_mvvm\AL_Comm\Props</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Comm\AwmSignal.h">
+      <Filter>src_mvvm\AL_Comm\_AwmSignal</Filter>
+    </QtMoc>
+  </ItemGroup>
+</Project>

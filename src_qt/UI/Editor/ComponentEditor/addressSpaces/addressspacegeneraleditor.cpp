@@ -1,0 +1,238 @@
+#include <UI/BuildOptions.h>
+
+#include "addressspacegeneraleditor.h"
+#include <KactusAPI/utils.h>
+#include <UI/Editor/ComponentEditor/common/ExpressionEditor.h>
+#include <KactusAPI/ExpressionParser.h>
+#include <KactusAPI/ExpressionFormatter.h>
+#include <UI/Editor/ComponentEditor/parameters/ComponentParameterModel.h>
+#include <IPXACTModels/Component/AddressSpace.h>
+
+namespace AL_UI
+{
+
+//-----------------------------------------------------------------------------
+// File: addressspacegeneraleditor.cpp
+//-----------------------------------------------------------------------------
+// Project: Kactus2
+// Author: Antti Kamppi
+// Date: 21.02.2012
+//
+// Description:
+// Editor to set the general settings of an address space.
+//-----------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+//-----------------------------------------------------------------------------
+// Function: AddressSpaceGeneralEditor::AddressSpaceGeneralEditor()
+//-----------------------------------------------------------------------------
+AddressSpaceGeneralEditor::AddressSpaceGeneralEditor(QSharedPointer<AL_IPXACTModels::AddressSpace> addrSpace,
+    QStringList busInterfaceNames,
+    QSharedPointer<AL_KactusAPI::ParameterFinder> parameterFinder,
+    QSharedPointer<AL_KactusAPI::ExpressionParser> expressionParser,
+    QWidget *parent):
+QGroupBox(tr("General"), parent),
+addrSpace_(addrSpace),
+expressionParser_(expressionParser),
+addrUnitEditor_(this),
+rangeEditor_(new ExpressionEditor(parameterFinder, this)),
+widthEditor_(new ExpressionEditor(parameterFinder, this)),
+isPresentEditor_(new ExpressionEditor(parameterFinder, this)),
+initiatorInterfaceBindingLabel_(new QLabel(this))
+{
+	Q_ASSERT(addrSpace_);
+
+    addrUnitEditor_.setValidator(new QIntValidator(this));
+    addrUnitEditor_.setPlaceholderText("8");
+
+    // Changed: 26.10.2026 — ExpressionEditor has no DEFAULT_HEIGHT; match the other memory editors.
+    rangeEditor_->setFixedHeight(20);
+    widthEditor_->setFixedHeight(20);
+    isPresentEditor_->setFixedHeight(20);
+
+	// Set the back ground colors for mandatory fields.
+	widthEditor_->setProperty("mandatoryField", true);
+	rangeEditor_->setProperty("mandatoryField", true);
+
+    ComponentParameterModel* parameterCompletionModel = new ComponentParameterModel(parameterFinder, this);
+    parameterCompletionModel->setExpressionParser(expressionParser);
+
+    auto rangeEditorCompleter = new QCompleter(this);
+    rangeEditorCompleter->setModel(parameterCompletionModel);
+
+    auto widthEditorCompleter = new QCompleter(this);
+    widthEditorCompleter->setModel(parameterCompletionModel);
+
+    auto isPresentEditorCompleter = new QCompleter(this);
+    isPresentEditorCompleter->setModel(parameterCompletionModel);
+
+    rangeEditor_->setAppendingCompleter(rangeEditorCompleter);
+    widthEditor_->setAppendingCompleter(widthEditorCompleter);
+    isPresentEditor_->setAppendingCompleter(isPresentEditorCompleter);
+
+    setupLayout();
+
+	refresh(busInterfaceNames);
+
+    connect(&addrUnitEditor_, SIGNAL(editingFinished()), this, SLOT(slotAddrUnitChanged()), Qt::UniqueConnection);
+    connect(&addrUnitEditor_, SIGNAL(editingFinished()), this, SIGNAL(graphicsChanged()), Qt::UniqueConnection);
+
+	connect(widthEditor_, SIGNAL(editingFinished()), this, SLOT(slotWidthChanged()), Qt::UniqueConnection);
+    connect(widthEditor_, SIGNAL(editingFinished()), this, SIGNAL(graphicsChanged()), Qt::UniqueConnection);
+    
+    connect(widthEditor_, SIGNAL(increaseReference(QString)),
+        this, SIGNAL(increaseReferences(QString)), Qt::UniqueConnection);
+    connect(widthEditor_, SIGNAL(decreaseReference(QString)),
+        this, SIGNAL(decreaseReferences(QString)), Qt::UniqueConnection);
+
+	connect(rangeEditor_, SIGNAL(editingFinished()), this, SLOT(slotRangeChanged()), Qt::UniqueConnection);
+    connect(rangeEditor_, SIGNAL(editingFinished()), this, SIGNAL(graphicsChanged()), Qt::UniqueConnection);
+
+    connect(rangeEditor_, SIGNAL(increaseReference(QString)),
+        this, SIGNAL(increaseReferences(QString)), Qt::UniqueConnection);
+    connect(rangeEditor_, SIGNAL(decreaseReference(QString)),
+        this, SIGNAL(decreaseReferences(QString)), Qt::UniqueConnection);
+
+    connect(isPresentEditor_, SIGNAL(editingFinished()), this, SLOT(slotIsPresentChanged()), Qt::UniqueConnection);
+
+    connect(isPresentEditor_, SIGNAL(increaseReference(QString)),
+        this, SIGNAL(increaseReferences(QString)), Qt::UniqueConnection);
+    connect(isPresentEditor_, SIGNAL(decreaseReference(QString)),
+        this, SIGNAL(decreaseReferences(QString)), Qt::UniqueConnection);
+}
+
+//-----------------------------------------------------------------------------
+// Function: AddressSpaceGeneralEditor::~AddressSpaceGeneralEditor()
+//-----------------------------------------------------------------------------
+AddressSpaceGeneralEditor::~AddressSpaceGeneralEditor()
+{
+}
+
+//-----------------------------------------------------------------------------
+// Function: AddressSpaceGeneralEditor::isValid()
+//-----------------------------------------------------------------------------
+bool AddressSpaceGeneralEditor::isValid() const
+{
+	return !rangeEditor_->getExpression().isEmpty();
+}
+
+//-----------------------------------------------------------------------------
+// Function: AddressSpaceGeneralEditor::refresh()
+//-----------------------------------------------------------------------------
+void AddressSpaceGeneralEditor::refresh(QStringList masterInterfaceNames)
+{
+    widthEditor_->blockSignals(true);
+    rangeEditor_->blockSignals(true);
+    isPresentEditor_->blockSignals(true);
+
+    addrUnitEditor_.setText(addrSpace_->getAddressUnitBits());
+	addrUnitEditor_.setToolTip(format(addrSpace_->getAddressUnitBits()));
+
+    widthEditor_->setExpression(addrSpace_->getWidth());
+    widthEditor_->setToolTip(format(addrSpace_->getWidth()));
+
+	rangeEditor_->setExpression(addrSpace_->getRange());
+    rangeEditor_->setToolTip(format(addrSpace_->getRange()));
+
+    isPresentEditor_->setExpression(addrSpace_->getIsPresent());
+    isPresentEditor_->setToolTip(format(addrSpace_->getIsPresent()));
+
+    widthEditor_->blockSignals(false);
+    rangeEditor_->blockSignals(false);
+    isPresentEditor_->blockSignals(false);
+
+    if (masterInterfaceNames.isEmpty())
+    {
+        initiatorInterfaceBindingLabel_->setText(tr("No binding"));
+    }
+    else
+    {
+        initiatorInterfaceBindingLabel_->setText(masterInterfaceNames.join(", "));
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Function: AddressSpaceGeneralEditor::slotAddrUnitChanged()
+//-----------------------------------------------------------------------------
+void AddressSpaceGeneralEditor::slotAddrUnitChanged()
+{
+    QString newAddressUnitBits = addrUnitEditor_.text();
+    addrSpace_->setAddressUnitBits(newAddressUnitBits);
+
+    addrUnitEditor_.setToolTip(format(newAddressUnitBits));
+
+    emit signalAssignNewAddressUnitBits(newAddressUnitBits);
+	emit signalContentChanged();
+}
+
+//-----------------------------------------------------------------------------
+// Function: AddressSpaceGeneralEditor::slotWidthChanged()
+//-----------------------------------------------------------------------------
+void AddressSpaceGeneralEditor::slotWidthChanged()
+{
+    widthEditor_->finishEditingCurrentWord();
+
+    addrSpace_->setWidth(widthEditor_->getExpression());   
+    widthEditor_->setToolTip(format(widthEditor_->getExpression()));
+
+	emit signalContentChanged();
+}
+
+//-----------------------------------------------------------------------------
+// Function: AddressSpaceGeneralEditor::slotRangeChanged()
+//-----------------------------------------------------------------------------
+void AddressSpaceGeneralEditor::slotRangeChanged()
+{
+    rangeEditor_->finishEditingCurrentWord();
+    addrSpace_->setRange(rangeEditor_->getExpression());
+    rangeEditor_->setToolTip(format(rangeEditor_->getExpression()));
+
+	emit signalContentChanged();
+}
+
+//-----------------------------------------------------------------------------
+// Function: AddressSpaceGeneralEditor::slotIsPresentChanged()
+//-----------------------------------------------------------------------------
+void AddressSpaceGeneralEditor::slotIsPresentChanged()
+{
+    isPresentEditor_->finishEditingCurrentWord();
+    addrSpace_->setIsPresent(isPresentEditor_->getExpression());
+    isPresentEditor_->setToolTip(format(isPresentEditor_->getExpression()));
+
+    emit signalContentChanged();
+}
+
+//-----------------------------------------------------------------------------
+// Function: AddressSpaceGeneralEditor::setupLayout()
+//-----------------------------------------------------------------------------
+void AddressSpaceGeneralEditor::setupLayout()
+{
+    QVBoxLayout* topLayout = new QVBoxLayout(this);
+
+    QFormLayout* layout = new QFormLayout();
+    layout->addRow(tr("Addressable unit bits (AUB):"), &addrUnitEditor_);
+    layout->addRow(tr("Range (=size) [AUB], f(x):"), rangeEditor_);
+    layout->addRow(tr("Width [bits], f(x):"), widthEditor_);
+    // Changed: 26.10.2026 — AWM components are IP-XACT 2014, so Is present stays visible.
+    layout->addRow(tr("Is present, f(x):"), isPresentEditor_);
+    layout->addRow(tr("Master interface binding(s):"), initiatorInterfaceBindingLabel_);
+
+    topLayout->addLayout(layout);
+    topLayout->addStretch(1); // For initiator/master interface binding label alignment
+}
+
+//-----------------------------------------------------------------------------
+// Function: AddressSpaceGeneralEditor::format()
+//-----------------------------------------------------------------------------
+QString AddressSpaceGeneralEditor::format(QString const& expression) const
+{
+    return AL_KactusAPI::ExpressionFormatter::format(expression, expressionParser_);
+}
+
+} // namespace AL_UI

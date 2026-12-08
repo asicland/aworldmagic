@@ -1,0 +1,312 @@
+#include <IPXACTModels/BuildOptions.h>
+//-----------------------------------------------------------------------------
+// File: AbstractionDefinition.cpp
+//-----------------------------------------------------------------------------
+// Project: Kactus 2
+// Author: Esko Pekkarinen
+// Date: 10.08.2015
+//
+// Description:
+// Implementation for ipxact:busDefinition element.
+//-----------------------------------------------------------------------------
+
+#include "AbstractionDefinition.h"
+
+
+
+
+
+namespace AL_IPXACTModels
+{
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::AbstractionDefinition()
+    //-----------------------------------------------------------------------------
+    AbstractionDefinition::AbstractionDefinition(): 
+    Document(), 
+        busType_(),
+        extends_(),
+        logicalPorts_(new QList<QSharedPointer<PortAbstraction> >())
+    {
+
+    }
+
+#ifdef __AL_AWM_MODIFY__
+    AbstractionDefinition::AbstractionDefinition(const VLNV& vlnv, QSharedPointer<VendorExtension> venderExtension) :
+        Document(vlnv, venderExtension),
+        busType_(),
+        extends_(),
+        logicalPorts_(new QList<QSharedPointer<PortAbstraction> >())
+    {
+
+    }
+#endif
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::AbstractionDefinition()
+    //-----------------------------------------------------------------------------
+    AbstractionDefinition::AbstractionDefinition(AbstractionDefinition const& other):
+    Document(other),
+        busType_(other.busType_),
+        extends_(other.extends_),
+        logicalPorts_(new QList<QSharedPointer<PortAbstraction> >())
+    {
+        Utilities::copyList(logicalPorts_, other.logicalPorts_);
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::operator=()
+    //-----------------------------------------------------------------------------
+    AbstractionDefinition & AbstractionDefinition::operator=(AbstractionDefinition const& other)
+    {
+	    if (this != &other)
+        {
+		    Document::operator=(other);
+            busType_ = other.busType_;
+		    extends_ = other.extends_;
+
+            Utilities::copyList(logicalPorts_, other.logicalPorts_);
+	    }
+	    return *this;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::~AbstractionDefinition()
+    //-----------------------------------------------------------------------------
+    AbstractionDefinition::~AbstractionDefinition()
+    {
+
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::clone()
+    //-----------------------------------------------------------------------------
+    QSharedPointer<Document> AbstractionDefinition::clone() const
+    {
+	    return QSharedPointer<Document>(new AbstractionDefinition(*this));
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::setVlnv()
+    //-----------------------------------------------------------------------------
+    void AbstractionDefinition::setVlnv(VLNV const& vlnv)
+    {
+        VLNV abstractionDefinitionVLNV(vlnv);
+        abstractionDefinitionVLNV.setType(VLNV::ABSTRACTIONDEFINITION);
+        Document::setVlnv(abstractionDefinitionVLNV);
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::setBusType()
+    //-----------------------------------------------------------------------------
+    void AbstractionDefinition::setBusType(VLNV const& targetBus)
+    {
+        busType_ = targetBus;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::setBusType()
+    //-----------------------------------------------------------------------------
+    VLNV AbstractionDefinition::getBusType() const
+    {
+        return busType_;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::getExtends()
+    //-----------------------------------------------------------------------------
+    VLNV AbstractionDefinition::getExtends() const
+    {
+        return extends_;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::setExtends()
+    //-----------------------------------------------------------------------------
+    void AbstractionDefinition::setExtends(VLNV const& extends)
+    {
+        extends_ = extends;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::getDependentVLNVs()
+    //-----------------------------------------------------------------------------
+    QList<VLNV> AbstractionDefinition::getDependentVLNVs() const 
+    {
+        QList<VLNV> vlnvList;
+
+        if (busType_.isValid())
+        {
+            vlnvList.append(busType_);
+        }
+
+        if (extends_.isValid())
+        {
+            vlnvList.append(extends_);
+        }
+
+        return vlnvList;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::getDependentFiles()
+    //-----------------------------------------------------------------------------
+    QStringList AbstractionDefinition::getDependentFiles() const
+    {
+        return QStringList();
+    }
+
+    QStringList AbstractionDefinition::AL_GetDependentFiles() const
+    {
+        return QStringList();
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::hasPort()
+    //-----------------------------------------------------------------------------
+    bool AbstractionDefinition::hasPort(QString const& portName, General::InterfaceMode mode) const
+    {
+        if (logicalPorts_)
+        {
+		    if (mode == General::INTERFACE_MODE_COUNT)
+		    {
+			    foreach (QSharedPointer<PortAbstraction> port, *logicalPorts_)
+			    {
+				    if (port->getLogicalName() == portName && port->hasWire())
+				    {
+					    return true;
+				    }
+			    }
+		    }
+
+            foreach (QSharedPointer<PortAbstraction> port, *logicalPorts_)
+            {
+                if (port->getLogicalName() == portName)
+                {
+                    QSharedPointer<WireAbstraction> portWire = port->getWire();
+                    QSharedPointer<TransactionalAbstraction> portTransactional = port->getTransactional();
+                    if ((mode == General::MASTER || mode == General::MIRROREDMASTER) &&
+                        ((portWire && portWire->hasMasterPort()) ||
+                        (portTransactional && portTransactional->hasMasterPort())))
+                    {
+                        return true;
+                    }
+                    else if ((mode == General::SLAVE || mode == General::MIRROREDSLAVE) &&
+                        ((portWire && portWire->hasSlavePort()) ||
+                        (portTransactional && portTransactional->hasSlavePort())))
+                    {
+                        return true;
+                    }
+                    else if ((mode == General::SYSTEM || mode == General::MIRROREDSYSTEM) &&
+                        ((portWire && !portWire->getSystemPorts()->isEmpty()) ||
+                        (portTransactional && portTransactional->getSystemPorts()->isEmpty())))
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::getPortNames()
+    //-----------------------------------------------------------------------------
+    QStringList AbstractionDefinition::getPortNames(General::InterfaceMode mode) const
+    {
+        QStringList portNames;
+        if (logicalPorts_)
+        {
+            foreach (QSharedPointer<PortAbstraction> port, *logicalPorts_)
+            {
+                if (port->hasWire())
+                {
+                    if ((mode == General::MASTER || mode == General::MIRROREDMASTER) && port->getWire()->hasMasterPort())
+                    {
+                        portNames.append(port->getLogicalName());
+                    }
+                    else if ((mode == General::SLAVE || mode == General::MIRROREDSLAVE) && port->getWire()->hasSlavePort())
+                    {
+                        portNames.append(port->getLogicalName());
+                    }
+                    else if ((mode == General::SYSTEM || mode == General::MIRROREDSYSTEM) && 
+                        !port->getWire()->getSystemPorts()->isEmpty())
+                    {
+                        portNames.append(port->getLogicalName());
+                    }
+                }        
+            }
+        }
+
+        return portNames;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::getPortDirection()
+    //-----------------------------------------------------------------------------
+    DirectionTypes::Direction AbstractionDefinition::getPortDirection(QString const& portName,
+        General::InterfaceMode mode, QString const& newSystemGroup) const
+    {
+        if (logicalPorts_)
+        {
+            foreach (QSharedPointer<PortAbstraction> port, *logicalPorts_)
+            {
+                if (port->getLogicalName() == portName && port->hasWire())
+                {
+                    return port->getWire()->getDirection(mode, newSystemGroup);            
+                }        
+            }
+        }
+
+        return DirectionTypes::DIRECTION_INVALID;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::getPortInitiative()
+    //-----------------------------------------------------------------------------
+    QString AbstractionDefinition::getPortInitiative(QString const& portName, General::InterfaceMode mode,
+        QString const& systemGroup) const
+    {
+        if (logicalPorts_)
+        {
+            for (auto port : *logicalPorts_)
+            {
+                if (port->getLogicalName() == portName && port->hasTransactional())
+                {
+                    return port->getTransactional()->getInitiative(mode, systemGroup);
+                }
+            }
+        }
+
+        return QString();
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::getPort()
+    //-----------------------------------------------------------------------------
+    QSharedPointer<PortAbstraction> AbstractionDefinition::getPort(QString const& portName) const
+    {
+        if (logicalPorts_)
+        {
+            for (QSharedPointer<PortAbstraction> port : *logicalPorts_)
+            {
+                if (port->getLogicalName() == portName)
+                {
+                    return port;            
+                } 
+            }
+        }
+
+        return QSharedPointer<PortAbstraction>();
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: AbstractionDefinition::getLogicalPorts()
+    //-----------------------------------------------------------------------------
+    QSharedPointer<QList<QSharedPointer<PortAbstraction> > > AbstractionDefinition::getLogicalPorts() const
+    {
+        return logicalPorts_;
+    }
+
+} // namespace AL_IPXACTModels

@@ -1,0 +1,1269 @@
+#include <KactusAPI/BuildOptions.h>
+//-----------------------------------------------------------------------------
+// File: ComponentValidator.cpp
+//-----------------------------------------------------------------------------
+// Project: Kactus 2
+// Author: Mikko Teuho
+// Date: 14.12.2015
+//
+// Description:
+// Validator for the ipxact:component.
+//-----------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "ComponentValidator.h"
+
+
+namespace AL_KactusAPI
+{
+namespace Validator
+{
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::ComponentValidator()
+    //-----------------------------------------------------------------------------
+    ComponentValidator::ComponentValidator(QSharedPointer<AL_KactusAPI::ExpressionParser> parser, AL_KactusAPI::LibraryInterface* library):
+    component_(),
+    busInterfaceValidator_(),
+    indirectInterfaceValidator_(),
+    channelValidator_(),
+    remapStateValidator_(),
+    addressSpaceValidator_(),
+    memoryMapValidator_(),
+    viewValidator_(),
+    instantiationsValidator_(),
+    portValidator_(),
+    generatorValidator_(),
+    choiceValidator_(),
+    fileSetValidator_(),
+    cpuValidator_(),
+    otherClockDriverValidator_(),
+    parameterValidator_(),
+    assertionValidator_()
+    {
+        parameterValidator_ = QSharedPointer<ParameterValidator>(new ParameterValidator(parser,
+            QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::Choice> > > ()));
+
+        _PortMapvalidator = QSharedPointer<PortMapValidator>(new PortMapValidator(parser, QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::Port> > > (), library));
+
+        busInterfaceValidator_ = QSharedPointer<BusInterfaceValidator>(new BusInterfaceValidator(parser,
+            QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::Choice> > > (), QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::View> > > (),
+            QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::Port> > > (), QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::AddressSpace> > > (),
+            QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::MemoryMap> > > (),
+            QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::BusInterface> > > (),
+            QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::FileSet> > > (),
+            QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::RemapState> > > (), _PortMapvalidator, parameterValidator_, library));
+
+        indirectInterfaceValidator_ = QSharedPointer<IndirectInterfaceValidator>(
+            new IndirectInterfaceValidator(component_, parser, parameterValidator_));
+
+        channelValidator_ = QSharedPointer<ChannelValidator>(
+            new ChannelValidator(parser, QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::BusInterface> > > ()));
+
+        remapStateValidator_ = QSharedPointer<RemapStateValidator>(
+            new RemapStateValidator(parser, QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::Port> > > ()));
+
+        QSharedPointer<EnumeratedValueValidator> enumValidator (new EnumeratedValueValidator(parser));
+        QSharedPointer<FieldValidator> fieldValidator (new FieldValidator(parser, enumValidator, parameterValidator_));
+        QSharedPointer<RegisterValidator> registerValidator (new RegisterValidator(parser, fieldValidator, parameterValidator_));
+        QSharedPointer<RegisterFileValidator> registerFileValidator (new RegisterFileValidator(parser, registerValidator, parameterValidator_));
+
+        QSharedPointer<AddressBlockValidator> addressBlockValidator(new AddressBlockValidator(
+            parser, registerValidator, registerFileValidator, parameterValidator_));
+
+        QSharedPointer<SubspaceMapValidator> subspaceValidator(new SubspaceMapValidator(parser, parameterValidator_));
+
+        QSharedPointer<MemoryMapBaseValidator> localMapValidator(new MemoryMapBaseValidator(
+            parser, addressBlockValidator, subspaceValidator));
+
+        addressSpaceValidator_ = QSharedPointer<AddressSpaceValidator>
+            (new AddressSpaceValidator(parser, localMapValidator, parameterValidator_));
+
+        memoryMapValidator_ = QSharedPointer<MemoryMapValidator>(new MemoryMapValidator(
+            parser, addressBlockValidator, subspaceValidator, QSharedPointer<AL_IPXACTModels::Component>()));
+
+        viewValidator_ = QSharedPointer<ViewValidator>(new ViewValidator(parser, QSharedPointer<AL_IPXACTModels::Model> ()));
+
+        instantiationsValidator_ = QSharedPointer<InstantiationsValidator>(new InstantiationsValidator(
+            parser, QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::FileSet> > > (), parameterValidator_, library));
+
+        portValidator_ =
+            QSharedPointer<PortValidator>(new PortValidator(parser, QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::View> > > ()));
+
+        generatorValidator_ =
+            QSharedPointer<ComponentGeneratorValidator>(new ComponentGeneratorValidator(parser, parameterValidator_));
+
+        choiceValidator_ = QSharedPointer<ChoiceValidator>(new ChoiceValidator(parser));
+
+        QSharedPointer<FileValidator> fileValidator (new FileValidator(parser));
+        fileSetValidator_ = QSharedPointer<FileSetValidator>(new FileSetValidator(fileValidator, parser));
+
+        cpuValidator_ = QSharedPointer<CPUValidator>(
+            new CPUValidator(parameterValidator_, parser, QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::AddressSpace> > > ()));
+
+        otherClockDriverValidator_ = QSharedPointer<OtherClockDriverValidator>(new OtherClockDriverValidator(parser));
+
+        assertionValidator_ = QSharedPointer<AssertionValidator>(new AssertionValidator(parser));
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: OtherClockDriverValidator::validate()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::validate(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        return hasValidVLNV(component) && hasValidBusInterfaces(component) && 
+            hasValidIndirectInterfaces(component) && hasValidChannels(component) &&
+            hasValidRemapStates(component) && hasValidAddressSpaces(component) && hasValidMemoryMaps(component) &&
+            hasValidViews(component) && hasValidComponentInstantiations(component) &&
+            hasValidDesignInstantiations(component) && hasValidDesignConfigurationInstantiations(component) &&
+            hasValidPorts(component) && hasValidComponentGenerators(component) && hasValidChoices(component) &&
+            hasValidFileSets(component) && hasValidCPUs(component) && hasValidOtherClockDrivers(component) &&
+            hasValidResetTypes(component) && hasValidParameters(component) && hasValidAssertions(component);
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidVLNV()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidVLNV(QSharedPointer<AL_IPXACTModels::Component> component) const
+    {
+        return component->getVlnv().getType() == VLNV::COMPONENT && component->getVlnv().isValid();
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidBusInterfaces()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidBusInterfaces(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        QVector<QString> busInterfaceNames;
+        for (QSharedPointer<AL_IPXACTModels::BusInterface> bus : *component->getBusInterfaces())
+        {
+            if (busInterfaceNames.contains(bus->name()) || !busInterfaceValidator_->validate(bus))
+            {
+                return false;
+            }
+        
+            busInterfaceNames.append(bus->name());
+        }
+
+        return true;
+    }
+
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidIndirectInterfaces()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidIndirectInterfaces(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        QVector<QString> interfaceNames;
+        for (QSharedPointer<AL_IPXACTModels::IndirectInterface> indirectInterface : *component->getIndirectInterfaces())
+        {
+            if (interfaceNames.contains(indirectInterface->name()) || 
+                !indirectInterfaceValidator_->validate(indirectInterface))
+            {
+                return false;
+            }
+
+            interfaceNames.append(indirectInterface->name());
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidChannels()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidChannels(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getChannels()->isEmpty())
+        {
+            QVector<QString> channelNames;
+            QVector<QString> interfaceNames;
+            for (QSharedPointer<AL_IPXACTModels::Channel> channel : *component->getChannels())
+            {
+                if (channelNames.contains(channel->name()) || !channelValidator_->validate(channel))
+                {
+                    return false;
+                }
+                else
+                {
+                    channelNames.append(channel->name());
+                    for (QString const& busInterface : channel->getInterfaces())
+                    {
+                        if (interfaceNames.contains(busInterface))
+                        {
+                            return false;
+                        }
+                                    
+                        interfaceNames.append(busInterface);
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidRemapStates()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidRemapStates(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getRemapStates()->isEmpty())
+        {
+            QVector<QString> stateNames;
+            for (QSharedPointer<AL_IPXACTModels::RemapState> remapState : *component->getRemapStates())
+            {
+                if (stateNames.contains(remapState->name()) || !remapStateValidator_->validate(remapState))
+                {
+                    return false;
+                }
+                else
+                {
+                    stateNames.append(remapState->name());
+                }
+            }
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidAddressSpaces()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidAddressSpaces(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getAddressSpaces()->isEmpty())
+        {
+            QVector<QString> spaceNames;
+            for (QSharedPointer<AL_IPXACTModels::AddressSpace> space : *component->getAddressSpaces())
+            {
+                if (spaceNames.contains(space->name()) || !addressSpaceValidator_->validate(space))
+                {
+                    return false;
+                }
+                else
+                {
+                    spaceNames.append(space->name());
+                }
+            }
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidMemoryMaps()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidMemoryMaps(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getMemoryMaps()->isEmpty())
+        {
+            QVector<QString> mapNames;
+            for (QSharedPointer<AL_IPXACTModels::MemoryMap> memoryMap : *component->getMemoryMaps())
+            {
+                if (mapNames.contains(memoryMap->name()) || !memoryMapValidator_->validate(memoryMap))
+                {
+                    return false;
+                }
+                else
+                {
+                    mapNames.append(memoryMap->name());
+                }
+            }
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidViews()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidViews(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getViews()->isEmpty())
+        {
+            QVector<QString> viewNames;
+            for (QSharedPointer<AL_IPXACTModels::View> view : *component->getViews())
+            {
+                if (viewNames.contains(view->name()) || !viewValidator_->validate(view))
+                {
+                    return false;
+                }
+                else
+                {
+                    viewNames.append(view->name());
+                }
+            }
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidComponentInstantiations()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidComponentInstantiations(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getComponentInstantiations()->isEmpty())
+        {
+            QVector<QString> instantiationNames;
+            for (QSharedPointer<AL_IPXACTModels::ComponentInstantiation> instantiation : *component->getComponentInstantiations())
+            {
+                if (instantiationNames.contains(instantiation->name()) ||
+                    !instantiationsValidator_->validateComponentInstantiation(instantiation))
+                {
+                    return false;
+                }
+                else
+                {
+                    instantiationNames.append(instantiation->name());
+                }
+            }
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidDesignInstantiations()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidDesignInstantiations(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getDesignInstantiations()->isEmpty())
+        {
+            QVector<QString> instantiationNames;
+            for (QSharedPointer<AL_IPXACTModels::DesignInstantiation> instantiation : *component->getDesignInstantiations())
+            {
+                if (instantiationNames.contains(instantiation->name()) ||
+                    !instantiationsValidator_->validateDesignInstantiation(instantiation))
+                {
+                    return false;
+                }
+                else
+                {
+                    instantiationNames.append(instantiation->name());
+                }
+            }
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidDesignConfigurationInstantiations()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidDesignConfigurationInstantiations(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getDesignConfigurationInstantiations()->isEmpty())
+        {
+            QVector<QString> instantiationNames;
+            for (QSharedPointer<AL_IPXACTModels::DesignConfigurationInstantiation> instantiation :
+                *component->getDesignConfigurationInstantiations())
+            {
+                if (instantiationNames.contains(instantiation->name()) ||
+                    !instantiationsValidator_->validateDesignConfigurationInstantiation(instantiation))
+                {
+                    return false;
+                }
+                else
+                {
+                    instantiationNames.append(instantiation->name());
+                }
+            }
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidPorts()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidPorts(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getPorts()->isEmpty())
+        {
+            QVector<QString> portNames;
+            for (QSharedPointer<AL_IPXACTModels::Port> port : *component->getPorts())
+            {
+                if (portNames.contains(port->name()) || !portValidator_->validate(port))
+                {
+                    return false;
+                }
+                else
+                {
+                    portNames.append(port->name());
+                }
+            }
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidComponentGenerators()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidComponentGenerators(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getComponentGenerators()->isEmpty())
+        {
+            QVector<QString> generatorNames;
+            for (QSharedPointer<AL_IPXACTModels::ComponentGenerator> generator : *component->getComponentGenerators())
+            {
+                if (generatorNames.contains(generator->name()) || !generatorValidator_->validate(generator))
+                {
+                    return false;
+                }
+                else
+                {
+                    generatorNames.append(generator->name());
+                }
+            }
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidChoices()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidChoices(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getChoices()->isEmpty())
+        {
+            QVector<QString> choiceNames;
+            for (QSharedPointer<AL_IPXACTModels::Choice> choice : *component->getChoices())
+            {
+                if (choiceNames.contains(choice->name()) || !choiceValidator_->validate(choice))
+                {
+                    return false;
+                }
+                else
+                {
+                    choiceNames.append(choice->name());
+                }
+            }
+        }
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidFileSets()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidFileSets(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getFileSets()->isEmpty())
+        {
+            QVector<QString> fileSetNames;
+            for (QSharedPointer<AL_IPXACTModels::FileSet> fileSet : *component->getFileSets())
+            {
+                if (fileSetNames.contains(fileSet->name()) || !fileSetValidator_->validate(fileSet))
+                {
+                    return false;
+                }
+                else
+                {
+                    fileSetNames.append(fileSet->name());
+                }
+            }
+        }
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidCPUs()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidCPUs(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getCpus()->isEmpty())
+        {
+            QVector<QString> cpuNames;
+            for (QSharedPointer<AL_IPXACTModels::Cpu> cpu : *component->getCpus())
+            {
+                if (cpuNames.contains(cpu->name()) || !cpuValidator_->validate(cpu))
+                {
+                    return false;
+                }
+                else
+                {
+                    cpuNames.append(cpu->name());
+                }
+            }
+        }
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidOtherClockDrivers()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidOtherClockDrivers(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getOtherClockDrivers()->isEmpty())
+        {
+            QVector<QString> driverNames;
+            for (QSharedPointer<AL_IPXACTModels::OtherClockDriver> otherClockDriver : *component->getOtherClockDrivers())
+            {
+                if (driverNames.contains(otherClockDriver->getClockName()) ||
+                    !otherClockDriverValidator_->validate(otherClockDriver))
+                {
+                    return false;
+                }
+                else
+                {
+                    driverNames.append(otherClockDriver->getClockName());
+                }
+            }
+        }
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidResetTypes()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidResetTypes(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        if (!component->getResetTypes()->isEmpty())
+        {
+            for(QSharedPointer<AL_IPXACTModels::ResetType> resetType : *component->getResetTypes())
+            {
+                if (!singleResetTypeIsValid(resetType, component->getResetTypes()))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::singleResetTypeIsValid()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::singleResetTypeIsValid(QSharedPointer<AL_IPXACTModels::ResetType> resetType,
+        QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::ResetType> > > resetTypes) const
+    {
+        QString currentName = resetType->name();
+        if (currentName.isEmpty() || currentName.toUpper().compare(QLatin1String("HARD")) == 0)
+        {
+            return false;
+        }
+
+        for(QSharedPointer<AL_IPXACTModels::ResetType> comparisonReset : *resetTypes)
+        {
+            if (resetType != comparisonReset && currentName == comparisonReset->name())
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidParameters()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidParameters(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getParameters()->isEmpty())
+        {
+            QVector<QString> parameterNames;
+            for (QSharedPointer<AL_IPXACTModels::Parameter> parameter : *component->getParameters())
+            {
+                if (parameterNames.contains(parameter->name()) || !parameterValidator_->validate(parameter))
+                {
+                    return false;
+                }
+                else
+                {
+                    parameterNames.append(parameter->name());
+                }
+            }
+        }
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::hasValidAssertions()
+    //-----------------------------------------------------------------------------
+    bool ComponentValidator::hasValidAssertions(QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        if (!component->getAssertions()->isEmpty())
+        {
+            QVector<QString> assertionNames;
+            for (QSharedPointer<AL_IPXACTModels::Assertion> assertion : *component->getAssertions())
+            {
+                if (assertionNames.contains(assertion->name()) || !assertionValidator_->validate(assertion))
+                {
+                    return false;
+                }
+                else
+                {
+                    assertionNames.append(assertion->name());
+                }
+            }
+        }
+
+        return true;
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsIn()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsIn(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component)
+    {
+        changeComponent(component);
+
+        QString context = QObject::tr("component %1").arg(component->getVlnv().toString());
+
+        findErrorsInVLNV(errors, component);
+        findErrorsInBusInterface(errors, component, context);
+        findErrorsInIndirectInterfaces(errors, component, context);
+        findErrorsInChannels(errors, component, context);
+        findErrorsInRemapStates(errors, component, context);
+        findErrorsInAddressSpaces(errors, component, context);
+        findErrorsInMemoryMaps(errors, component, context);
+        findErrorsInViews(errors, component, context);
+        findErrorsInComponentInstantiations(errors, component, context);
+        findErrorsInDesignInstantiations(errors, component, context);
+        findErrorsInDesignConfigurationInstantiations(errors, component, context);
+        findErrorsInPorts(errors, component, context);
+        findErrorsInComponentGenerators(errors, component, context);
+        findErrorsInChoices(errors, component, context);
+        findErrorsInFileSets(errors, component, context);
+        findErrorsInCPUs(errors, component, context);
+        findErrorsInOtherClockDrivers(errors, component, context);
+        findErrorsInResetTypes(errors, component, context);
+        findErrorsInParameters(errors, component, context);
+        findErrorsInAssertions(errors, component, context);
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInVLNV()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInVLNV(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component) const
+    {
+        component->getVlnv().isValid(errors, QLatin1String("component"));
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInBusInterface()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInBusInterface(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component,
+        QString const& context) const
+    {
+        if (!component->getBusInterfaces()->isEmpty())
+        {
+            QVector<QString> busInterfaceNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::BusInterface> bus : *component->getBusInterfaces())
+            {
+                if (busInterfaceNames.contains(bus->name()) && !duplicateNames.contains(bus->name()))
+                {
+                    errors.append(QObject::tr("Bus interface name %1 within %2 is not unique.")
+                        .arg(bus->name()).arg(context));
+                    duplicateNames.append(bus->name());
+                }
+
+                busInterfaceNames.append(bus->name());
+                busInterfaceValidator_->findErrorsIn(errors, bus, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInIndirectInterfaces()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInIndirectInterfaces(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component, QString const& context)
+    {
+        QVector<QString> interfaceNames;
+        QVector<QString> duplicateNames;
+        for (QSharedPointer<AL_IPXACTModels::IndirectInterface> indirectInterface : *component->getIndirectInterfaces())
+        {
+            if (interfaceNames.contains(indirectInterface->name()) && !duplicateNames.contains(indirectInterface->name()))
+            {
+                errors.append(QObject::tr("Indirect interface name '%1' within %2 is not unique.").arg(
+                    indirectInterface->name()).arg(context));
+                duplicateNames.append(indirectInterface->name());
+            }
+
+            interfaceNames.append(indirectInterface->name());
+            indirectInterfaceValidator_->findErrorsIn(errors, indirectInterface, context);
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInChannels()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInChannels(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component,
+        QString const& context) const
+    {
+        if (!component->getChannels()->isEmpty())
+        {
+            QVector<QString> channelNames;
+            QVector<QString> duplicateChannelNames;
+
+            QVector<QString> interfaceNames;
+            QVector<QString> duplicateInterfaceNames;
+            for(QSharedPointer<AL_IPXACTModels::Channel> channel : *component->getChannels())
+            {
+                if (channelNames.contains(channel->name()) && !duplicateChannelNames.contains(channel->name()))
+                {
+                    errors.append(QObject::tr("Channel name '%1' within %2 is not unique.")
+                        .arg(channel->name()).arg(context));
+                    duplicateChannelNames.append(channel->name());
+                }
+
+                channelNames.append(channel->name());
+                channelValidator_->findErrorsIn(errors, channel, context);
+
+                for (QString const& busInterface : channel->getInterfaces())
+                {
+                    if (interfaceNames.contains(busInterface) && !duplicateInterfaceNames.contains(busInterface))
+                    {
+                        errors.append(QObject::tr("Bus interface '%1' is not unique in channels within %2.")
+                            .arg(busInterface).arg(context));
+                        duplicateInterfaceNames.append(busInterface);
+                    }
+
+                    interfaceNames.append(busInterface);
+                }
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInRemapStates()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInRemapStates(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component,
+        QString const& context) const
+    {
+        if (!component->getRemapStates()->isEmpty())
+        {
+            QVector<QString> stateNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::RemapState> remapState : *component->getRemapStates())
+            {
+                if (stateNames.contains(remapState->name()) && !duplicateNames.contains(remapState->name()))
+                {
+                    errors.append(QObject::tr("Remap state name %1 within %2 is not unique.")
+                        .arg(remapState->name()).arg(context));
+                    duplicateNames.append(remapState->name());
+                }
+
+                stateNames.append(remapState->name());
+                remapStateValidator_->findErrorsIn(errors, remapState, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInAddressSpaces()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInAddressSpaces(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component,
+        QString const& context) const
+    {
+        if (!component->getAddressSpaces()->isEmpty())
+        {
+            QVector<QString> spaceNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::AddressSpace> addressSpace : *component->getAddressSpaces())
+            {
+                if (spaceNames.contains(addressSpace->name()) && !duplicateNames.contains(addressSpace->name()))
+                {
+                    errors.append(QObject::tr("Address space name %1 within %2 is not unique.")
+                        .arg(addressSpace->name()).arg(context));
+                    duplicateNames.append(addressSpace->name());
+                }
+
+                spaceNames.append(addressSpace->name());
+                addressSpaceValidator_->findErrorsIn(errors, addressSpace, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInMemoryMaps()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInMemoryMaps(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component,
+        QString const& context) const
+    {
+        if (!component->getMemoryMaps()->isEmpty())
+        {
+            QVector<QString> mapNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::MemoryMap> memoryMap : *component->getMemoryMaps())
+            {
+                if (mapNames.contains(memoryMap->name()) && !duplicateNames.contains(memoryMap->name()))
+                {
+                    errors.append(QObject::tr("Memory map name %1 within %2 is not unique.")
+                        .arg(memoryMap->name()).arg(context));
+                    duplicateNames.append(memoryMap->name());
+                }
+
+                mapNames.append(memoryMap->name());
+                memoryMapValidator_->findErrorsIn(errors, memoryMap, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInViews()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInViews(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component,
+        QString const& context) const
+    {
+        if (!component->getViews()->isEmpty())
+        {
+            QVector<QString> viewNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::View> view : *component->getViews())
+            {
+                if (viewNames.contains(view->name()) && !duplicateNames.contains(view->name()))
+                {
+                    errors.append(QObject::tr("View name %1 within %2 is not unique.").arg(view->name()).arg(context));
+                    duplicateNames.append(view->name());
+                }
+            
+                viewNames.append(view->name());
+                viewValidator_->findErrorsIn(errors, view, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInComponentInstantiations()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInComponentInstantiations(QVector<QString>& errors,
+        QSharedPointer<AL_IPXACTModels::Component> component, QString const& context) const
+    {
+        if (!component->getComponentInstantiations()->isEmpty())
+        {
+            QVector<QString> instantiationNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::ComponentInstantiation> instantiation : *component->getComponentInstantiations())
+            {
+                if (instantiationNames.contains(instantiation->name()) &&
+                    !duplicateNames.contains(instantiation->name()))
+                {
+                    errors.append(QObject::tr("Component instantiation name %1 within %2 is not unique.")
+                        .arg(instantiation->name()).arg(context));
+                    duplicateNames.append(instantiation->name());
+                }
+
+                instantiationNames.append(instantiation->name());
+                instantiationsValidator_->findErrorsInComponentInstantiation(errors, instantiation, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInDesignInstantiations()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInDesignInstantiations(QVector<QString>& errors,
+        QSharedPointer<AL_IPXACTModels::Component> component, QString const& context) const
+    {
+        if (!component->getDesignInstantiations()->isEmpty())
+        {
+            QVector<QString> instantiationNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::DesignInstantiation> instantiation : *component->getDesignInstantiations())
+            {
+                if (instantiationNames.contains(instantiation->name()) &&
+                    !duplicateNames.contains(instantiation->name()))
+                {
+                    errors.append(QObject::tr("Design instantiation name %1 within %2 is not unique.")
+                        .arg(instantiation->name()).arg(context));
+                    duplicateNames.append(instantiation->name());
+                }
+
+                instantiationNames.append(instantiation->name());
+                instantiationsValidator_->findErrorsInDesignInstantiation(errors, instantiation, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInDesignConfigurationInstantiations()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInDesignConfigurationInstantiations(QVector<QString>& errors,
+        QSharedPointer<AL_IPXACTModels::Component> component, QString const& context) const
+    {
+        if (!component->getDesignConfigurationInstantiations()->isEmpty())
+        {
+            QVector<QString> instantiationNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::DesignConfigurationInstantiation> instantiation :
+                *component->getDesignConfigurationInstantiations())
+            {
+                if (instantiationNames.contains(instantiation->name()) &&
+                    !duplicateNames.contains(instantiation->name()))
+                {
+                    errors.append(QObject::tr("Design configuration instantiation name %1 within %2 is not unique.")
+                        .arg(instantiation->name()).arg(context));
+                    duplicateNames.append(instantiation->name());
+                }
+
+                instantiationNames.append(instantiation->name());
+                instantiationsValidator_->findErrorsInDesignConfigurationInstantiation(errors, instantiation, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInPorts()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInPorts(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component,
+        QString const& context) const
+    {
+        if (!component->getPorts()->isEmpty())
+        {
+            QVector<QString> portNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::Port> port : *component->getPorts())
+            {
+                if (portNames.contains(port->name()) && !duplicateNames.contains(port->name()))
+                {
+                    errors.append(QObject::tr("Port name %1 within %2 is not unique.").arg(port->name()).arg(context));
+                    duplicateNames.append(port->name());
+                }
+
+                portNames.append(port->name());
+                portValidator_->findErrorsIn(errors, port, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInComponentGenerators()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInComponentGenerators(QVector<QString>& errors,
+        QSharedPointer<AL_IPXACTModels::Component> component, QString const& context) const
+    {
+        if (!component->getComponentGenerators()->isEmpty())
+        {
+            QVector<QString> generatorNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::ComponentGenerator> generator : *component->getComponentGenerators())
+            {
+                if (generatorNames.contains(generator->name()) && !duplicateNames.contains(generator->name()))
+                {
+                    errors.append(QObject::tr("Component generator name '%1' within %2 is not unique.")
+                        .arg(generator->name()).arg(context));
+                    duplicateNames.append(generator->name());
+                }
+
+                generatorNames.append(generator->name());
+                generatorValidator_->findErrorsIn(errors, generator, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInChoices()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInChoices(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component,
+        QString const& context) const
+    {
+        if (!component->getChoices()->isEmpty())
+        {
+            QVector<QString> choiceNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::Choice> choice : *component->getChoices())
+            {
+                if (choiceNames.contains(choice->name()) && !duplicateNames.contains(choice->name()))
+                {
+                    errors.append(QObject::tr("Choice name %1 within %2 is not unique.")
+                        .arg(choice->name()).arg(context));
+                    duplicateNames.append(choice->name());
+                }
+
+                choiceNames.append(choice->name());
+                choiceValidator_->findErrorsIn(errors, choice, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInFileSets()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInFileSets(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component,
+        QString const& context) const
+    {
+        if (!component->getFileSets()->isEmpty())
+        {
+            QVector<QString> fileSetNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::FileSet> fileSet : *component->getFileSets())
+            {
+                if (fileSetNames.contains(fileSet->name()) && !duplicateNames.contains(fileSet->name()))
+                {
+                    errors.append(QObject::tr("File set name %1 within %2 is not unique.")
+                        .arg(fileSet->name()).arg(context));
+                    duplicateNames.append(fileSet->name());
+                }
+
+                fileSetNames.append(fileSet->name());
+                fileSetValidator_->findErrorsIn(errors, fileSet, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInCPUs()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInCPUs(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component,
+        QString const& context) const
+    {
+        if (!component->getCpus()->isEmpty())
+        {
+            QVector<QString> cpuNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::Cpu> cpu : *component->getCpus())
+            {
+                if (cpuNames.contains(cpu->name()) && !duplicateNames.contains(cpu->name()))
+                {
+                    errors.append(QObject::tr("CPU name %1 within %2 is not unique.").arg(cpu->name()).arg(context));
+                    duplicateNames.append(cpu->name());
+                }
+
+                cpuNames.append(cpu->name());
+                cpuValidator_->findErrorsIn(errors, cpu, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInOtherClockDrivers()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInOtherClockDrivers(QVector<QString>& errors,
+        QSharedPointer<AL_IPXACTModels::Component> component, QString const& context) const
+    {
+        if (!component->getOtherClockDrivers()->isEmpty())
+        {
+            QVector<QString> clockDriverNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::OtherClockDriver> clockDriver : *component->getOtherClockDrivers())
+            {
+                if (clockDriverNames.contains(clockDriver->getClockName()) &&
+                    !duplicateNames.contains(clockDriver->getClockName()))
+                {
+                    errors.append(QObject::tr("Other clock driver name %1 within %2 is not unique.")
+                        .arg(clockDriver->getClockName()).arg(context));
+                    duplicateNames.append(clockDriver->getClockName());
+                }
+
+                clockDriverNames.append(clockDriver->getClockName());
+                otherClockDriverValidator_->findErrorsIn(errors, clockDriver, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInResetTypes()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInResetTypes(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component,
+        QString const& context) const
+    {
+        if (!component->getResetTypes()->isEmpty())
+        {
+            QVector<QString> resetTypeNames;
+            QVector<QString> duplicateNames;
+            for(QSharedPointer<AL_IPXACTModels::ResetType> resetType : *component->getResetTypes())
+            {
+                if (resetType->name().isEmpty())
+                {
+                    errors.append(QObject::tr("Invalid name '%1' set for reset type within %2")
+                        .arg(resetType->name()).arg(context));
+                }
+
+                if (resetType->name().compare(QLatin1String("HARD"), Qt::CaseInsensitive) == 0)
+                {
+                    errors.append(QObject::tr
+                    ("Invalid name '%1' set for reset type within %2, HARD is reserved for the default reset type.")
+                        .arg(resetType->name()).arg(context));
+                }
+
+                if (resetTypeNames.contains(resetType->name()) && !duplicateNames.contains(resetType->name()))
+                {
+                    errors.append(QObject::tr("Reset type name '%1' within %2 is not unique.")
+                        .arg(resetType->name()).arg(context));
+                    duplicateNames.append(resetType->name());
+                }
+
+                resetTypeNames.append(resetType->name());
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInParameters()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInParameters(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component,
+        QString const& context) const
+    {
+        if (!component->getParameters()->isEmpty())
+        {
+            QVector<QString> parameterNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::Parameter> parameter : *component->getParameters())
+            {
+                if (parameterNames.contains(parameter->name()) && !duplicateNames.contains(parameter->name()))
+                {
+                    errors.append(QObject::tr("Parameter name %1 within %2 is not unique.")
+                        .arg(parameter->name()).arg(context));
+                    duplicateNames.append(parameter->name());
+                }
+
+                parameterNames.append(parameter->name());
+                parameterValidator_->findErrorsIn(errors, parameter, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::findErrorsInAssertions()
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::findErrorsInAssertions(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::Component> component,
+        QString const& context) const
+    {
+        if (!component->getAssertions()->isEmpty())
+        {
+            QVector<QString> assertionNames;
+            QVector<QString> duplicateNames;
+            for (QSharedPointer<AL_IPXACTModels::Assertion> assertion : *component->getAssertions())
+            {
+                if (assertionNames.contains(assertion->name()) && !duplicateNames.contains(assertion->name()))
+                {
+                    errors.append(QObject::tr("Assertion name %1 within %2 is not unique.")
+                        .arg(assertion->name()).arg(context));
+                    duplicateNames.append(assertion->name());
+                }
+
+                assertionNames.append(assertion->name());
+                assertionValidator_->findErrorsIn(errors, assertion, context);
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------------------
+    // Function: ComponentValidator::updateComponent()
+    // Changed: 10.09.2026 — Always re-sync busInterfaceValidator component context so
+    // AbstractionType/PortMap error logs keep a real comp=[VLNV] (not unknown).
+    //-----------------------------------------------------------------------------
+    void ComponentValidator::changeComponent(QSharedPointer<AL_IPXACTModels::Component> newComponent)
+    {
+        if (!newComponent)
+        {
+            return;
+        }
+
+        // Changed: 10.09.2026 — Always call componentChange for bus IF validators even when
+        // the Component pointer is unchanged (lists/ports may have been replaced in-place).
+        busInterfaceValidator_->componentChange(newComponent,
+            newComponent->getChoices(), newComponent->getViews(),
+            newComponent->getPorts(), newComponent->getAddressSpaces(), newComponent->getMemoryMaps(),
+            newComponent->getBusInterfaces(), newComponent->getFileSets(), newComponent->getRemapStates());
+
+        if (!component_ || component_ != newComponent)
+        {
+            indirectInterfaceValidator_->componentChange(newComponent);
+            parameterValidator_->componentChange(newComponent->getChoices());
+            channelValidator_->componentChange(newComponent->getBusInterfaces());
+            remapStateValidator_->componentChange(newComponent->getPorts());
+            memoryMapValidator_->componentChange(newComponent);
+            viewValidator_->componentChange(newComponent->getModel());
+            instantiationsValidator_->componentChange(newComponent->getFileSets());
+            portValidator_->componentChange(newComponent->getViews());
+            cpuValidator_->componentChange(newComponent->getAddressSpaces());
+
+            component_ = newComponent;
+        }
+    }
+
+
+} // namespace Validator
+} // namespace AL_KactusAPI

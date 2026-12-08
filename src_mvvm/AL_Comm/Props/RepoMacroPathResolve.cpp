@@ -63,6 +63,20 @@ namespace AL_Comm
 				QString repoRoot;
 			};
 
+			namespace Local
+			{
+				// [IP Root]/repo/<folder>. Empty when the IP Root is unset. Added: 08.12.2026
+				QString IpRepoDir(const QString& ipRoot, const char* folderName)
+				{
+					if (ipRoot.isEmpty())
+					{
+						return QString();
+					}
+					const QString child = QStringLiteral("repo/") + QString::fromLatin1(folderName);
+					return QDir::cleanPath(QDir(ipRoot).filePath(child));
+				}
+			}
+
 			// Leading $(NAME) or ${NAME} length, or -1. $(NAME) is tried first. Added: 13.11.2026
 			int matchedRepoMacroPrefixLength(const QString& relPath, const char* name)
 			{
@@ -183,6 +197,46 @@ namespace AL_Comm
 			QString absolutePath;
 			if (!TryResolveRepoMacroFilePath(
 				relPath, designDir, simDir, implDir, toolDir, awmDir, &absolutePath))
+			{
+				return QString();
+			}
+			return absolutePath;
+		}
+
+		//-----
+		// Function: FindIpRoot()
+		// Date: 08.12.2026
+		// IP Root is the directory of the component XML. Parent directories are not searched.
+		//-----
+		QString FindIpRoot(const QString& componentXmlPath)
+		{
+			if (componentXmlPath.isEmpty())
+			{
+				return QString();
+			}
+			return QDir::cleanPath(QFileInfo(componentXmlPath).absolutePath());
+		}
+
+		//-----
+		// Function: ResolveGlobalLibraryRepoMacroFilePath()
+		// Date: 08.12.2026
+		// Map the five REPO_* macros to [IP Root]/repo/<folder>. Project_Default_* is not read.
+		//-----
+		QString ResolveGlobalLibraryRepoMacroFilePath(
+			const QString& componentXmlPath,
+			const QString& relPath)
+		{
+			const QString ipRoot = FindIpRoot(componentXmlPath);
+			QString absolutePath;
+			const bool knownRepoMacro = TryResolveRepoMacroFilePath(
+				relPath,
+				Local::IpRepoDir(ipRoot, "design"),
+				Local::IpRepoDir(ipRoot, "sim"),
+				Local::IpRepoDir(ipRoot, "impl"),
+				Local::IpRepoDir(ipRoot, "tool"),
+				Local::IpRepoDir(ipRoot, "awm"),
+				&absolutePath);
+			if (!knownRepoMacro)
 			{
 				return QString();
 			}

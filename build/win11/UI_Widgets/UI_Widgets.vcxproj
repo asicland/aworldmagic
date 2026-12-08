@@ -1,0 +1,243 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{E941CB63-1999-4275-ADE5-4E5BCB622CCF}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core;gui;widgets;quickwidgets</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core;gui;widgets;quickwidgets</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeaderFile>UI/BuildOptions.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/MP /D "AL_UI_DLL"  /D _CRT_SECURE_NO_WARNINGS %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PrecompiledHeaderFile>UI/BuildOptions.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/MP /D "AL_UI_DLL"  /D _CRT_SECURE_NO_WARNINGS  %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>UI_WIDGETS_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>UI_WIDGETS_LIB;BUILD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\componentPreviewBox\ComponentPreviewBox.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\TabDocument\TabDocument.h" />
+    <ClInclude Include="ui_widgets_global.h" />
+    <QtMoc Include="UI_Widgets.h" />
+    <ClCompile Include="..\..\..\src_qt\UI\BuildOptions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\componentPreviewBox\ComponentPreviewBox.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\TabDocument\TabDocument.cpp" />
+    <ClCompile Include="UI_Widgets.cpp" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\accessComboBox\AccessComboBox.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\AssistedLineEdit.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\booleanComboBox\BooleanComboBox.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\busReferenceComboBox\BusReferenceComboBox.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\colorBox\ColorBox.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\EnumCollectionEditor\EnumCollectionEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\EnumCollectionEditor\EnumerationEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\FileSelector\FileSelector.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\fileTypeSelector\FileTypeSelector.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\interfaceModeSelector\InterfaceModeSelector.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\interfaceSelector\InterfaceSelector.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\kactusAttributeEditor\KactusAttributeEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\LibrarySelectorWidget\LibraryPathEditor\LibraryPathEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\LibrarySelectorWidget\LibraryPathSelector\LibraryPathSelector.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\LibrarySelectorWidget\LibrarySelectorWidget.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\LineEditEx\LineEditEx.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\listManager\ListEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\listManager\ListManager.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\listManager\ListManagerModel.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\modWriteComboBox\ModWriteComboBox.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\nameGroupBox\NameGroupBox.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\nameGroupEditor\NameGroupEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\ParameterGroupBox\ParameterGroupBox.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\ProgressWidget\ProgressWidget.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\readActionComboBox\ReadActionComboBox.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\segmentComboBox\SegmentComboBox.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\summaryLabel\SummaryLabel.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagCompleterModel.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagContainer.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagDisplay.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagEditor.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagEditorContainer.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagLabel.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagSelector.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagSelectorContainer.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\testConstraintComboBox\TestConstraintComboBox.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\usageComboBox\UsageComboBox.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\DialerWidget.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\FilterWidget.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\VLNVDialer.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Widgets\vlnvDisplayer\VLNVDisplayer.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\BasicLineContentMatcher.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\ILineContentMatcher.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\LineContentAssistWidget.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\AssistedTextEdit.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\HighlightStyleDesc.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\ITextContentMatcher.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\TextContentAssistWidget.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\ToolTipHintWidget.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\tagEditor\FlowLayout.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\FilterGroup.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\FirmnessGroup.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\HierarchyGroup.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\ImplementationGroup.h" />
+    <ClInclude Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\TypeGroup.h" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\accessComboBox\AccessComboBox.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\AssistedLineEdit.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\BasicLineContentMatcher.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\assistedLineEdit\LineContentAssistWidget.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\AssistedTextEdit.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\TextContentAssistWidget.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\assistedTextEdit\ToolTipHintWidget.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\booleanComboBox\BooleanComboBox.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\busReferenceComboBox\BusReferenceComboBox.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\colorBox\ColorBox.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\EnumCollectionEditor\EnumCollectionEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\EnumCollectionEditor\EnumerationEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\FileSelector\FileSelector.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\fileTypeSelector\FileTypeSelector.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\interfaceModeSelector\InterfaceModeSelector.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\interfaceSelector\InterfaceSelector.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\kactusAttributeEditor\KactusAttributeEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\LibrarySelectorWidget\LibraryPathEditor\LibraryPathEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\LibrarySelectorWidget\LibraryPathSelector\LibraryPathSelector.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\LibrarySelectorWidget\LibrarySelectorWidget.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\LineEditEx\LineEditEx.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\listManager\ListEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\listManager\ListManager.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\listManager\ListManagerModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\modWriteComboBox\ModWriteComboBox.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\nameGroupBox\NameGroupBox.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\nameGroupEditor\NameGroupEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\ParameterGroupBox\ParameterGroupBox.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\ProgressWidget\ProgressWidget.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\readActionComboBox\ReadActionComboBox.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\segmentComboBox\SegmentComboBox.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\summaryLabel\SummaryLabel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\FlowLayout.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagCompleterModel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagContainer.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagDisplay.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagEditor.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagEditorContainer.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagLabel.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagSelector.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\tagEditor\TagSelectorContainer.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\testConstraintComboBox\TestConstraintComboBox.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\usageComboBox\UsageComboBox.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\FilterGroup.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\FilterWidget.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\FirmnessGroup.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\HierarchyGroup.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\ImplementationGroup.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\TypeGroup.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\VLNVDialer\VLNVDialer.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Widgets\vlnvDisplayer\VLNVDisplayer.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

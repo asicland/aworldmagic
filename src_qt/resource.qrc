@@ -1,0 +1,19 @@
+<RCC>
+    <qresource prefix="/:/resources">
+        <file>Res/icon1.png</file>
+        <file>Res/icon2.png</file>
+        <file>Res/icon3.png</file>
+        <file>Res/icon4.png</file>
+        <file>Res/add.png</file>
+        <file>Res/remove.png</file>
+        <file>Res/checkMark.png</file>
+        <file>Res/cross.png</file>
+        <file>Res/busInterfaceMaster.png</file>
+        <file>Res/busInterfaceMirroredMaster.png</file>
+        <file>Res/busInterfaceMirroredSlave.png</file>
+        <file>Res/busInterfaceMirroredSystem.png</file>
+        <file>Res/busInterfaceMonitor.png</file>
+        <file>Res/busInterfaceSlave.png</file>
+        <file>Res/busInterfaceSystem.png</file>
+    </qresource>
+</RCC>

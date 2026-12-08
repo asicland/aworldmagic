@@ -1,0 +1,183 @@
+//-----------------------------------------------------------------------------
+// File: RegisterBaseValidator.h
+//-----------------------------------------------------------------------------
+// Project: Kactus 2
+// Author: Mikko Teuho
+// Date: 19.11.2015
+//
+// Description:
+// Validator for ipxact:Register.
+//-----------------------------------------------------------------------------
+
+#pragma once
+
+#include <IPXACTModels/BuildOptionsH.h>
+
+
+
+
+
+
+
+
+namespace AL_KactusAPI
+{
+namespace Validator
+{
+    class FieldValidator;
+
+    //-----------------------------------------------------------------------------
+    //! Validator for ipxact:Register.
+    //-----------------------------------------------------------------------------
+    //class IPXACTMODELS_EXPORT RegisterBaseValidator
+    class AL_KactusAPI_EXPORT RegisterBaseValidator
+{
+public:
+
+    /*!
+     *  The constructor.
+     *
+     *      @param [in] expressionParser    The parser to use for solving expressions.
+     *      @param [in] parameterValidator  Validator used for parameters.
+     */
+    RegisterBaseValidator(QSharedPointer<AL_KactusAPI::ExpressionParser> expressionParser,
+                      QSharedPointer<ParameterValidator> parameterValidator);
+
+    //! The destructor.
+    virtual ~RegisterBaseValidator() = default;
+
+    // Disable copying.
+    RegisterBaseValidator(RegisterBaseValidator const& rhs) = delete;
+    RegisterBaseValidator& operator=(RegisterBaseValidator const& rhs) = delete;
+
+    QSharedPointer<FieldValidator> getFieldValidator() const;
+
+    /*!
+     *  Validates the given register.
+     *
+     *      @param [in] selectedRegisterBase    The register to validate.
+     *
+     *      @return True, if the register is valid IP-XACT, otherwise false.
+     */
+    virtual bool validate(QSharedPointer<AL_IPXACTModels::RegisterBase> selectedRegisterBase) const;
+
+    /*!
+     *  Check if the register contains a valid name.
+     *
+     *      @param [in] selectedRegisterBase    The selected register base.
+     *
+     *      @return True, if the name is valid, otherwise false.
+     */
+    bool hasValidName(QSharedPointer<AL_IPXACTModels::RegisterBase> selectedRegisterBase) const;
+
+    /*!
+     *  Check if the register contains a valid isPresent value.
+     *
+     *      @param [in] selectedRegisterBase    The selected register base.
+     *
+     *      @return True, if the isPresent is valid, otherwise false.
+     */
+    bool hasValidIsPresent(QSharedPointer<AL_IPXACTModels::RegisterBase> selectedRegisterBase) const;
+
+    /*!
+     *  Check if the register contains a valid dimension value.
+     *
+     *      @param [in] selectedRegisterBase    The selected register.
+     *
+     *      @return True, if the dimension is valid, otherwise false.
+     */
+    bool hasValidDimension(QSharedPointer<AL_IPXACTModels::RegisterBase> selectedRegisterBase) const;
+
+    /*!
+     *  Check if the register contains a valid address offset.
+     *
+     *      @param [in] selectedRegisterBase    The selected register.
+     *
+     *      @return True, if the address offset is valid, otherwise false.
+     */
+    bool hasValidAddressOffset(QSharedPointer<AL_IPXACTModels::RegisterBase> selectedRegisterBase) const;
+
+    /*!
+     *  Check if the register contains valid parameters.
+     *
+     *      @param [in] selectedRegisterBase    The selected register base.
+     *
+     *      @return True, if the parameters are valid, otherwise false.
+     */
+    bool hasValidParameters(QSharedPointer<AL_IPXACTModels::RegisterBase> selectedRegisterBase) const;
+
+    /*!
+     *  Locate errors within a register.
+     *
+     *      @param [in] errors              List of found errors.
+     *      @param [in] selectedRegisterBase    The selected register.
+     *      @param [in] context             Context to help locate the error.
+     */
+    virtual void findErrorsIn(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::RegisterBase> selectedRegisterBase, 
+        QString const& context) const;
+
+
+protected:
+    /*!
+     *  Find errors within a name.
+     *
+     *      @param [in] errors              List of found errors.
+     *      @param [in] selectedRegisterBase    The selected register.
+     *      @param [in] context             Context to help locate the error.
+     */
+    void findErrorsInName(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::RegisterBase> selectedRegisterBase,
+        QString const& context) const;
+
+    /*!
+     *  Find errors within is present value.
+     *
+     *      @param [in] errors              List of found errors.
+     *      @param [in] selectedRegisterBase    The selected register.
+     *      @param [in] context             Context to help locate the error.
+     */
+    void findErrorsInIsPresent(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::RegisterBase> selectedRegisterBase,
+        QString const& context) const;
+
+    /*!
+     *  Find errors within dimension.
+     *
+     *      @param [in] errors              List of found errors.
+     *      @param [in] selectedRegisterBase    The selected register.
+     *      @param [in] context             Context to help locate the error.
+     */
+    void findErrorsInDimension(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::RegisterBase> selectedRegisterBase,
+        QString const& context) const;
+
+    /*!
+     *  Find errors within address offset.
+     *
+     *      @param [in] errors              List of found errors.
+     *      @param [in] selectedRegisterBase    The selected register.
+     *      @param [in] context             Context to help locate the error.
+     */
+    void findErrorsInAddressOffset(QVector<QString>& errors, QSharedPointer<AL_IPXACTModels::RegisterBase> selectedRegisterBase,
+        QString const& context) const;
+    /*!
+     *  Find errors within Parameters.
+     *
+     *      @param [in] errors              List of found errors.
+     *      @param [in] selectedRegisterBase    The selected register.
+     *      @param [in] context             Context to help locate the error.
+     */
+    void findErrorsInParameters(QVector<QString>&errors,
+        QSharedPointer<AL_IPXACTModels::RegisterBase> selectedRegisterBase, QString const& context) const;
+    //-----------------------------------------------------------------------------
+    // Data.
+    //-----------------------------------------------------------------------------
+
+    //! The expression parser to use.
+    QSharedPointer<AL_KactusAPI::ExpressionParser> expressionParser_;
+
+    //! The validator used for parameters.
+    QSharedPointer<ParameterValidator> parameterValidator_;
+};
+
+
+} // namespace Validator
+} // namespace AL_KactusAPI
+

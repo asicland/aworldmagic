@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/AL_Theme">
+        <file alias="theme/awm-metro-base.qss">Resources/theme/awm-metro-base.qss</file>
+    </qresource>
+</RCC>

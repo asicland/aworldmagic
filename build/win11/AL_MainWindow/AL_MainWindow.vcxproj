@@ -1,0 +1,206 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{28C4CD74-0F5E-4F08-8FDE-A0AFD17D9401}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_debug</QtInstall>
+    <QtModules>core;qml;quick;help;quickwidgets</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>6.9.3_release</QtInstall>
+    <QtModules>core;qml;quick;help;quickwidgets</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalOptions>/D AL_MAINWINDOW_DLL %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>AL_MainWindow/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalOptions>/D "AL_MAINWINDOW_DLL" %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>AL_MainWindow/BuildOptions.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>AL_MAINWINDOW_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>AL_MAINWINDOW_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\AWMWidget.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\MainWindow.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\TabDragController.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\DesignTabHostWindow.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\DesignTabSession.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\SettingManager.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\Handler.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\AdhocPortEditor.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\Base_RightToolBar.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ComponentInstanceDetail.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ConfigurationDetail.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ConnectionEditor.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ContextHelp.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\InterfaceEditor.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_MainWindow\BuildOptions.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_MainWindow\BuildOptionsH.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\TabDragCursor.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\SimulationTestCaseBuild.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\SimulationMakeTestBench.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\SimulationTestCaseRegression.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\utility.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_MainWindow\WorkspaceSettings.h" />
+    <ClInclude Include="al_mainwindow_global.h" />
+    <ClInclude Include="AL_MainWindow.h" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\AWMWidget.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\BuildOptions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\Handler.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\AdhocPortEditor.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\Base_RightToolBar.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ComponentInstanceDetail.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ConfigurationDetail.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ConnectionEditor.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\ContextHelp.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\InterfaceEditor.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\SimulationMakeTestBench.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\SimulationTestCaseBuild.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\DockWidget\RightToolBar\SimulationTestCaseRegression.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\MainWindow.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\TabDragController.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\TabDragCursor.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\DesignTabHostWindow.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\MultiWindow\DesignTabSession.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\SettingManager.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\utility.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_MainWindow\WorkspaceSettings.cpp" />
+    <ClCompile Include="AL_MainWindow.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AL_Comm\AL_Comm.vcxproj">
+      <Project>{52f4e646-0176-4f14-864d-62eb7735754d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Factory\AL_Factory.vcxproj">
+      <Project>{2222a0b9-ba29-41eb-a30c-237e853868b2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Interface\AL_Interface.vcxproj">
+      <Project>{1b0ad15e-fc22-4b76-a30b-43cf454c0fba}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Signal2\AL_Signal2.vcxproj">
+      <Project>{a29f44a2-d769-46b9-a160-49decf51146d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Theme\AL_Theme.vcxproj">
+      <Project>{eff0b987-8f60-4f7e-97c6-7cdf58bd9211}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AWorldMagicAPI\AWorldMagicAPI.vcxproj">
+      <Project>{4ef79bb4-62c5-49f5-9040-e2e1aa8065d5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\IPXACTmodels\IPXACTmodels.vcxproj">
+      <Project>{e389ef70-8c65-4b67-a993-ce02bfadcc54}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\KactusAPI\KactusAPI.vcxproj">
+      <Project>{78ef3875-840f-4fc8-964d-77262692fbef}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_SharedLib2\UI_SharedLib2.vcxproj">
+      <Project>{acc3f713-45e3-410d-a072-c307eaee3c64}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_SharedLib\UI_SharedLib.vcxproj">
+      <Project>{48ce400a-1d1c-498b-829d-c683671cce44}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UI_View\UI_View.vcxproj">
+      <Project>{ad85b91c-a28c-4c89-8326-56bb151a014c}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

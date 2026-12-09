@@ -38,7 +38,7 @@
       </p>
       <p>
         참고로 AWorldMagic 안에 시뮬레이션이나 합성 도구가 들어 있는 것은 아닙니다.
-        이미 쓰고 계신 외부 도구를 연결해서 사용하는 방식입니다.
+        이미 쓰고 계신 외부 도구를 스크립트를 이용해서 사용하는 방식입니다.
         연결할 수 있는 도구는 다음과 같습니다.
       </p>
       <table>
@@ -92,12 +92,7 @@
           </tr>
         </tbody>
       </table>
-      <p>
-        다만 Synopsys와 Cadence 도구는 라이선스 문제로 GitHub 배포판에서는 지원하지 않습니다.
-        GitHub 배포판에서 쓸 수 있는 시뮬레이터는
-        <a href="https://verilator.org/guide/latest/index.html" rel="noopener noreferrer" target="_blank">Verilator</a>뿐입니다.
-      </p>
-
+      
       <h2 id="github"><span class="section-num">2.</span> GitHub 소스 공개</h2>
       <p>
         AWorldMagic 소스 코드는 GitHub에 공개되어 있습니다.
@@ -105,19 +100,14 @@
         <a href="https://github.com/asicland/aworldmagic" rel="noopener noreferrer" target="_blank">https://github.com/asicland/aworldmagic</a>
         입니다.
       </p>
-      <p>
-        브라우저에서 저장소를 연 뒤 <strong>Code</strong> → <strong>Download ZIP</strong>으로 받을 수 있고,
-        <code>git clone</code>으로 받을 수도 있습니다.
-      </p>
-
+      
       <h2 id="flow"><span class="section-num">3.</span> 사용법</h2>
-      <p>처음 쓰신다면 대개 아래 순서로 진행하게 됩니다.</p>
+      <p>처음 쓰신다면 아래 순서로 진행하게 됩니다.</p>
       <ol>
-        <li>Windows에서는 설치 파일로, Linux에서는 런처로 설치합니다. 공개된 소스를 받아 직접 빌드해도 됩니다.</li>
+        <li>Windows에서는 설치 파일로, Linux에서는 공개된 소스를 받아 직접 빌드합니다.</li>
         <li>
           Template Project로 새 프로젝트를 만듭니다.
           Vendor, CPU 종류, 프로젝트 버전 같은 기본 설정이 미리 되어 있어서 바로 설계에 들어갈 수 있습니다.
-          Quick Start에서는 <strong>Custom</strong>, <strong>Ver1</strong>로 만들어 봅니다.
         </li>
         <li>
           가지고 있는 HDL을 IP-XACT 컴포넌트로 가져오거나, 이미 만들어 둔 IP-XACT 컴포넌트를 불러옵니다.
@@ -126,12 +116,11 @@
         <li>HW Design 캔버스에 아키텍처를 그리고 인스턴스끼리 연결합니다.</li>
         <li>
           편집하다가 IP-XACT 규칙에 맞지 않는 부분이 생기면 IP-XACT Validator가 바로 알려 줍니다.
-          알려 준 위치로 가서 그 자리에서 고치면 됩니다.
+          알려 준 위치로 가서 그 자리에서 고칩니다.
         </li>
         <li>
           설계가 끝나면 같은 프로젝트에서 시뮬레이션과 합성까지 이어서 진행합니다.
-          이때 검증·합성 플러그인이 외부 도구를 불러 실행합니다.
-          IP를 Export해 두면 AWorldMagic이 없는 환경에서도 작업할 수 있고, 작업한 결과는 다시 Import해서 가져오면 됩니다.
+          이때 검증·합성 스크립트가 외부 도구를 불러 실행합니다.
         </li>
       </ol>
 
@@ -140,11 +129,10 @@
         <li>
           아키텍처를 설계한 프로젝트에서 그대로 시뮬레이션과 합성까지 이어 갈 수 있습니다.
           FPGA 타깃도 같은 흐름 안에서 다룹니다.
-          도구를 바꿔 가며 설정을 다시 맞출 필요가 줄어듭니다.
         </li>
-        <li>Export와 Import를 지원하므로, 꼭 AWorldMagic 안에서만 작업하지 않아도 됩니다.</li>
+        <li>IP Export/Import 기능이 있어, 편리하게 IP를 내부/외부와 주고 받을 수 있습니다.</li>
         <li>Windows와 Linux 어느 쪽에서나 쓸 수 있습니다.</li>
-        <li>검증·합성 기능은 플러그인 방식이라, 이미 쓰고 계신 여러 외부 검증·합성 도구와 연결할 수 있습니다.</li>
+        <li>검증·합성 기능은 외부 스크립트를 실행하는 방식이라, 이미 쓰고 계신 여러 외부 검증·합성 도구와 연결할 수 있습니다.</li>
       </ul>
 
       <h2 id="effect"><span class="section-num">5.</span> 사용시 이점</h2>

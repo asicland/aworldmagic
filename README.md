@@ -1,107 +1,82 @@
-README : AWorldMagic
- Copyright (c) 2023-2026 Asicland
 
-## 개요
-![AWorldMagic 로고](src_qt/Res/asicland_logo.png)
+<p align="center">
+  <img src="src_qt/Res/asicland_logo.png" alt="AWorldMagic 로고" width="30%">
+</p>
 
-AWorldMagic은 SoC 설계를 위한 그래픽 EDA 도구입니다. IP를 재사용할 수 있게 패키징하고, 하드웨어 디자인을 편집하고, Verilog 프로젝트 작업 흐름을 한곳에서 진행합니다. IEEE 1685-2014 "IP-XACT" 표준 파일을 읽고 씁니다.
+AWorldMagic을 찾아 주셔서 감사합니다.
 
-IP-XACT 라이브러리, 컴포넌트 편집기, 디자인 캔버스는 탐페레 대학교(Tampere University)의 [Kactus2](https://github.com/kactus2/kactus2dev)를 바탕으로 만들었습니다.
+## 1. AWorldMagic은 어떤 도구인가?
 
-설치, 메인 화면, 디자인 편집, 시뮬레이션, 합성, 소스 빌드 방법은 레포 안의 사용자 매뉴얼에 정리되어 있습니다: [doc/www/user-manual/aworldmagic/](doc/www/user-manual/aworldmagic/index.html)
+AWorldMagic은 SoC 설계를 도와주는 그래픽 EDA 도구입니다. IP를 다시 쓰기 좋은 형태로 묶어 두고, 하드웨어 구조를 편집하고, 설계/시뮬레이션/합성을 Project 내부에서 할 수 있습니다. 설계 정보는 국제 표준인 [IEEE 1685-2014](#참고) IP-XACT 형식으로 읽고 저장하며, IP-XACT Library와 Component Editor, BusDefinition Editor, Abstraction Editor, HW-Design GUI는 오픈소스 프로젝트인 [Kactus2](https://github.com/kactus2/kactus2dev)를 기반으로 만들었습니다.
 
-### AWorldMagic으로 할 수 있는 일
-IP 패키징과 재사용
- * 기존 HDL을 IP-XACT 컴포넌트로 가져오기
- * IP-XACT 컴포넌트를 만들고 General, File sets, Parameters, Views, Ports, Bus interfaces 편집
- * 다른 IP-XACT 파일을 재사용하고, 인스턴스 사이를 와이어와 버스로 연결
- * 공용 Global Library와 프로젝트별 라이브러리 관리
+AWorldMagic은 누구나 쓸 수 있도록 공공 목적으로 공개 배포합니다. 소스 코드는 GitHub에 공개되며, Windows용 설치 파일도 함께 제공하므로 내려받아 PC에서 바로 실행할 수 있습니다. 공공기관이나 학교, 규모가 작은 설계팀도 부담 없이 SoC 설계 환경을 갖출 수 있도록 하려는 것이 배포 취지입니다. 라이선스는 GNU General Public License 2.0(GPL-2.0)을 따릅니다.
 
-계층 구조를 가진 HW 디자인
- * 캔버스에서 여러 단계의 하드웨어 디자인 작성
- * 컴포넌트 인스턴스, 버스 인터페이스, 연결 설정
- * Project Design 트리에서 디자인 열기
+참고로 AWorldMagic 안에 시뮬레이션이나 합성 도구가 들어 있는 것은 아닙니다. 이미 쓰고 계신 외부 도구를 연결해서 사용하는 방식입니다. 연결할 수 있는 도구는 다음과 같습니다.
 
-프로젝트 작업 흐름
- * 템플릿(Vendor, CPU Type, Project Version)으로 프로젝트 생성
- * Ver1 프로젝트의 시뮬레이션: Verilog List, TestBench, Build, Regression, Break
- * Ver1 프로젝트의 합성: Verilog List, SDC, Run, Break
- * 로그에서 Port Map, Abstraction Definition 검증 결과 확인
- * Designer Shell 명령(`project`, `settings`, `system` 등)으로 작업 자동화
+| | Tool | 지원 정책 | GitHub 버전 구동 Script 제공 여부 |
+| --- | --- | --- | --- |
+| Simulation | [Verilator](https://verilator.org/guide/latest/index.html) | Free | O |
+| Simulation | synopsys/vcs | Commercial | X |
+| Simulation | cadence/irun | Commercial | X |
+| Synthesis | OpenLoad | Free | Planned |
+| Synthesis | synopsys/syn | Commercial | X |
+| Synthesis | SDC | Commercial | X |
+| FPGA | Vivado | Free | Planned |
 
-### AWorldMagic으로 할 수 없는 일
- * 동작(behavioral) 로직 작성: IP-XACT는 구조와 패키징을 기술합니다. 모듈 구현은 HDL에서 합니다.
- * 시뮬레이터·합성기 역할: Run과 Break는 외부 도구를 실행하고 멈추는 기능입니다. AWorldMagic은 프로젝트 프런트엔드입니다.
 
-### 문서
-한글·영문 HTML 매뉴얼은 `doc/www/` 아래에 있습니다. 로컬에서 보려면 다음과 같이 띄웁니다.
+## 2. User Manual
 
-```powershell
-cd doc/www
-py -3 -m http.server 8000
-```
+설치, 화면 구성, 설계 편집, 시뮬레이션, 합성, 소스 빌드 방법은 사용자 매뉴얼에 정리되어 있습니다.
 
-* 사용자 매뉴얼 (한글): `http://127.0.0.1:8000/user-manual/aworldmagic/index.html`
-* 사용자 매뉴얼 (영문): `http://127.0.0.1:8000/user-manual/aworldmagic/index.en.html`
-* 개발자 매뉴얼: `doc/www/develop-manual/aworldmagic/`
+[https://asicland.github.io/aworldmagic](https://asicland.github.io/aworldmagic)
+
+## 3. 사용법
+
+처음 쓰신다면 아래 순서로 진행하게 됩니다.
+
+1. Windows에서는 설치 파일로, Linux에서는 공개된 소스를 받아 직접 빌드합니다.
+2. Template Project로 새 프로젝트를 만듭니다. Vendor, CPU 종류, 프로젝트 버전 같은 기본 설정이 미리 되어 있어서 바로 설계에 들어갈 수 있습니다. 
+3. 가지고 있는 HDL을 IP-XACT 컴포넌트로 가져오거나, 이미 만들어 둔 IP-XACT 컴포넌트를 불러옵니다. 불러온 IP는 Global Library나 Project Library에서 고칠 수 있습니다.
+4. HW Design 캔버스에 아키텍처를 그리고 인스턴스끼리 연결합니다.
+5. 편집하다가 IP-XACT 규칙에 맞지 않는 부분이 생기면 IP-XACT Validator가 바로 알려 줍니다. 알려 준 위치로 가서 그 자리에서 고칩니다.
+6. 설계가 끝나면 같은 프로젝트에서 시뮬레이션과 합성까지 이어서 진행합니다. 이때 검증·합성 스크립트가 외부 도구를 불러 실행합니다. 
+
+## 4. 다른 설계도구와 차이점
+
+- 아키텍처를 설계한 프로젝트에서 그대로 시뮬레이션과 합성까지 할 수 있습니다. FPGA 타깃도 같은 흐름 안에서 다룹니다. 
+- IP Export/Import 기능이 있어, 편리하게 IP를 내부/외부와 주고 받을 수 있습니다.
+- Windows와 Linux 어느 쪽에서나 쓸 수 있습니다.
+- 검증·합성 기능은 외부 스크립트를 실행하는 방식이라, 이미 쓰고 계신 여러 외부 검증·합성 도구와 연결할 수 있습니다.
+
+## 5. 사용시 이점
+
+| 구분 | 내용 |
+| --- | --- |
+| IP 재사용이 쉬워집니다 | IP를 Import/Export로 주고받을 수 있어서, 한 번 만든 IP를 다른 프로젝트에서도 쉽게 다시 씁니다. |
+| 설계 흐름이 끊기지 않습니다 | 편집부터 시뮬레이션, 합성까지 한 도구 안에서 이어서 진행할 수 있습니다. |
+| 설계를 빨리 시작할 수 있습니다 | Template Project에 기본 설정이 갖춰져 있어서, 환경을 꾸리는 데 드는 시간을 줄이고 곧바로 설계에 들어갑니다. |
+| IP 오류를 바로 잡을 수 있습니다 | IP를 잘못 고치면 IP-XACT Validator가 곧바로 알려 주므로, 문제를 뒤로 미루지 않고 그 자리에서 고칠 수 있습니다. |
+| 누구나 쉽게 써 볼 수 있습니다 | 소스가 GitHub에 공개되어 있고, Windows용 실행 파일을 받으면 PC에서 바로 실행해 볼 수 있습니다. |
+
+## 참고
+
+1. IP-XACT의 정식 표준 번호는 IEEE Std 1685-2014입니다. 이 설명서에서는 줄여서 IEEE 1685-2014라고 씁니다.
+2. IP-XACT 라이브러리, 컴포넌트 편집기, 설계 캔버스는 핀란드 Tampere University에서 만든 [Kactus2](https://github.com/kactus2/kactus2dev)를 바탕으로 합니다.
 
 ## Windows 설치
-[asicland-aworldmagic-github-setup.zip](doc/www/user-manual/aworldmagic/data/asicland-aworldmagic-github-setup.zip)을 받아 압축을 풀고 **asicland-aworldmagic-github-setup.exe**를 실행합니다. .NET Desktop Runtime 8 (x64)이 없으면 설치 프로그램이 먼저 설치를 안내합니다. 설치가 끝나면 **AWorldMagic Launcher**가 App, AMagic Core, Global Library, Project 패키지를 받은 뒤 AWorldMagic을 실행합니다.
 
-SmartScreen 경고와 Launcher 사용법까지 포함한 단계별 설명은 사용자 매뉴얼의 [Install App (Windows)](doc/www/user-manual/aworldmagic/getting-started/install-app-windows.html)를 참고하세요.
+설치 방법은 사용자 매뉴얼의 [Install on Windows](https://asicland.github.io/aworldmagic/getting-started/install-app-windows.html)를 참고하세요.
 
-소스에서 빌드하려면 Visual Studio 2022에서 [build/win11/AWorldMagic.sln](build/win11/AWorldMagic.sln)을 엽니다 (toolset v143, C++20). Qt는 **6.9.3**을 사용합니다.
+## Linux 빌드
 
-## Linux 설치
-공용 설계 서버에서는 런처를 실행하면 됩니다. 런처가 로컬과 원격 패키지 버전을 비교해 필요하면 업데이트한 뒤 GUI를 엽니다.
+Ubuntu 26.04에서 소스를 빌드하는 방법은 사용자 매뉴얼의 [How to Build (Ubuntu 26.04)](https://asicland.github.io/aworldmagic/how-to-build-ubuntu-26/overview.html)를 참고하세요.
 
-```
-/soc_home/soc_data2/AWorldMagic/awmlaunch
-```
+## License
 
-자세한 내용은 [Install App (Linux)](doc/www/user-manual/aworldmagic/getting-started/install-app-linux.html)를 참고하세요.
+This software is licensed under the [GNU General Public License version 2](LICENSE) (GPL-2.0).
 
-소스에서 빌드하려면 Qt **6.9.3**을 설치한 뒤 `build/linux/` 아래 qmake 트리를 사용합니다. 플랫폼별 트리는 `centos7`, `rocky8`, `ubuntu22`입니다. Ubuntu 26.04 전용 트리는 따로 없으므로 `ubuntu22`를 그대로 씁니다. Ubuntu 26.04와 Rocky 8 빌드 순서는 사용자 매뉴얼의 **빌드** 항목에 있습니다.
+`src_qt` contains Kactus2-derived code copyrighted by Tampere University, also under GPL-2.0. The upstream project is [kactus2/kactus2dev](https://github.com/kactus2/kactus2dev).
 
-Ubuntu 릴리스 빌드 예:
+AWorldMagic dynamically links the Qt 6.9.3 open-source libraries (LGPL), copyrighted by The Qt Company. Per-module Qt licenses are listed in the user manual under [License / Qt](https://asicland.github.io/aworldmagic/license/qt.html).
 
-```
-cd build/linux/ubuntu22/release
-./qmake AWorldMagic.pro
-make -j$(nproc)
-```
-
-## 설정 파일
-
-AWorldMagic은 사용자 설정을 INI 파일에 저장합니다. 조직 이름은 **Asicland**이고, 파일 위치는 `<ini 루트>/Asicland/<레이아웃 이름>.ini`입니다.
-
-| 빌드 | 설정 파일 |
-| --- | --- |
-| Release, Windows | `C:/AWorldMagicGitHub/ini/Asicland/BaseLayOutWin.ini` |
-| Release, Linux | `~/AWorldMagic/ini/Asicland/BaseLayOut.ini` |
-
-Debug 빌드는 PC마다 데이터 루트와 레이아웃 이름이 다릅니다. Designer Shell에서 `system info`를 실행하면 `AwmDataRootPath_ini`, `OrganizationName`, `BaseLayOutName`이 출력되며, 설정 파일은 `<AwmDataRootPath_ini>/Asicland/<BaseLayOutName>.ini`입니다.
-
-설정은 GUI(테마, 라이브러리 위치 등)나 `settings` 명령으로 바꾸는 것을 권장합니다. INI 파일을 직접 고치는 것은 숙련된 사용자에게만 권합니다.
-
-실행 파일 옆의 **upgrade.cfg**는 새 설정 항목이 추가될 때 기존 사용자 설정을 갱신하는 데 쓰입니다. 이 파일은 수정하지 마세요. Linux에서는 실행 파일 옆에 없으면 `/usr/share/kactus2/upgrade.cfg`도 찾아봅니다.
-
-## 레포 구성
-
-| 경로 | 역할 |
-| --- | --- |
-| `src_mvvm/` | 앱 로직 (Model, View, ViewModel, 시뮬레이션, 합성) |
-| `src_qt/` | IP-XACT 모델, KactusAPI, AWorldMagicAPI, Qt UI |
-| `build/win11/` | Windows 솔루션 (`AWorldMagic.sln`, Visual Studio 2022) |
-| `build/linux/` | Linux qmake 프로젝트 |
-| `doc/www/user-manual/aworldmagic/` | 사용자 매뉴얼 |
-| `doc/www/develop-manual/aworldmagic/` | 개발자 매뉴얼 |
-
-## 라이선스
-이 소프트웨어는 [GNU General Public License 버전 2](LICENSE)를 따릅니다.
-
-`src_qt`에는 탐페레 대학교가 저작권을 가진 Kactus2 파생 코드가 들어 있으며, 이 코드 역시 GPL-2.0입니다. 원본은 [kactus2/kactus2dev](https://github.com/kactus2/kactus2dev)에서 볼 수 있습니다.
-
-AWorldMagic은 The Qt Company가 저작권을 가진 Qt 6.9.3 오픈소스 라이브러리(LGPL)를 동적 링크합니다. Qt 모듈별 라이선스는 사용자 매뉴얼의 [License / Qt](doc/www/user-manual/aworldmagic/license/qt.html)에 정리되어 있습니다.
-
-Designer Shell의 명령 입력에는 Tcl을 사용합니다.
+Designer Shell command input uses Tcl.

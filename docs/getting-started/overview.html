@@ -15,24 +15,24 @@
       <h1>Overview</h1>
       <p>AWorldMagic을 찾아 주셔서 반갑습니다.</p>
       <p class="error-toc">
-        <a href="#what">1. AWorldMagic은 어떤 도구인가요</a>
-        <a href="#flow">2. 어떻게 사용하나요</a>
-        <a href="#difference">3. 다른 설계 도구와 무엇이 다른가요</a>
-        <a href="#effect">4. 써 보면 무엇이 좋아지나요</a>
-        <a href="#start">5. 이제 시작해 볼까요</a>
+        <a href="#what">1. AWorldMagic은 어떤 도구인가?</a>
+        <a href="#github">2. GitHub 소스 공개</a>
+        <a href="#flow">3. 사용법</a>
+        <a href="#difference">4. 다른 설계도구와 차이점</a>
+        <a href="#effect">5. 사용시 이점</a>
       </p>
 
-      <h2 id="what"><span class="section-num">1.</span> AWorldMagic은 어떤 도구인가요</h2>
+      <h2 id="what"><span class="section-num">1.</span> AWorldMagic은 어떤 도구인가?</h2>
       <p>
-        AWorldMagic은 SoC를 화면에서 보면서 설계할 수 있게 도와주는 그래픽 EDA 도구입니다.
-        IP를 다시 쓰기 좋은 형태로 묶어 두고, 하드웨어 구조를 편집하고, Verilog 프로젝트를 끝까지 이어 가는 일을 한곳에서 할 수 있습니다.
-        설계 정보는 국제 표준인 <a href="#fn-ipxact">IEEE 1685-2014</a> IP-XACT 형식으로 읽고 저장합니다.
-        IP-XACT 라이브러리와 컴포넌트 편집기, 설계 캔버스는 오픈소스 프로젝트인
-        <a href="#fn-kactus2">Kactus2</a>를 바탕으로 만들었습니다.
+        AWorldMagic은 SoC 설계를 도와주는 그래픽 EDA 도구입니다.
+        IP를 다시 쓰기 좋은 형태로 묶어 두고, 하드웨어 구조를 편집하고, 설계/시뮬레이션/합성을 Project 내부에서 할 수 있습니다.
+        설계 정보는 국제 표준인 <a href="#fn-ipxact">IEEE 1685-2014</a> IP-XACT 형식으로 읽고 저장하며,
+        IP-XACT Library와 Component Editor, BusDefintion Editor, Abstraction Editor, HW-Design GUI는 오픈소스 프로젝트인
+        <a href="https://github.com/kactus2/kactus2dev" rel="noopener noreferrer" target="_blank">Kactus2</a>를 기반으로 만들었습니다.
       </p>
       <p>
-        AWorldMagic은 누구나 쓸 수 있도록 공공의 목적으로 배포하고 있습니다.
-        소스 코드는 GitHub에 모두 공개되어 있고, Windows용 실행 파일도 함께 제공하므로 내려받아 PC에서 바로 실행하면 됩니다.
+        AWorldMagic은 누구나 쓸 수 있도록 공공 목적으로 공개 배포합니다.
+        소스 코드는 GitHub에 공개되며, Windows용 설치 파일도 함께 제공하므로 내려받아 PC에서 바로 실행할 수 있습니다.
         공공기관이나 학교, 규모가 작은 설계팀도 부담 없이 SoC 설계 환경을 갖출 수 있도록 하려는 것이 배포 취지입니다.
         라이선스는 GNU General Public License 2.0(GPL-2.0)을 따릅니다.
       </p>
@@ -41,18 +41,76 @@
         이미 쓰고 계신 외부 도구를 연결해서 사용하는 방식입니다.
         연결할 수 있는 도구는 다음과 같습니다.
       </p>
-      <ul>
-        <li>시뮬레이션: Synopsys VCS, Cadence irun,
-          <a href="https://verilator.org/guide/latest/index.html" rel="noopener noreferrer" target="_blank">Verilator</a></li>
-        <li>합성: Synopsys syn</li>
-      </ul>
+      <table>
+        <caption>Simulation/Synthesis/FPGA 현황</caption>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Tool</th>
+            <th>지원 정책</th>
+            <th>GitHub 버전<br>구동 Script 제공 여부</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th rowspan="3">Simulation</th>
+            <td><a href="https://verilator.org/guide/latest/index.html" rel="noopener noreferrer" target="_blank">Verilator</a></td>
+            <td>Free</td>
+            <td>O</td>
+          </tr>
+          <tr>
+            <td>synopsys/vcs</td>
+            <td>Commercial</td>
+            <td>X</td>
+          </tr>
+          <tr>
+            <td>cadence/irun</td>
+            <td>Commercial</td>
+            <td>X</td>
+          </tr>
+          <tr>
+            <th rowspan="3">Synthesis</th>
+            <td>OpenLoad</td>
+            <td>Free</td>
+            <td>Planned</td>
+          </tr>
+          <tr>
+            <td>synopsys/syn</td>
+            <td>Commercial</td>
+            <td>X</td>
+          </tr>
+          <tr>
+            <td>SDC</td>
+            <td>Commercial</td>
+            <td>X</td>
+          </tr>
+          <tr>
+            <th>FPGA</th>
+            <td>Vivado</td>
+            <td>Free</td>
+            <td>Planned</td>
+          </tr>
+        </tbody>
+      </table>
       <p>
         다만 Synopsys와 Cadence 도구는 라이선스 문제로 GitHub 배포판에서는 지원하지 않습니다.
         GitHub 배포판에서 쓸 수 있는 시뮬레이터는
         <a href="https://verilator.org/guide/latest/index.html" rel="noopener noreferrer" target="_blank">Verilator</a>뿐입니다.
       </p>
 
-      <h2 id="flow"><span class="section-num">2.</span> 어떻게 사용하나요</h2>
+      <h2 id="github"><span class="section-num">2.</span> GitHub 소스 공개</h2>
+      <p>
+        AWorldMagic 소스 코드는 GitHub에 공개되어 있습니다.
+        저장소 주소는
+        <a href="https://github.com/asicland/aworldmagic" rel="noopener noreferrer" target="_blank">https://github.com/asicland/aworldmagic</a>
+        입니다.
+      </p>
+      <p>
+        브라우저에서 저장소를 연 뒤 <strong>Code</strong> → <strong>Download ZIP</strong>으로 받을 수 있고,
+        <code>git clone</code>으로 받을 수도 있습니다.
+      </p>
+
+      <h2 id="flow"><span class="section-num">3.</span> 사용법</h2>
       <p>처음 쓰신다면 대개 아래 순서로 진행하게 됩니다.</p>
       <ol>
         <li>Windows에서는 설치 파일로, Linux에서는 런처로 설치합니다. 공개된 소스를 받아 직접 빌드해도 됩니다.</li>
@@ -77,7 +135,7 @@
         </li>
       </ol>
 
-      <h2 id="difference"><span class="section-num">3.</span> 다른 설계 도구와 무엇이 다른가요</h2>
+      <h2 id="difference"><span class="section-num">4.</span> 다른 설계도구와 차이점</h2>
       <ul>
         <li>
           아키텍처를 설계한 프로젝트에서 그대로 시뮬레이션과 합성까지 이어 갈 수 있습니다.
@@ -89,7 +147,7 @@
         <li>검증·합성 기능은 플러그인 방식이라, 이미 쓰고 계신 여러 외부 검증·합성 도구와 연결할 수 있습니다.</li>
       </ul>
 
-      <h2 id="effect"><span class="section-num">4.</span> 써 보면 무엇이 좋아지나요</h2>
+      <h2 id="effect"><span class="section-num">5.</span> 사용시 이점</h2>
       <table>
         <thead>
           <tr><th>구분</th><th>내용</th></tr>
@@ -118,15 +176,6 @@
         </tbody>
       </table>
 
-      <h2 id="start"><span class="section-num">5.</span> 이제 시작해 볼까요</h2>
-      <p>설치부터 첫 화면을 띄우기까지는 아래 문서를 차례로 따라가시면 됩니다.</p>
-      <ul>
-        <li><a href="install-app-windows.html">Install on Windows</a></li>
-        <li><a href="install-app-linux.html">Install on Ubuntu 26.04</a></li>
-        <li><a href="quick-start.html">Quick Start</a></li>
-        <li><a href="window-layout.html">화면 구성</a></li>
-      </ul>
-
       <h2 id="standards">참고</h2>
       <ol>
         <li id="fn-ipxact">
@@ -140,9 +189,9 @@
         </li>
       </ol>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-02</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026120403"></script>
+  <script src="../assets/js/nav.js?v=2026120905"></script>
 </body>
 </html>

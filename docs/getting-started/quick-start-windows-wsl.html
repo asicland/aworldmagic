@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WSL/Verilator 설치 — Quick Start on Windows — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="quick-start-windows-wsl.html">
+  <link rel="alternate" hreflang="en" href="quick-start-windows-wsl.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Getting Started &rsaquo; Quick Start on Windows &rsaquo; WSL/Verilator 설치</nav>
+    <article>
+      <h1>WSL/Verilator 설치</h1>
+      <p class="error-toc">
+        <a href="#wsl">WSL에 Ubuntu 26.04 설치</a>
+        <a href="#packages">준비 패키지</a>
+        <a href="#wget">wget으로 ZIP 받기</a>
+        <a href="#build">빌드·설치</a>
+        <a href="#verify">확인</a>
+      </p>
+      <p>Windows 11에 WSL과 Ubuntu 26.04를 설치한 뒤, 그 Ubuntu 안에서 Verilator 5.052를 빌드합니다. 패키지, prefix, 빌드 순서는 <a href="../how-to-build-ubuntu-26/build-verilator-v5.052.html">Build Verilator v5.052</a>와 같습니다. 이 빠른 시작은 ZIP을 Windows에서 scp로 복사하지 않고, Ubuntu에서 <code>wget</code>으로 받습니다.</p>
+
+      <h2 id="wsl">WSL에 Ubuntu 26.04 설치</h2>
+      <p>관리자 PowerShell에서 Ubuntu 26.04를 설치합니다. 설치가 끝나면 다시 시작한 다음 Linux 사용자 이름과 암호를 만듭니다.</p>
+      <pre><code>wsl --install -d Ubuntu-26.04</code></pre>
+      <p>Ubuntu 26.04를 기본 배포로 두고 확인합니다. <code>wsl --status</code>의 기본 배포 이름이 Ubuntu로 시작해야 합니다. 한글 Windows에서는 <code>Ubuntu-26.04</code>, 영문 Windows에서는 <code>Ubuntu</code>로 보일 수 있습니다.</p>
+      <pre><code>wsl --set-default Ubuntu-26.04
+wsl --status</code></pre>
+
+      <h2 id="packages">준비 패키지</h2>
+      <p>Ubuntu 터미널에서 빌드 패키지를 설치합니다.</p>
+      <pre><code>sudo apt update
+
+sudo apt install -y \
+    build-essential \
+    git \
+    help2man \
+    perl \
+    python3 \
+    make \
+    autoconf \
+    flex \
+    bison \
+    ccache \
+    libfl-dev \
+    zlib1g-dev \
+    unzip \
+    wget</code></pre>
+
+      <h2 id="wget">wget으로 ZIP 받기</h2>
+      <p>GitHub 태그 <strong>v5.052</strong>의 소스 ZIP을 Ubuntu 홈 아래로 받습니다.</p>
+      <pre><code>mkdir -p "$HOME/OpenSource/Verilator/5.052"
+cd "$HOME/OpenSource/Verilator/5.052"
+wget -O verilator-5.052.zip https://github.com/verilator/verilator/archive/refs/tags/v5.052.zip
+unzip -o verilator-5.052.zip</code></pre>
+      <p>압축을 풀면 <code>verilator-5.052/</code> 폴더가 생깁니다. 그 안에 <code>configure.ac</code>가 있어야 합니다.</p>
+
+      <h2 id="build">빌드·설치</h2>
+      <pre><code>unset VERILATOR_ROOT
+
+cd "$HOME/OpenSource/Verilator/5.052/verilator-5.052"
+
+autoconf
+./configure --prefix="$HOME/bin/local/verilator/5.052"
+make -j"$(nproc)"
+make install</code></pre>
+      <p>prefix가 홈 아래이므로 <code>make install</code>은 <code>sudo</code> 없이 실행합니다. <code>make</code>가 실패하면 <code>make -j1</code>로 다시 시도합니다.</p>
+
+      <h2 id="verify">확인</h2>
+      <pre><code>export PATH="$HOME/bin/local/verilator/5.052/bin:$PATH"
+verilator --version</code></pre>
+      <p>출력에 <code>5.052</code>가 있어야 합니다. 새 셸에서도 쓰려면 <code>~/.bashrc</code>에 같은 <code>PATH</code> export를 넣습니다. AWorldMagic Simulation은 이 WSL Ubuntu의 Verilator를 사용합니다.</p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120905"></script>
+</body>
+</html>

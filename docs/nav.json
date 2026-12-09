@@ -12,6 +12,17 @@
         { "title": { "ko": "Overview", "en": "Overview" }, "href": "getting-started/overview.html" },
         { "title": { "ko": "Install on Windows", "en": "Install on Windows" }, "href": "getting-started/install-app-windows.html" },
         {
+          "id": "quick-start-windows",
+          "title": { "ko": "Quick Start on Windows", "en": "Quick Start on Windows" },
+          "children": [
+            { "title": { "ko": "Overview", "en": "Overview" }, "href": "getting-started/quick-start-windows.html" },
+            { "title": { "ko": "App 설치", "en": "Install the App" }, "href": "getting-started/install-app-windows.html" },
+            { "title": { "ko": "WSL/Verilator 설치", "en": "Install WSL and Verilator" }, "href": "getting-started/quick-start-windows-wsl.html" },
+            { "title": { "ko": "RISC-V Sample Project Download", "en": "RISC-V Sample Project Download" }, "href": "getting-started/quick-start-windows-sample.html" },
+            { "title": { "ko": "Simulation with Verilator", "en": "Simulation with Verilator" }, "href": "getting-started/quick-start-windows-simulation.html" }
+          ]
+        },
+        {
           "id": "how-to-build-ubuntu-26",
           "title": { "ko": "Build on Ubuntu-26.04", "en": "Build on Ubuntu-26.04" },
           "children": [
@@ -22,7 +33,7 @@
             { "title": { "ko": "Build AWorldMagic", "en": "Build AWorldMagic" }, "href": "how-to-build-ubuntu-26/build-aworldmagic.html" }
           ]
         },
-        { "title": { "ko": "Quick Start", "en": "Quick Start" }, "href": "getting-started/quick-start.html" }
+        { "title": { "ko": "Custom Project 생성", "en": "Quick Start" }, "href": "getting-started/quick-start.html" }
       ]
     },
     {
@@ -318,13 +329,6 @@
         { "title": { "ko": "Log Window", "en": "Log Window" }, "href": "bottom-panel/output.html" }
       ]
     }
-      ]
-    },
-    {
-      "id": "simulation-examples",
-      "title": { "ko": "Simulation", "en": "Simulation" },
-      "children": [
-        { "title": { "ko": "Verilator Ex1", "en": "Verilator Ex1" }, "href": "simulation/verilator-ex1.html" }
       ]
     },
     {

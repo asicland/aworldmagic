@@ -1,13 +1,5 @@
 ## ignore file ##
-*.swp
-~$*.xlsx
-*.tlog
-*.tar.gz
-.vscode
-.qtcreator
+
 
 ## ignore directory ##
-x64
-__pycache__
-__init__.py
 

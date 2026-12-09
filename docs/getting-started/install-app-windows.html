@@ -17,7 +17,7 @@
       <p class="error-toc">
         <a href="#overview">개요</a>
         <a href="#download">설치 파일 받기·실행</a>
-        <a href="#smartscreen">SmartScreen</a>
+        <a href="#smartscreen">Windows의 PC 보호</a>
         <a href="#dotnet">.NET 8</a>
         <a href="#confirm">설치 확인</a>
         <a href="#progress">설치 진행</a>
@@ -46,14 +46,21 @@
       </ol>
       <p>쓰기 권한이 있는 일반 사용자 폴더에 압축을 풀면 관리자 권한 없이도 수월하게 진행할 수 있습니다. 백신이나 보안 프로그램이 실행을 막으면 회사 정책에 맞게 예외를 허용한 뒤 다시 실행하면 됩니다.</p>
 
-      <h2 id="smartscreen">SmartScreen — 실행 허용</h2>
-      <p>처음 실행하면 Windows Defender SmartScreen에서 <strong>「지금은 SmartScreen에 연결할 수 없음」</strong> 또는 <strong>「알 수 없는 게시자」</strong> 경고가 나올 수 있습니다. 내부망이나 오프라인으로 배포하는 패키지에서는 흔히 보이는 화면입니다.</p>
-      <p><strong>「실행」</strong> 버튼을 클릭하면 설치가 계속됩니다. <strong>실행 안 함</strong>을 누르면 설치가 중단됩니다.</p>
+      <h2 id="smartscreen">Windows의 PC 보호</h2>
+      <p>처음 실행하면 <strong>Windows의 PC 보호</strong> 창이 뜰 수 있습니다. Microsoft Defender SmartScreen이 인식하지 못한 앱의 시작을 막은 화면입니다. 처음에는 <strong>실행 안 함</strong>만 보이고, <strong>실행</strong> 버튼은 없습니다.</p>
+      <p><strong>추가 정보</strong>를 클릭하면 앱 이름 <strong>asicland-aworldmagic-github-setup.exe</strong>와 게시자 <strong>알 수 없는 게시자</strong>가 나타나고 <strong>실행</strong> 버튼이 생깁니다. <strong>실행</strong>을 누르면 설치가 계속됩니다. <strong>실행 안 함</strong>을 누르면 설치가 중단됩니다.</p>
 
       <figure class="manual-figure">
-        <img src="../picture/Install-Window-Step1-SmartScreen-Cannot-Connect.jpg"
-             alt="SmartScreen — 지금은 SmartScreen에 연결할 수 없음, asicland-aworldmagic-github-setup.exe 실행 선택">
-        <figcaption>SmartScreen 경고 — <strong>실행</strong>을 눌러 asicland-aworldmagic-github-setup.exe 설치를 진행합니다.</figcaption>
+        <img src="../picture/Install-Window-Step1-Windows-PC-Protection.png"
+             alt="Windows의 PC 보호 — 추가 정보 링크와 실행 안 함 버튼"
+             style="width: 50%; height: auto;">
+        <figcaption>Windows의 PC 보호 — 처음 화면입니다. <strong>추가 정보</strong>를 클릭합니다.</figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/Install-Window-Step1-Windows-PC-Protection-Run.png"
+             alt="Windows의 PC 보호 — asicland-aworldmagic-github-setup.exe와 실행 버튼"
+             style="width: 50%; height: auto;">
+        <figcaption>추가 정보 이후 — 앱 이름을 확인한 뒤 <strong>실행</strong>을 클릭합니다.</figcaption>
       </figure>
 
       <h2 id="dotnet">.NET 8 런타임 (필요 시)</h2>
@@ -68,23 +75,25 @@
       </figure>
 
       <h2 id="confirm">AWorldMagic 설치 확인</h2>
-      <p><strong>응용 프로그램 설치 — 보안 경고</strong> 창이 뜨면 이름이 <strong>Asicland AWorldMagic</strong>인지, 원본(내부 서버 주소 등)이 맞는지 확인합니다. 게시자는 「알 수 없는 게시자」로 표시될 수 있습니다.</p>
-      <p><strong>설치(I)</strong>를 클릭하면 AWorldMagic 본체 설치가 시작됩니다.</p>
+      <p><strong>응용 프로그램 설치 - 보안 경고</strong> 창이 뜨면 이름이 <strong>Asicland AWorldMagic (GitHub)</strong>인지, 원본이 <strong>asicland.github.io</strong>인지 확인합니다. 게시자는 「알 수 없는 게시자」로 표시됩니다.</p>
+      <p><strong>설치(I)</strong>를 클릭하면 AWorldMagic 본체 설치가 시작됩니다. <strong>설치 안 함(D)</strong>을 누르면 설치가 중단됩니다.</p>
 
       <figure class="manual-figure">
-        <img src="../picture/Install-Window-Step3-AppProgram-Install.jpg"
-             alt="응용 프로그램 설치 보안 경고 — Asicland AWorldMagic 설치 확인">
-        <figcaption>설치 확인 — <strong>설치(I)</strong>를 클릭합니다.</figcaption>
+        <img src="../picture/Install-Window-Step3-AppProgram-Install.png"
+             alt="응용 프로그램 설치 보안 경고 — Asicland AWorldMagic (GitHub), 원본 asicland.github.io"
+             style="width: 50%; height: auto;">
+        <figcaption>설치 확인 — 이름과 원본을 확인한 뒤 <strong>설치(I)</strong>를 클릭합니다.</figcaption>
       </figure>
 
       <h2 id="progress">설치·다운로드 진행</h2>
-      <p><strong>Asicland AWorldMagic 설치 중</strong> 창에 진행률이 표시됩니다. 내부 서버에서 파일을 받는 동안 <strong>100%가 될 때까지</strong> 기다리면 되고, 그동안 PC에서 다른 작업을 해도 됩니다.</p>
+      <p><strong>Asicland AWorldMagic (GitHub) 설치 중</strong> 창에 진행률과 다운로드 용량이 표시됩니다. 원본은 <strong>asicland.github.io</strong>입니다. 이 작업은 몇 분 걸릴 수 있으며, <strong>100%가 될 때까지</strong> 기다리는 동안 PC에서 다른 작업을 해도 됩니다.</p>
       <p><strong>취소(C)</strong>를 누르지 마세요. 중간에 끊기면 Launcher나 앱 파일이 불완전하게 남을 수 있습니다.</p>
       <p><strong>확인방법:</strong> 진행률이 100%에 도달하고 창이 닫히거나 Launcher가 열리면 성공입니다.</p>
 
       <figure class="manual-figure">
-        <img src="../picture/Install-Window-Step4-AppProgram-Progress.jpg"
-             alt="Asicland AWorldMagic 설치 진행 — 다운로드 진행률 표시">
+        <img src="../picture/Install-Window-Step4-AppProgram-Progress.png"
+             alt="Asicland AWorldMagic (GitHub) 설치 중 — 다운로드 진행률과 asicland.github.io"
+             style="width: 50%; height: auto;">
         <figcaption>설치 진행 — 다운로드·설치가 <strong>완료(100%)</strong>될 때까지 기다립니다.</figcaption>
       </figure>
 
@@ -98,7 +107,7 @@
       <p><strong>확인방법:</strong> 로그에 <code>AWorldMagic Launch completed successfully!</code>가 보이면 Launcher 단계가 정상적으로 끝난 것입니다.</p>
 
       <figure class="manual-figure">
-        <img src="../picture/Install-Window-Step5-View-Launcher.jpg"
+        <img src="../picture/Install-Window-Step5-View-Launcher.png"
              alt="AWorldMagic Launcher — 패키지 목록과 Run 버튼">
         <figcaption>AWorldMagic Launcher — <strong>Run</strong>을 누르면 패키지를 동기화한 뒤 앱을 실행합니다.</figcaption>
       </figure>
@@ -108,7 +117,7 @@
       <p>이후 프로젝트를 열거나 새로 만드는 방법은 <a href="quick-start.html">Quick Start</a>를 참고하세요.</p>
 
       <figure class="manual-figure">
-        <img src="../picture/Install-Window-Step6-View-Program.jpg"
+        <img src="../picture/Install-Window-Step6-View-Program.png"
              alt="AWorldMagic 메인 화면 — Welcome 탭과 Designer Shell">
         <figcaption>AWorldMagic 실행 완료 — Welcome 화면과 Designer Shell이 표시됩니다.</figcaption>
       </figure>
@@ -119,9 +128,9 @@
           <tr><th>증상</th><th>확인</th></tr>
         </thead>
         <tbody>
-          <tr><td>SmartScreen에서 막힘</td><td><strong>실행</strong> 선택. 회사 PC라면 IT 정책과 예외 등록 여부 확인</td></tr>
+          <tr><td>Windows의 PC 보호에서 막힘</td><td><strong>추가 정보</strong>를 누른 뒤 <strong>실행</strong>을 선택합니다. 회사 PC라면 IT 정책과 예외 등록 여부를 확인합니다.</td></tr>
           <tr><td>.NET 설치 창만 반복해서 뜸</td><td>.NET Desktop Runtime 8.x (x64)를 수동으로 설치한 뒤 asicland-aworldmagic-github-setup.exe 재실행</td></tr>
-          <tr><td>설치 진행이 멈춤</td><td>내부 네트워크·VPN·방화벽, 원본 서버(예: 10.10.10.x) 접속 가능 여부</td></tr>
+          <tr><td>설치 진행이 멈춤</td><td>네트워크·VPN·방화벽, 원본 <strong>asicland.github.io</strong> 접속 가능 여부</td></tr>
           <tr><td>Launcher 오류</td><td>로그 메시지를 확인한 뒤 <strong>Run</strong> 재시도, 또는 <strong>Only Download</strong> 후 다시 Run</td></tr>
           <tr><td>앱이 바로 종료됨</td><td>Log 창 오류 확인, Launcher에서 App·AMagic Core 패키지가 100%인지 확인</td></tr>
         </tbody>
@@ -130,7 +139,7 @@
       <h2 id="summary">요약</h2>
       <ol>
         <li><a href="../data/asicland-aworldmagic-github-setup.zip">asicland-aworldmagic-github-setup.zip</a> 다운로드 → 압축 해제 → <strong>asicland-aworldmagic-github-setup.exe</strong> 실행</li>
-        <li>SmartScreen 경고에서 <strong>실행</strong></li>
+        <li>Windows의 PC 보호에서 <strong>추가 정보</strong> → <strong>실행</strong></li>
         <li>필요 시 .NET Desktop Runtime 8.x <strong>Install</strong></li>
         <li>보안 경고에서 <strong>설치(I)</strong></li>
         <li>설치·다운로드 <strong>100% 완료</strong>까지 대기</li>
@@ -138,9 +147,9 @@
         <li>AWorldMagic Welcome 화면 확인</li>
       </ol>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026120403"></script>
+  <script src="../assets/js/nav.js?v=2026120905"></script>
 </body>
 </html>

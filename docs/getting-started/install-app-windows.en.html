@@ -17,7 +17,7 @@
       <p class="error-toc">
         <a href="#overview">Overview</a>
         <a href="#download">Download and run</a>
-        <a href="#smartscreen">SmartScreen</a>
+        <a href="#smartscreen">Windows PC protection</a>
         <a href="#dotnet">.NET 8</a>
         <a href="#confirm">Confirm install</a>
         <a href="#progress">Install progress</a>
@@ -46,14 +46,21 @@
       </ol>
       <p>Use a writable user folder so you usually do not need administrator rights. If antivirus or security software blocks the run, allow an exception per your company policy and try again.</p>
 
-      <h2 id="smartscreen">SmartScreen — allow Run</h2>
-      <p>On first launch, Windows Defender SmartScreen may show <strong>“Can’t connect to SmartScreen right now”</strong> or <strong>“Unknown publisher”</strong>. This is common for internal or offline distribution packages.</p>
-      <p>Click <strong>Run</strong> to continue. (<strong>Don’t run</strong> cancels setup.)</p>
+      <h2 id="smartscreen">Windows protected your PC</h2>
+      <p>On first launch, Windows may show <strong>Windows protected your PC</strong>. Microsoft Defender SmartScreen has blocked an unrecognized app. At first only <strong>Don't run</strong> is available, and there is no <strong>Run</strong> button.</p>
+      <p>Click <strong>More info</strong>. The app name <strong>asicland-aworldmagic-github-setup.exe</strong> and publisher <strong>Unknown publisher</strong> appear, and the <strong>Run</strong> button is shown. Click <strong>Run</strong> to continue. <strong>Don't run</strong> cancels setup.</p>
 
       <figure class="manual-figure">
-        <img src="../picture/Install-Window-Step1-SmartScreen-Cannot-Connect.jpg"
-             alt="SmartScreen warning — Cannot connect to SmartScreen, run asicland-aworldmagic-github-setup.exe">
-        <figcaption>SmartScreen warning — click <strong>Run</strong> to proceed with asicland-aworldmagic-github-setup.exe.</figcaption>
+        <img src="../picture/Install-Window-Step1-Windows-PC-Protection.png"
+             alt="Windows protected your PC — More info link and Don't run button"
+             style="width: 50%; height: auto;">
+        <figcaption>Windows protected your PC — first screen. Click <strong>More info</strong>.</figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/Install-Window-Step1-Windows-PC-Protection-Run.png"
+             alt="Windows protected your PC — asicland-aworldmagic-github-setup.exe and Run button"
+             style="width: 50%; height: auto;">
+        <figcaption>After More info — check the app name, then click <strong>Run</strong>.</figcaption>
       </figure>
 
       <h2 id="dotnet">.NET 8 runtime (if required)</h2>
@@ -68,23 +75,25 @@
       </figure>
 
       <h2 id="confirm">Confirm AWorldMagic installation</h2>
-      <p>In the <strong>Application Install — Security Warning</strong> dialog, verify the name <strong>Asicland AWorldMagic</strong> and the source (internal server address, etc.). The publisher may appear as <strong>Unknown publisher</strong>.</p>
-      <p>Click <strong>Install</strong> to start the main AWorldMagic installation.</p>
+      <p>In the <strong>Application Install — Security Warning</strong> dialog, verify the name <strong>Asicland AWorldMagic (GitHub)</strong> and the source <strong>asicland.github.io</strong>. The publisher is shown as <strong>Unknown publisher</strong>.</p>
+      <p>Click <strong>Install</strong> to start the main AWorldMagic installation. <strong>Don't Install</strong> cancels setup.</p>
 
       <figure class="manual-figure">
-        <img src="../picture/Install-Window-Step3-AppProgram-Install.jpg"
-             alt="Application install security warning — Asicland AWorldMagic">
-        <figcaption>Install confirmation — click <strong>Install</strong>.</figcaption>
+        <img src="../picture/Install-Window-Step3-AppProgram-Install.png"
+             alt="Application install security warning — Asicland AWorldMagic (GitHub), source asicland.github.io"
+             style="width: 50%; height: auto;">
+        <figcaption>Install confirmation — check the name and source, then click <strong>Install</strong>.</figcaption>
       </figure>
 
       <h2 id="progress">Installation progress</h2>
-      <p>The <strong>Installing Asicland AWorldMagic</strong> window shows download and install progress. Wait until it reaches <strong>100%</strong> while files are fetched from the internal server. You may use the PC for other tasks during installation.</p>
+      <p>The <strong>Installing Asicland AWorldMagic (GitHub)</strong> window shows progress and the download size. The source is <strong>asicland.github.io</strong>. This can take a few minutes. Wait until it reaches <strong>100%</strong>. You may use the PC for other tasks during installation.</p>
       <p>Do not click <strong>Cancel</strong>; interrupting may leave Launcher or app files incomplete.</p>
       <p><strong>How to verify:</strong> Progress reaches 100% and the window closes or Launcher opens.</p>
 
       <figure class="manual-figure">
-        <img src="../picture/Install-Window-Step4-AppProgram-Progress.jpg"
-             alt="Asicland AWorldMagic install progress — download percentage">
+        <img src="../picture/Install-Window-Step4-AppProgram-Progress.png"
+             alt="Installing Asicland AWorldMagic (GitHub) — download progress and asicland.github.io"
+             style="width: 50%; height: auto;">
         <figcaption>Install in progress — wait until download and install reach <strong>100%</strong>.</figcaption>
       </figure>
 
@@ -98,7 +107,7 @@
       <p><strong>How to verify:</strong> The log shows <code>AWorldMagic Launch completed successfully!</code>.</p>
 
       <figure class="manual-figure">
-        <img src="../picture/Install-Window-Step5-View-Launcher.jpg"
+        <img src="../picture/Install-Window-Step5-View-Launcher.png"
              alt="AWorldMagic Launcher — package list and Run button">
         <figcaption>AWorldMagic Launcher — use <strong>Run</strong> to sync packages and start the app.</figcaption>
       </figure>
@@ -108,7 +117,7 @@
       <p>For opening or creating a project next, see <a href="quick-start.en.html">Quick Start</a>.</p>
 
       <figure class="manual-figure">
-        <img src="../picture/Install-Window-Step6-View-Program.jpg"
+        <img src="../picture/Install-Window-Step6-View-Program.png"
              alt="AWorldMagic main window — Welcome tab and Designer Shell">
         <figcaption>AWorldMagic running — Welcome screen and Designer Shell are visible.</figcaption>
       </figure>
@@ -119,9 +128,9 @@
           <tr><th>Symptom</th><th>What to check</th></tr>
         </thead>
         <tbody>
-          <tr><td>Blocked by SmartScreen</td><td>Choose <strong>Run</strong>; on corporate PCs, check IT policy or allowlisting</td></tr>
+          <tr><td>Stopped by Windows protected your PC</td><td>Click <strong>More info</strong>, then <strong>Run</strong>. On a company PC, check IT policy or an exception</td></tr>
           <tr><td>.NET install dialog repeats</td><td>Install .NET Desktop Runtime 8.x (x64) manually, then rerun asicland-aworldmagic-github-setup.exe</td></tr>
-          <tr><td>Install progress stalls</td><td>Internal network, VPN, firewall; reachability of source server (e.g. 10.10.10.x)</td></tr>
+          <tr><td>Install progress stalls</td><td>Network, VPN, or firewall; whether <strong>asicland.github.io</strong> can be reached</td></tr>
           <tr><td>Launcher errors</td><td>Read log messages; retry <strong>Run</strong> or use <strong>Only Download</strong> then Run again</td></tr>
           <tr><td>App exits immediately</td><td>Check Log pane; ensure App and AMagic Core packages show 100% in Launcher</td></tr>
         </tbody>
@@ -130,7 +139,7 @@
       <h2 id="summary">Summary</h2>
       <ol>
         <li>Download <a href="../data/asicland-aworldmagic-github-setup.zip">asicland-aworldmagic-github-setup.zip</a> → extract → run <strong>asicland-aworldmagic-github-setup.exe</strong></li>
-        <li>On SmartScreen, click <strong>Run</strong></li>
+        <li>On Windows protected your PC, click <strong>More info</strong>, then <strong>Run</strong></li>
         <li>If prompted, <strong>Install</strong> .NET Desktop Runtime 8.x</li>
         <li>On security warning, click <strong>Install</strong></li>
         <li>Wait until progress reaches <strong>100%</strong></li>
@@ -138,9 +147,9 @@
         <li>Confirm the AWorldMagic Welcome screen</li>
       </ol>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-02</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026120403"></script>
+  <script src="../assets/js/nav.js?v=2026120905"></script>
 </body>
 </html>

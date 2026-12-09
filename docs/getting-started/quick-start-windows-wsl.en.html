@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Install WSL and Verilator — Quick Start on Windows — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="quick-start-windows-wsl.html">
+  <link rel="alternate" hreflang="en" href="quick-start-windows-wsl.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Getting Started &rsaquo; Quick Start on Windows &rsaquo; Install WSL and Verilator</nav>
+    <article>
+      <h1>Install WSL and Verilator</h1>
+      <p class="error-toc">
+        <a href="#wsl">Install Ubuntu 26.04 in WSL</a>
+        <a href="#packages">Packages</a>
+        <a href="#wget">Download the ZIP with wget</a>
+        <a href="#build">Build and install</a>
+        <a href="#verify">Check</a>
+      </p>
+      <p>Install WSL and Ubuntu 26.04 on Windows 11, then build Verilator 5.052 inside that Ubuntu. Packages, the install prefix, and the build order match <a href="../how-to-build-ubuntu-26/build-verilator-v5.052.en.html">Build Verilator v5.052</a>. This quick start downloads the ZIP with <code>wget</code> inside Ubuntu. It does not copy the file from Windows with scp.</p>
+
+      <h2 id="wsl">Install Ubuntu 26.04 in WSL</h2>
+      <p>From an administrator PowerShell, install Ubuntu 26.04. After a restart, create the Linux user name and password.</p>
+      <pre><code>wsl --install -d Ubuntu-26.04</code></pre>
+      <p>Make Ubuntu 26.04 the default distribution and check it. The default distribution name reported by <code>wsl --status</code> must start with Ubuntu. A Korean Windows install may show <code>Ubuntu-26.04</code>. An English Windows install may show <code>Ubuntu</code>.</p>
+      <pre><code>wsl --set-default Ubuntu-26.04
+wsl --status</code></pre>
+
+      <h2 id="packages">Packages</h2>
+      <p>Install the build packages in the Ubuntu terminal.</p>
+      <pre><code>sudo apt update
+
+sudo apt install -y \
+    build-essential \
+    git \
+    help2man \
+    perl \
+    python3 \
+    make \
+    autoconf \
+    flex \
+    bison \
+    ccache \
+    libfl-dev \
+    zlib1g-dev \
+    unzip \
+    wget</code></pre>
+
+      <h2 id="wget">Download the ZIP with wget</h2>
+      <p>Download the GitHub <strong>v5.052</strong> source ZIP under the Ubuntu home directory.</p>
+      <pre><code>mkdir -p "$HOME/OpenSource/Verilator/5.052"
+cd "$HOME/OpenSource/Verilator/5.052"
+wget -O verilator-5.052.zip https://github.com/verilator/verilator/archive/refs/tags/v5.052.zip
+unzip -o verilator-5.052.zip</code></pre>
+      <p>Unzip creates a <code>verilator-5.052/</code> directory. That directory must contain <code>configure.ac</code>.</p>
+
+      <h2 id="build">Build and install</h2>
+      <pre><code>unset VERILATOR_ROOT
+
+cd "$HOME/OpenSource/Verilator/5.052/verilator-5.052"
+
+autoconf
+./configure --prefix="$HOME/bin/local/verilator/5.052"
+make -j"$(nproc)"
+make install</code></pre>
+      <p>The prefix is under the home directory, so <code>make install</code> does not need <code>sudo</code>. If <code>make</code> fails, retry with <code>make -j1</code>.</p>
+
+      <h2 id="verify">Check</h2>
+      <pre><code>export PATH="$HOME/bin/local/verilator/5.052/bin:$PATH"
+verilator --version</code></pre>
+      <p>The output must include <code>5.052</code>. Add the same <code>PATH</code> export to <code>~/.bashrc</code> so a new shell can find it. AWorldMagic Simulation uses this Verilator in the WSL Ubuntu.</p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120905"></script>
+</body>
+</html>

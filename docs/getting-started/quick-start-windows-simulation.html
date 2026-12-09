@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulation with Verilator — Quick Start on Windows — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="quick-start-windows-simulation.html">
+  <link rel="alternate" hreflang="en" href="quick-start-windows-simulation.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Getting Started &rsaquo; Quick Start on Windows &rsaquo; Simulation with Verilator</nav>
+    <article>
+      <h1>Simulation with Verilator</h1>
+      <p>샘플 프로젝트를 연 뒤 Make TestBench, Build TestCase, Regression을 실행합니다. Simulation 메뉴는 프로젝트 버전이 <strong>Ver1</strong>이고 tool server가 WSL일 때 사용합니다.</p>
+
+      <h2 id="open"><span class="section-num">1.</span> 프로젝트 열기</h2>
+      <p><strong>Project &rsaquo; Open Project</strong>를 선택합니다. 열 폴더는 <a href="quick-start-windows-sample.html">RISC-V Sample Project Download</a>의 AWorldMagic Launcher에서 받은 <code>C:\AWorldMagicGitHub\AMagic\project\riscv_verilator_model</code>입니다. 이 폴더 안에 <code>rvm_awm</code>, <code>rvm_design</code>, <code>rvm_sim</code>, <code>rvm_tool</code>이 있으면 맞습니다. <strong>폴더 선택</strong>을 누릅니다.</p>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step2-Open-Project-Menu.png" alt="메인 메뉴 Project &gt; Open Project">
+        <figcaption>메인 메뉴 <strong>Project &rsaquo; Open Project</strong></figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step3-Select-Project-Folder.png" alt="프로젝트 폴더 선택 — C:\AWorldMagicGitHub\AMagic\project\riscv_verilator_model">
+        <figcaption><code>C:\AWorldMagicGitHub\AMagic\project\riscv_verilator_model</code> 폴더를 선택합니다.</figcaption>
+      </figure>
+
+      <h2 id="make-tb"><span class="section-num">2.</span> Make TestBench</h2>
+      <p><strong>Simulation &rsaquo; Make TestBench</strong> (F8)를 선택합니다. 자세한 동작은 <a href="../simulation/make-testbench.html">Make TestBench</a>를 참고하세요.</p>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step4-Make-TestBench-Menu.png" alt="메인 메뉴 Simulation &gt; Make TestBench">
+        <figcaption>메인 메뉴 <strong>Simulation &rsaquo; Make TestBench</strong></figcaption>
+      </figure>
+      <p><strong>Select Design View</strong>에서 왼쪽 system VLNV <code>aignacio:system:artix_wrapper:1.0</code>과 오른쪽 view <code>hierarchy</code>를 고르고 <strong>Select</strong>를 누릅니다. 콘솔에 Verilator 컴파일이 끝날 때까지 기다립니다.</p>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step5-Select-Design-View.png" alt="Select Design View — artix_wrapper, hierarchy" style="width: 50%; height: auto;">
+        <figcaption>system VLNV와 view <code>hierarchy</code>를 선택합니다.</figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step6-Make-TestBench-Progress.png" alt="Make TestBench 진행 — Verilator 컴파일">
+        <figcaption>TestBench 생성이 진행되고 있는 화면</figcaption>
+      </figure>
+
+      <h2 id="build-tc"><span class="section-num">3.</span> Build TestCase</h2>
+      <p><strong>Simulation &rsaquo; Build TestCase &rsaquo; Select</strong> (Shift+F7)로 빌드할 테스트케이스를 고릅니다. 대화상자 동작은 <a href="../simulation/build-select.html">Select/Build TestCase</a>를 참고하세요.</p>
+
+      <h2 id="regression"><span class="section-num">4.</span> Regression</h2>
+      <p><strong>Simulation &rsaquo; Regression Select TestCase</strong> (Shift+F9)를 선택합니다. 자세한 동작은 <a href="../simulation/regression-select.html">Regression TestCase &rsaquo; Select</a>를 참고하세요.</p>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step7-Regression-Select-Menu.png" alt="메인 메뉴 Simulation &gt; Regression Select TestCase">
+        <figcaption>메인 메뉴 <strong>Simulation &rsaquo; Regression Select TestCase</strong></figcaption>
+      </figure>
+      <p>왼쪽 TestBench에서 <code>awm_tb_artix_wrapper_latest</code>를 고르고, 오른쪽 TestCase에서 <code>hello_world</code>를 체크한 뒤 <strong>OK</strong>를 누릅니다.</p>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step8-Simulation-Regression-Dialog.png" alt="Simulation Regression — hello_world" style="width: calc(200% / 3); height: auto;">
+        <figcaption>TestBench와 TestCase <code>hello_world</code>를 선택하고 <strong>OK</strong>를 누릅니다.</figcaption>
+      </figure>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120905"></script>
+</body>
+</html>

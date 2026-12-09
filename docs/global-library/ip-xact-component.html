@@ -20,7 +20,12 @@
         Global Library의 역할은 <a href="overview.html">Overview</a>를 참고하세요.
       </p>
       <p>
-        아래 표의 IP는 모두 <strong>Open Source</strong>를 사용합니다.
+        <code>aignacio</code>와 <code>AndoKi</code>는 <strong>Open Source</strong>입니다.
+        <code>asicland</code>는 Asicland가 작성한 컴포넌트입니다.
+      </p>
+      <p>
+        <code>arm.com</code>과 <code>andes</code>는 <strong>빈 XML</strong>로 구성되어 있습니다.
+        이 IP를 사용하려면 <strong>licence required</strong>이므로 Asicland에 문의해야 합니다.
       </p>
 
       <table>
@@ -32,45 +37,6 @@
           </tr>
         </thead>
         <tbody>
-          <tr class="vendor-freechip">
-            <td><code>freechip:ip:rocket_top:1.0</code></td>
-            <td>Rocket Chip 기반 SoC top</td>
-            <td><a href="https://github.com/chipsalliance/rocket-chip" target="_blank" rel="noopener">https://github.com/chipsalliance/rocket-chip</a></td>
-          </tr>
-          <tr class="vendor-opencores">
-            <td><code>opencores.org:ip:PWM:1.0</code></td>
-            <td>PWM 컨트롤러</td>
-            <td class="url-merged" rowspan="7"><a href="https://github.com/acidanthera/opencorepkg" target="_blank" rel="noopener">https://github.com/acidanthera/opencorepkg</a></td>
-          </tr>
-          <tr class="vendor-opencores">
-            <td><code>opencores.org:ip:cop_top:1.0</code></td>
-            <td>OpenCores COP top</td>
-          </tr>
-          <tr class="vendor-opencores">
-            <td><code>opencores.org:ip:dma_axi64:1.0</code></td>
-            <td>AXI64 DMA 컨트롤러</td>
-          </tr>
-          <tr class="vendor-opencores">
-            <td><code>opencores.org:ip:gpio_top:1.1</code></td>
-            <td>GPIO 컨트롤러</td>
-          </tr>
-          <tr class="vendor-opencores">
-            <td><code>opencores.org:ip:i2c_master_top:1.0</code></td>
-            <td>I2C 마스터 컨트롤러</td>
-          </tr>
-          <tr class="vendor-opencores">
-            <td><code>opencores.org:ip:uart_top:1.0</code></td>
-            <td>UART 컨트롤러</td>
-          </tr>
-          <tr class="vendor-opencores">
-            <td><code>opencores.org:ip:wbqspiflash:1.0</code></td>
-            <td>Wishbone QSPI Flash 컨트롤러</td>
-          </tr>
-          <tr class="vendor-zipcpu">
-            <td><code>zipcpu:ip:axim2wbsp:1.0</code></td>
-            <td>AXI-Lite master to Wishbone bridge</td>
-            <td><a href="https://github.com/ZipCPU/zipcpu" target="_blank" rel="noopener">https://github.com/ZipCPU/zipcpu</a></td>
-          </tr>
           <tr class="vendor-aignacio">
             <td><code>aignacio:ip:ahb3lite_apb_bridge:1.0</code></td>
             <td>AHB3-Lite to APB 브리지</td>
@@ -144,26 +110,189 @@
             <td><code>aignacio:ip:rstgen:1.0</code></td>
             <td>리셋 생성기</td>
           </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:cpu:ax25_core_top:2.3.1</code></td>
+            <td>Andes AX25 CPU core top</td>
+            <td class="url-merged" rowspan="21">빈 XML. licence required. Asicland에 문의.</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:atcbmc200_wrapper:2024</code></td>
+            <td>AHB bus matrix wrapper</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:atcdmac110:1023002</code></td>
+            <td>AHB DMA 컨트롤러</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:atcdmac300:1023001</code></td>
+            <td>AXI DMA 컨트롤러</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:atcgpio100:2031002</code></td>
+            <td>GPIO</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:atciic100:2021012</code></td>
+            <td>I2C</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:atcpit100:3031003</code></td>
+            <td>PIT 타이머</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:atcrambrg200:b2002</code></td>
+            <td>AHB RAM 브리지</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:atcrambrg300:b3003</code></td>
+            <td>AXI RAM 브리지</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:atcrtc100:3011006</code></td>
+            <td>RTC</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:atcspi200:200204a</code></td>
+            <td>SPI</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:atcuart100:2011009</code></td>
+            <td>UART</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:atcwdt200:3002004</code></td>
+            <td>Watchdog</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:ncejdtm200:1.0</code></td>
+            <td>JTAG debug transport</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:ncepldm200:1.0</code></td>
+            <td>Platform debug module</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:nceplic100_hardware:1.0</code></td>
+            <td>PLIC (hardware)</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:nceplic100_software:1.0</code></td>
+            <td>PLIC (software)</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:ip:nceplmt100:1.0</code></td>
+            <td>Machine timer</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:model:ext_debugger:1.0</code></td>
+            <td>외부 디버거 모델</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:model:nds_ram_model_bwe:1.0</code></td>
+            <td>RAM 모델 (byte write enable)</td>
+          </tr>
+          <tr class="vendor-andes">
+            <td><code>andes:model:spi_flash:1.0</code></td>
+            <td>SPI Flash 모델</td>
+          </tr>
+          <tr class="vendor-andoki">
+            <td><code>AndoKi:ip:axi3to4:2021</code></td>
+            <td>AXI3 to AXI4 변환</td>
+            <td class="url-merged" rowspan="2">Release as Open-Source by '기안도 박사님'</td>
+          </tr>
+          <tr class="vendor-andoki">
+            <td><code>AndoKi:ip:axi4to3:2021</code></td>
+            <td>AXI4 to AXI3 변환</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:cpu:CORTEXA53WRAPPER:0.1</code></td>
+            <td>Cortex-A53 wrapper</td>
+            <td class="url-merged" rowspan="20">빈 XML. licence required. Asicland에 문의.</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:cpu:CORTEXA53WRAPPER:r0p4</code></td>
+            <td>Cortex-A53 wrapper</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:cpu:CORTEXA53WRAPPERBFM:r0p4</code></td>
+            <td>Cortex-A53 wrapper BFM</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:cpu:CORTEXM0INTEGRATION:demo</code></td>
+            <td>Cortex-M0 integration (demo)</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:cpu:CORTEXM0INTEGRATION:r0p0</code></td>
+            <td>Cortex-M0 integration</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:cpu:CORTEXM0INTEGRATION_NO_PMU:r0p0</code></td>
+            <td>Cortex-M0 integration (PMU 없음)</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:cpu:CORTEXM3INTEGRATION:r2p1</code></td>
+            <td>Cortex-M3 integration</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:ip:cmsdk_ahb_bus:r1p1</code></td>
+            <td>CMSDK AHB 버스</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:ip:cmsdk_ahb_bus_lite:r1p1</code></td>
+            <td>CMSDK AHB 버스 (lite)</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:ip:cmsdk_ahb_gpio:r1p1</code></td>
+            <td>CMSDK AHB GPIO</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:ip:cmsdk_ahb_to_sram:r1p1</code></td>
+            <td>CMSDK AHB to SRAM</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:ip:cmsdk_apb_subsystem_bus:r1p1</code></td>
+            <td>CMSDK APB subsystem 버스</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:ip:cmsdk_apb_subsystem_reform:1.0</code></td>
+            <td>CMSDK APB subsystem (reform)</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:ip:cmsdk_apb_timer:r1p1</code></td>
+            <td>CMSDK APB 타이머</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:ip:cmsdk_apb_uart:r1p1</code></td>
+            <td>CMSDK APB UART</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:ip:cmsdk_apb_watchdog:r1p0</code></td>
+            <td>CMSDK APB watchdog</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:ip:cmsdk_apb_watchdog:r1p1</code></td>
+            <td>CMSDK APB watchdog</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:ip:dx_trng_top:r0p0</code></td>
+            <td>True random number generator</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:ip:Rtc:r1p3</code></td>
+            <td>RTC</td>
+          </tr>
+          <tr class="vendor-arm">
+            <td><code>arm.com:ip:Ssp:r1p4</code></td>
+            <td>Synchronous serial port</td>
+          </tr>
           <tr class="vendor-asicland">
             <td><code>asicland:ip_clock:qspi_bus_combiner:1.0</code></td>
             <td>QSPI 버스 combiner (clock)</td>
-            <td class="url-merged" rowspan="19"></td>
+            <td class="url-merged" rowspan="8"></td>
           </tr>
           <tr class="vendor-asicland">
             <td><code>asicland:ip_clock:qspi_bus_splitter:1.0</code></td>
             <td>QSPI 버스 splitter (clock)</td>
-          </tr>
-          <tr class="vendor-asicland">
-            <td><code>asicland:ip_clock:roa_cmu_top_combiner:1.0</code></td>
-            <td>ROA CMU top combiner</td>
-          </tr>
-          <tr class="vendor-asicland">
-            <td><code>asicland:ip_clock:roa_cmu_top_splitter:1.0</code></td>
-            <td>ROA CMU top splitter</td>
-          </tr>
-          <tr class="vendor-asicland">
-            <td><code>asicland:ip_clock:roa_io_top_splitter:1.0</code></td>
-            <td>ROA IO top splitter (clock)</td>
           </tr>
           <tr class="vendor-asicland">
             <td><code>asicland:ip_clock:spi_dual_bus_combiner:1.0</code></td>
@@ -178,44 +307,12 @@
             <td>wire → 외부 리셋 변환 (pad)</td>
           </tr>
           <tr class="vendor-asicland">
-            <td><code>asicland:ip_pad:pad_combine_ds:1.0</code></td>
-            <td>패드 combine (DS)</td>
-          </tr>
-          <tr class="vendor-asicland">
             <td><code>asicland:ip_pad:qspi_dual_splitter:1.0</code></td>
             <td>QSPI dual splitter (pad)</td>
           </tr>
           <tr class="vendor-asicland">
-            <td><code>asicland:ip_pad:roa_io_top_pad_splitter:1.0</code></td>
-            <td>ROA IO top 패드 splitter</td>
-          </tr>
-          <tr class="vendor-asicland">
-            <td><code>asicland:ip_reset:roa_rst_top_combiner_hw:1.0</code></td>
-            <td>ROA 리셋 top combiner (HW)</td>
-          </tr>
-          <tr class="vendor-asicland">
-            <td><code>asicland:ip_reset:roa_rst_top_splitter_sw:1.0</code></td>
-            <td>ROA 리셋 top splitter (SW)</td>
-          </tr>
-          <tr class="vendor-asicland">
-            <td><code>asicland:ip_top:qspi_dual_aggregator:1.0</code></td>
-            <td>QSPI dual aggregator</td>
-          </tr>
-          <tr class="vendor-asicland">
-            <td><code>asicland:ip_wire:divider_512_to_sfr:1.0</code></td>
-            <td>512 분주 → SFR</td>
-          </tr>
-          <tr class="vendor-asicland">
             <td><code>asicland:ip_xclk:convert_xclk_to_clock:xoclkdig60_to_wire</code></td>
             <td>xclk → clock 변환</td>
-          </tr>
-          <tr class="vendor-asicland">
-            <td><code>asicland:ip_xclk:roa_clk_gen_combiner:clkwire</code></td>
-            <td>ROA clock gen combiner</td>
-          </tr>
-          <tr class="vendor-asicland">
-            <td><code>asicland:ip_xclk:splitter_xclk_to_clock:roa_clk_gen_to_wrie</code></td>
-            <td>xclk → clock splitter</td>
           </tr>
           <tr class="vendor-asicland">
             <td><code>asicland:ip_xrst:convert_to_reset:ext_reset_to_wire_sw</code></td>
@@ -224,9 +321,9 @@
         </tbody>
       </table>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026120403"></script>
+  <script src="../assets/js/nav.js?v=2026120905"></script>
 </body>
 </html>

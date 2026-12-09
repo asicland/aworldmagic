@@ -24,30 +24,37 @@
 
       <h2 id="problem"><span class="section-num">1.</span> 왜 어려운가</h2>
       <p>
-        IP-XACT로 SoC를 설계할 때 가장 까다로운 부분은 <strong>버스를 정의하고 연결하는 일</strong>입니다.
-        HDL에서는 포트끼리 선만 연결하면 되지만, IP-XACT에서는 아래 항목이 서로 맞아야 한 줄의 interconnection이 성립합니다.
+        IP-XACT로 SoC를 설계할 때 가장 까다로운 부분은 버스를 정의하고 연결하는 일입니다.
+        HDL에서는 포트끼리 선만 연결하면 되지만, IP-XACT에서는 아래 3개 항목이 서로 맞아야 interconnection이 성립합니다.
       </p>
       <ul>
-        <li><strong>busDef</strong> — Clock, Reset, AHB, APB, PAD 처럼 버스 종류마다 IP-XACT BusDefintion VLVN를 1개씩 둡니다..</li>
-        <li><strong>absDef</strong> — 그 버스에서 실제로 쓸 logical 이름, 폭, 방향(master/slave), presence(required / optional / illegal)를 정합니다.</li>
-        <li><strong>portMap</strong> — 컴포넌트의 물리 포트를 그 논리포트에 대응시킵니다. 핀이 없으면 빠졌다는 사실을 사용자에게 알려야 합니다.</li>
-        <li><strong>interconnection</strong> — Design에서 같은 IP-XACT BusDefintion VLNV를 사용하는 인터페이스끼리 연결합니다.</li>
+        <li><strong>busDef</strong> — Clock, Reset, AHB, APB, PAD처럼 버스 종류마다 IP-XACT BusDefinition VLNV를 1개씩 정의합니다.</li>
+        <li><strong>absDef</strong> — busDef에서 실제로 사용할 logical port 이름, width, mode(master/slave), presence(required / optional / illegal)를 정합니다.</li>
+        <li><strong>portMap</strong> — Component의 physical port를 logical port에 대응시킵니다.</li>
       </ul>
       <p>
-        이 중 하나만 달라도 그 자리에서 연결이 안 되거나, 나중에 다른 블록을 붙일 때 오류가 납니다. 흔한 경우는 아래와 같습니다.
+        이 중 하나만 달라도 그 자리에서 연결이 안 됩니다.
+        연결되더라도 Verilog generation을 실행하면 잘못된 Verilog 파일이 나와서, testbench가 올바르게 만들어지지 않습니다.
+        흔한 경우는 아래와 같습니다.
       </p>
       <ul>
         <li>
-          한쪽 IP의 Clock 논리포트 이름이  <code>core_clk</code>이고, 다른 IP의 Clock논리포트 이름이 <code>clk</code>인 경우, Physicla Wire는 같은 신호임에도 불구하고 연결되지 않습니다. 
+          한쪽 IP의 Clock 논리 포트 이름이 <code>core_clk</code>이고, 다른 IP의 Clock 논리 포트 이름이 <code>clk</code>이면,
+          physical wire는 같은 신호인데도 연결에 실패합니다.
+        </li>
+        <li>논리 포트 이름이 같더라도 서로 다른 busDef를 참조하면 연결에 실패합니다.</li>
+        <li>
+          프로젝트마다 <code>riscv_clk</code>, <code>uart_serial</code>처럼 SoC 전용 VLNV를 계속 만들면,
+          나중에 그 버스가 무슨 용도인지 해석하기 어렵습니다.
         </li>
         <li>
-          리셋이 active-low라고 논리 포트 이름을 <code>rstn</code>으로 바꾸면, 공통 리셋 버스를 쓰는 다른 IP의 <code>reset</code>과 이름이 달라서 붙지 않습니다. 낮을 때 리셋인지는 설명에 적고, 포트 이름은 그대로 둡니다.
+          absDef의 logical port 개수가 적으면 interconnection 개수가 상대적으로 늘어납니다.
+          HW Design 창이 무거워지고 interconnection을 읽기 어려워서, IP-XACT bus를 쓰는 장점이 사라집니다.
+        </li>
+        <li>
+          AHB·APB처럼 신호가 많으면, 전체를 하나의 absDef에 넣을지 신호 단위로 나눌지를 매번 다시 정해야 합니다.
         </li>
       </ul>
-      <p>
-        AHB·APB는 신호가 많아서, 전체를 하나의 absDef에 넣을지 신호 단위로 나눌지도 매번 다시 정하게 됩니다.
-        프로젝트마다 <code>riscv_clk</code>, <code>uart_serial</code>처럼 SoC 전용 VLNV를 새로 만들면 이름은 늘어나고, 다음 프로젝트에서 그 IP를 다시 쓰기가 더 어려워집니다.
-      </p>
 
       <h2 id="approach"><span class="section-num">2.</span> Asicland 접근</h2>
       <p>
@@ -126,9 +133,9 @@
         Overview에서만 언급하고 별도 페이지는 두지 않습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-04</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026120403"></script>
+  <script src="../assets/js/nav.js?v=2026120905"></script>
 </body>
 </html>

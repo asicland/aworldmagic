@@ -28,7 +28,7 @@
       </p>
 
       <h2 id="overview">개요</h2>
-      <p>Ubuntu <strong>26.04.1 LTS</strong>에서 AWorldMagic을 Linux qmake로 빌드하는 절차입니다. 소스는 GitLab에서 <strong>tar.gz</strong>로 받고, 빌드는 <code>build/linux/ubuntu22</code> 경로를 사용합니다.</p>
+      <p>Ubuntu <strong>26.04.1 LTS</strong>에서 AWorldMagic을 Linux qmake로 빌드하는 절차입니다. 소스는 GitHub <a href="https://github.com/asicland/aworldmagic" rel="noopener noreferrer" target="_blank">asicland/aworldmagic</a>에서 받고, 빌드는 <code>build/linux/ubuntu22</code> 경로를 사용합니다.</p>
       <p><code>build/linux</code>에는 <strong>ubuntu26</strong> 전용 트리가 없고, <code>centos7</code> / <code>rocky8</code> / <code>ubuntu22</code> 플랫폼만 있습니다. Ubuntu 26.04.1 호스트에서도 qmake·make 절차는 <strong>ubuntu22와 같으므로</strong>, 이 문서는 <code>build/linux/ubuntu22/release</code>를 기준으로 설명합니다.</p>
       <p>선행 문서: <a href="setup-ubuntu.html">Setup Ubuntu26.04-LTS</a>, <a href="build-qt-6.9.3.html">Build QT6.9.3</a>.</p>
       <table>
@@ -37,7 +37,7 @@
         </thead>
         <tbody>
           <tr><td>Host</td><td>Ubuntu 26.04.1 LTS, <code>x86_64</code></td></tr>
-          <tr><td>소스</td><td>GitLab tag 예: <code>v1.4.0.5</code> → tar.gz</td></tr>
+          <tr><td>소스</td><td>GitHub <a href="https://github.com/asicland/aworldmagic" rel="noopener noreferrer" target="_blank">asicland/aworldmagic</a> (<code>main</code>)</td></tr>
           <tr><td>소스 작업 경로</td><td><code>$HOME/OpenSource/AWorldMagic/1.4.0.5</code></td></tr>
           <tr><td>빌드 경로</td><td><code>build/linux/ubuntu22/release</code></td></tr>
           <tr><td>Qt prefix</td><td><code>$HOME/bin/local/QT/6.9.3/release</code></td></tr>
@@ -52,41 +52,39 @@
       <p><code>qmake -v</code>에 <strong>Qt version 6.9.3</strong>과 위 prefix가 나와야 합니다.</p>
 
       <h2 id="download">소스 다운로드</h2>
-      <p>GitLab 프로젝트 <strong>AWorldMagic</strong>에서 태그를 고른 뒤, 웹 UI로 소스 아카이브를 받습니다. 아래 스크린샷은 태그 <strong>v1.4.0.5</strong>를 예로 든 것이며, 다른 태그나 브랜치도 절차는 같습니다.</p>
+      <p>AWorldMagic 소스는 GitHub 저장소 <a href="https://github.com/asicland/aworldmagic" rel="noopener noreferrer" target="_blank">https://github.com/asicland/aworldmagic</a>에서 받습니다. 아래 스크린샷은 기본 브랜치 <strong>main</strong> 화면입니다.</p>
       <ol>
-        <li>브라우저에서 AWorldMagic 저장소를 엽니다.</li>
-        <li>상단에서 받을 <strong>태그</strong>(또는 브랜치)를 선택합니다 (예: <code>v1.4.0.5</code>).</li>
-        <li><strong>Code</strong> 버튼을 누릅니다.</li>
-        <li><strong>Download source code</strong>에서 <strong>tar.gz</strong>를 클릭합니다.</li>
+        <li>브라우저에서 <a href="https://github.com/asicland/aworldmagic" rel="noopener noreferrer" target="_blank">asicland/aworldmagic</a>를 엽니다.</li>
+        <li>기본 브랜치 <strong>main</strong>이 선택된 상태인지 확인합니다.</li>
+        <li>오른쪽 초록색 <strong>Code</strong> 버튼을 누릅니다.</li>
+        <li><strong>Download ZIP</strong>을 클릭합니다. 받는 파일 이름은 <code>aworldmagic-main.zip</code>입니다.</li>
       </ol>
 
       <figure class="manual-figure">
         <img src="../picture/GitLab-AWorldMagic-Download-tar.gz.jpg"
-             alt="GitLab Code 메뉴 — Download source code tar.gz (v1.4.0.5)">
-        <figcaption>GitLab — Code → Download source code → <strong>tar.gz</strong> (태그 v1.4.0.5 예)</figcaption>
+             alt="GitHub asicland/aworldmagic — main 브랜치와 Code 버튼">
+        <figcaption>GitHub — <a href="https://github.com/asicland/aworldmagic" rel="noopener noreferrer" target="_blank">asicland/aworldmagic</a> (브랜치 <strong>main</strong>, <strong>Code</strong> 버튼)</figcaption>
       </figure>
 
-      <p>Windows에서 받은 tar.gz를 VirtualBox Ubuntu 게스트로 보낼 때는 호스트 <strong>PowerShell</strong>에서 <code>scp</code>를 사용합니다. 아래는 VirtualBox NAT에서 SSH를 호스트 포트 <strong>2222</strong>로 포워딩한 경우의 예입니다.</p>
+      <p>Windows에서 받은 ZIP을 VirtualBox Ubuntu 게스트로 보낼 때는 호스트 <strong>PowerShell</strong>에서 <code>scp</code>를 사용합니다. 아래는 VirtualBox NAT에서 SSH를 호스트 포트 <strong>2222</strong>로 포워딩한 경우의 예입니다.</p>
       <p>먼저 게스트에 파일을 받을 디렉터리를 만듭니다.</p>
       <pre><code>mkdir -p "$HOME/OpenSource/AWorldMagic/1.4.0.5"</code></pre>
       <p>그다음 호스트(Windows)의 PowerShell을 열고, 다운로드한 파일이 있는 폴더에서 다음을 실행합니다. 사용자, 포트, 경로는 환경에 맞게 바꿉니다.</p>
-      <pre><code>PS D:\work\aaa&gt; scp -P 2222 .\aworldmagic-v1.4.0.5.tar.gz hthwang@127.0.0.1:/home/hthwang/OpenSource/AWorldMagic/1.4.0.5
-hthwang@127.0.0.1's password:
-aworldmagic-v1.4.0.5.tar.gz                                                                                  100%   63MB  17.0MB/s   00:03
-PS D:\work\aaa&gt;</code></pre>
+      <pre><code>PS D:\work\aaa&gt; scp -P 2222 .\aworldmagic-main.zip hthwang@127.0.0.1:/home/hthwang/OpenSource/AWorldMagic/1.4.0.5
+hthwang@127.0.0.1's password:</code></pre>
       <ul>
         <li><code>-P 2222</code> — VirtualBox NAT SSH 포트 포워드 (게스트 22 → 호스트 2222).</li>
         <li><code>hthwang@127.0.0.1</code> — 게스트 Linux 계정과 호스트에서 보이는 주소.</li>
         <li>원격 경로는 이 문서의 기본 소스 작업 경로인 <code>$HOME/OpenSource/AWorldMagic/1.4.0.5</code>입니다.</li>
       </ul>
-      <p>게스트 브라우저에서 직접 tar.gz를 받아도 됩니다.</p>
+      <p>게스트 브라우저에서 같은 GitHub 페이지를 열어 ZIP을 받아도 됩니다.</p>
 
       <h2 id="extract">압축 해제</h2>
       <pre><code>mkdir -p "$HOME/OpenSource/AWorldMagic/1.4.0.5"
 cd "$HOME/OpenSource/AWorldMagic/1.4.0.5"
-# 파일명은 GitLab이 붙인 이름일 수 있습니다 (예: aworldmagic-v1.4.0.5.tar.gz).
-tar xzf aworldmagic-v1.4.0.5.tar.gz
-cd aworldmagic-v1.4.0.5</code></pre>
+# 파일명은 GitHub가 붙인 이름입니다 (main 브랜치 ZIP: aworldmagic-main.zip).
+unzip aworldmagic-main.zip
+cd aworldmagic-main</code></pre>
       <p>레포 루트에는 <code>build/</code>, <code>src_mvvm/</code>, <code>src_qt/</code> 등이 있어야 합니다. 이후 명령은 이 루트에서(또는 상대 경로가 맞는 위치에서) 실행합니다.</p>
 
       <h2 id="env">환경 변수</h2>
@@ -122,7 +120,7 @@ chmod +x qmake
 ./qmake AWorldMagic.pro
 export CPLUS_INCLUDE_PATH="/usr/include/tcl8.6${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}"
 make -j$(nproc)</code></pre>
-      <p>vcxproj를 변경해서 <code>.pri</code>를 다시 맞춰야 할 때만 다음을 실행합니다. 보통 배포 tar.gz에는 이미 반영되어 있습니다.</p>
+      <p>vcxproj를 변경해서 <code>.pri</code>를 다시 맞춰야 할 때만 다음을 실행합니다. 보통 받은 소스에는 이미 반영되어 있습니다.</p>
       <pre><code>cd build/linux/common
 python3 sync_pro_from_vcxproj.py
 python3 setup_platform_wrappers.py</code></pre>
@@ -158,15 +156,15 @@ python3 setup_platform_wrappers.py</code></pre>
       <h2 id="summary">요약</h2>
       <ol>
         <li>Qt 6.9.3을 <code>$HOME/bin/local/QT/6.9.3/release</code>에 설치·확인</li>
-        <li>GitLab에서 태그 선택 → Code → tar.gz 다운로드 → (필요 시) Windows에서 <code>scp -P 2222</code>로 게스트 <code>$HOME/OpenSource/AWorldMagic/1.4.0.5</code>에 전송·압축 해제</li>
+        <li>GitHub <a href="https://github.com/asicland/aworldmagic" rel="noopener noreferrer" target="_blank">asicland/aworldmagic</a>에서 Code → Download ZIP → (필요 시) Windows에서 <code>scp -P 2222</code>로 게스트 <code>$HOME/OpenSource/AWorldMagic/1.4.0.5</code>에 전송·압축 해제</li>
         <li><code>AWM_QT_PREFIX</code> / <code>PATH</code> / <code>LD_LIBRARY_PATH</code> 설정. Ubuntu 26은 <code>CPLUS_INCLUDE_PATH=/usr/include/tcl8.6</code>도 설정</li>
         <li><code>build/linux/ubuntu22/release</code>에서 <code>./qmake</code> → <code>make -j$(nproc)</code></li>
         <li><code>BaseLayOut/BaseLayOut</code> 및 <code>lib/*.so</code> 확인</li>
       </ol>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026120403"></script>
+  <script src="../assets/js/nav.js?v=2026120905"></script>
 </body>
 </html>

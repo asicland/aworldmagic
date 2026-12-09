@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulation with Verilator — Quick Start on Windows — AWorldMagic</title>
+  <link rel="stylesheet" href="../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="quick-start-windows-simulation.html">
+  <link rel="alternate" hreflang="en" href="quick-start-windows-simulation.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Getting Started &rsaquo; Quick Start on Windows &rsaquo; Simulation with Verilator</nav>
+    <article>
+      <h1>Simulation with Verilator</h1>
+      <p>Open the sample project, then run Make TestBench, Build TestCase, and Regression. The Simulation menu is available when the project version is <strong>Ver1</strong> and the tool server type is WSL.</p>
+
+      <h2 id="open"><span class="section-num">1.</span> Open the project</h2>
+      <p>Choose <strong>Project &rsaquo; Open Project</strong>. Open the folder downloaded by AWorldMagic Launcher on <a href="quick-start-windows-sample.en.html">RISC-V Sample Project Download</a>: <code>C:\AWorldMagicGitHub\AMagic\project\riscv_verilator_model</code>. The folder is the right one when it contains <code>rvm_awm</code>, <code>rvm_design</code>, <code>rvm_sim</code>, and <code>rvm_tool</code>. Click <strong>Select Folder</strong>.</p>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step2-Open-Project-Menu.png" alt="Main menu Project &gt; Open Project">
+        <figcaption>Main menu <strong>Project &rsaquo; Open Project</strong></figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step3-Select-Project-Folder.png" alt="Select project folder — C:\AWorldMagicGitHub\AMagic\project\riscv_verilator_model">
+        <figcaption>Select <code>C:\AWorldMagicGitHub\AMagic\project\riscv_verilator_model</code>.</figcaption>
+      </figure>
+
+      <h2 id="make-tb"><span class="section-num">2.</span> Make TestBench</h2>
+      <p>Choose <strong>Simulation &rsaquo; Make TestBench</strong> (F8). See <a href="../simulation/make-testbench.en.html">Make TestBench</a> for the command details.</p>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step4-Make-TestBench-Menu.png" alt="Main menu Simulation &gt; Make TestBench">
+        <figcaption>Main menu <strong>Simulation &rsaquo; Make TestBench</strong></figcaption>
+      </figure>
+      <p>In <strong>Select Design View</strong>, select system VLNV <code>aignacio:system:artix_wrapper:1.0</code> on the left and view <code>hierarchy</code> on the right, then click <strong>Select</strong>. Wait until the Verilator compile in the console finishes.</p>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step5-Select-Design-View.png" alt="Select Design View — artix_wrapper, hierarchy" style="width: 50%; height: auto;">
+        <figcaption>Select the system VLNV and the <code>hierarchy</code> view.</figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step6-Make-TestBench-Progress.png" alt="Make TestBench progress — Verilator compile">
+        <figcaption>Test bench generation in progress</figcaption>
+      </figure>
+
+      <h2 id="build-tc"><span class="section-num">3.</span> Build TestCase</h2>
+      <p>Choose <strong>Simulation &rsaquo; Build TestCase &rsaquo; Select</strong> (Shift+F7) and pick the test cases to build. See <a href="../simulation/build-select.en.html">Select/Build TestCase</a> for the dialog.</p>
+
+      <h2 id="regression"><span class="section-num">4.</span> Regression</h2>
+      <p>Choose <strong>Simulation &rsaquo; Regression Select TestCase</strong> (Shift+F9). See <a href="../simulation/regression-select.en.html">Regression TestCase &rsaquo; Select</a> for the command details.</p>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step7-Regression-Select-Menu.png" alt="Main menu Simulation &gt; Regression Select TestCase">
+        <figcaption>Main menu <strong>Simulation &rsaquo; Regression Select TestCase</strong></figcaption>
+      </figure>
+      <p>Select test bench <code>awm_tb_artix_wrapper_latest</code> on the left, check test case <code>hello_world</code> on the right, and click <strong>OK</strong>.</p>
+      <figure class="manual-figure">
+        <img src="../picture/Verilator-Ex1-Step8-Simulation-Regression-Dialog.png" alt="Simulation Regression — hello_world" style="width: calc(200% / 3); height: auto;">
+        <figcaption>Select the test bench and test case <code>hello_world</code>, then click <strong>OK</strong>.</figcaption>
+      </figure>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
+    </article>
+  </main>
+  <script src="../assets/js/nav.js?v=2026120905"></script>
+</body>
+</html>

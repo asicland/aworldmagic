@@ -5,7 +5,7 @@ README : AWorldMagic
   <img src="src_qt/Res/asicland_logo.png" alt="AWorldMagic 로고" width="30%">
 </p>
 
-AWorldMagic을 찾아 주셔서 반갑습니다.
+AWorldMagic을 찾아 주셔서 감사합니다.
 
 ## 1. AWorldMagic은 어떤 도구인가?
 

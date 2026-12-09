@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Overview — AWorldMagic</title>
+  <title>Overview — Build on Ubuntu-26.04 — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
   <link rel="alternate" hreflang="ko" href="overview.html">
   <link rel="alternate" hreflang="en" href="overview.en.html">
@@ -14,38 +14,13 @@
     <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Getting Started &rsaquo; Build on Ubuntu-26.04 &rsaquo; Overview</nav>
     <article>
       <h1>Overview</h1>
-      <p class="error-toc">
-        <a href="#overview">개요</a>
-        <a href="#order">작업 순서</a>
-        <a href="#summary">요약</a>
-      </p>
-
-      <h2 id="overview">개요</h2>
-      <p>개발자가 Ubuntu <strong>26.04.1 LTS</strong> 환경(예: VirtualBox 게스트)에서 AWorldMagic을 빌드할 때 따르는 작업 순서입니다. 먼저 호스트 OS에 Ubuntu를 준비하고, Qt를 설치한 다음, AWorldMagic을 받아 빌드합니다.</p>
-
-      <h2 id="order">작업 순서</h2>
+      <p>이 페이지에서는 Ubuntu <strong>26.04.1 LTS</strong> 환경(예: VirtualBox 게스트)에서 AWorldMagic을 소스에서 빌드하는 순서를 설명합니다.</p>
       <ol>
-        <li>
-          <a href="setup-ubuntu.html"><strong>Setup Ubuntu26.04.1-LTS on VirtualBox</strong></a>
-          — Desktop ISO로 게스트를 만들고, OpenSSH 서버를 설치해 원격으로 접속할 수 있게 합니다.
-        </li>
-        <li>
-          <a href="build-qt-6.9.3.html"><strong>QT Download &amp; Build &amp; Install</strong></a>
-          — Qt 6.9.3 소스를 받아 빌드하고 설치합니다 (<a href="build-qt-6.9.3.html">Build QT6.9.3</a>).
-        </li>
-        <li>
-          <a href="build-aworldmagic.html"><strong>AWorldMagic Download &amp; Build</strong></a>
-          — GitHub <a href="https://github.com/asicland/aworldmagic" rel="noopener noreferrer" target="_blank">asicland/aworldmagic</a>에서 소스를 받아 <code>build/linux/ubuntu22</code>로 빌드합니다 (<a href="build-aworldmagic.html">Build AWorldMagic</a>).
-        </li>
+        <li><a href="setup-ubuntu.html">Setup Ubuntu26.04-LTS</a> — Desktop ISO로 게스트를 만들고, OpenSSH로 접속한 다음 gcc와 Tcl을 설치합니다.</li>
+        <li><a href="build-qt-6.9.3.html">Build QT6.9.3</a> — Qt 6.9.3 소스를 받아 빌드하고 설치합니다.</li>
+        <li><a href="build-verilator-v5.052.html">Build Verilator v5.052</a> — Verilator 5.052 소스를 받아 빌드하고 설치합니다.</li>
+        <li><a href="build-aworldmagic.html">Build AWorldMagic</a> — GitHub <a href="https://github.com/asicland/aworldmagic" rel="noopener noreferrer" target="_blank">asicland/aworldmagic</a>에서 소스를 받아 <code>build/linux/ubuntu22</code>로 빌드합니다.</li>
       </ol>
-
-      <h2 id="summary">요약</h2>
-      <ol>
-        <li>Ubuntu 26.04.1 LTS 게스트 준비 (ISO + SSH)</li>
-        <li>Qt 6.9.3 소스 빌드·설치 (<a href="build-qt-6.9.3.html">Build QT6.9.3</a>)</li>
-        <li>AWorldMagic 빌드 (<a href="build-aworldmagic.html">Build AWorldMagic</a>)</li>
-      </ol>
-
       <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
     </article>
   </main>

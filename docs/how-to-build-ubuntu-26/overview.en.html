@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Overview — AWorldMagic</title>
+  <title>Overview — Build on Ubuntu-26.04 — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
   <link rel="alternate" hreflang="ko" href="overview.html">
   <link rel="alternate" hreflang="en" href="overview.en.html">
@@ -11,12 +11,17 @@
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Build &rsaquo; Ubuntu 26.04 &rsaquo; Overview</nav>
+    <nav class="breadcrumb"><a href="../index.en.html">Home</a> &rsaquo; Getting Started &rsaquo; Build on Ubuntu-26.04 &rsaquo; Overview</nav>
     <article>
       <h1>Overview</h1>
-      <div class="tbd-banner"><strong>Sample page</strong> — Content will be added later.</div>
-      <p class="skeleton-note">The Korean page has the build steps. This English page is not written yet.</p>
-      <footer class="page-footer">AWorldMagic User Manual · 2026-10-14</footer>
+      <p>This path builds AWorldMagic from source on Ubuntu <strong>26.04.1 LTS</strong> (for example a VirtualBox guest).</p>
+      <ol>
+        <li><a href="setup-ubuntu.en.html">Setup Ubuntu26.04-LTS</a> — create the guest from the Desktop ISO, connect with OpenSSH, then install gcc and Tcl.</li>
+        <li><a href="build-qt-6.9.3.en.html">Build QT6.9.3</a> — download, build, and install the Qt 6.9.3 sources.</li>
+        <li><a href="build-verilator-v5.052.en.html">Build Verilator v5.052</a> — download, build, and install the Verilator 5.052 sources.</li>
+        <li><a href="build-aworldmagic.en.html">Build AWorldMagic</a> — clone <a href="https://github.com/asicland/aworldmagic" rel="noopener noreferrer" target="_blank">asicland/aworldmagic</a> and build with <code>build/linux/ubuntu22</code>.</li>
+      </ol>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
     </article>
   </main>
   <script src="../assets/js/nav.js?v=2026120905"></script>

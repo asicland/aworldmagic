@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If_clock — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="overview.html">
+  <link rel="alternate" hreflang="en" href="overview.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_clock &rsaquo; Overview</nav>
+    <article>
+      <h1>If_clock</h1>
+
+      <h2 id="purpose">용도</h2>
+      <p>
+        <code>if_clock</code>은 <strong>클럭</strong> interconnection용 공통 버스입니다.
+        클럭을 내보내는 쪽이 master(out)이고, 블록이 slave(in)입니다.
+        <code>riscv_clk</code> 같은 SoC 전용 busDef를 만들지 않습니다.
+        이 모델의 공통 규칙은 <a href="../overview.html">Overview</a>에 있습니다.
+      </p>
+
+      <h2 id="busdef">busDef</h2>
+      <p>
+        공통 busDef는 <code>asicland:if_clock:clock:1.0</code>입니다.
+        아래 absDef는 모두 이 busDef를 참조합니다.
+      </p>
+
+      <h2 id="absdef">absDef 패턴</h2>
+      <p>
+        absDef는 이름을 모아 두는 inheritance chain과, 연결에 쓰는 블록 absDef로 나뉩니다.
+      </p>
+      <p>
+        <strong>inheritance chain</strong>은 논리 포트 이름을 모아 두고 presence를 <code>illegal</code>로 둡니다.
+        연결에는 이 absDef를 직접 쓰지 않습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>페이지</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="absdef-ip.html">absdef_ip[n]</a></td>
+            <td>
+              인스턴스 0, 1, 2의 논리 포트 이름을 <code>illegal</code>로 모읍니다.
+              <code>system_[n]_*</code>, <code>cpu_[n]_*</code>도 이 페이지의 논리 포트입니다.
+            </td>
+          </tr>
+          <tr>
+            <td><a href="absdef-last.html">absdef_last</a></td>
+            <td>
+              구현 absDef가 항상 상속하는 고정 부모입니다. 추가 논리 포트는 없습니다.
+              새 <code>absdef_ip</code>가 생기면 이 노드의 부모만 최신 <code>absdef_ip</code>로 바꿉니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>블록 absDef</strong>는 <code>absdef_last</code>를 상속하고, 그 블록의 클럭만 <code>required</code>로 엽니다.
+        폭, 방향, 기본값, VLNV 절단은 각 페이지에 있습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>페이지</th><th>클럭</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="system.html">system</a></td><td><code>main_clk</code>, <code>sync_clk</code></td></tr>
+          <tr><td><a href="cpu.html">cpu</a></td><td><code>fclk</code>, <code>hclk</code>, <code>ahb_bus_hclk</code>, <code>apb_ss_hclk</code></td></tr>
+          <tr><td><a href="sfr.html">sfr</a></td><td><code>pclk</code></td></tr>
+          <tr><td><a href="uart.html">uart</a></td><td><code>pclk</code>, <code>uclk</code></td></tr>
+          <tr><td><a href="gpio.html">gpio</a></td><td><code>pclk</code>, <code>extclk</code></td></tr>
+          <tr><td><a href="qspi.html">qspi</a></td><td><code>hclk</code>, <code>sclk</code></td></tr>
+          <tr><td><a href="spi-dual.html">spi_dual</a></td><td><code>pclk</code>, <code>sclk</code></td></tr>
+          <tr><td><a href="timer.html">timer</a></td><td><code>pclk</code>, <code>pclkg</code>, <code>extin</code></td></tr>
+          <tr><td><a href="dma.html">dma</a></td><td><code>hclk</code></td></tr>
+          <tr><td><a href="sram.html">sram</a></td><td><code>hclk</code></td></tr>
+          <tr><td><a href="wdt.html">wdt</a></td><td><code>pclk</code>, <code>wdogclk</code></td></tr>
+          <tr><td><a href="can.html">can</a></td><td><code>clk</code>, <code>hclk</code>, <code>timer_hclk</code></td></tr>
+        </tbody>
+      </table>
+      <p>
+        <a href="example1.html">Example1</a>은 Global Library 블록 absDef가 아니라,
+        샘플 프로젝트의 전용 absDef와 interconnection 예제입니다.
+      </p>
+      <p>
+        아래 그림은 이 라이브러리에 있는 absDef의 extends 관계입니다.
+        화살표는 부모에서 자식으로 상속한다는 뜻입니다.
+        화살표가 없는 상자는 다른 absDef를 상속하지 않습니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_clock.svg"
+             alt="if_clock absDef extends 관계">
+        <figcaption>if_clock absDef 상속. 노란 상자는 위에서 아래로 상속하고, 오른쪽 묶음은 마지막 노란 상자를 extends합니다. 파란 상자는 다른 absDef를 상속하지 않습니다.</figcaption>
+      </figure>
+
+      <h2 id="usage">설계에서 쓰는 법</h2>
+      <p>
+        연결하는 클럭과 인스턴스에 맞는 블록 absDef를 고릅니다.
+        UART를 예로 들면 <code>uart:a0</code>은 UART0의 <code>pclk</code>와 <code>uclk</code>이고,
+        <code>uart:all</code>은 인스턴스 전체이며,
+        <code>uart:pclk0</code>은 클럭 하나입니다.
+        다른 블록의 VLNV 절단은 각 페이지에 있습니다.
+      </p>
+      <p>
+        클럭 마스터와 블록 슬레이브는 같은 VLNV를 써서 논리 이름이 같게 합니다.
+        한 IP의 여러 클럭은 서로 다른 도메인이고, 클럭 마스터가 모두 구동합니다.
+        구동 그림은 <a href="uart.html">uart</a>를 참고하세요.
+      </p>
+      <p>
+        클럭을 여러 갈래로 나누거나 합칠 때는 <code>ip_clock</code>의 combiner / splitter를 사용합니다.
+      </p>
+
+      <h2 id="catalog">카탈로그</h2>
+      <table>
+        <thead>
+          <tr><th>구분</th><th>페이지</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Inheritance</td><td><a href="absdef-ip.html">absdef_ip[n]</a></td><td>논리 포트 이름을 <code>illegal</code>로 모음</td></tr>
+          <tr><td>Inheritance</td><td><a href="absdef-last.html">absdef_last</a></td><td>구현 absDef의 고정 부모</td></tr>
+          <tr><td>Block</td><td><a href="system.html">system</a></td><td><code>main_clk</code>, <code>sync_clk</code></td></tr>
+          <tr><td>Block</td><td><a href="cpu.html">cpu</a></td><td><code>fclk</code>, <code>hclk</code>, <code>ahb_bus_hclk</code>, <code>apb_ss_hclk</code></td></tr>
+          <tr><td>Block</td><td><a href="sfr.html">sfr</a></td><td><code>pclk</code></td></tr>
+          <tr><td>Block</td><td><a href="uart.html">uart</a></td><td><code>pclk</code>, <code>uclk</code></td></tr>
+          <tr><td>Block</td><td><a href="gpio.html">gpio</a></td><td><code>pclk</code>, <code>extclk</code></td></tr>
+          <tr><td>Block</td><td><a href="qspi.html">qspi</a></td><td><code>hclk</code>, <code>sclk</code></td></tr>
+          <tr><td>Block</td><td><a href="spi-dual.html">spi_dual</a></td><td><code>pclk</code>, <code>sclk</code></td></tr>
+          <tr><td>Block</td><td><a href="timer.html">timer</a></td><td><code>pclk</code>, <code>pclkg</code>, <code>extin</code></td></tr>
+          <tr><td>Block</td><td><a href="dma.html">dma</a></td><td><code>hclk</code></td></tr>
+          <tr><td>Block</td><td><a href="sram.html">sram</a></td><td><code>hclk</code></td></tr>
+          <tr><td>Block</td><td><a href="wdt.html">wdt</a></td><td><code>pclk</code>, <code>wdogclk</code></td></tr>
+          <tr><td>Block</td><td><a href="can.html">can</a></td><td><code>clk</code>, <code>hclk</code>, <code>timer_hclk</code></td></tr>
+          <tr><td>Example</td><td><a href="example1.html">Example1</a></td><td>샘플 프로젝트 전용 absDef와 interconnection</td></tr>
+        </tbody>
+      </table>
+      <p>
+        전체 VLNV 목록은 <a href="../../global-library/ip-xact-bus-io.html">IP-XACT Bus(IO)</a>의 <code>if_clock</code> 구간을 참고하세요.
+        상위 개념은 <a href="../overview.html">Overview</a>에 있습니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-21</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Example1 — If_ahb — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_ahb &rsaquo; Example1</nav>
+    <article>
+      <h1>Example1</h1>
+      <p class="error-toc">
+        <a href="#sample">샘플 프로젝트</a>
+        <a href="#absdef">HSEL 분리와 a0 portMap</a>
+        <a href="#ports">required 논리 포트</a>
+        <a href="#interconnect">Component와 interconnection</a>
+        <a href="#hw-design">HW-Design</a>
+      </p>
+
+      <h2 id="sample"><span class="section-num">1.</span> 샘플 프로젝트</h2>
+      <p>
+        이 예제는 공개 샘플 프로젝트
+        <a href="https://github.com/asicland/awm_prj_riscv_verilator_model" target="_blank" rel="noopener">awm_prj_riscv_verilator_model</a>
+        에서 <code>if_ahb</code>를 실제로 연결한 결과입니다.
+        master 세 갈래가 <code>ahb_interconnect</code>를 거쳐 slave 여섯 개에 이어집니다.
+        이 샘플은 AHB3-Lite만 쓰며, <code>ahb5</code>는 이 design에 없습니다.
+      </p>
+      <p>
+        Design VLNV는 <code>aignacio:chip:riscv_soc.design:1.0</code>입니다.
+        공통 버스 규칙은 <a href="overview.html">If_ahb Overview</a>와 <a href="../overview.html">Asicland Bus Model Overview</a>에 있습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>값</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GitHub</td><td><a href="https://github.com/asicland/awm_prj_riscv_verilator_model" target="_blank" rel="noopener">https://github.com/asicland/awm_prj_riscv_verilator_model</a></td></tr>
+          <tr><td>Design</td><td><code>aignacio:chip:riscv_soc.design:1.0</code></td></tr>
+          <tr><td>Interconnect</td><td><code>ahb_interconnect</code> (<code>component aignacio:ip:ahb3lite_interconnect:1.0</code>)</td></tr>
+          <tr><td>Master</td><td><code>riscv_cpu.ahb_instr</code>, <code>riscv_cpu.ahb_data</code>, <code>debug_unit_ahb_master.ahb</code>·<code>hsel</code></td></tr>
+          <tr><td>Slave</td><td><code>ahb_riscv_rom</code>, <code>ahb_slave_debug_unit</code>, <code>printf_verilator</code>, <code>instr_ram</code>, <code>data_ram</code>, <code>ahb_to_apb</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="absdef"><span class="section-num">2.</span> HSEL 분리와 a0 portMap</h2>
+      <p>
+        <code>ri5cy_to_ahb</code> RTL은 <code>HSEL</code>을 AHB 묶음과 따로 둡니다.
+        이 샘플의 AHB absDef는 Global Library <code>asicland:if_ahb:ahb3lite:a0</code>와
+        <code>asicland:if_ahb:ahb3lite:HSEL0</code>만 씁니다.
+        <code>ahb</code>는 <code>a0</code>를 쓰고, <code>hsel_o</code>가 busInterface <code>hsel</code>에 있으므로
+        <code>ahb</code> portMap에서 <code>HSEL</code>만 생략합니다.
+        <code>hsel</code>은 <code>HSEL0</code>입니다.
+        생략 방식은 Overview의 <code>HMASTLOCK</code> 생략과 같습니다. absDef presence는 그대로 둡니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>값</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>일반 AHB</td><td><code>absDef asicland:if_ahb:ahb3lite:a0</code></td></tr>
+          <tr><td><code>ri5cy_to_ahb.ahb</code></td><td><code>a0</code>. <code>HSEL</code> portMap 생략. 매핑 12개</td></tr>
+          <tr><td><code>ri5cy_to_ahb.hsel</code></td><td><code>absDef asicland:if_ahb:ahb3lite:HSEL0</code></td></tr>
+          <tr><td>busType</td><td><code>busDef asicland:if_ahb:ahb:1.0</code></td></tr>
+          <tr><td>extends</td><td><code>absDef asicland:if_ahb:absdef_last:1.0</code></td></tr>
+        </tbody>
+      </table>
+      <p>
+        inheritance chain은 <code>absdef_ip:0</code> → <code>absdef_ip:1</code> → <code>absdef_ip:2</code> → <code>absdef_last:1.0</code>이고,
+        블록 absDef는 <a href="absdef-last.html">absdef_last</a>를 상속합니다.
+        점선은 공통 busDef 참조입니다.
+        <code>a0</code>와 <code>HSEL0</code>은 Global Library 블록 absDef입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_ahb-example1.svg"
+             alt="if_ahb Example1에서 a0와 HSEL0 absDef 상속과 busType 참조">
+        <figcaption>a0와 HSEL0은 absdef_last:1.0을 extends하고, busDef asicland:if_ahb:ahb:1.0을 busType으로 참조합니다. ri5cy_to_ahb.ahb는 a0에서 HSEL portMap만 생략합니다.</figcaption>
+      </figure>
+
+      <h2 id="ports"><span class="section-num">3.</span> required 논리 포트</h2>
+      <p>
+        <code>asicland:if_ahb:ahb3lite:a0</code>는 아래 13개 논리 포트를 <code>required</code>로 엽니다.
+        폭과 방향은 <a href="ahb3lite.html">ahb3lite</a>와 같고, Default 칸은 비웁니다.
+        <code>absdef_last</code>에서 상속한 나머지 포트는 <code>illegal</code>입니다.
+        <code>ri5cy_to_ahb.ahb</code>가 실제로 portMap하는 것은 <code>HSEL</code>을 뺀 12개입니다.
+        연결에서 <code>HSEL</code>이 필요하면 <code>ahb3lite:HSEL0</code>의 <code>ahb3lite_00_HSEL</code>을 씁니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ahb3lite_00_HSEL</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>슬레이브 선택 신호. <code>ri5cy_to_ahb.ahb</code>에서는 portMap 생략</td></tr>
+          <tr><td><code>ahb3lite_00_HADDR</code></td><td>32</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>32-bit 주소 버스</td></tr>
+          <tr><td><code>ahb3lite_00_HWDATA</code></td><td>32</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>32-bit 쓰기 데이터 버스</td></tr>
+          <tr><td><code>ahb3lite_00_HRDATA</code></td><td>32</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>32-bit 읽기 데이터 버스</td></tr>
+          <tr><td><code>ahb3lite_00_HWRITE</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>전송 방향 (1: 쓰기, 0: 읽기)</td></tr>
+          <tr><td><code>ahb3lite_00_HSIZE</code></td><td>3</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>전송 크기 (Byte, Halfword, Word 등)</td></tr>
+          <tr><td><code>ahb3lite_00_HBURST</code></td><td>3</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>버스트 유형 (SINGLE, INCR, WRAP 등)</td></tr>
+          <tr><td><code>ahb3lite_00_HPROT</code></td><td>4</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>보호 제어 (Instruction/Data, Privileged 등)</td></tr>
+          <tr><td><code>ahb3lite_00_HTRANS</code></td><td>2</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>전송 유형 (IDLE, BUSY, NONSEQ, SEQ)</td></tr>
+          <tr><td><code>ahb3lite_00_HMASTLOCK</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>잠금 전송 표시 (Locked transfer)</td></tr>
+          <tr><td><code>ahb3lite_00_HREADY</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>이전 전송 완료 입력 (버스 전역 Ready)</td></tr>
+          <tr><td><code>ahb3lite_00_HREADYOUT</code></td><td>1</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>슬레이브 전송 완료 출력</td></tr>
+          <tr><td><code>ahb3lite_00_HRESP</code></td><td>1</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>전송 응답 (0: OKAY, 1: ERROR)</td></tr>
+        </tbody>
+      </table>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfAhb-Example1-AbsDef.svg"
+             alt="a0 required 논리 포트와 HSEL0">
+        <figcaption>a0는 HSEL을 포함한 13개를 required로 엽니다. ri5cy_to_ahb.ahb는 HSEL portMap만 생략하고, HSEL은 HSEL0으로 따로 연결합니다.</figcaption>
+      </figure>
+
+      <h2 id="interconnect"><span class="section-num">4.</span> Component와 interconnection</h2>
+      <p>
+        busDef가 같고 논리 이름이 같으면 <code>a0</code>, <code>HSEL0</code>처럼 absDef가 달라도 interconnection할 수 있습니다.
+        <code>ahb_interconnect.mst*</code>는 slave이고, <code>slv*</code>는 master입니다.
+        CPU wrapper와 debug master의 AHB는 master이며, 슬레이브 <code>ahb</code>는 slave입니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>인스턴스.인터페이스</th><th>모드</th><th>absDef</th><th>portMap</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>riscv_cpu.ahb_instr</code>, <code>riscv_cpu.ahb_data</code></td><td>master</td><td><code>asicland:if_ahb:ahb3lite:a0</code></td><td>13개. hier 핀에 <code>HSEL</code> 포함</td></tr>
+          <tr><td><code>debug_unit_ahb_master.ahb</code></td><td>master</td><td><code>asicland:if_ahb:ahb3lite:a0</code></td><td>12개. <code>HSEL</code> portMap 생략</td></tr>
+          <tr><td><code>debug_unit_ahb_master.hsel</code></td><td>master</td><td><a href="ahb3lite.html">ahb3lite</a> <code>asicland:if_ahb:ahb3lite:HSEL0</code></td><td><code>ahb3lite_00_HSEL</code> ↔ <code>hsel_o</code></td></tr>
+          <tr><td><code>ahb_interconnect.mst0</code> … <code>mst2</code></td><td>slave</td><td><code>asicland:if_ahb:ahb3lite:a0</code></td><td>13개. <code>HSEL</code> 포함</td></tr>
+          <tr><td><code>ahb_interconnect.slv0</code> … <code>slv5</code></td><td>master</td><td><code>asicland:if_ahb:ahb3lite:a0</code></td><td>13개. <code>HSEL</code> 포함</td></tr>
+          <tr><td><code>ahb_riscv_rom.ahb</code>, <code>ahb_slave_debug_unit.ahb</code>, <code>ahb_to_apb.ahb</code></td><td>slave</td><td><code>asicland:if_ahb:ahb3lite:a0</code></td><td>13개</td></tr>
+          <tr><td><code>printf_verilator.ahb</code></td><td>slave</td><td><code>asicland:if_ahb:ahb3lite:a0</code></td><td><code>HMASTLOCK</code> portMap 생략</td></tr>
+          <tr><td><code>instr_ram.ahb</code>, <code>data_ram.ahb</code></td><td>slave</td><td><code>asicland:if_ahb:ahb3lite:a0</code></td><td><code>HMASTLOCK</code> portMap 생략. 물리 <code>HADDR</code> 폭 15</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Design <code>aignacio:chip:riscv_soc.design:1.0</code>에는 AHB interconnection이 아홉 개 있습니다.
+        <code>ahb_m2</code>는 debug master의 <code>ahb</code>와 <code>hsel</code>을 interconnect <code>mst2</code>에 함께 넣습니다.
+        <code>i_dm_top.sb</code>·<code>sba</code>는 <code>if_wire</code>이며 <code>if_ahb</code>가 아닙니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>interconnection</th><th>연결</th><th>논리 포트</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ahb_m0</code></td><td><code>riscv_cpu.ahb_instr</code> ↔ <code>ahb_interconnect.mst0</code></td><td><code>ahb3lite_00_*</code> 13개</td></tr>
+          <tr><td><code>ahb_m1</code></td><td><code>riscv_cpu.ahb_data</code> ↔ <code>ahb_interconnect.mst1</code></td><td><code>ahb3lite_00_*</code> 13개</td></tr>
+          <tr><td><code>ahb_m2</code></td><td><code>debug_unit_ahb_master.ahb</code> + <code>hsel</code> ↔ <code>ahb_interconnect.mst2</code></td><td><code>a0</code>에서 매핑한 12개와 <code>ahb3lite_00_HSEL</code></td></tr>
+          <tr><td><code>ahb_s0</code></td><td><code>ahb_interconnect.slv0</code> ↔ <code>ahb_riscv_rom.ahb</code></td><td><code>ahb3lite_00_*</code> 13개</td></tr>
+          <tr><td><code>ahb_s1</code></td><td><code>ahb_interconnect.slv1</code> ↔ <code>ahb_slave_debug_unit.ahb</code></td><td><code>ahb3lite_00_*</code> 13개</td></tr>
+          <tr><td><code>ahb_s2</code></td><td><code>ahb_interconnect.slv2</code> ↔ <code>printf_verilator.ahb</code></td><td><code>HMASTLOCK</code> 제외 12개</td></tr>
+          <tr><td><code>ahb_s3</code></td><td><code>ahb_interconnect.slv3</code> ↔ <code>instr_ram.ahb</code></td><td><code>HMASTLOCK</code> 제외 12개</td></tr>
+          <tr><td><code>ahb_s4</code></td><td><code>ahb_interconnect.slv4</code> ↔ <code>data_ram.ahb</code></td><td><code>HMASTLOCK</code> 제외 12개</td></tr>
+          <tr><td><code>ahb_s5</code></td><td><code>ahb_interconnect.slv5</code> ↔ <code>ahb_to_apb.ahb</code></td><td><code>ahb3lite_00_*</code> 13개</td></tr>
+        </tbody>
+      </table>
+      <p>
+        wrapper Design <code>aignacio:platform:ri5cy_ahb_wrapper.design:1.0</code>은 chip의 <code>riscv_cpu</code> 안에 있습니다.
+        <code>ahb_instr_bus</code>는 <code>instr_ahb.ahb</code> (<code>a0</code>, <code>HSEL</code> portMap 생략), filter <code>haddr</code> (<code>HADDR0</code>), filter <code>hsel_o</code> (<code>HSEL0</code>)를 hier <code>ahb_instr</code> (<code>a0</code>)에 묶습니다.
+        <code>ahb_data_bus</code>도 같습니다.
+        <code>instr_hsel</code>·<code>data_hsel</code>은 converter <code>hsel</code>과 filter <code>hsel_i</code>입니다.
+        chip HW-Design에는 wrapper 내부가 보이지 않습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>interconnection</th><th>연결</th><th>논리 포트</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ahb_instr_bus</code></td><td><code>instr_ahb.ahb</code> ↔ filter <code>haddr</code>·<code>hsel_o</code> ↔ hier <code>ahb_instr</code></td><td><code>a0</code>에서 매핑한 12개, <code>HADDR</code>, <code>HSEL</code></td></tr>
+          <tr><td><code>instr_hsel</code></td><td><code>instr_ahb.hsel</code> ↔ <code>ahb_instr_filter.hsel_i</code></td><td><code>ahb3lite_00_HSEL</code></td></tr>
+          <tr><td><code>ahb_data_bus</code></td><td><code>data_ahb.ahb</code> ↔ filter <code>haddr</code>·<code>hsel_o</code> ↔ hier <code>ahb_data</code></td><td><code>a0</code>에서 매핑한 12개, <code>HADDR</code>, <code>HSEL</code></td></tr>
+          <tr><td><code>data_hsel</code></td><td><code>data_ahb.hsel</code> ↔ <code>ahb_data_filter.hsel_i</code></td><td><code>ahb3lite_00_HSEL</code></td></tr>
+        </tbody>
+      </table>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfAhb-Example1-Interconnect.svg"
+             alt="riscv_soc에서 AHB master가 interconnect를 거쳐 slave에 연결되는 interconnection">
+        <figcaption>master 세 갈래가 ahb_interconnect를 거쳐 slave 여섯 개에 이어집니다. ahb_m2에는 debug ahb와 hsel이 같이 들어갑니다.</figcaption>
+      </figure>
+
+      <h2 id="hw-design"><span class="section-num">5.</span> HW-Design</h2>
+      <p>
+        아래는 interconnection을 마친 뒤 AWorldMagic HW-Design에서 캡처한 화면입니다.
+        파란 상자는 <code>ahb_interconnect</code>의 <code>mst0</code>·<code>mst1</code>·<code>mst2</code>와 <code>slv0</code>…<code>slv5</code>입니다.
+        초록 상자는 <code>riscv_cpu.ahb_instr</code>·<code>ahb_data</code>와 <code>debug_unit_ahb_master.ahb</code>·<code>hsel</code>입니다.
+        주황 상자는 슬레이브 <code>ahb</code>입니다.
+        <code>ahb_m2</code>에는 debug <code>hsel</code>이 포함됩니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfAhb-Example1-HwDesign.png"
+             alt="AHB master가 interconnect를 거쳐 slave에 interconnection된 HW-Design 화면">
+        <figcaption>master가 ahb_interconnect를 거쳐 slave에 interconnection되었음을 볼 수 있다. ahb_m2에는 debug hsel이 포함된다.</figcaption>
+      </figure>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-21</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

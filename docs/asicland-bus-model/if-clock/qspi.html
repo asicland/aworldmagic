@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>qspi — If_clock — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="qspi.html">
+  <link rel="alternate" hreflang="en" href="qspi.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_clock &rsaquo; qspi</nav>
+    <article>
+      <h1>qspi</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_clock:clock:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_clock-qspi.svg"
+             alt="qspi absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>qspi_[n]_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>QSPI AHB clock</td></tr>
+        <tr><td><code>qspi_[n]_sclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>QSPI SPI 시리얼 clock</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="clock-drive">클럭 구동</h2>
+      <p>
+        <code>qspi_[n]_hclk</code>와 <code>qspi_[n]_sclk</code>는 서로 다른 클럭입니다.
+        클럭 마스터가 둘 다 구동하고, QSPI는 슬레이브로 받습니다.
+        n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfClock-Qspi-Clock.svg"
+             alt="일반적인 QSPI IP의 hclk와 sclk 구동">
+        <figcaption>파란 선은 QSPI AHB 클럭, 주황 선은 QSPI 시리얼 클럭입니다. 두 클럭은 서로 다른 도메인이고, 클럭 마스터가 둘 다 구동합니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_clock:qspi:all</code></td><td><code>qspi_00_hclk</code>, <code>qspi_00_sclk</code>, <code>qspi_01_hclk</code>, <code>qspi_01_sclk</code>, <code>qspi_02_hclk</code>, <code>qspi_02_sclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:qspi:a0</code></td><td><code>qspi_00_hclk</code>, <code>qspi_00_sclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:qspi:a1</code></td><td><code>qspi_01_hclk</code>, <code>qspi_01_sclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:qspi:a2</code></td><td><code>qspi_02_hclk</code>, <code>qspi_02_sclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:qspi:hclk_a</code></td><td><code>qspi_00_hclk</code>, <code>qspi_01_hclk</code>, <code>qspi_02_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:qspi:hclk0</code></td><td><code>qspi_00_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:qspi:hclk1</code></td><td><code>qspi_01_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:qspi:hclk2</code></td><td><code>qspi_02_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:qspi:sclk_a</code></td><td><code>qspi_00_sclk</code>, <code>qspi_01_sclk</code>, <code>qspi_02_sclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:qspi:sclk0</code></td><td><code>qspi_00_sclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:qspi:sclk1</code></td><td><code>qspi_01_sclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:qspi:sclk2</code></td><td><code>qspi_02_sclk</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

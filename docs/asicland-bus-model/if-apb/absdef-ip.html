@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>absdef_ip[n] — If_apb — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_apb &rsaquo; absdef_ip[n]</nav>
+    <article>
+      <h1>absdef_ip[n]</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_apb:apb:1.0</code></p>
+
+      <h2 id="ports">Abstract logical ports</h2>
+      <table>
+        <thead><tr><th>Peri</th><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td rowspan="8"><a href="apb3.html">apb3</a></td><td><code>apb3_[n]_PSEL</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>슬레이브 선택 신호</td></tr>
+        <tr><td><code>apb3_[n]_PENABLE</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>Access Phase 활성화 신호</td></tr>
+        <tr><td><code>apb3_[n]_PWRITE</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>전송 방향 (1: 쓰기, 0: 읽기)</td></tr>
+        <tr><td><code>apb3_[n]_PADDR</code></td><td>32</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>32-bit 주소 버스</td></tr>
+        <tr><td><code>apb3_[n]_PWDATA</code></td><td>32</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>32-bit 쓰기 데이터 버스</td></tr>
+        <tr><td><code>apb3_[n]_PRDATA</code></td><td>32</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>32-bit 읽기 데이터 버스</td></tr>
+        <tr><td><code>apb3_[n]_PREADY</code></td><td>1</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>슬레이브 전송 완료 신호 (0: Wait state 삽입)</td></tr>
+        <tr><td><code>apb3_[n]_PSLVERR</code></td><td>1</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>전송 오류 응답 (0: 정상, 1: 오류)</td></tr>
+        <tr><td rowspan="10"><a href="apb4.html">apb4</a></td><td><code>apb4_[n]_PSEL</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>슬레이브 선택 신호</td></tr>
+        <tr><td><code>apb4_[n]_PENABLE</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>Access Phase 활성화 신호</td></tr>
+        <tr><td><code>apb4_[n]_PWRITE</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>전송 방향 (1: 쓰기, 0: 읽기)</td></tr>
+        <tr><td><code>apb4_[n]_PADDR</code></td><td>32</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>32-bit 주소 버스</td></tr>
+        <tr><td><code>apb4_[n]_PWDATA</code></td><td>32</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>32-bit 쓰기 데이터 버스</td></tr>
+        <tr><td><code>apb4_[n]_PRDATA</code></td><td>32</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>32-bit 읽기 데이터 버스</td></tr>
+        <tr><td><code>apb4_[n]_PREADY</code></td><td>1</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>슬레이브 전송 완료 신호 (0: Wait state 삽입)</td></tr>
+        <tr><td><code>apb4_[n]_PSLVERR</code></td><td>1</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>전송 오류 응답 (0: 정상, 1: 오류)</td></tr>
+        <tr><td><code>apb4_[n]_PPROT</code></td><td>3</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>보호 속성 (PPROT[2:0]: Privileged, Non-secure, Instruction)</td></tr>
+        <tr><td><code>apb4_[n]_PSTRB</code></td><td>4</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>바이트 단위 쓰기 Strobe (32-bit 기준 4-bit)</td></tr>
+        <tr><td rowspan="12"><a href="apb5.html">apb5</a></td><td><code>apb5_[n]_PSEL</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>슬레이브 선택 신호</td></tr>
+        <tr><td><code>apb5_[n]_PENABLE</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>Access Phase 활성화 신호</td></tr>
+        <tr><td><code>apb5_[n]_PWRITE</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>전송 방향 (1: 쓰기, 0: 읽기)</td></tr>
+        <tr><td><code>apb5_[n]_PADDR</code></td><td>32</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>32-bit 주소 버스</td></tr>
+        <tr><td><code>apb5_[n]_PWDATA</code></td><td>32</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>32-bit 쓰기 데이터 버스</td></tr>
+        <tr><td><code>apb5_[n]_PRDATA</code></td><td>32</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>32-bit 읽기 데이터 버스</td></tr>
+        <tr><td><code>apb5_[n]_PREADY</code></td><td>1</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>슬레이브 전송 완료 신호 (0: Wait state 삽입)</td></tr>
+        <tr><td><code>apb5_[n]_PSLVERR</code></td><td>1</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>전송 오류 응답 (0: 정상, 1: 오류)</td></tr>
+        <tr><td><code>apb5_[n]_PPROT</code></td><td>3</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>보호 속성 (PPROT[2:0]: Privileged, Non-secure, Instruction)</td></tr>
+        <tr><td><code>apb5_[n]_PSTRB</code></td><td>4</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>바이트 단위 쓰기 Strobe (32-bit 기준 4-bit)</td></tr>
+        <tr><td><code>apb5_[n]_PWAKEUP</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>Wake-up 요청 신호 (저전력 클럭/전원 활성 표시)</td></tr>
+        <tr><td><code>apb5_[n]_PNSE</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>보안 확장 속성 (RME, PPROT[1]과 조합해 Secure/Non-secure/Root/Realm 구분)</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_apb:absdef_ip:0</code></td><td><code>apb3_00_PSEL</code>, <code>apb3_00_PENABLE</code>, <code>apb3_00_PWRITE</code>, <code>apb3_00_PADDR</code>, <code>apb3_00_PWDATA</code>, <code>apb3_00_PRDATA</code>, <code>apb3_00_PREADY</code>, <code>apb3_00_PSLVERR</code>, <code>apb4_00_PSEL</code>, <code>apb4_00_PENABLE</code>, <code>apb4_00_PWRITE</code>, <code>apb4_00_PADDR</code>, <code>apb4_00_PWDATA</code>, <code>apb4_00_PRDATA</code>, <code>apb4_00_PREADY</code>, <code>apb4_00_PSLVERR</code>, <code>apb4_00_PPROT</code>, <code>apb4_00_PSTRB</code>, <code>apb5_00_PSEL</code>, <code>apb5_00_PENABLE</code>, <code>apb5_00_PWRITE</code>, <code>apb5_00_PADDR</code>, <code>apb5_00_PWDATA</code>, <code>apb5_00_PRDATA</code>, <code>apb5_00_PREADY</code>, <code>apb5_00_PSLVERR</code>, <code>apb5_00_PPROT</code>, <code>apb5_00_PSTRB</code>, <code>apb5_00_PWAKEUP</code>, <code>apb5_00_PNSE</code></td></tr>
+        <tr><td><code>asicland:if_apb:absdef_ip:1</code></td><td><code>apb3_01_PSEL</code>, <code>apb3_01_PENABLE</code>, <code>apb3_01_PWRITE</code>, <code>apb3_01_PADDR</code>, <code>apb3_01_PWDATA</code>, <code>apb3_01_PRDATA</code>, <code>apb3_01_PREADY</code>, <code>apb3_01_PSLVERR</code>, <code>apb4_01_PSEL</code>, <code>apb4_01_PENABLE</code>, <code>apb4_01_PWRITE</code>, <code>apb4_01_PADDR</code>, <code>apb4_01_PWDATA</code>, <code>apb4_01_PRDATA</code>, <code>apb4_01_PREADY</code>, <code>apb4_01_PSLVERR</code>, <code>apb4_01_PPROT</code>, <code>apb4_01_PSTRB</code>, <code>apb5_01_PSEL</code>, <code>apb5_01_PENABLE</code>, <code>apb5_01_PWRITE</code>, <code>apb5_01_PADDR</code>, <code>apb5_01_PWDATA</code>, <code>apb5_01_PRDATA</code>, <code>apb5_01_PREADY</code>, <code>apb5_01_PSLVERR</code>, <code>apb5_01_PPROT</code>, <code>apb5_01_PSTRB</code>, <code>apb5_01_PWAKEUP</code>, <code>apb5_01_PNSE</code></td></tr>
+        <tr><td><code>asicland:if_apb:absdef_ip:2</code></td><td><code>apb3_02_PSEL</code>, <code>apb3_02_PENABLE</code>, <code>apb3_02_PWRITE</code>, <code>apb3_02_PADDR</code>, <code>apb3_02_PWDATA</code>, <code>apb3_02_PRDATA</code>, <code>apb3_02_PREADY</code>, <code>apb3_02_PSLVERR</code>, <code>apb4_02_PSEL</code>, <code>apb4_02_PENABLE</code>, <code>apb4_02_PWRITE</code>, <code>apb4_02_PADDR</code>, <code>apb4_02_PWDATA</code>, <code>apb4_02_PRDATA</code>, <code>apb4_02_PREADY</code>, <code>apb4_02_PSLVERR</code>, <code>apb4_02_PPROT</code>, <code>apb4_02_PSTRB</code>, <code>apb5_02_PSEL</code>, <code>apb5_02_PENABLE</code>, <code>apb5_02_PWRITE</code>, <code>apb5_02_PADDR</code>, <code>apb5_02_PWDATA</code>, <code>apb5_02_PRDATA</code>, <code>apb5_02_PREADY</code>, <code>apb5_02_PSLVERR</code>, <code>apb5_02_PPROT</code>, <code>apb5_02_PSTRB</code>, <code>apb5_02_PWAKEUP</code>, <code>apb5_02_PNSE</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>absdef_ip[n] — If_clock — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="absdef-ip.html">
+  <link rel="alternate" hreflang="en" href="absdef-ip.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_clock &rsaquo; absdef_ip[n]</nav>
+    <article>
+      <h1>absdef_ip[n]</h1>
+      <p>This is the <code>asicland:if_clock:absdef_ip[n]:1.0</code> absDef. Its busType is <code>asicland:if_clock:clock:1.0</code>. N starts at 0 and can grow. The ports stay the same and only the index in each name changes, so the table writes <code>[n]</code> in that place.</p>
+      <p>When N is 0, this absDef extends <a href="absdef-cpu.en.html"><code>asicland:if_clock:absdef_cpu:1.0</code></a>. When N is greater than 0, it extends <code>absdef_ip[n-1]</code>.</p>
+      <p>The table lists wire ports that no parent absDef defines. Each index declares these ports.</p>
+      <h2 id="ports">Wire ports (local)</h2>
+      <table>
+        <thead><tr><th>Peri</th><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td>sfr</td><td><code>sfr[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>SFR APB register clock</td></tr>
+        <tr><td rowspan="2">uart</td><td><code>uart[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>APB Register Clock</td></tr>
+        <tr><td><code>uart[n]_uclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>Functional clock</td></tr>
+        <tr><td rowspan="2">gpio</td><td><code>gpio[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>GPIO APB clock</td></tr>
+        <tr><td><code>gpio[n]_extclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>GPIO external clock</td></tr>
+        <tr><td rowspan="2">qspi</td><td><code>qspi[n]_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>QSPI AHB clock</td></tr>
+        <tr><td><code>qspi[n]_sclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>QSPI SPI serial clock</td></tr>
+        <tr><td rowspan="2">spi_dual</td><td><code>spi_dual[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>SPI APB clock</td></tr>
+        <tr><td><code>spi_dual[n]_sclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>SPI serial clock</td></tr>
+        <tr><td rowspan="3">timer</td><td><code>timer[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>PCLK for timer operation</td></tr>
+        <tr><td><code>timer[n]_pclkg</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>Gated PCLK</td></tr>
+        <tr><td><code>timer[n]_extin</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>External input clock</td></tr>
+        <tr><td>dma</td><td><code>dma[n]_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>DMA AHB clock</td></tr>
+        <tr><td>sram</td><td><code>sram[n]_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>SRAM system bus clock</td></tr>
+        <tr><td rowspan="2">wdt</td><td><code>wdt[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>Watchdog APB clock</td></tr>
+        <tr><td><code>wdt[n]_wdogclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>Watchdog counter clock</td></tr>
+        <tr><td rowspan="3">can</td><td><code>can[n]_clk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>CAN function clock</td></tr>
+        <tr><td><code>can[n]_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>CAN AHB clock</td></tr>
+        <tr><td><code>can[n]_timer_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>CAN timer clock</td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

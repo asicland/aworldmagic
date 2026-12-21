@@ -84,6 +84,15 @@
         <figcaption>Asicland Bus Model — busDef → absDef → Component → Design interconnection</figcaption>
       </figure>
 
+      <p>
+        IP-XACT에서는 두 버스 인터페이스가 참조하는 <strong>Reference BusDefinition(busDef)</strong>이 같으면,
+        서로 다른 absDef를 사용하더라도 Design에서 상호 <strong>interconnection</strong>으로 연결할 수 있습니다.
+        이렇게 연결이 완료된 두 인터페이스에 대해 <strong>Verilog Generate</strong>를 실행하면,
+        양쪽에서 <strong>이름이 일치하는 논리 포트</strong>를 찾아 각 논리 포트에 매핑된 <strong>물리 포트(physical port)</strong>끼리 자동으로 연결합니다.
+        따라서 버스 종류마다 공통 busDef를 하나 두고 부모 absDef에서 논리 포트 이름을 통일해 두면,
+        전체 신호 인터페이스와 IP별·신호별 인터페이스를 자유롭게 연결해도 원하는 물리 신호만 정확하게 배선됩니다.
+      </p>
+
       <h2 id="sample"><span class="section-num">3.</span> 샘플 프로젝트</h2>
       <p>
         이 모델은 샘플 SoC
@@ -91,6 +100,10 @@
         에서 실제로 쓰입니다. 버스 소스는 프로젝트의
         <code>rvm_awm/library/asicland</code>
         아래에 있습니다.
+        <code>if_irq</code>를 이 샘플에 연결한 예는 <a href="if_irq/example1.html">If_irq Example1</a>에 있습니다.
+        <code>if_apb</code>를 쓰기·읽기 인터페이스로 나눈 예는 <a href="if-apb/example1.html">If_apb Example1</a>에 있습니다.
+        <code>if_clock</code>을 이 샘플에 연결한 예는 <a href="if-clock/example1.html">If_clock Example1</a>에 있습니다.
+        <code>if_ahb</code>를 이 샘플에 연결한 예는 <a href="if-ahb/example1.html">If_ahb Example1</a>에 있습니다.
       </p>
 
       <h2 id="layers"><span class="section-num">4.</span> 계층</h2>
@@ -105,7 +118,7 @@
           </tr>
           <tr>
             <td><code>ip_*</code></td>
-            <td>클록·리셋·패드 버스를 나누거나 합치는 helper IP(combiner / splitter).</td>
+            <td>clock·리셋·패드 버스를 나누거나 합치는 helper IP(combiner / splitter).</td>
           </tr>
           <tr>
             <td>Global_Library 카탈로그</td>
@@ -120,12 +133,12 @@
           <tr><th>페이지</th><th>내용</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="if-pad.html">If_pad</a></td><td>칩/패드 IO 버스</td></tr>
-          <tr><td><a href="if-reset.html">If_reset</a></td><td>리셋 버스와 wire absDef</td></tr>
-          <tr><td><a href="if-clock.html">If_clock</a></td><td>클록 버스와 wire_1ch</td></tr>
-          <tr><td><a href="if-intr.html">If_intr</a></td><td>인터럽트 소스 버스</td></tr>
-          <tr><td><a href="if-ahb.html">If_ahb</a></td><td>AHB3-Lite busDef / absDef 패턴</td></tr>
-          <tr><td><a href="if-apb.html">If_apb</a></td><td>APB4 busDef / absDef 패턴</td></tr>
+          <tr><td><a href="if-pad/overview.html">If_pad</a></td><td>칩/패드 IO 버스</td></tr>
+          <tr><td><a href="if_reset_hw/overview.html">If_reset_hw</a></td><td>HW 리셋 버스. absdef_ip가 이름을 모으고 블록 absDef가 필요한 리셋만 required로 연다.</td></tr>
+          <tr><td><a href="if-clock/overview.html">If_clock</a></td><td>클럭 버스. absdef_ip가 이름을 모으고 블록 absDef가 필요한 클럭만 required로 연다.</td></tr>
+          <tr><td><a href="if_irq/overview.html">If_irq</a></td><td>인터럽트 버스. absdef_ip가 이름을 모으고 블록 absDef가 필요한 인터럽트만 required로 연다.</td></tr>
+          <tr><td><a href="if-ahb/overview.html">If_ahb</a></td><td>AHB3-Lite / AHB5 버스. absdef_ip가 이름을 모으고 블록 absDef가 필요한 신호만 required로 연다.</td></tr>
+          <tr><td><a href="if-apb/overview.html">If_apb</a></td><td>APB3 / APB4 / APB5 버스. absdef_ip가 이름을 모으고 블록 absDef가 필요한 신호만 required로 연다.</td></tr>
         </tbody>
       </table>
       <p>
@@ -133,9 +146,9 @@
         Overview에서만 언급하고 별도 페이지는 두지 않습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-21</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026120905"></script>
+  <script src="../assets/js/nav.js?v=2026122104"></script>
 </body>
 </html>

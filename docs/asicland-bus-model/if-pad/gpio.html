@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gpio — If_pad — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_pad &rsaquo; gpio</nav>
+    <article>
+      <h1>gpio</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_pad:pad:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <p>
+        아래 VLNV version은
+        <a href="absdef-ip.html"><code>asicland:if_pad:absdef_ip2:1.0</code></a>을 extends합니다.
+        이 블록의 핀만 <code>optional</code>로 엽니다.
+        접미 의미는 <a href="overview.html#pin">패드 핀의 여섯 신호</a>에 있습니다.
+      </p>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>gpio_[n]_00_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 0 패드</td></tr>
+        <tr><td><code>gpio_[n]_01_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 1 패드</td></tr>
+        <tr><td><code>gpio_[n]_02_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 2 패드</td></tr>
+        <tr><td><code>gpio_[n]_03_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 3 패드</td></tr>
+        <tr><td><code>gpio_[n]_04_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 4 패드</td></tr>
+        <tr><td><code>gpio_[n]_05_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 5 패드</td></tr>
+        <tr><td><code>gpio_[n]_06_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 6 패드</td></tr>
+        <tr><td><code>gpio_[n]_07_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 7 패드</td></tr>
+        <tr><td><code>gpio_[n]_08_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 8 패드</td></tr>
+        <tr><td><code>gpio_[n]_09_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 9 패드</td></tr>
+        <tr><td><code>gpio_[n]_10_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 10 패드</td></tr>
+        <tr><td><code>gpio_[n]_11_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 11 패드</td></tr>
+        <tr><td><code>gpio_[n]_12_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 12 패드</td></tr>
+        <tr><td><code>gpio_[n]_13_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 13 패드</td></tr>
+        <tr><td><code>gpio_[n]_14_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 14 패드</td></tr>
+        <tr><td><code>gpio_[n]_15_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 15 패드</td></tr>
+        <tr><td><code>gpio_[n]_16_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 16 패드</td></tr>
+        <tr><td><code>gpio_[n]_17_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 17 패드</td></tr>
+        <tr><td><code>gpio_[n]_18_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 18 패드</td></tr>
+        <tr><td><code>gpio_[n]_19_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 19 패드</td></tr>
+        <tr><td><code>gpio_[n]_20_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 20 패드</td></tr>
+        <tr><td><code>gpio_[n]_21_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 21 패드</td></tr>
+        <tr><td><code>gpio_[n]_22_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 22 패드</td></tr>
+        <tr><td><code>gpio_[n]_23_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 23 패드</td></tr>
+        <tr><td><code>gpio_[n]_24_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 24 패드</td></tr>
+        <tr><td><code>gpio_[n]_25_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 25 패드</td></tr>
+        <tr><td><code>gpio_[n]_26_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 26 패드</td></tr>
+        <tr><td><code>gpio_[n]_27_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 27 패드</td></tr>
+        <tr><td><code>gpio_[n]_28_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 28 패드</td></tr>
+        <tr><td><code>gpio_[n]_29_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 29 패드</td></tr>
+        <tr><td><code>gpio_[n]_30_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 30 패드</td></tr>
+        <tr><td><code>gpio_[n]_31_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>GPIO 핀 31 패드</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_pad:gpio:all</code></td><td><code>gpio_00_00_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_01_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_02_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_03_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_04_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_05_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_06_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_07_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_08_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_09_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_10_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_11_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_12_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_13_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_14_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_15_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_16_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_17_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_18_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_19_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_20_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_21_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_22_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_23_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_24_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_25_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_26_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_27_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_28_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_29_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_30_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_31_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_00_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_01_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_02_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_03_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_04_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_05_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_06_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_07_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_08_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_09_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_10_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_11_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_12_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_13_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_14_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_15_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_16_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_17_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_18_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_19_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_20_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_21_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_22_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_23_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_24_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_25_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_26_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_27_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_28_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_29_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_30_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_31_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_00_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_01_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_02_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_03_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_04_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_05_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_06_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_07_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_08_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_09_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_10_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_11_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_12_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_13_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_14_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_15_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_16_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_17_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_18_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_19_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_20_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_21_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_22_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_23_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_24_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_25_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_26_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_27_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_28_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_29_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_30_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_31_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:a0</code></td><td><code>gpio_00_00_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_01_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_02_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_03_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_04_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_05_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_06_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_07_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_08_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_09_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_10_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_11_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_12_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_13_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_14_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_15_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_16_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_17_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_18_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_19_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_20_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_21_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_22_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_23_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_24_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_25_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_26_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_27_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_28_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_29_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_30_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_00_31_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:a1</code></td><td><code>gpio_01_00_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_01_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_02_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_03_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_04_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_05_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_06_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_07_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_08_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_09_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_10_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_11_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_12_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_13_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_14_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_15_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_16_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_17_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_18_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_19_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_20_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_21_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_22_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_23_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_24_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_25_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_26_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_27_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_28_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_29_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_30_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_01_31_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:a2</code></td><td><code>gpio_02_00_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_01_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_02_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_03_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_04_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_05_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_06_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_07_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_08_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_09_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_10_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_11_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_12_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_13_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_14_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_15_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_16_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_17_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_18_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_19_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_20_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_21_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_22_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_23_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_24_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_25_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_26_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_27_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_28_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_29_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_30_{I,OE,DS,PUE,PDE,O}</code>, <code>gpio_02_31_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_00</code></td><td><code>gpio_00_00_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_01</code></td><td><code>gpio_00_01_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_02</code></td><td><code>gpio_00_02_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_03</code></td><td><code>gpio_00_03_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_04</code></td><td><code>gpio_00_04_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_05</code></td><td><code>gpio_00_05_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_06</code></td><td><code>gpio_00_06_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_07</code></td><td><code>gpio_00_07_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_08</code></td><td><code>gpio_00_08_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_09</code></td><td><code>gpio_00_09_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_10</code></td><td><code>gpio_00_10_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_11</code></td><td><code>gpio_00_11_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_12</code></td><td><code>gpio_00_12_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_13</code></td><td><code>gpio_00_13_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_14</code></td><td><code>gpio_00_14_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_15</code></td><td><code>gpio_00_15_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_16</code></td><td><code>gpio_00_16_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_17</code></td><td><code>gpio_00_17_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_18</code></td><td><code>gpio_00_18_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_19</code></td><td><code>gpio_00_19_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_20</code></td><td><code>gpio_00_20_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_21</code></td><td><code>gpio_00_21_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_22</code></td><td><code>gpio_00_22_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_23</code></td><td><code>gpio_00_23_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_24</code></td><td><code>gpio_00_24_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_25</code></td><td><code>gpio_00_25_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_26</code></td><td><code>gpio_00_26_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_27</code></td><td><code>gpio_00_27_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_28</code></td><td><code>gpio_00_28_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_29</code></td><td><code>gpio_00_29_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_30</code></td><td><code>gpio_00_30_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:00_31</code></td><td><code>gpio_00_31_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_00</code></td><td><code>gpio_01_00_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_01</code></td><td><code>gpio_01_01_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_02</code></td><td><code>gpio_01_02_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_03</code></td><td><code>gpio_01_03_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_04</code></td><td><code>gpio_01_04_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_05</code></td><td><code>gpio_01_05_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_06</code></td><td><code>gpio_01_06_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_07</code></td><td><code>gpio_01_07_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_08</code></td><td><code>gpio_01_08_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_09</code></td><td><code>gpio_01_09_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_10</code></td><td><code>gpio_01_10_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_11</code></td><td><code>gpio_01_11_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_12</code></td><td><code>gpio_01_12_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_13</code></td><td><code>gpio_01_13_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_14</code></td><td><code>gpio_01_14_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_15</code></td><td><code>gpio_01_15_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_16</code></td><td><code>gpio_01_16_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_17</code></td><td><code>gpio_01_17_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_18</code></td><td><code>gpio_01_18_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_19</code></td><td><code>gpio_01_19_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_20</code></td><td><code>gpio_01_20_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_21</code></td><td><code>gpio_01_21_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_22</code></td><td><code>gpio_01_22_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_23</code></td><td><code>gpio_01_23_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_24</code></td><td><code>gpio_01_24_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_25</code></td><td><code>gpio_01_25_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_26</code></td><td><code>gpio_01_26_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_27</code></td><td><code>gpio_01_27_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_28</code></td><td><code>gpio_01_28_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_29</code></td><td><code>gpio_01_29_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_30</code></td><td><code>gpio_01_30_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:01_31</code></td><td><code>gpio_01_31_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_00</code></td><td><code>gpio_02_00_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_01</code></td><td><code>gpio_02_01_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_02</code></td><td><code>gpio_02_02_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_03</code></td><td><code>gpio_02_03_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_04</code></td><td><code>gpio_02_04_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_05</code></td><td><code>gpio_02_05_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_06</code></td><td><code>gpio_02_06_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_07</code></td><td><code>gpio_02_07_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_08</code></td><td><code>gpio_02_08_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_09</code></td><td><code>gpio_02_09_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_10</code></td><td><code>gpio_02_10_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_11</code></td><td><code>gpio_02_11_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_12</code></td><td><code>gpio_02_12_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_13</code></td><td><code>gpio_02_13_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_14</code></td><td><code>gpio_02_14_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_15</code></td><td><code>gpio_02_15_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_16</code></td><td><code>gpio_02_16_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_17</code></td><td><code>gpio_02_17_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_18</code></td><td><code>gpio_02_18_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_19</code></td><td><code>gpio_02_19_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_20</code></td><td><code>gpio_02_20_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_21</code></td><td><code>gpio_02_21_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_22</code></td><td><code>gpio_02_22_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_23</code></td><td><code>gpio_02_23_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_24</code></td><td><code>gpio_02_24_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_25</code></td><td><code>gpio_02_25_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_26</code></td><td><code>gpio_02_26_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_27</code></td><td><code>gpio_02_27_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_28</code></td><td><code>gpio_02_28_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_29</code></td><td><code>gpio_02_29_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_30</code></td><td><code>gpio_02_30_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:gpio:02_31</code></td><td><code>gpio_02_31_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+
+        </tbody>
+      </table>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

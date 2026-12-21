@@ -134,7 +134,7 @@ PAGES = {
       """,
             "usage": """
         <p>
-          클록과 마찬가지로 SoC 전용 <code>riscv_rstn</code> busDef를 만들지 말고 이 VLNV를 재사용합니다.
+          clock과 마찬가지로 SoC 전용 <code>riscv_rstn</code> busDef를 만들지 말고 이 VLNV를 재사용합니다.
           polarity(active-low 등)는 description에 적고 logical 이름은 유지합니다.
           ROA용 absDef(<code>roa_*</code> 등)는 해당 플랫폼에만 붙입니다.
         </p>
@@ -192,8 +192,8 @@ PAGES = {
                 ("#catalog", "카탈로그"),
             ],
             "purpose": """
-        <code>if_clock</code>은 <strong>클록</strong> interconnection용 공통 버스입니다.
-        샘플 SoC에서는 블록 클록을 이 버스로 묶고, enable 핀이 없으면 <code>clk_en</code>을 portMap하지 않습니다.
+        <code>if_clock</code>은 <strong>clock</strong> interconnection용 공통 버스입니다.
+        샘플 SoC에서는 블록 clock을 이 버스로 묶고, enable 핀이 없으면 <code>clk_en</code>을 portMap하지 않습니다.
       """,
             "busdef": """
         <p>공통 busDef: <code>asicland:if_clock:clock:1.0</code></p>
@@ -208,12 +208,12 @@ PAGES = {
           </tbody>
         </table>
         <p>
-          클록을 여러 갈래로 나누거나 합칠 때는 <code>ip_clock</code>의 combiner / splitter를 사용합니다.
+          clock을 여러 갈래로 나누거나 합칠 때는 <code>ip_clock</code>의 combiner / splitter를 사용합니다.
         </p>
       """,
             "usage": """
         <p>
-          블록 쪽은 보통 slave이고, 클록 소스가 master입니다.
+          블록 쪽은 보통 slave이고, clock 소스가 master입니다.
           RTL에 enable 포트가 없으면 <code>clk_en</code>용 포트를 만들지 말고, 연결하지 않은 사실을 component description에 남깁니다.
           <code>riscv_clk</code> 같은 새 busDef를 만들지 않습니다.
         </p>

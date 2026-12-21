@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>absdef_ip[n] — If_irq — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_irq &rsaquo; absdef_ip[n]</nav>
+    <article>
+      <h1>absdef_ip[n]</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_irq:irq:1.0</code></p>
+
+      <h2 id="ports">Abstract logical ports</h2>
+      <table>
+        <thead><tr><th>Peri</th><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><a href="gpio.html">gpio</a></td><td><code>gpio_[n]</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>GPIO 인터럽트</td></tr>
+        <tr><td><a href="uart.html">uart</a></td><td><code>uart_[n]</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>UART 인터럽트</td></tr>
+        <tr><td rowspan="2"><a href="timer.html">timer</a></td><td><code>timer_[n]_overflow</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>타이머 오버플로 인터럽트</td></tr>
+        <tr><td><code>timer_[n]_output_compare</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>타이머 비교 일치 인터럽트</td></tr>
+        <tr><td><a href="dma.html">dma</a></td><td><code>dma_[n]</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>DMA 전송 완료·오류 인터럽트</td></tr>
+        <tr><td><a href="qspi.html">qspi</a></td><td><code>qspi_[n]</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>QSPI 인터럽트</td></tr>
+        <tr><td><a href="spi-dual.html">spi_dual</a></td><td><code>spi_dual_[n]</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>SPI Dual 인터럽트</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_irq:absdef_ip:0</code></td><td><code>gpio_00</code>, <code>uart_00</code>, <code>timer_00_overflow</code>, <code>timer_00_output_compare</code>, <code>dma_00</code>, <code>qspi_00</code>, <code>spi_dual_00</code></td></tr>
+        <tr><td><code>asicland:if_irq:absdef_ip:1</code></td><td><code>gpio_01</code>, <code>uart_01</code>, <code>timer_01_overflow</code>, <code>timer_01_output_compare</code>, <code>dma_01</code>, <code>qspi_01</code>, <code>spi_dual_01</code></td></tr>
+        <tr><td><code>asicland:if_irq:absdef_ip:2</code></td><td><code>gpio_02</code>, <code>uart_02</code>, <code>timer_02_overflow</code>, <code>timer_02_output_compare</code>, <code>dma_02</code>, <code>qspi_02</code>, <code>spi_dual_02</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

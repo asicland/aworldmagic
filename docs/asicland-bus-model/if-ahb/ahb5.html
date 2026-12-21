@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ahb5 — If_ahb — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_ahb &rsaquo; ahb5</nav>
+    <article>
+      <h1>ahb5</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_ahb:ahb:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_ahb-ahb5.svg"
+             alt="ahb5 absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>ahb5_[n]_HSEL</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>슬레이브 선택 신호</td></tr>
+        <tr><td><code>ahb5_[n]_HADDR</code></td><td>32</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>32-bit 주소 버스</td></tr>
+        <tr><td><code>ahb5_[n]_HWDATA</code></td><td>32</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>32-bit 쓰기 데이터 버스</td></tr>
+        <tr><td><code>ahb5_[n]_HRDATA</code></td><td>32</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>32-bit 읽기 데이터 버스</td></tr>
+        <tr><td><code>ahb5_[n]_HWRITE</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>전송 방향 (1: 쓰기, 0: 읽기)</td></tr>
+        <tr><td><code>ahb5_[n]_HSIZE</code></td><td>3</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>전송 크기 (Byte, Halfword, Word 등)</td></tr>
+        <tr><td><code>ahb5_[n]_HBURST</code></td><td>3</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>버스트 유형 (SINGLE, INCR, WRAP 등)</td></tr>
+        <tr><td><code>ahb5_[n]_HPROT</code></td><td>7</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>확장 보호 제어 (HPROT[6:0], Extended Memory Types)</td></tr>
+        <tr><td><code>ahb5_[n]_HTRANS</code></td><td>2</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>전송 유형 (IDLE, BUSY, NONSEQ, SEQ)</td></tr>
+        <tr><td><code>ahb5_[n]_HMASTLOCK</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>잠금 전송 표시 (Locked transfer)</td></tr>
+        <tr><td><code>ahb5_[n]_HREADY</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>이전 전송 완료 입력 (버스 전역 Ready)</td></tr>
+        <tr><td><code>ahb5_[n]_HREADYOUT</code></td><td>1</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>슬레이브 전송 완료 출력</td></tr>
+        <tr><td><code>ahb5_[n]_HRESP</code></td><td>1</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>전송 응답 (0: OKAY, 1: ERROR)</td></tr>
+        <tr><td><code>ahb5_[n]_HNONSEC</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>보안 상태 표시 (0: Secure, 1: Non-secure, TrustZone)</td></tr>
+        <tr><td><code>ahb5_[n]_HEXCL</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>배타적 전송 요청 (Exclusive transfer)</td></tr>
+        <tr><td><code>ahb5_[n]_HMASTER</code></td><td>4</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>마스터 식별자 (Exclusive 모니터 구분용 Master ID)</td></tr>
+        <tr><td><code>ahb5_[n]_HEXOKAY</code></td><td>1</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>배타적 전송 응답 (1: Exclusive 성공, 0: 실패)</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="ahb5-drive">AHB5 신호 구동</h2>
+      <p>
+        AHB5는 AHB3-Lite의 기본 13개 신호를 기반으로 보호 속성(<code>HPROT[6:0]</code> 7-bit 확장), TrustZone 보안 전송(<code>HNONSEC</code>), 배타적 전송(<code>HEXCL</code>, <code>HMASTER[3:0]</code>, <code>HEXOKAY</code>)을 포함한 AMBA 5 AHB 표준 인터페이스입니다.
+        마스터(Initiator)가 주소·제어·보안·배타적 요청과 쓰기 데이터(<code>HWDATA</code>)를 <code>master out</code>으로 구동하고, 슬레이브(Target)가 읽기 데이터(<code>HRDATA</code>)와 완료·응답·배타적 응답(<code>HREADYOUT</code>, <code>HRESP</code>, <code>HEXOKAY</code>)을 <code>slave out</code>으로 반환합니다.
+        클럭과 리셋은 <code>if_clock</code>·<code>if_reset_hw</code> 버스로 분리 연결하며, n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfAhb-Ahb5-Bus.svg"
+             alt="AHB5 마스터와 슬레이브 간 신호 구동">
+        <figcaption>파란 선은 마스터에서 슬레이브로 구동하는 주소·제어·보안(HNONSEC)·Exclusive(HEXCL, HMASTER) 및 쓰기 데이터(master out / slave in), 주황 선은 슬레이브에서 마스터로 반환하는 읽기 데이터 및 완료·응답(HREADYOUT, HRESP, HEXOKAY)(master in / slave out)입니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_ahb:ahb5:all</code></td><td><code>ahb5_00_HSEL</code>, <code>ahb5_00_HADDR</code>, <code>ahb5_00_HWDATA</code>, <code>ahb5_00_HRDATA</code>, <code>ahb5_00_HWRITE</code>, <code>ahb5_00_HSIZE</code>, <code>ahb5_00_HBURST</code>, <code>ahb5_00_HPROT</code>, <code>ahb5_00_HTRANS</code>, <code>ahb5_00_HMASTLOCK</code>, <code>ahb5_00_HREADY</code>, <code>ahb5_00_HREADYOUT</code>, <code>ahb5_00_HRESP</code>, <code>ahb5_00_HNONSEC</code>, <code>ahb5_00_HEXCL</code>, <code>ahb5_00_HMASTER</code>, <code>ahb5_00_HEXOKAY</code>, <code>ahb5_01_HSEL</code>, <code>ahb5_01_HADDR</code>, <code>ahb5_01_HWDATA</code>, <code>ahb5_01_HRDATA</code>, <code>ahb5_01_HWRITE</code>, <code>ahb5_01_HSIZE</code>, <code>ahb5_01_HBURST</code>, <code>ahb5_01_HPROT</code>, <code>ahb5_01_HTRANS</code>, <code>ahb5_01_HMASTLOCK</code>, <code>ahb5_01_HREADY</code>, <code>ahb5_01_HREADYOUT</code>, <code>ahb5_01_HRESP</code>, <code>ahb5_01_HNONSEC</code>, <code>ahb5_01_HEXCL</code>, <code>ahb5_01_HMASTER</code>, <code>ahb5_01_HEXOKAY</code>, <code>ahb5_02_HSEL</code>, <code>ahb5_02_HADDR</code>, <code>ahb5_02_HWDATA</code>, <code>ahb5_02_HRDATA</code>, <code>ahb5_02_HWRITE</code>, <code>ahb5_02_HSIZE</code>, <code>ahb5_02_HBURST</code>, <code>ahb5_02_HPROT</code>, <code>ahb5_02_HTRANS</code>, <code>ahb5_02_HMASTLOCK</code>, <code>ahb5_02_HREADY</code>, <code>ahb5_02_HREADYOUT</code>, <code>ahb5_02_HRESP</code>, <code>ahb5_02_HNONSEC</code>, <code>ahb5_02_HEXCL</code>, <code>ahb5_02_HMASTER</code>, <code>ahb5_02_HEXOKAY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:a0</code></td><td><code>ahb5_00_HSEL</code>, <code>ahb5_00_HADDR</code>, <code>ahb5_00_HWDATA</code>, <code>ahb5_00_HRDATA</code>, <code>ahb5_00_HWRITE</code>, <code>ahb5_00_HSIZE</code>, <code>ahb5_00_HBURST</code>, <code>ahb5_00_HPROT</code>, <code>ahb5_00_HTRANS</code>, <code>ahb5_00_HMASTLOCK</code>, <code>ahb5_00_HREADY</code>, <code>ahb5_00_HREADYOUT</code>, <code>ahb5_00_HRESP</code>, <code>ahb5_00_HNONSEC</code>, <code>ahb5_00_HEXCL</code>, <code>ahb5_00_HMASTER</code>, <code>ahb5_00_HEXOKAY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:a1</code></td><td><code>ahb5_01_HSEL</code>, <code>ahb5_01_HADDR</code>, <code>ahb5_01_HWDATA</code>, <code>ahb5_01_HRDATA</code>, <code>ahb5_01_HWRITE</code>, <code>ahb5_01_HSIZE</code>, <code>ahb5_01_HBURST</code>, <code>ahb5_01_HPROT</code>, <code>ahb5_01_HTRANS</code>, <code>ahb5_01_HMASTLOCK</code>, <code>ahb5_01_HREADY</code>, <code>ahb5_01_HREADYOUT</code>, <code>ahb5_01_HRESP</code>, <code>ahb5_01_HNONSEC</code>, <code>ahb5_01_HEXCL</code>, <code>ahb5_01_HMASTER</code>, <code>ahb5_01_HEXOKAY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:a2</code></td><td><code>ahb5_02_HSEL</code>, <code>ahb5_02_HADDR</code>, <code>ahb5_02_HWDATA</code>, <code>ahb5_02_HRDATA</code>, <code>ahb5_02_HWRITE</code>, <code>ahb5_02_HSIZE</code>, <code>ahb5_02_HBURST</code>, <code>ahb5_02_HPROT</code>, <code>ahb5_02_HTRANS</code>, <code>ahb5_02_HMASTLOCK</code>, <code>ahb5_02_HREADY</code>, <code>ahb5_02_HREADYOUT</code>, <code>ahb5_02_HRESP</code>, <code>ahb5_02_HNONSEC</code>, <code>ahb5_02_HEXCL</code>, <code>ahb5_02_HMASTER</code>, <code>ahb5_02_HEXOKAY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HSEL_a</code></td><td><code>ahb5_00_HSEL</code>, <code>ahb5_01_HSEL</code>, <code>ahb5_02_HSEL</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HSEL0</code></td><td><code>ahb5_00_HSEL</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HSEL1</code></td><td><code>ahb5_01_HSEL</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HSEL2</code></td><td><code>ahb5_02_HSEL</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HADDR_a</code></td><td><code>ahb5_00_HADDR</code>, <code>ahb5_01_HADDR</code>, <code>ahb5_02_HADDR</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HADDR0</code></td><td><code>ahb5_00_HADDR</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HADDR1</code></td><td><code>ahb5_01_HADDR</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HADDR2</code></td><td><code>ahb5_02_HADDR</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HWDATA_a</code></td><td><code>ahb5_00_HWDATA</code>, <code>ahb5_01_HWDATA</code>, <code>ahb5_02_HWDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HWDATA0</code></td><td><code>ahb5_00_HWDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HWDATA1</code></td><td><code>ahb5_01_HWDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HWDATA2</code></td><td><code>ahb5_02_HWDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HRDATA_a</code></td><td><code>ahb5_00_HRDATA</code>, <code>ahb5_01_HRDATA</code>, <code>ahb5_02_HRDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HRDATA0</code></td><td><code>ahb5_00_HRDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HRDATA1</code></td><td><code>ahb5_01_HRDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HRDATA2</code></td><td><code>ahb5_02_HRDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HWRITE_a</code></td><td><code>ahb5_00_HWRITE</code>, <code>ahb5_01_HWRITE</code>, <code>ahb5_02_HWRITE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HWRITE0</code></td><td><code>ahb5_00_HWRITE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HWRITE1</code></td><td><code>ahb5_01_HWRITE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HWRITE2</code></td><td><code>ahb5_02_HWRITE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HSIZE_a</code></td><td><code>ahb5_00_HSIZE</code>, <code>ahb5_01_HSIZE</code>, <code>ahb5_02_HSIZE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HSIZE0</code></td><td><code>ahb5_00_HSIZE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HSIZE1</code></td><td><code>ahb5_01_HSIZE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HSIZE2</code></td><td><code>ahb5_02_HSIZE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HBURST_a</code></td><td><code>ahb5_00_HBURST</code>, <code>ahb5_01_HBURST</code>, <code>ahb5_02_HBURST</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HBURST0</code></td><td><code>ahb5_00_HBURST</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HBURST1</code></td><td><code>ahb5_01_HBURST</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HBURST2</code></td><td><code>ahb5_02_HBURST</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HPROT_a</code></td><td><code>ahb5_00_HPROT</code>, <code>ahb5_01_HPROT</code>, <code>ahb5_02_HPROT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HPROT0</code></td><td><code>ahb5_00_HPROT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HPROT1</code></td><td><code>ahb5_01_HPROT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HPROT2</code></td><td><code>ahb5_02_HPROT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HTRANS_a</code></td><td><code>ahb5_00_HTRANS</code>, <code>ahb5_01_HTRANS</code>, <code>ahb5_02_HTRANS</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HTRANS0</code></td><td><code>ahb5_00_HTRANS</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HTRANS1</code></td><td><code>ahb5_01_HTRANS</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HTRANS2</code></td><td><code>ahb5_02_HTRANS</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HMASTLOCK_a</code></td><td><code>ahb5_00_HMASTLOCK</code>, <code>ahb5_01_HMASTLOCK</code>, <code>ahb5_02_HMASTLOCK</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HMASTLOCK0</code></td><td><code>ahb5_00_HMASTLOCK</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HMASTLOCK1</code></td><td><code>ahb5_01_HMASTLOCK</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HMASTLOCK2</code></td><td><code>ahb5_02_HMASTLOCK</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HREADY_a</code></td><td><code>ahb5_00_HREADY</code>, <code>ahb5_01_HREADY</code>, <code>ahb5_02_HREADY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HREADY0</code></td><td><code>ahb5_00_HREADY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HREADY1</code></td><td><code>ahb5_01_HREADY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HREADY2</code></td><td><code>ahb5_02_HREADY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HREADYOUT_a</code></td><td><code>ahb5_00_HREADYOUT</code>, <code>ahb5_01_HREADYOUT</code>, <code>ahb5_02_HREADYOUT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HREADYOUT0</code></td><td><code>ahb5_00_HREADYOUT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HREADYOUT1</code></td><td><code>ahb5_01_HREADYOUT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HREADYOUT2</code></td><td><code>ahb5_02_HREADYOUT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HRESP_a</code></td><td><code>ahb5_00_HRESP</code>, <code>ahb5_01_HRESP</code>, <code>ahb5_02_HRESP</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HRESP0</code></td><td><code>ahb5_00_HRESP</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HRESP1</code></td><td><code>ahb5_01_HRESP</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HRESP2</code></td><td><code>ahb5_02_HRESP</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HNONSEC_a</code></td><td><code>ahb5_00_HNONSEC</code>, <code>ahb5_01_HNONSEC</code>, <code>ahb5_02_HNONSEC</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HNONSEC0</code></td><td><code>ahb5_00_HNONSEC</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HNONSEC1</code></td><td><code>ahb5_01_HNONSEC</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HNONSEC2</code></td><td><code>ahb5_02_HNONSEC</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HEXCL_a</code></td><td><code>ahb5_00_HEXCL</code>, <code>ahb5_01_HEXCL</code>, <code>ahb5_02_HEXCL</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HEXCL0</code></td><td><code>ahb5_00_HEXCL</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HEXCL1</code></td><td><code>ahb5_01_HEXCL</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HEXCL2</code></td><td><code>ahb5_02_HEXCL</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HMASTER_a</code></td><td><code>ahb5_00_HMASTER</code>, <code>ahb5_01_HMASTER</code>, <code>ahb5_02_HMASTER</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HMASTER0</code></td><td><code>ahb5_00_HMASTER</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HMASTER1</code></td><td><code>ahb5_01_HMASTER</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HMASTER2</code></td><td><code>ahb5_02_HMASTER</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HEXOKAY_a</code></td><td><code>ahb5_00_HEXOKAY</code>, <code>ahb5_01_HEXOKAY</code>, <code>ahb5_02_HEXOKAY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HEXOKAY0</code></td><td><code>ahb5_00_HEXOKAY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HEXOKAY1</code></td><td><code>ahb5_01_HEXOKAY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb5:HEXOKAY2</code></td><td><code>ahb5_02_HEXOKAY</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

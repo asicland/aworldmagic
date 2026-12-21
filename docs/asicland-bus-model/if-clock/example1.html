@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Example1 — If_clock — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_clock &rsaquo; Example1</nav>
+    <article>
+      <h1>Example1</h1>
+      <p class="error-toc">
+        <a href="#sample">샘플 프로젝트</a>
+        <a href="#absdef">프로젝트 전용 absDef</a>
+        <a href="#ports">required 논리 포트</a>
+        <a href="#interconnect">Component와 interconnection</a>
+        <a href="#hw-design">HW-Design</a>
+      </p>
+
+      <h2 id="sample"><span class="section-num">1.</span> 샘플 프로젝트</h2>
+      <p>
+        이 예제는 공개 샘플 프로젝트
+        <a href="https://github.com/asicland/awm_prj_riscv_verilator_model" target="_blank" rel="noopener">awm_prj_riscv_verilator_model</a>
+        에서 <code>if_clock</code>을 실제로 연결한 결과입니다.
+        hier <code>core_clk</code>는 <code>absDef aignacio:riscv_soc:riscv_soc:core_clk</code>로 CPU·AHB 쪽 클럭에 연결하고,
+        hier <code>periph_clk</code>는 <code>absDef aignacio:riscv_soc:riscv_soc:peri_clk</code>로 <code>gpio</code>·<code>apb_uart</code>·<code>apb_timer</code> 클럭에 연결합니다.
+      </p>
+      <p>
+        Design VLNV는 <code>aignacio:chip:riscv_soc.design:1.0</code>입니다.
+        공통 버스 규칙은 <a href="overview.html">If_clock Overview</a>와 <a href="../overview.html">Asicland Bus Model Overview</a>에 있습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>값</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GitHub</td><td><a href="https://github.com/asicland/awm_prj_riscv_verilator_model" target="_blank" rel="noopener">https://github.com/asicland/awm_prj_riscv_verilator_model</a></td></tr>
+          <tr><td>Design</td><td><code>aignacio:chip:riscv_soc.design:1.0</code></td></tr>
+          <tr><td>hier 클럭</td><td><code>core_clk</code>, <code>periph_clk</code> (<code>component aignacio:chip:riscv_soc:1.0</code>)</td></tr>
+          <tr><td>hier <code>core_clk</code> absDef</td><td><code>aignacio:riscv_soc:riscv_soc:core_clk</code></td></tr>
+          <tr><td>hier <code>periph_clk</code> absDef</td><td><code>aignacio:riscv_soc:riscv_soc:peri_clk</code></td></tr>
+          <tr><td><code>core_clk</code> leaf</td><td>CPU, debug, rstgen, AHB, SRAM, bridge, mux, event, rst_ctrl</td></tr>
+          <tr><td><code>periph_clk</code> leaf</td><td><code>gpio.clk</code>, <code>apb_uart.clk</code>, <code>apb_timer.clk</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="absdef"><span class="section-num">2.</span> 프로젝트 전용 absDef</h2>
+      <p>
+        SoC 핀 <code>core_clk</code>와 <code>periph_clk</code>가 각자 필요한 leaf 클럭을 한 인터페이스에서 열기 위해
+        프로젝트 전용 absDef 두 개를 둡니다.
+        이 absDef는 Global Library 블록 absDef가 아니라 샘플 프로젝트 라이브러리에 있습니다.
+        hier <code>core_clk</code>는 <code>absDef aignacio:riscv_soc:riscv_soc:core_clk</code>를 쓰고,
+        hier <code>periph_clk</code>는 <code>absDef aignacio:riscv_soc:riscv_soc:peri_clk</code>를 씁니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>hier <code>core_clk</code></th><th>hier <code>periph_clk</code></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>VLNV</td><td><code>absDef aignacio:riscv_soc:riscv_soc:core_clk</code></td><td><code>absDef aignacio:riscv_soc:riscv_soc:peri_clk</code></td></tr>
+          <tr><td>파일</td><td><code>rvm_awm/<wbr>library/<wbr>aignacio/<wbr>riscv_soc/<wbr>riscv_soc/<wbr>core_clk/<wbr>riscv_soc.absDef.core_clk.xml</code></td><td><code>rvm_awm/<wbr>library/<wbr>aignacio/<wbr>riscv_soc/<wbr>riscv_soc/<wbr>peri_clk/<wbr>riscv_soc.absDef.peri_clk.xml</code></td></tr>
+          <tr><td>busType</td><td><code>busDef asicland:if_clock:clock:1.0</code></td><td><code>busDef asicland:if_clock:clock:1.0</code></td></tr>
+          <tr><td>extends</td><td><code>absDef asicland:if_clock:absdef_last:1.0</code></td><td><code>absDef asicland:if_clock:absdef_last:1.0</code></td></tr>
+        </tbody>
+      </table>
+      <p>
+        inheritance chain은 <code>absdef_ip:0</code> → <code>absdef_ip:1</code> → <code>absdef_ip:2</code> → <code>absdef_last:1.0</code>이고,
+        프로젝트 absDef는 <a href="absdef-last.html">absdef_last</a>를 상속합니다.
+        점선은 공통 busDef 참조입니다.
+        leaf는 RTL 핀에 맞는 단일 클럭 블록 absDef만 엽니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_clock-example1.svg"
+             alt="프로젝트 전용 riscv_soc core_clk와 peri_clk absDef 상속과 busType 참조">
+        <figcaption>프로젝트 absDef core_clk와 peri_clk는 absdef_last:1.0을 extends하고, busDef asicland:if_clock:clock:1.0을 busType으로 참조합니다.</figcaption>
+      </figure>
+
+      <h2 id="ports"><span class="section-num">3.</span> required 논리 포트</h2>
+      <p>
+        <code>absDef aignacio:riscv_soc:riscv_soc:core_clk</code>는 아래 7개 논리 포트를 <code>required</code>로 엽니다.
+        <code>absDef aignacio:riscv_soc:riscv_soc:peri_clk</code>는 <code>uart_00_pclk</code>, <code>gpio_00_pclk</code>, <code>timer_00_pclk</code> 3개를 <code>required</code>로 엽니다.
+        폭은 모두 <code>1</code>, master 방향은 <code>out</code>, slave 방향은 <code>in</code>, 기본값은 <code>1&#x27;b0</code>입니다.
+        <code>absdef_last</code>에서 상속한 나머지 포트는 <code>illegal</code>을 유지합니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>absDef</th><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>물리 대응</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>core_clk</code></td><td><code>system_00_sync_clk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td><code>i_rstgen_main.clk</code> → hier <code>core_clk</code></td></tr>
+          <tr><td><code>core_clk</code></td><td><code>cpu_00_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td><code>riscv_cpu</code>·debug <code>clk</code> → hier <code>core_clk</code></td></tr>
+          <tr><td><code>core_clk</code></td><td><code>cpu_00_ahb_bus_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>AHB fabric·ROM·dummy·bridge <code>HCLK</code> → hier <code>core_clk</code></td></tr>
+          <tr><td><code>core_clk</code></td><td><code>cpu_00_apb_ss_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td><code>ahb_to_apb.clk_apb</code>, <code>apb_bus.clk</code> → hier <code>core_clk</code></td></tr>
+          <tr><td><code>core_clk</code></td><td><code>sfr_00_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td><code>apb_event_unit.clk</code> → hier <code>core_clk</code></td></tr>
+          <tr><td><code>core_clk</code></td><td><code>sfr_01_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td><code>rst_ctrl.clk</code> → hier <code>core_clk</code></td></tr>
+          <tr><td><code>core_clk</code></td><td><code>sram_00_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td><code>instr_ram.clk</code>, <code>data_ram.clk</code> → hier <code>core_clk</code></td></tr>
+          <tr><td><code>peri_clk</code></td><td><code>gpio_00_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td><code>gpio.clk</code> → hier <code>periph_clk</code></td></tr>
+          <tr><td><code>peri_clk</code></td><td><code>uart_00_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td><code>apb_uart.clk</code> → hier <code>periph_clk</code></td></tr>
+          <tr><td><code>peri_clk</code></td><td><code>timer_00_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td><code>apb_timer.clk</code> → hier <code>periph_clk</code></td></tr>
+        </tbody>
+      </table>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfClock-Example1-AbsDef.svg"
+             alt="core_clk와 peri_clk required 논리 포트와 leaf 대응">
+        <figcaption>core_clk required 7개는 hier core_clk로, peri_clk required 3개는 hier periph_clk로 이어집니다.</figcaption>
+      </figure>
+
+      <h2 id="interconnect"><span class="section-num">4.</span> Component와 interconnection</h2>
+      <p>
+        hier <code>core_clk</code>와 hier <code>periph_clk</code>는 모두 slave입니다.
+        hier <code>core_clk</code>는 <code>absDef aignacio:riscv_soc:riscv_soc:core_clk</code>의 required 7개를 물리 <code>core_clk</code>에 portMap합니다.
+        hier <code>periph_clk</code>는 <code>absDef aignacio:riscv_soc:riscv_soc:peri_clk</code>의 required 3개를 물리 <code>periph_clk</code>에 portMap합니다.
+        leaf 클럭도 slave이며, 자기 논리 이름 하나만 엽니다.
+        busDef가 같고 논리 이름이 같으면 hier의 required 클럭과 leaf의 단일 클럭 absDef가 이어집니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>인스턴스.인터페이스</th><th>모드</th><th>absDef</th><th>portMap</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>hier <code>core_clk</code></td><td>slave</td><td><code>aignacio:riscv_soc:riscv_soc:core_clk</code></td><td>required 7개 ↔ 물리 <code>core_clk</code></td></tr>
+          <tr><td>hier <code>periph_clk</code></td><td>slave</td><td><code>aignacio:riscv_soc:riscv_soc:peri_clk</code></td><td>required 3개 ↔ 물리 <code>periph_clk</code></td></tr>
+          <tr><td><code>riscv_cpu.clk</code> 등 debug <code>clk</code></td><td>slave</td><td><code>asicland:if_clock:cpu:hclk0</code></td><td><code>cpu_00_hclk</code> ↔ <code>core_clk</code> 또는 <code>clk</code>/<code>clk_i</code></td></tr>
+          <tr><td><code>i_rstgen_main.clk</code></td><td>slave</td><td><code>asicland:if_clock:system:sync_clk0</code></td><td><code>system_00_sync_clk</code> ↔ <code>clk_i</code></td></tr>
+          <tr><td>AHB fabric·ROM·dummy·bridge <code>clk</code></td><td>slave</td><td><code>asicland:if_clock:cpu:ahb_bus_hclk0</code></td><td><code>cpu_00_ahb_bus_hclk</code> ↔ <code>HCLK</code> 또는 <code>clk</code></td></tr>
+          <tr><td><code>ahb_to_apb.clk_apb</code>, <code>apb_bus.clk</code></td><td>slave</td><td><code>asicland:if_clock:cpu:apb_ss_hclk0</code></td><td><code>cpu_00_apb_ss_hclk</code> ↔ <code>PCLK</code></td></tr>
+          <tr><td><code>apb_event_unit.clk</code></td><td>slave</td><td><code>asicland:if_clock:sfr:pclk0</code></td><td><code>sfr_00_pclk</code> ↔ <code>HCLK</code></td></tr>
+          <tr><td><code>rst_ctrl.clk</code></td><td>slave</td><td><code>asicland:if_clock:sfr:pclk1</code></td><td><code>sfr_01_pclk</code> ↔ <code>PCLK</code></td></tr>
+          <tr><td><code>instr_ram.clk</code>, <code>data_ram.clk</code></td><td>slave</td><td><code>asicland:if_clock:sram:hclk0</code></td><td><code>sram_00_hclk</code> ↔ <code>HCLK</code></td></tr>
+          <tr><td><code>gpio.clk</code></td><td>slave</td><td><a href="gpio.html">gpio</a> <code>asicland:if_clock:gpio:pclk0</code></td><td><code>gpio_00_pclk</code> ↔ <code>HCLK</code></td></tr>
+          <tr><td><code>apb_uart.clk</code></td><td>slave</td><td><a href="uart.html">uart</a> <code>asicland:if_clock:uart:pclk0</code></td><td><code>uart_00_pclk</code> ↔ <code>CLK</code></td></tr>
+          <tr><td><code>apb_timer.clk</code></td><td>slave</td><td><a href="timer.html">timer</a> <code>asicland:if_clock:timer:pclk0</code></td><td><code>timer_00_pclk</code> ↔ <code>HCLK</code></td></tr>
+        </tbody>
+      </table>
+      <p>
+        Design <code>aignacio:chip:riscv_soc.design:1.0</code>에는 클럭 interconnection이 두 개 있습니다.
+        <code>core_clk</code>는 hier <code>core_clk</code>와 CPU·AHB 쪽 leaf를 묶고,
+        <code>periph_clk</code>는 hier <code>periph_clk</code>와 <code>gpio.clk</code>, <code>apb_uart.clk</code>, <code>apb_timer.clk</code>를 묶습니다.
+        <code>riscv_cpu.clk_en_i</code>는 ad-hoc <code>cpu_clk_en</code>로 유지합니다.
+        <code>ip_clock</code> splitter/combiner는 이 design 인스턴스에 없습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>interconnection</th><th>연결</th><th>논리 포트</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>core_clk</code></td><td>hier <code>core_clk</code> ↔ CPU·debug·rstgen·AHB·SRAM·bridge·mux·event·rst_ctrl <code>clk</code></td><td><code>system_00_sync_clk</code>, <code>cpu_00_*</code>, <code>sfr_*</code>, <code>sram_00_hclk</code></td></tr>
+          <tr><td><code>periph_clk</code></td><td>hier <code>periph_clk</code> ↔ <code>gpio.clk</code>, <code>apb_uart.clk</code>, <code>apb_timer.clk</code></td><td><code>gpio_00_pclk</code>, <code>uart_00_pclk</code>, <code>timer_00_pclk</code></td></tr>
+        </tbody>
+      </table>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfClock-Example1-Interconnect.svg"
+             alt="riscv_soc에서 core_clk와 periph_clk가 leaf 클럭에 연결되는 interconnection">
+        <figcaption>hier core_clk는 CPU·AHB 쪽 클럭에, hier periph_clk는 gpio·uart·timer 클럭에 interconnection됩니다.</figcaption>
+      </figure>
+
+      <h2 id="hw-design"><span class="section-num">5.</span> HW-Design</h2>
+      <p>
+        아래는 interconnection을 마친 뒤 AWorldMagic HW-Design에서 캡처한 화면입니다.
+        왼쪽 경계에 hier <code>core_clk</code>와 hier <code>periph_clk</code>가 있습니다.
+        CPU·AHB 쪽 leaf <code>clk</code>와 <code>ahb_to_apb.clk_apb</code>는 hier <code>core_clk</code>로 이어집니다.
+        <code>gpio.clk</code>, <code>apb_uart.clk</code>, <code>apb_timer.clk</code>는 hier <code>periph_clk</code>로 이어집니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfClock-Example1-HwDesign.png"
+             alt="hier core_clk와 periph_clk가 leaf 클럭에 interconnection된 HW-Design 화면">
+        <figcaption>hier core_clk는 CPU·AHB 쪽 클럭에, hier periph_clk는 gpio/uart/timer clk에 interconnection되었음을 볼 수 있다.</figcaption>
+      </figure>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-21</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

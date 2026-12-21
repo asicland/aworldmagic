@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If_pad — Asicland Bus Model — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_pad &rsaquo; Overview</nav>
+    <article>
+      <h1>If_pad</h1>
+
+      <h2 id="purpose">용도</h2>
+      <p>
+        <code>if_pad</code>는 칩 바깥으로 나가는 <strong>패드·IO</strong> 신호를 IP-XACT 버스로 묶을 때 씁니다.
+        GPIO, UART, QSPI, 디버그 핀처럼 방향이 정해진 패드 그룹을 absDef로 표현합니다.
+        <code>uart_pad</code> 같은 SoC 전용 busDef를 만들지 않습니다.
+        이 모델의 공통 규칙은 <a href="../overview.html">Overview</a>에 있습니다.
+      </p>
+
+      <h2 id="busdef">busDef</h2>
+      <p>
+        공통 busDef는 <code>asicland:if_pad:pad:1.0</code>입니다.
+        아래 absDef는 이 busDef를 참조합니다.
+      </p>
+      <ul>
+        <li><code>asicland:if_pad:pad:1.0</code> — 일반 패드 버스</li>
+        <li><code>asicland:if_pad:qspi_dual:1.0</code> — QSPI dual용 패드 버스</li>
+      </ul>
+
+      <h2 id="pin">패드 핀의 여섯 신호</h2>
+      <p>
+        표의 <code>{I,OE,DS,PUE,PDE,O}</code>는 포트 이름 하나가 아닙니다.
+        패드 핀 하나를 코어 쪽 wire port 여섯 개로 나눈 표기입니다.
+        <code>uart_[n]_sin_{I,OE,DS,PUE,PDE,O}</code>는 아래 여섯 포트입니다.
+      </p>
+      <ul>
+        <li><code>uart_[n]_sin_I</code></li>
+        <li><code>uart_[n]_sin_OE</code></li>
+        <li><code>uart_[n]_sin_DS</code></li>
+        <li><code>uart_[n]_sin_PUE</code></li>
+        <li><code>uart_[n]_sin_PDE</code></li>
+        <li><code>uart_[n]_sin_O</code></li>
+      </ul>
+      <p>
+        의미는 <code>asicland:if_pad:pad:1.0</code>과 같습니다.
+        양방향 디지털 패드의 코어 쪽 신호이고, <code>asicland:interface:pad_if:roa</code>와 맞습니다.
+        폭은 모두 1이고, 기본값은 <code>1'b0</code>입니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>접미</th><th>의미</th><th>방향</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>I</code></td><td>코어가 패드로 내보내는 데이터</td><td>master <code>out</code> / slave <code>in</code></td></tr>
+          <tr><td><code>OE</code></td><td>출력 활성화. active-high</td><td>master <code>out</code> / slave <code>in</code></td></tr>
+          <tr><td><code>DS</code></td><td>구동 세기. <code>0</code>은 4 mA, <code>1</code>은 8 mA</td><td>master <code>out</code> / slave <code>in</code></td></tr>
+          <tr><td><code>PUE</code></td><td>풀업 활성화. <code>1</code>이면 풀업 on</td><td>master <code>out</code> / slave <code>in</code></td></tr>
+          <tr><td><code>PDE</code></td><td>풀다운 활성화. <code>1</code>이면 풀다운 on</td><td>master <code>out</code> / slave <code>in</code></td></tr>
+          <tr><td><code>O</code></td><td>패드에서 코어로 들어오는 데이터</td><td>master <code>in</code> / slave <code>out</code></td></tr>
+        </tbody>
+      </table>
+      <p>
+        <code>absdef_ip[n]</code>과 <code>absdef_cpu</code>에서는 이 포트의 presence가 <code>illegal</code>입니다.
+        그 absDef만으로는 연결에 쓰지 않고, 자식 absDef가 필요한 핀만 <code>optional</code>로 엽니다.
+      </p>
+
+      <h2 id="absdef">absDef 패턴</h2>
+      <p>
+        absDef는 이름을 모아 두는 inheritance chain과, 연결에 쓰는 블록 absDef로 나뉩니다.
+      </p>
+      <p>
+        <strong>inheritance chain</strong>은 논리 포트 이름을 모아 두고 presence를 <code>illegal</code>로 둡니다.
+        연결에는 이 absDef를 직접 쓰지 않습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>페이지</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="absdef-ip.html">absdef_ip[n]</a></td>
+            <td>
+              인스턴스 0, 1, 2의 논리 포트 이름을 <code>illegal</code>로 모읍니다.
+              <code>boot_mode</code>, <code>ext_rstn</code>, <code>sw_dbg_io</code>, <code>sw_dbg_clk</code>도 이 페이지의 논리 포트입니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>블록 absDef</strong>는 <code>absdef_ip2</code>를 상속하고, 그 블록의 핀만 <code>optional</code>로 엽니다.
+        폭, 방향, 기본값, VLNV는 각 페이지에 있습니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>페이지</th><th>핀</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="uart.html">uart</a></td><td><code>sin</code>, <code>sout</code></td></tr>
+          <tr><td><a href="qspi.html">qspi</a></td><td><code>clk</code>, <code>cs_n</code>, <code>miso</code>, <code>mosi</code>, <code>hold_n</code>, <code>wp_n</code></td></tr>
+          <tr><td><a href="spi-dual.html">spi_dual</a></td><td><code>clk</code>, <code>cs_n</code>, <code>miso</code>, <code>mosi</code></td></tr>
+          <tr><td><a href="can.html">can</a></td><td><code>rxd</code>, <code>txd</code>, <code>stby</code></td></tr>
+          <tr><td><a href="gpio.html">gpio</a></td><td><code>0</code>부터 <code>31</code></td></tr>
+        </tbody>
+      </table>
+      <p>
+        아래 그림은 이 라이브러리에 있는 absDef의 extends 관계입니다.
+        화살표는 부모에서 자식으로 상속한다는 뜻입니다.
+        화살표가 없는 상자는 다른 absDef를 상속하지 않습니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_pad.svg"
+             alt="if_pad absDef extends 관계">
+        <figcaption>if_pad absDef 상속. 노란 상자는 위에서 아래로 상속하고, 오른쪽 묶음은 마지막 노란 상자를 extends합니다. 파란 상자는 다른 absDef를 상속하지 않습니다.</figcaption>
+      </figure>
+
+      <h2 id="usage">설계에서 쓰는 법</h2>
+      <p>
+        연결하는 패드와 인스턴스에 맞는 블록 absDef를 고릅니다.
+        UART를 예로 들면 <code>uart:a0</code>은 UART0의 <code>sin</code>과 <code>sout</code>이고,
+        <code>uart:all</code>은 인스턴스 전체이며,
+        <code>uart:sin0</code>은 핀 하나입니다.
+        다른 블록의 VLNV 절단은 각 페이지에 있습니다.
+      </p>
+      <p>
+        패드 마스터와 블록은 같은 VLNV를 써서 논리 이름이 같게 합니다.
+      </p>
+      <p>
+        패드를 여러 갈래로 나누거나 합칠 때는 <code>ip_pad</code>의 combiner / splitter를 사용합니다.
+      </p>
+
+      <h2 id="catalog">카탈로그</h2>
+      <table>
+        <thead>
+          <tr><th>구분</th><th>페이지</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Inheritance</td><td><a href="absdef-ip.html">absdef_ip[n]</a></td><td>논리 포트 이름을 <code>illegal</code>로 모음</td></tr>
+          <tr><td>Block</td><td><a href="uart.html">uart</a></td><td><code>sin</code>, <code>sout</code></td></tr>
+          <tr><td>Block</td><td><a href="qspi.html">qspi</a></td><td><code>clk</code>, <code>cs_n</code>, <code>miso</code>, <code>mosi</code>, <code>hold_n</code>, <code>wp_n</code></td></tr>
+          <tr><td>Block</td><td><a href="spi-dual.html">spi_dual</a></td><td><code>clk</code>, <code>cs_n</code>, <code>miso</code>, <code>mosi</code></td></tr>
+          <tr><td>Block</td><td><a href="can.html">can</a></td><td><code>rxd</code>, <code>txd</code>, <code>stby</code></td></tr>
+          <tr><td>Block</td><td><a href="gpio.html">gpio</a></td><td>핀 <code>0</code>부터 <code>31</code></td></tr>
+        </tbody>
+      </table>
+      <p>
+        전체 VLNV 목록은 <a href="../../global-library/ip-xact-bus-io.html">IP-XACT Bus(IO)</a>의 <code>if_pad</code> 구간을 참고하세요.
+        상위 개념은 <a href="../overview.html">Overview</a>에 있습니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

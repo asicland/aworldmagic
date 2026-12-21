@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520" role="img" aria-label="APB4 마스터와 슬레이브 간 신호 구동">
+  <rect width="860" height="520" fill="#f8fafc"/>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- APB4 Master -->
+  <rect x="24" y="32" width="212" height="380" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+  <text x="130" y="60" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1e293b">APB4 마스터</text>
+  <text x="130" y="80" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#64748b">Initiator (AHB-to-APB Bridge)</text>
+
+  <rect x="40" y="100" width="180" height="104" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="130" y="130" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">주소 · 제어 · 보호</text>
+  <text x="130" y="152" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">Setup / Access · PPROT</text>
+  <text x="130" y="176" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#2563eb">master out</text>
+
+  <rect x="40" y="218" width="180" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="130" y="246" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">쓰기 데이터 · Strobe</text>
+  <text x="130" y="268" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#2563eb">master out (32b + 4b)</text>
+
+  <rect x="40" y="304" width="180" height="92" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="130" y="334" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#9a3412">읽기 · 응답 수신</text>
+  <text x="130" y="356" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">Data / Ready / Error 수집</text>
+  <text x="130" y="378" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#ea580c">master in</text>
+
+  <!-- Bus wires: Master -> Slave (blue) -->
+  <line x1="236" y1="152" x2="464" y2="152" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="350" y="130" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#1e3a8a">apb4_[n]_PSEL, PENABLE, PWRITE</text>
+  <text x="350" y="144" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#1e3a8a">PADDR[31:0], PPROT[2:0]</text>
+
+  <line x1="236" y1="254" x2="464" y2="254" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="350" y="244" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#1e3a8a">apb4_[n]_PWDATA[31:0], PSTRB[3:0]</text>
+
+  <!-- Bus wires: Slave -> Master (orange) -->
+  <line x1="466" y1="330" x2="238" y2="330" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="350" y="320" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#9a3412">apb4_[n]_PRDATA[31:0]</text>
+
+  <line x1="466" y1="374" x2="238" y2="374" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="350" y="364" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#9a3412">apb4_[n]_PREADY, PSLVERR</text>
+
+  <!-- APB4 Slave -->
+  <rect x="466" y="32" width="370" height="380" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="651" y="60" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1e293b">APB4 슬레이브 IP</text>
+  <text x="651" y="80" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#64748b">Target (UART / Timer / GPIO / SFR)</text>
+
+  <rect x="488" y="100" width="326" height="104" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="651" y="128" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">Setup / Access · 보호 디코더</text>
+  <text x="651" y="152" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">PSEL · PENABLE · PADDR · PWRITE 제어</text>
+  <text x="651" y="172" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">PPROT[2:0] (Privileged / Non-secure / Inst 검사)</text>
+  <text x="651" y="192" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#2563eb">slave in</text>
+
+  <line x1="651" y1="204" x2="651" y2="216" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <rect x="488" y="218" width="326" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="651" y="244" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">바이트 단위 쓰기 데이터 경로</text>
+  <text x="651" y="266" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">PWDATA + PSTRB[3:0] → 바이트 마스크 레지스터 기록</text>
+  <text x="651" y="282" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#2563eb">slave in</text>
+
+  <line x1="651" y1="290" x2="651" y2="302" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <rect x="488" y="304" width="326" height="92" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="651" y="332" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#9a3412">읽기 데이터 · 응답 생성</text>
+  <text x="651" y="356" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">PRDATA 출력 · PREADY(Wait 제어) · PSLVERR(오류)</text>
+  <text x="651" y="380" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#ea580c">slave out</text>
+
+  <!-- Legend -->
+  <rect x="24" y="432" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="46" y="444" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">Master → Slave (master out / slave in) : PSEL, PENABLE, PWRITE, PADDR, PWDATA, PPROT[2:0], PSTRB[3:0]</text>
+  <rect x="24" y="458" width="14" height="14" rx="2" fill="#ea580c"/>
+  <text x="46" y="470" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">Slave → Master (master in / slave out) : PRDATA, PREADY, PSLVERR</text>
+  <text x="24" y="498" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#64748b">* 클럭(PCLK)과 리셋(PRESETn)은 이 버스에 포함하지 않으며, 각각 if_clock · if_reset_hw 버스로 별도 연결합니다.</text>
+</svg>

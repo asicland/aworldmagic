@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>uart — If_clock — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="uart.html">
+  <link rel="alternate" hreflang="en" href="uart.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_clock &rsaquo; uart</nav>
+    <article>
+      <h1>uart</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p>asicland:if_clock:clock:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_clock-uart.svg"
+             alt="uart absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master</br>Direction</th><th>Slave</br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>uart_[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>APB Register Clock</td></tr>
+        <tr><td><code>uart_[n]_uclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>동작 Clock</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="clock-drive">클럭 구동</h2>
+      <p>
+        <code>uart_[n]_pclk</code>와 <code>uart_[n]_uclk</code>는 서로 다른 클럭입니다.
+        클럭 마스터가 둘 다 구동하고, UART는 슬레이브로 받습니다.
+        n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfClock-Uart-Clock.svg"
+             alt="일반적인 UART IP의 pclk와 uclk 구동">
+        <figcaption>파란 선은 APB 레지스터 클럭, 주황 선은 동작 클럭입니다. 두 클럭은 서로 다른 도메인이고, 클럭 마스터가 둘 다 구동합니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_clock:uart:all</code></td><td><code>uart_00_pclk</code>, <code>uart_00_uclk</code>, <code>uart_01_pclk</code>, <code>uart_01_uclk</code>, <code>uart_02_pclk</code>, <code>uart_02_uclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:uart:a0</code></td><td><code>uart_00_pclk</code>, <code>uart_00_uclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:uart:a1</code></td><td><code>uart_01_pclk</code>, <code>uart_01_uclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:uart:a2</code></td><td><code>uart_02_pclk</code>, <code>uart_02_uclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:uart:pclk_a</code></td><td><code>uart_00_pclk</code>, <code>uart_01_pclk</code>, <code>uart_02_pclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:uart:pclk0</code></td><td><code>uart_00_pclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:uart:pclk1</code></td><td><code>uart_01_pclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:uart:pclk2</code></td><td><code>uart_02_pclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:uart:uclk_a</code></td><td><code>uart_00_uclk</code>, <code>uart_01_uclk</code>, <code>uart_02_uclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:uart:uclk0</code></td><td><code>uart_00_uclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:uart:uclk1</code></td><td><code>uart_01_uclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:uart:uclk2</code></td><td><code>uart_02_uclk</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

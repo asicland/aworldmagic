@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="620" viewBox="0 0 860 620" role="img" aria-label="일반적인 CAN IP의 hresetn, timer_rstn, resetn 구동">
+  <rect width="860" height="620" fill="#f8fafc"/>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Reset master -->
+  <rect x="16" y="64" width="158" height="156" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="95" y="100" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1e293b">리셋 마스터</text>
+  <text x="95" y="122" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#64748b">master out</text>
+  <text x="36" y="152" font-family="Consolas, monospace" font-size="12" fill="#2563eb">hresetn</text>
+  <text x="36" y="178" font-family="Consolas, monospace" font-size="12" fill="#16a34a">timer_rstn</text>
+  <text x="36" y="204" font-family="Consolas, monospace" font-size="12" fill="#ea580c">resetn</text>
+  <circle cx="174" cy="148" r="4" fill="#2563eb"/>
+  <circle cx="174" cy="174" r="4" fill="#16a34a"/>
+  <circle cx="174" cy="200" r="4" fill="#ea580c"/>
+
+  <rect x="16" y="236" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="38" y="248" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">hresetn  AHB 리셋</text>
+  <rect x="16" y="262" width="14" height="14" rx="2" fill="#16a34a"/>
+  <text x="38" y="274" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">timer_rstn  타이머 리셋</text>
+  <rect x="16" y="288" width="14" height="14" rx="2" fill="#ea580c"/>
+  <text x="38" y="300" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">resetn  기능 리셋</text>
+
+  <!-- hresetn net -->
+  <line x1="178" y1="148" x2="368" y2="148" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="273" y="138" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">can_[n]_hresetn</text>
+
+  <!-- timer_rstn net -->
+  <polyline points="178,174 344,174 344,274 368,274" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="336" y="266" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#14532d">can_[n]_timer_rstn</text>
+
+  <!-- resetn net -->
+  <polyline points="178,200 210,200 210,518 368,518" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="202" y="466" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#9a3412">can_[n]_resetn</text>
+
+  <!-- CAN symbol -->
+  <rect x="368" y="16" width="474" height="588" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="605" y="42" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="16" font-weight="700" fill="#1e293b">CAN IP</text>
+  <text x="605" y="62" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#64748b">slave in</text>
+
+  <text x="396" y="88" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#2563eb">hresetn 도메인</text>
+  <rect x="396" y="98" width="422" height="96" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <line x1="368" y1="148" x2="396" y2="148" stroke="#2563eb" stroke-width="2"/>
+  <text x="607" y="128" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">AHB 인터페이스 · 메시지 버퍼</text>
+  <text x="607" y="152" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1e293b">제어 · 상태 · 인터럽트 · 송수신 FIFO 초기화</text>
+  <text x="607" y="178" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#2563eb">hresetn</text>
+
+  <line x1="607" y1="194" x2="607" y2="232" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <text x="396" y="222" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#16a34a">timer_rstn 도메인</text>
+  <rect x="396" y="232" width="422" height="84" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <line x1="368" y1="274" x2="396" y2="274" stroke="#16a34a" stroke-width="2"/>
+  <text x="607" y="262" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#14532d">타임스탬프 · 타이머 카운터</text>
+  <text x="607" y="284" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1e293b">프레임 시각 카운터 · 타임아웃 초기화</text>
+  <text x="607" y="304" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#16a34a">timer_rstn</text>
+
+  <line x1="607" y1="316" x2="607" y2="338" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <rect x="396" y="338" width="422" height="86" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="607" y="366" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#334155">도메인 경계</text>
+  <text x="607" y="388" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1e293b">비트 타이밍 설정 · 송신 프레임 → resetn 도메인</text>
+  <text x="607" y="410" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1e293b">수신 프레임 · 오류/상태 → hresetn 도메인</text>
+
+  <text x="396" y="446" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#ea580c">resetn 도메인</text>
+
+  <rect x="396" y="456" width="166" height="128" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <line x1="368" y1="518" x2="396" y2="518" stroke="#ea580c" stroke-width="2"/>
+  <line x1="484" y1="424" x2="484" y2="456" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+  <line x1="538" y1="456" x2="538" y2="424" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <text x="479" y="502" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#9a3412">CAN 프로토콜 코어</text>
+  <text x="479" y="524" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">비트 타이밍 · CRC 초기화</text>
+  <text x="479" y="546" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#ea580c">resetn</text>
+
+  <line x1="562" y1="490" x2="626" y2="490" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+  <line x1="626" y1="552" x2="562" y2="552" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+
+  <rect x="626" y="462" width="144" height="54" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="698" y="486" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#9a3412">송신기</text>
+  <text x="698" y="504" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#ea580c">resetn</text>
+
+  <rect x="626" y="526" width="144" height="54" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="698" y="550" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#9a3412">수신 샘플러</text>
+  <text x="698" y="568" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#ea580c">resetn</text>
+
+  <line x1="770" y1="490" x2="842" y2="490" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+  <text x="806" y="482" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#1e293b">CAN_TX</text>
+  <line x1="842" y1="552" x2="770" y2="552" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+  <text x="806" y="544" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#1e293b">CAN_RX</text>
+</svg>

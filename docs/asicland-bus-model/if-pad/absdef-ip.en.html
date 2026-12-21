@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>absdef_ip[n] — If_pad — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="absdef-ip.html">
+  <link rel="alternate" hreflang="en" href="absdef-ip.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_pad &rsaquo; absdef_ip[n]</nav>
+    <article>
+      <h1>absdef_ip[n]</h1>
+      <p>This is the <code>asicland:if_pad:absdef_ip[n]:1.0</code> absDef. Its busType is <code>asicland:if_pad:pad:1.0</code>. N starts at 0 and can grow. The ports stay the same and only the index in each name changes, so the table writes <code>[n]</code> in that place.</p>
+      <p>When N is 0, this absDef extends <a href="absdef-cpu.en.html"><code>asicland:if_pad:absdef_cpu:1.0</code></a>. When N is greater than 0, it extends <code>absdef_ip[n-1]</code>.</p>
+      <p>The table lists wire ports that no parent absDef defines. Each index declares these ports.</p>
+      <p>One pad pin is six wire ports. <code>_I</code>, <code>_OE</code>, <code>_DS</code>, <code>_PUE</code>, and <code>_PDE</code> are master <code>out</code> / slave <code>in</code>. <code>_O</code> is master <code>in</code> / slave <code>out</code>. One table row is those six ports.</p>
+      <h2 id="ports">Wire ports (local)</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master direction</th><th>Slave direction</th><th>Presence</th><th>Default</th></tr></thead>
+        <tbody>
+        <tr><td><code>uart[n]_sin_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>uart[n]_sout_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>qspi[n]_clk_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>qspi[n]_cs_n_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>qspi[n]_miso_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>qspi[n]_mosi_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>qspi[n]_hold_n_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>qspi[n]_wp_n_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>spi_dual[n]_clk_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>spi_dual[n]_cs_n_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>spi_dual[n]_miso_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>spi_dual[n]_mosi_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>can[n]_rxd_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>can[n]_txd_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>can[n]_stby_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_0_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_1_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_2_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_3_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_4_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_5_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_6_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_7_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_8_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_9_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_10_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_11_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_12_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_13_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_14_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_15_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_16_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_17_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_18_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_19_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_20_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_21_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_22_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_23_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_24_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_25_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_26_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_27_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_28_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_29_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_30_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        <tr><td><code>gpio[n]_31_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

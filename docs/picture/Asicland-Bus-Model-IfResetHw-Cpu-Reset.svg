@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="660" viewBox="0 0 900 660" role="img" aria-label="일반적인 CPU IP의 cm3_poresetn, cm3_sysresetn, ahb_bus_hresetn, apb_ss_hresetn 구동">
+  <rect width="900" height="660" fill="#f8fafc"/>
+  <defs>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Reset master -->
+  <rect x="16" y="48" width="176" height="184" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="104" y="84" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1e293b">리셋 마스터</text>
+  <text x="104" y="106" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#64748b">master out</text>
+  <text x="30" y="136" font-family="Consolas, monospace" font-size="11.5" fill="#ea580c">cm3_poresetn</text>
+  <text x="30" y="162" font-family="Consolas, monospace" font-size="11.5" fill="#2563eb">cm3_sysresetn</text>
+  <text x="30" y="188" font-family="Consolas, monospace" font-size="11.5" fill="#16a34a">ahb_bus_hresetn</text>
+  <text x="30" y="214" font-family="Consolas, monospace" font-size="11.5" fill="#7c3aed">apb_ss_hresetn</text>
+  <circle cx="192" cy="132" r="4" fill="#ea580c"/>
+  <circle cx="192" cy="158" r="4" fill="#2563eb"/>
+  <circle cx="192" cy="184" r="4" fill="#16a34a"/>
+  <circle cx="192" cy="210" r="4" fill="#7c3aed"/>
+
+  <rect x="16" y="250" width="14" height="14" rx="2" fill="#ea580c"/>
+  <text x="36" y="261" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="11" fill="#1e293b">cm3_poresetn  파워온 리셋</text>
+  <rect x="16" y="276" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="36" y="287" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="11" fill="#1e293b">cm3_sysresetn  시스템 리셋</text>
+  <rect x="16" y="302" width="14" height="14" rx="2" fill="#16a34a"/>
+  <text x="36" y="313" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="11" fill="#1e293b">ahb_bus_hresetn  AHB 버스</text>
+  <rect x="16" y="328" width="14" height="14" rx="2" fill="#7c3aed"/>
+  <text x="36" y="339" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="11" fill="#1e293b">apb_ss_hresetn  APB 서브시스템</text>
+
+  <!-- cm3_poresetn net -->
+  <line x1="196" y1="132" x2="430" y2="132" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="313" y="122" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#9a3412">cpu_[n]_cm3_poresetn</text>
+
+  <!-- cm3_sysresetn net -->
+  <polyline points="196,158 272,158 272,272 430,272" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="351" y="262" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#1e3a8a">cpu_[n]_cm3_sysresetn</text>
+
+  <!-- ahb_bus_hresetn net -->
+  <polyline points="196,184 250,184 250,424 430,424" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="340" y="414" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#14532d">cpu_[n]_ahb_bus_hresetn</text>
+
+  <!-- apb_ss_hresetn net -->
+  <polyline points="196,210 228,210 228,572 430,572" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="329" y="562" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#5b21b6">cpu_[n]_apb_ss_hresetn</text>
+
+  <!-- CPU symbol -->
+  <rect x="430" y="16" width="454" height="628" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="657" y="42" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="16" font-weight="700" fill="#1e293b">CPU IP</text>
+  <text x="657" y="62" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#64748b">slave in</text>
+
+  <!-- cm3_poresetn domain -->
+  <text x="456" y="84" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#ea580c">cm3_poresetn 도메인</text>
+  <rect x="456" y="92" width="404" height="90" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <line x1="430" y1="132" x2="456" y2="132" stroke="#ea580c" stroke-width="2"/>
+  <text x="658" y="122" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#9a3412">파워온 제어 · 디버그 로직</text>
+  <text x="658" y="146" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1e293b">전원 인가 초기화 · 디버그 포트</text>
+  <text x="658" y="168" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#ea580c">cm3_poresetn</text>
+
+  <line x1="658" y1="182" x2="658" y2="220" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <!-- cm3_sysresetn domain -->
+  <text x="456" y="212" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#2563eb">cm3_sysresetn 도메인</text>
+  <rect x="456" y="220" width="404" height="106" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <line x1="430" y1="272" x2="456" y2="272" stroke="#2563eb" stroke-width="2"/>
+  <text x="658" y="254" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">CPU 코어 · NVIC · 시스템 상태</text>
+  <text x="658" y="278" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1e293b">코어 레지스터 · 인터럽트 컨트롤러</text>
+  <text x="658" y="304" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#2563eb">cm3_sysresetn</text>
+
+  <line x1="658" y1="326" x2="658" y2="372" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <!-- ahb_bus_hresetn domain -->
+  <text x="456" y="364" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#16a34a">ahb_bus_hresetn 도메인</text>
+  <rect x="456" y="372" width="404" height="104" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <line x1="430" y1="424" x2="456" y2="424" stroke="#16a34a" stroke-width="2"/>
+  <text x="658" y="406" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#14532d">AHB 버스 인터커넥트</text>
+  <text x="658" y="430" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1e293b">버스 매트릭스 · 아비터 · 주소 디코더</text>
+  <text x="658" y="454" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#16a34a">ahb_bus_hresetn</text>
+
+  <line x1="658" y1="476" x2="658" y2="520" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <!-- apb_ss_hresetn domain -->
+  <text x="456" y="512" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#7c3aed">apb_ss_hresetn 도메인</text>
+  <rect x="456" y="520" width="404" height="104" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <line x1="430" y1="572" x2="456" y2="572" stroke="#7c3aed" stroke-width="2"/>
+  <text x="658" y="554" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#5b21b6">APB 서브시스템</text>
+  <text x="658" y="578" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1e293b">AHB-to-APB 브리지 · 주변장치 버스 인터페이스</text>
+  <text x="658" y="602" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#7c3aed">apb_ss_hresetn</text>
+</svg>

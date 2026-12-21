@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" role="img" aria-label="apb_event_unit if_irq required 논리 포트와 irq_i 비트 대응">
+  <rect width="920" height="430" fill="#f8fafc"/>
+  <text x="460" y="32" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="18" font-weight="600" fill="#0f172a">required 논리 포트와 irq_i[28:23]</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="24" y="56" width="280" height="330" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="164" y="84" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#1e293b">주변장치 소스</text>
+  <text x="44" y="124" font-family="Consolas, monospace" font-size="13" fill="#0f172a">apb_uart.event_o</text>
+  <text x="44" y="168" font-family="Consolas, monospace" font-size="13" fill="#0f172a">gpio.interrupt</text>
+  <text x="44" y="212" font-family="Consolas, monospace" font-size="13" fill="#0f172a">apb_timer.irq_o[0]</text>
+  <text x="44" y="256" font-family="Consolas, monospace" font-size="13" fill="#0f172a">apb_timer.irq_o[1]</text>
+  <text x="44" y="300" font-family="Consolas, monospace" font-size="13" fill="#0f172a">apb_timer.irq_o[2]</text>
+  <text x="44" y="344" font-family="Consolas, monospace" font-size="13" fill="#0f172a">apb_timer.irq_o[3]</text>
+
+  <rect x="340" y="56" width="280" height="330" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="480" y="84" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#14532d">required 논리 포트</text>
+  <text x="360" y="124" font-family="Consolas, monospace" font-size="13" fill="#14532d">uart_00</text>
+  <text x="360" y="168" font-family="Consolas, monospace" font-size="13" fill="#14532d">gpio_00</text>
+  <text x="360" y="212" font-family="Consolas, monospace" font-size="13" fill="#14532d">timer_00_overflow</text>
+  <text x="360" y="256" font-family="Consolas, monospace" font-size="13" fill="#14532d">timer_00_output_compare</text>
+  <text x="360" y="300" font-family="Consolas, monospace" font-size="13" fill="#14532d">timer_01_overflow</text>
+  <text x="360" y="344" font-family="Consolas, monospace" font-size="13" fill="#14532d">timer_01_output_compare</text>
+
+  <rect x="656" y="56" width="240" height="330" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="776" y="84" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">apb_event_unit.irq_i</text>
+  <text x="676" y="124" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">irq_i[23]</text>
+  <text x="676" y="168" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">irq_i[24]</text>
+  <text x="676" y="212" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">irq_i[25]</text>
+  <text x="676" y="256" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">irq_i[26]</text>
+  <text x="676" y="300" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">irq_i[27]</text>
+  <text x="676" y="344" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">irq_i[28]</text>
+
+  <line x1="304" y1="120" x2="338" y2="120" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="304" y1="164" x2="338" y2="164" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="304" y1="208" x2="338" y2="208" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="304" y1="252" x2="338" y2="252" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="304" y1="296" x2="338" y2="296" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="304" y1="340" x2="338" y2="340" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <line x1="620" y1="120" x2="654" y2="120" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="620" y1="164" x2="654" y2="164" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="620" y1="208" x2="654" y2="208" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="620" y1="252" x2="654" y2="252" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="620" y1="296" x2="654" y2="296" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="620" y1="340" x2="654" y2="340" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="460" y="412" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#475569">폭 1, master out / slave in, presence required, default 1'b0. 나머지 상속 포트는 illegal입니다.</text>
+</svg>

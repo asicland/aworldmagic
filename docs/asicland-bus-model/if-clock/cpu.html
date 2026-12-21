@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cpu — If_clock — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_clock &rsaquo; cpu</nav>
+    <article>
+      <h1>cpu</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_clock:clock:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_clock-cpu.svg"
+             alt="cpu absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>cpu_[n]_fclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>CPU 프리러닝 clock</td></tr>
+        <tr><td><code>cpu_[n]_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>CPU AHB clock</td></tr>
+        <tr><td><code>cpu_[n]_ahb_bus_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>AHB 버스 clock</td></tr>
+        <tr><td><code>cpu_[n]_apb_ss_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>APB 서브시스템 clock</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="clock-drive">클럭 구동</h2>
+      <p>
+        <code>cpu_[n]_fclk</code>는 슬립 중 웨이크업과 디버그를 담당하는 프리러닝 클럭이고,
+        <code>cpu_[n]_hclk</code>는 CPU 코어와 AHB 마스터 인터페이스를,
+        <code>cpu_[n]_ahb_bus_hclk</code>는 AHB 버스 인터커넥트를,
+        <code>cpu_[n]_apb_ss_hclk</code>는 APB 서브시스템 브리지를 구동합니다.
+        클럭 마스터가 네 클럭을 모두 구동하고, CPU는 슬레이브로 받습니다.
+        n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfClock-Cpu-Clock.svg"
+             alt="일반적인 CPU IP의 fclk, hclk, ahb_bus_hclk, apb_ss_hclk 구동">
+        <figcaption>주황 선은 CPU 프리러닝 클럭(fclk), 파란 선은 CPU AHB 클럭(hclk), 초록 선은 AHB 버스 클럭(ahb_bus_hclk), 보라 선은 APB 서브시스템 클럭(apb_ss_hclk)입니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_clock:cpu:all</code></td><td><code>cpu_00_fclk</code>, <code>cpu_00_hclk</code>, <code>cpu_00_ahb_bus_hclk</code>, <code>cpu_00_apb_ss_hclk</code>, <code>cpu_01_fclk</code>, <code>cpu_01_hclk</code>, <code>cpu_01_ahb_bus_hclk</code>, <code>cpu_01_apb_ss_hclk</code>, <code>cpu_02_fclk</code>, <code>cpu_02_hclk</code>, <code>cpu_02_ahb_bus_hclk</code>, <code>cpu_02_apb_ss_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:a0</code></td><td><code>cpu_00_fclk</code>, <code>cpu_00_hclk</code>, <code>cpu_00_ahb_bus_hclk</code>, <code>cpu_00_apb_ss_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:a1</code></td><td><code>cpu_01_fclk</code>, <code>cpu_01_hclk</code>, <code>cpu_01_ahb_bus_hclk</code>, <code>cpu_01_apb_ss_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:a2</code></td><td><code>cpu_02_fclk</code>, <code>cpu_02_hclk</code>, <code>cpu_02_ahb_bus_hclk</code>, <code>cpu_02_apb_ss_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:fclk_a</code></td><td><code>cpu_00_fclk</code>, <code>cpu_01_fclk</code>, <code>cpu_02_fclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:fclk0</code></td><td><code>cpu_00_fclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:fclk1</code></td><td><code>cpu_01_fclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:fclk2</code></td><td><code>cpu_02_fclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:hclk_a</code></td><td><code>cpu_00_hclk</code>, <code>cpu_01_hclk</code>, <code>cpu_02_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:hclk0</code></td><td><code>cpu_00_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:hclk1</code></td><td><code>cpu_01_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:hclk2</code></td><td><code>cpu_02_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:ahb_bus_hclk_a</code></td><td><code>cpu_00_ahb_bus_hclk</code>, <code>cpu_01_ahb_bus_hclk</code>, <code>cpu_02_ahb_bus_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:ahb_bus_hclk0</code></td><td><code>cpu_00_ahb_bus_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:ahb_bus_hclk1</code></td><td><code>cpu_01_ahb_bus_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:ahb_bus_hclk2</code></td><td><code>cpu_02_ahb_bus_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:apb_ss_hclk_a</code></td><td><code>cpu_00_apb_ss_hclk</code>, <code>cpu_01_apb_ss_hclk</code>, <code>cpu_02_apb_ss_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:apb_ss_hclk0</code></td><td><code>cpu_00_apb_ss_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:apb_ss_hclk1</code></td><td><code>cpu_01_apb_ss_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:cpu:apb_ss_hclk2</code></td><td><code>cpu_02_apb_ss_hclk</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

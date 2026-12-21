@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>timer — If_clock — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_clock &rsaquo; timer</nav>
+    <article>
+      <h1>timer</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_clock:clock:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_clock-timer.svg"
+             alt="timer absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>timer_[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>타이머 동작용 PCLK</td></tr>
+        <tr><td><code>timer_[n]_pclkg</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>게이트된 PCLK</td></tr>
+        <tr><td><code>timer_[n]_extin</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>외부 입력 clock</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="clock-drive">클럭 구동</h2>
+      <p>
+        <code>timer_[n]_pclkg</code>는 버스 접근 시에만 활성화되는 게이트된 APB 레지스터 클럭이고,
+        <code>timer_[n]_pclk</code>는 카운터를 상시 구동하는 PCLK이며,
+        <code>timer_[n]_extin</code>은 외부 입력 클럭입니다.
+        클럭 마스터가 셋 다 구동하고, Timer는 슬레이브로 받습니다.
+        n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfClock-Timer-Clock.svg"
+             alt="일반적인 Timer IP의 pclkg, pclk, extin 구동">
+        <figcaption>파란 선은 게이트된 APB 레지스터 클럭(pclkg), 주황 선은 상시 동작용 PCLK(pclk), 초록 선은 외부 입력 클럭(extin)입니다. extin은 동기화기를 거쳐 pclk 도메인의 카운트 인에이블로 전달됩니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_clock:timer:all</code></td><td><code>timer_00_pclk</code>, <code>timer_00_pclkg</code>, <code>timer_00_extin</code>, <code>timer_01_pclk</code>, <code>timer_01_pclkg</code>, <code>timer_01_extin</code>, <code>timer_02_pclk</code>, <code>timer_02_pclkg</code>, <code>timer_02_extin</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:a0</code></td><td><code>timer_00_pclk</code>, <code>timer_00_pclkg</code>, <code>timer_00_extin</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:a1</code></td><td><code>timer_01_pclk</code>, <code>timer_01_pclkg</code>, <code>timer_01_extin</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:a2</code></td><td><code>timer_02_pclk</code>, <code>timer_02_pclkg</code>, <code>timer_02_extin</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:pclk_a</code></td><td><code>timer_00_pclk</code>, <code>timer_01_pclk</code>, <code>timer_02_pclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:pclk0</code></td><td><code>timer_00_pclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:pclk1</code></td><td><code>timer_01_pclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:pclk2</code></td><td><code>timer_02_pclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:pclkg_a</code></td><td><code>timer_00_pclkg</code>, <code>timer_01_pclkg</code>, <code>timer_02_pclkg</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:pclkg0</code></td><td><code>timer_00_pclkg</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:pclkg1</code></td><td><code>timer_01_pclkg</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:pclkg2</code></td><td><code>timer_02_pclkg</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:extin_a</code></td><td><code>timer_00_extin</code>, <code>timer_01_extin</code>, <code>timer_02_extin</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:extin0</code></td><td><code>timer_00_extin</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:extin1</code></td><td><code>timer_01_extin</code></td></tr>
+        <tr><td><code>asicland:if_clock:timer:extin2</code></td><td><code>timer_02_extin</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

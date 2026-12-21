@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340" role="img" aria-label="일반적인 UART IP의 인터럽트 구동">
+  <rect width="860" height="340" fill="#f8fafc"/>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- UART IP (master out) -->
+  <rect x="18" y="16" width="502" height="308" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="269" y="42" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="16" font-weight="700" fill="#1e293b">UART IP</text>
+  <text x="269" y="62" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#64748b">master out</text>
+
+  <text x="46" y="88" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#2563eb">인터럽트 생성 · 통합 경로</text>
+  <rect x="46" y="98" width="446" height="202" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+
+  <rect x="66" y="122" width="180" height="154" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="156" y="164" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">송수신 · FIFO 이벤트</text>
+  <text x="156" y="188" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">TX/RX FIFO 임계치</text>
+  <text x="156" y="208" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">타임아웃 · 라인 오류</text>
+  <text x="156" y="248" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#2563eb">tx/rx/err events</text>
+
+  <line x1="246" y1="199" x2="294" y2="199" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <rect x="296" y="122" width="176" height="154" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="384" y="164" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">마스크 · 상태 레지스터</text>
+  <text x="384" y="188" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">IER / IIR</text>
+  <text x="384" y="208" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">단일 IRQ OR 통합</text>
+  <text x="384" y="248" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#2563eb">uart_irq</text>
+
+  <line x1="472" y1="170" x2="520" y2="170" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="520" cy="170" r="4" fill="#2563eb"/>
+
+  <!-- IRQ net -->
+  <line x1="524" y1="170" x2="682" y2="170" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="603" y="158" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">uart_[n]</text>
+
+  <!-- CPU / NVIC (slave in) -->
+  <rect x="684" y="96" width="158" height="132" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="763" y="132" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1e293b">CPU / NVIC</text>
+  <text x="763" y="152" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#64748b">slave in</text>
+  <text x="763" y="182" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">인터럽트 컨트롤러</text>
+  <text x="763" y="206" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#2563eb">INTISR[x]</text>
+
+  <!-- Legend -->
+  <rect x="684" y="248" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="706" y="260" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">uart_[n]  UART 인터럽트</text>
+</svg>

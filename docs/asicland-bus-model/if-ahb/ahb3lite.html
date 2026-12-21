@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ahb3lite — If_ahb — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_ahb &rsaquo; ahb3lite</nav>
+    <article>
+      <h1>ahb3lite</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_ahb:ahb:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_ahb-ahb3lite.svg"
+             alt="ahb3lite absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>ahb3lite_[n]_HSEL</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>슬레이브 선택 신호</td></tr>
+        <tr><td><code>ahb3lite_[n]_HADDR</code></td><td>32</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>32-bit 주소 버스</td></tr>
+        <tr><td><code>ahb3lite_[n]_HWDATA</code></td><td>32</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>32-bit 쓰기 데이터 버스</td></tr>
+        <tr><td><code>ahb3lite_[n]_HRDATA</code></td><td>32</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>32-bit 읽기 데이터 버스</td></tr>
+        <tr><td><code>ahb3lite_[n]_HWRITE</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>전송 방향 (1: 쓰기, 0: 읽기)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HSIZE</code></td><td>3</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>전송 크기 (Byte, Halfword, Word 등)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HBURST</code></td><td>3</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>버스트 유형 (SINGLE, INCR, WRAP 등)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HPROT</code></td><td>4</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>보호 제어 (Instruction/Data, Privileged 등)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HTRANS</code></td><td>2</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>전송 유형 (IDLE, BUSY, NONSEQ, SEQ)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HMASTLOCK</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>잠금 전송 표시 (Locked transfer)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HREADY</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>이전 전송 완료 입력 (버스 전역 Ready)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HREADYOUT</code></td><td>1</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>슬레이브 전송 완료 출력</td></tr>
+        <tr><td><code>ahb3lite_[n]_HRESP</code></td><td>1</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>전송 응답 (0: OKAY, 1: ERROR)</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="ahb-drive">AHB3-Lite 신호 구동</h2>
+      <p>
+        AHB3-Lite 마스터(Initiator)는 주소·제어 신호(<code>HSEL</code>, <code>HADDR</code>, <code>HWRITE</code>, <code>HSIZE</code>, <code>HBURST</code>, <code>HPROT</code>, <code>HTRANS</code>, <code>HMASTLOCK</code>, <code>HREADY</code>)와 쓰기 데이터(<code>HWDATA</code>)를 <code>master out</code>으로 구동합니다.
+        슬레이브(Target)는 읽기 데이터(<code>HRDATA</code>)와 전송 완료·응답(<code>HREADYOUT</code>, <code>HRESP</code>)을 <code>slave out</code>으로 반환합니다.
+        클럭과 리셋은 <code>if_clock</code>·<code>if_reset_hw</code> 버스로 분리 연결하며, n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfAhb-Ahb3lite-Bus.svg"
+             alt="AHB3-Lite 마스터와 슬레이브 간 신호 구동">
+        <figcaption>파란 선은 마스터에서 슬레이브로 구동하는 주소·제어 및 쓰기 데이터(master out / slave in), 주황 선은 슬레이브에서 마스터로 반환하는 읽기 데이터 및 완료·응답(master in / slave out)입니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_ahb:ahb3lite:all</code></td><td><code>ahb3lite_00_HSEL</code>, <code>ahb3lite_00_HADDR</code>, <code>ahb3lite_00_HWDATA</code>, <code>ahb3lite_00_HRDATA</code>, <code>ahb3lite_00_HWRITE</code>, <code>ahb3lite_00_HSIZE</code>, <code>ahb3lite_00_HBURST</code>, <code>ahb3lite_00_HPROT</code>, <code>ahb3lite_00_HTRANS</code>, <code>ahb3lite_00_HMASTLOCK</code>, <code>ahb3lite_00_HREADY</code>, <code>ahb3lite_00_HREADYOUT</code>, <code>ahb3lite_00_HRESP</code>, <code>ahb3lite_01_HSEL</code>, <code>ahb3lite_01_HADDR</code>, <code>ahb3lite_01_HWDATA</code>, <code>ahb3lite_01_HRDATA</code>, <code>ahb3lite_01_HWRITE</code>, <code>ahb3lite_01_HSIZE</code>, <code>ahb3lite_01_HBURST</code>, <code>ahb3lite_01_HPROT</code>, <code>ahb3lite_01_HTRANS</code>, <code>ahb3lite_01_HMASTLOCK</code>, <code>ahb3lite_01_HREADY</code>, <code>ahb3lite_01_HREADYOUT</code>, <code>ahb3lite_01_HRESP</code>, <code>ahb3lite_02_HSEL</code>, <code>ahb3lite_02_HADDR</code>, <code>ahb3lite_02_HWDATA</code>, <code>ahb3lite_02_HRDATA</code>, <code>ahb3lite_02_HWRITE</code>, <code>ahb3lite_02_HSIZE</code>, <code>ahb3lite_02_HBURST</code>, <code>ahb3lite_02_HPROT</code>, <code>ahb3lite_02_HTRANS</code>, <code>ahb3lite_02_HMASTLOCK</code>, <code>ahb3lite_02_HREADY</code>, <code>ahb3lite_02_HREADYOUT</code>, <code>ahb3lite_02_HRESP</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:a0</code></td><td><code>ahb3lite_00_HSEL</code>, <code>ahb3lite_00_HADDR</code>, <code>ahb3lite_00_HWDATA</code>, <code>ahb3lite_00_HRDATA</code>, <code>ahb3lite_00_HWRITE</code>, <code>ahb3lite_00_HSIZE</code>, <code>ahb3lite_00_HBURST</code>, <code>ahb3lite_00_HPROT</code>, <code>ahb3lite_00_HTRANS</code>, <code>ahb3lite_00_HMASTLOCK</code>, <code>ahb3lite_00_HREADY</code>, <code>ahb3lite_00_HREADYOUT</code>, <code>ahb3lite_00_HRESP</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:a1</code></td><td><code>ahb3lite_01_HSEL</code>, <code>ahb3lite_01_HADDR</code>, <code>ahb3lite_01_HWDATA</code>, <code>ahb3lite_01_HRDATA</code>, <code>ahb3lite_01_HWRITE</code>, <code>ahb3lite_01_HSIZE</code>, <code>ahb3lite_01_HBURST</code>, <code>ahb3lite_01_HPROT</code>, <code>ahb3lite_01_HTRANS</code>, <code>ahb3lite_01_HMASTLOCK</code>, <code>ahb3lite_01_HREADY</code>, <code>ahb3lite_01_HREADYOUT</code>, <code>ahb3lite_01_HRESP</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:a2</code></td><td><code>ahb3lite_02_HSEL</code>, <code>ahb3lite_02_HADDR</code>, <code>ahb3lite_02_HWDATA</code>, <code>ahb3lite_02_HRDATA</code>, <code>ahb3lite_02_HWRITE</code>, <code>ahb3lite_02_HSIZE</code>, <code>ahb3lite_02_HBURST</code>, <code>ahb3lite_02_HPROT</code>, <code>ahb3lite_02_HTRANS</code>, <code>ahb3lite_02_HMASTLOCK</code>, <code>ahb3lite_02_HREADY</code>, <code>ahb3lite_02_HREADYOUT</code>, <code>ahb3lite_02_HRESP</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HSEL_a</code></td><td><code>ahb3lite_00_HSEL</code>, <code>ahb3lite_01_HSEL</code>, <code>ahb3lite_02_HSEL</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HSEL0</code></td><td><code>ahb3lite_00_HSEL</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HSEL1</code></td><td><code>ahb3lite_01_HSEL</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HSEL2</code></td><td><code>ahb3lite_02_HSEL</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HADDR_a</code></td><td><code>ahb3lite_00_HADDR</code>, <code>ahb3lite_01_HADDR</code>, <code>ahb3lite_02_HADDR</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HADDR0</code></td><td><code>ahb3lite_00_HADDR</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HADDR1</code></td><td><code>ahb3lite_01_HADDR</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HADDR2</code></td><td><code>ahb3lite_02_HADDR</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HWDATA_a</code></td><td><code>ahb3lite_00_HWDATA</code>, <code>ahb3lite_01_HWDATA</code>, <code>ahb3lite_02_HWDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HWDATA0</code></td><td><code>ahb3lite_00_HWDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HWDATA1</code></td><td><code>ahb3lite_01_HWDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HWDATA2</code></td><td><code>ahb3lite_02_HWDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HRDATA_a</code></td><td><code>ahb3lite_00_HRDATA</code>, <code>ahb3lite_01_HRDATA</code>, <code>ahb3lite_02_HRDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HRDATA0</code></td><td><code>ahb3lite_00_HRDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HRDATA1</code></td><td><code>ahb3lite_01_HRDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HRDATA2</code></td><td><code>ahb3lite_02_HRDATA</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HWRITE_a</code></td><td><code>ahb3lite_00_HWRITE</code>, <code>ahb3lite_01_HWRITE</code>, <code>ahb3lite_02_HWRITE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HWRITE0</code></td><td><code>ahb3lite_00_HWRITE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HWRITE1</code></td><td><code>ahb3lite_01_HWRITE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HWRITE2</code></td><td><code>ahb3lite_02_HWRITE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HSIZE_a</code></td><td><code>ahb3lite_00_HSIZE</code>, <code>ahb3lite_01_HSIZE</code>, <code>ahb3lite_02_HSIZE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HSIZE0</code></td><td><code>ahb3lite_00_HSIZE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HSIZE1</code></td><td><code>ahb3lite_01_HSIZE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HSIZE2</code></td><td><code>ahb3lite_02_HSIZE</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HBURST_a</code></td><td><code>ahb3lite_00_HBURST</code>, <code>ahb3lite_01_HBURST</code>, <code>ahb3lite_02_HBURST</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HBURST0</code></td><td><code>ahb3lite_00_HBURST</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HBURST1</code></td><td><code>ahb3lite_01_HBURST</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HBURST2</code></td><td><code>ahb3lite_02_HBURST</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HPROT_a</code></td><td><code>ahb3lite_00_HPROT</code>, <code>ahb3lite_01_HPROT</code>, <code>ahb3lite_02_HPROT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HPROT0</code></td><td><code>ahb3lite_00_HPROT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HPROT1</code></td><td><code>ahb3lite_01_HPROT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HPROT2</code></td><td><code>ahb3lite_02_HPROT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HTRANS_a</code></td><td><code>ahb3lite_00_HTRANS</code>, <code>ahb3lite_01_HTRANS</code>, <code>ahb3lite_02_HTRANS</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HTRANS0</code></td><td><code>ahb3lite_00_HTRANS</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HTRANS1</code></td><td><code>ahb3lite_01_HTRANS</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HTRANS2</code></td><td><code>ahb3lite_02_HTRANS</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HMASTLOCK_a</code></td><td><code>ahb3lite_00_HMASTLOCK</code>, <code>ahb3lite_01_HMASTLOCK</code>, <code>ahb3lite_02_HMASTLOCK</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HMASTLOCK0</code></td><td><code>ahb3lite_00_HMASTLOCK</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HMASTLOCK1</code></td><td><code>ahb3lite_01_HMASTLOCK</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HMASTLOCK2</code></td><td><code>ahb3lite_02_HMASTLOCK</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HREADY_a</code></td><td><code>ahb3lite_00_HREADY</code>, <code>ahb3lite_01_HREADY</code>, <code>ahb3lite_02_HREADY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HREADY0</code></td><td><code>ahb3lite_00_HREADY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HREADY1</code></td><td><code>ahb3lite_01_HREADY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HREADY2</code></td><td><code>ahb3lite_02_HREADY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HREADYOUT_a</code></td><td><code>ahb3lite_00_HREADYOUT</code>, <code>ahb3lite_01_HREADYOUT</code>, <code>ahb3lite_02_HREADYOUT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HREADYOUT0</code></td><td><code>ahb3lite_00_HREADYOUT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HREADYOUT1</code></td><td><code>ahb3lite_01_HREADYOUT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HREADYOUT2</code></td><td><code>ahb3lite_02_HREADYOUT</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HRESP_a</code></td><td><code>ahb3lite_00_HRESP</code>, <code>ahb3lite_01_HRESP</code>, <code>ahb3lite_02_HRESP</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HRESP0</code></td><td><code>ahb3lite_00_HRESP</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HRESP1</code></td><td><code>ahb3lite_01_HRESP</code></td></tr>
+        <tr><td><code>asicland:if_ahb:ahb3lite:HRESP2</code></td><td><code>ahb3lite_02_HRESP</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

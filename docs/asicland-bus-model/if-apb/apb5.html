@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>apb5 — If_apb — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_apb &rsaquo; apb5</nav>
+    <article>
+      <h1>apb5</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_apb:apb:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_apb-apb5.svg"
+             alt="apb5 absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>apb5_[n]_PSEL</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>슬레이브 선택 신호</td></tr>
+        <tr><td><code>apb5_[n]_PENABLE</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>Access Phase 활성화 신호</td></tr>
+        <tr><td><code>apb5_[n]_PWRITE</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>전송 방향 (1: 쓰기, 0: 읽기)</td></tr>
+        <tr><td><code>apb5_[n]_PADDR</code></td><td>32</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>32-bit 주소 버스</td></tr>
+        <tr><td><code>apb5_[n]_PWDATA</code></td><td>32</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>32-bit 쓰기 데이터 버스</td></tr>
+        <tr><td><code>apb5_[n]_PRDATA</code></td><td>32</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>32-bit 읽기 데이터 버스</td></tr>
+        <tr><td><code>apb5_[n]_PREADY</code></td><td>1</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>슬레이브 전송 완료 신호 (0: Wait state 삽입)</td></tr>
+        <tr><td><code>apb5_[n]_PSLVERR</code></td><td>1</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>전송 오류 응답 (0: 정상, 1: 오류)</td></tr>
+        <tr><td><code>apb5_[n]_PPROT</code></td><td>3</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>보호 속성 (PPROT[2:0]: Privileged, Non-secure, Instruction)</td></tr>
+        <tr><td><code>apb5_[n]_PSTRB</code></td><td>4</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>바이트 단위 쓰기 Strobe (32-bit 기준 4-bit)</td></tr>
+        <tr><td><code>apb5_[n]_PWAKEUP</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>Wake-up 요청 신호 (저전력 클럭/전원 활성 표시)</td></tr>
+        <tr><td><code>apb5_[n]_PNSE</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>보안 확장 속성 (RME, PPROT[1]과 조합해 Secure/Non-secure/Root/Realm 구분)</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="apb5-drive">APB5 신호 구동</h2>
+      <p>
+        APB5는 APB4의 10개 신호를 기반으로 저전력 클럭·전원 활성 표시용 Wake-up 신호(<code>PWAKEUP</code>)와 RME 보안 확장 속성(<code>PNSE</code>)을 포함한 AMBA 5 APB 표준 인터페이스입니다.
+        마스터(Bridge/Initiator)가 Setup/Access Phase 제어·보호·Wake-up·RME 보안 신호와 쓰기 데이터·Strobe를 <code>master out</code>으로 구동하고, 슬레이브(Target Peri)가 읽기 데이터(<code>PRDATA</code>)와 완료·오류 응답(<code>PREADY</code>, <code>PSLVERR</code>)을 <code>slave out</code>으로 반환합니다.
+        클럭과 리셋은 <code>if_clock</code>·<code>if_reset_hw</code> 버스로 분리 연결하며, n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfApb-Apb5-Bus.svg"
+             alt="APB5 마스터와 슬레이브 간 신호 구동">
+        <figcaption>파란 선은 마스터에서 슬레이브로 구동하는 주소·제어·보호(PPROT)·Wake-up(PWAKEUP)·RME 보안(PNSE) 및 쓰기 데이터·Strobe(master out / slave in), 주황 선은 슬레이브에서 마스터로 반환하는 읽기 데이터 및 완료·오류 응답(master in / slave out)입니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_apb:apb5:all</code></td><td><code>apb5_00_PSEL</code>, <code>apb5_00_PENABLE</code>, <code>apb5_00_PWRITE</code>, <code>apb5_00_PADDR</code>, <code>apb5_00_PWDATA</code>, <code>apb5_00_PRDATA</code>, <code>apb5_00_PREADY</code>, <code>apb5_00_PSLVERR</code>, <code>apb5_00_PPROT</code>, <code>apb5_00_PSTRB</code>, <code>apb5_00_PWAKEUP</code>, <code>apb5_00_PNSE</code>, <code>apb5_01_PSEL</code>, <code>apb5_01_PENABLE</code>, <code>apb5_01_PWRITE</code>, <code>apb5_01_PADDR</code>, <code>apb5_01_PWDATA</code>, <code>apb5_01_PRDATA</code>, <code>apb5_01_PREADY</code>, <code>apb5_01_PSLVERR</code>, <code>apb5_01_PPROT</code>, <code>apb5_01_PSTRB</code>, <code>apb5_01_PWAKEUP</code>, <code>apb5_01_PNSE</code>, <code>apb5_02_PSEL</code>, <code>apb5_02_PENABLE</code>, <code>apb5_02_PWRITE</code>, <code>apb5_02_PADDR</code>, <code>apb5_02_PWDATA</code>, <code>apb5_02_PRDATA</code>, <code>apb5_02_PREADY</code>, <code>apb5_02_PSLVERR</code>, <code>apb5_02_PPROT</code>, <code>apb5_02_PSTRB</code>, <code>apb5_02_PWAKEUP</code>, <code>apb5_02_PNSE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:a0</code></td><td><code>apb5_00_PSEL</code>, <code>apb5_00_PENABLE</code>, <code>apb5_00_PWRITE</code>, <code>apb5_00_PADDR</code>, <code>apb5_00_PWDATA</code>, <code>apb5_00_PRDATA</code>, <code>apb5_00_PREADY</code>, <code>apb5_00_PSLVERR</code>, <code>apb5_00_PPROT</code>, <code>apb5_00_PSTRB</code>, <code>apb5_00_PWAKEUP</code>, <code>apb5_00_PNSE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:a1</code></td><td><code>apb5_01_PSEL</code>, <code>apb5_01_PENABLE</code>, <code>apb5_01_PWRITE</code>, <code>apb5_01_PADDR</code>, <code>apb5_01_PWDATA</code>, <code>apb5_01_PRDATA</code>, <code>apb5_01_PREADY</code>, <code>apb5_01_PSLVERR</code>, <code>apb5_01_PPROT</code>, <code>apb5_01_PSTRB</code>, <code>apb5_01_PWAKEUP</code>, <code>apb5_01_PNSE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:a2</code></td><td><code>apb5_02_PSEL</code>, <code>apb5_02_PENABLE</code>, <code>apb5_02_PWRITE</code>, <code>apb5_02_PADDR</code>, <code>apb5_02_PWDATA</code>, <code>apb5_02_PRDATA</code>, <code>apb5_02_PREADY</code>, <code>apb5_02_PSLVERR</code>, <code>apb5_02_PPROT</code>, <code>apb5_02_PSTRB</code>, <code>apb5_02_PWAKEUP</code>, <code>apb5_02_PNSE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PSEL_a</code></td><td><code>apb5_00_PSEL</code>, <code>apb5_01_PSEL</code>, <code>apb5_02_PSEL</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PSEL0</code></td><td><code>apb5_00_PSEL</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PSEL1</code></td><td><code>apb5_01_PSEL</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PSEL2</code></td><td><code>apb5_02_PSEL</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PENABLE_a</code></td><td><code>apb5_00_PENABLE</code>, <code>apb5_01_PENABLE</code>, <code>apb5_02_PENABLE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PENABLE0</code></td><td><code>apb5_00_PENABLE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PENABLE1</code></td><td><code>apb5_01_PENABLE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PENABLE2</code></td><td><code>apb5_02_PENABLE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PWRITE_a</code></td><td><code>apb5_00_PWRITE</code>, <code>apb5_01_PWRITE</code>, <code>apb5_02_PWRITE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PWRITE0</code></td><td><code>apb5_00_PWRITE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PWRITE1</code></td><td><code>apb5_01_PWRITE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PWRITE2</code></td><td><code>apb5_02_PWRITE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PADDR_a</code></td><td><code>apb5_00_PADDR</code>, <code>apb5_01_PADDR</code>, <code>apb5_02_PADDR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PADDR0</code></td><td><code>apb5_00_PADDR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PADDR1</code></td><td><code>apb5_01_PADDR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PADDR2</code></td><td><code>apb5_02_PADDR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PWDATA_a</code></td><td><code>apb5_00_PWDATA</code>, <code>apb5_01_PWDATA</code>, <code>apb5_02_PWDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PWDATA0</code></td><td><code>apb5_00_PWDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PWDATA1</code></td><td><code>apb5_01_PWDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PWDATA2</code></td><td><code>apb5_02_PWDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PRDATA_a</code></td><td><code>apb5_00_PRDATA</code>, <code>apb5_01_PRDATA</code>, <code>apb5_02_PRDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PRDATA0</code></td><td><code>apb5_00_PRDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PRDATA1</code></td><td><code>apb5_01_PRDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PRDATA2</code></td><td><code>apb5_02_PRDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PREADY_a</code></td><td><code>apb5_00_PREADY</code>, <code>apb5_01_PREADY</code>, <code>apb5_02_PREADY</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PREADY0</code></td><td><code>apb5_00_PREADY</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PREADY1</code></td><td><code>apb5_01_PREADY</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PREADY2</code></td><td><code>apb5_02_PREADY</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PSLVERR_a</code></td><td><code>apb5_00_PSLVERR</code>, <code>apb5_01_PSLVERR</code>, <code>apb5_02_PSLVERR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PSLVERR0</code></td><td><code>apb5_00_PSLVERR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PSLVERR1</code></td><td><code>apb5_01_PSLVERR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PSLVERR2</code></td><td><code>apb5_02_PSLVERR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PPROT_a</code></td><td><code>apb5_00_PPROT</code>, <code>apb5_01_PPROT</code>, <code>apb5_02_PPROT</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PPROT0</code></td><td><code>apb5_00_PPROT</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PPROT1</code></td><td><code>apb5_01_PPROT</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PPROT2</code></td><td><code>apb5_02_PPROT</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PSTRB_a</code></td><td><code>apb5_00_PSTRB</code>, <code>apb5_01_PSTRB</code>, <code>apb5_02_PSTRB</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PSTRB0</code></td><td><code>apb5_00_PSTRB</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PSTRB1</code></td><td><code>apb5_01_PSTRB</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PSTRB2</code></td><td><code>apb5_02_PSTRB</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PWAKEUP_a</code></td><td><code>apb5_00_PWAKEUP</code>, <code>apb5_01_PWAKEUP</code>, <code>apb5_02_PWAKEUP</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PWAKEUP0</code></td><td><code>apb5_00_PWAKEUP</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PWAKEUP1</code></td><td><code>apb5_01_PWAKEUP</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PWAKEUP2</code></td><td><code>apb5_02_PWAKEUP</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PNSE_a</code></td><td><code>apb5_00_PNSE</code>, <code>apb5_01_PNSE</code>, <code>apb5_02_PNSE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PNSE0</code></td><td><code>apb5_00_PNSE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PNSE1</code></td><td><code>apb5_01_PNSE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb5:PNSE2</code></td><td><code>apb5_02_PNSE</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

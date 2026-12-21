@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" role="img" aria-label="riscv_soc core_clk periph_clk interconnection">
+  <rect width="980" height="560" fill="#f8fafc"/>
+  <text x="490" y="32" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="18" font-weight="600" fill="#0f172a">riscv_soc core_clk / periph_clk interconnection</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="24" y="64" width="280" height="200" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="164" y="92" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#14532d">hier core_clk (slave)</text>
+  <text x="164" y="116" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#166534">aignacio:riscv_soc:</text>
+  <text x="164" y="134" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#166534">riscv_soc:core_clk</text>
+  <text x="164" y="162" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#166534">required 7개를</text>
+  <text x="164" y="182" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#166534">물리 core_clk에 portMap</text>
+  <text x="164" y="214" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#166534">interconnection core_clk</text>
+
+  <rect x="350" y="64" width="606" height="200" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="653" y="92" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">core_clk leaf (slave)</text>
+  <text x="370" y="124" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">riscv_cpu / debug / i_rstgen_main</text>
+  <text x="370" y="148" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">ahb_interconnect / ROM / printf_verilator</text>
+  <text x="370" y="172" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">instr_ram / data_ram</text>
+  <text x="370" y="196" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">ahb_to_apb.clk / clk_apb / apb_bus.clk</text>
+  <text x="370" y="220" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">apb_event_unit.clk / rst_ctrl.clk</text>
+  <text x="370" y="244" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e40af">같은 논리 이름이 만나면 그 클럭이 이어집니다.</text>
+
+  <line x1="304" y1="164" x2="348" y2="164" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="24" y="292" width="280" height="180" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="164" y="320" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#9a3412">hier periph_clk (slave)</text>
+  <text x="164" y="344" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#9a3412">aignacio:riscv_soc:</text>
+  <text x="164" y="362" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#9a3412">riscv_soc:peri_clk</text>
+  <text x="164" y="390" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#9a3412">required 3개를</text>
+  <text x="164" y="410" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#9a3412">물리 periph_clk에 portMap</text>
+  <text x="164" y="442" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#9a3412">interconnection periph_clk</text>
+
+  <rect x="350" y="292" width="606" height="180" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="653" y="320" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#9a3412">periph_clk leaf (slave)</text>
+  <text x="370" y="356" font-family="Consolas, monospace" font-size="12" fill="#9a3412">gpio.clk        gpio_00_pclk</text>
+  <text x="370" y="384" font-family="Consolas, monospace" font-size="12" fill="#9a3412">apb_uart.clk    uart_00_pclk</text>
+  <text x="370" y="412" font-family="Consolas, monospace" font-size="12" fill="#9a3412">apb_timer.clk   timer_00_pclk</text>
+  <text x="370" y="444" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#9a3412">gpio / uart / timer 클럭은 hier periph_clk에 연결합니다.</text>
+
+  <line x1="304" y1="382" x2="348" y2="382" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="490" y="508" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#475569">두 hier 인터페이스는 서로 다른 프로젝트 absDef를 쓰고, Design에서는 interconnection을 나눕니다.</text>
+  <text x="490" y="532" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#475569">riscv_cpu.clk_en_i는 클럭 버스가 아니라 ad-hoc cpu_clk_en입니다. ip_clock는 이 design에 없습니다.</text>
+</svg>

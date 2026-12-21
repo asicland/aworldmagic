@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-label="if_apb Example1 required 논리 포트">
+  <rect width="960" height="470" fill="#f8fafc"/>
+  <text x="480" y="32" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="18" font-weight="600" fill="#0f172a">required 논리 포트</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="24" y="56" width="440" height="330" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="244" y="84" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#14532d">if_apb_w required</text>
+  <text x="244" y="106" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#166534">aignacio:riscv_soc:ahb_to_apb:if_apb_w</text>
+  <text x="48" y="148" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb3_00_PWRITE</text>
+  <text x="250" y="148" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#166534">폭 1, master out / slave in</text>
+  <text x="48" y="196" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb3_00_PWDATA</text>
+  <text x="250" y="196" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#166534">폭 32, master out / slave in</text>
+  <text x="48" y="244" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb3_00_PENABLE</text>
+  <text x="250" y="244" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#166534">폭 1, master out / slave in</text>
+  <text x="48" y="292" font-family="Consolas, monospace" font-size="13" fill="#14532d">apb3_00_PADDR</text>
+  <text x="250" y="292" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#166534">폭 32, master out / slave in</text>
+  <text x="48" y="348" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#166534">쓰기·주소·Access Phase. Default 칸은 비웁니다.</text>
+
+  <rect x="496" y="56" width="440" height="330" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="716" y="84" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">if_apb_r required</text>
+  <text x="716" y="106" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1e40af">ahb_to_apb:if_apb_r / apb_bus:if_apb_r</text>
+  <text x="520" y="148" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">apb3_00_PSEL</text>
+  <text x="722" y="148" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1d4ed8">폭 1, master out / slave in</text>
+  <text x="520" y="196" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">apb3_00_PRDATA</text>
+  <text x="722" y="196" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1d4ed8">폭 32, master in / slave out</text>
+  <text x="520" y="244" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">apb3_00_PREADY</text>
+  <text x="722" y="244" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1d4ed8">폭 1, master in / slave out</text>
+  <text x="520" y="292" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">apb3_00_PSLVERR</text>
+  <text x="722" y="292" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1d4ed8">폭 1, master in / slave out</text>
+  <text x="520" y="348" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1d4ed8">선택·읽기 응답. Default 칸은 비웁니다.</text>
+
+  <text x="480" y="424" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#475569">폭과 방향은 apb3 페이지와 같습니다. absdef_last에서 상속한 나머지 포트는 illegal입니다.</text>
+  <text x="480" y="448" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#475569">apb_bus.paddr는 블록 absDef PADDR0이며 논리 이름 apb3_00_PADDR만 if_apb_w와 같습니다.</text>
+</svg>

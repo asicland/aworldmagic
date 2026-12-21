@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>uart — If_reset_hw — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_reset_hw &rsaquo; uart</nav>
+    <article>
+      <h1>uart</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_reset_hw:reset:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_reset_hw-uart.svg"
+             alt="uart absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>uart_[n]_presetn</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>APB Register Reset</td></tr>
+        <tr><td><code>uart_[n]_urstn</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>동작 Reset</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="reset-drive">리셋 구동</h2>
+      <p>
+        <code>uart_[n]_presetn</code>과 <code>uart_[n]_urstn</code>은 서로 다른 도메인의 리셋입니다.
+        리셋 마스터가 둘 다 구동하고, UART는 슬레이브로 받습니다.
+        n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfResetHw-Uart-Reset.svg"
+             alt="일반적인 UART IP의 presetn과 urstn 구동">
+        <figcaption>파란 선은 APB 레지스터 리셋(presetn), 주황 선은 동작 리셋(urstn)입니다. 두 리셋은 서로 다른 도메인이고, 리셋 마스터가 둘 다 구동합니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_reset_hw:uart:all</code></td><td><code>uart_00_presetn</code>, <code>uart_00_urstn</code>, <code>uart_01_presetn</code>, <code>uart_01_urstn</code>, <code>uart_02_presetn</code>, <code>uart_02_urstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:uart:a0</code></td><td><code>uart_00_presetn</code>, <code>uart_00_urstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:uart:a1</code></td><td><code>uart_01_presetn</code>, <code>uart_01_urstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:uart:a2</code></td><td><code>uart_02_presetn</code>, <code>uart_02_urstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:uart:presetn_a</code></td><td><code>uart_00_presetn</code>, <code>uart_01_presetn</code>, <code>uart_02_presetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:uart:presetn0</code></td><td><code>uart_00_presetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:uart:presetn1</code></td><td><code>uart_01_presetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:uart:presetn2</code></td><td><code>uart_02_presetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:uart:urstn_a</code></td><td><code>uart_00_urstn</code>, <code>uart_01_urstn</code>, <code>uart_02_urstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:uart:urstn0</code></td><td><code>uart_00_urstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:uart:urstn1</code></td><td><code>uart_01_urstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:uart:urstn2</code></td><td><code>uart_02_urstn</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

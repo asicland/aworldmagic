@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>apb4 — If_apb — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_apb &rsaquo; apb4</nav>
+    <article>
+      <h1>apb4</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_apb:apb:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_apb-apb4.svg"
+             alt="apb4 absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>apb4_[n]_PSEL</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>슬레이브 선택 신호</td></tr>
+        <tr><td><code>apb4_[n]_PENABLE</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>Access Phase 활성화 신호</td></tr>
+        <tr><td><code>apb4_[n]_PWRITE</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>전송 방향 (1: 쓰기, 0: 읽기)</td></tr>
+        <tr><td><code>apb4_[n]_PADDR</code></td><td>32</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>32-bit 주소 버스</td></tr>
+        <tr><td><code>apb4_[n]_PWDATA</code></td><td>32</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>32-bit 쓰기 데이터 버스</td></tr>
+        <tr><td><code>apb4_[n]_PRDATA</code></td><td>32</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>32-bit 읽기 데이터 버스</td></tr>
+        <tr><td><code>apb4_[n]_PREADY</code></td><td>1</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>슬레이브 전송 완료 신호 (0: Wait state 삽입)</td></tr>
+        <tr><td><code>apb4_[n]_PSLVERR</code></td><td>1</td><td>in</td><td>out</td><td><code>required</code></td><td></td><td>전송 오류 응답 (0: 정상, 1: 오류)</td></tr>
+        <tr><td><code>apb4_[n]_PPROT</code></td><td>3</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>보호 속성 (PPROT[2:0]: Privileged, Non-secure, Instruction)</td></tr>
+        <tr><td><code>apb4_[n]_PSTRB</code></td><td>4</td><td>out</td><td>in</td><td><code>required</code></td><td></td><td>바이트 단위 쓰기 Strobe (32-bit 기준 4-bit)</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="apb4-drive">APB4 신호 구동</h2>
+      <p>
+        APB4는 APB3의 기본 8개 신호에 접근 보호 속성(<code>PPROT[2:0]</code>)과 바이트 단위 쓰기 마스크(<code>PSTRB[3:0]</code>)를 추가한 인터페이스입니다.
+        마스터(Bridge/Initiator)가 Setup/Access Phase 제어·보호·쓰기 데이터·Strobe를 <code>master out</code>으로 구동하고, 슬레이브(Target Peri)가 읽기 데이터(<code>PRDATA</code>)와 완료·오류 응답(<code>PREADY</code>, <code>PSLVERR</code>)을 <code>slave out</code>으로 반환합니다.
+        클럭과 리셋은 <code>if_clock</code>·<code>if_reset_hw</code> 버스로 분리 연결하며, n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfApb-Apb4-Bus.svg"
+             alt="APB4 마스터와 슬레이브 간 신호 구동">
+        <figcaption>파란 선은 마스터에서 슬레이브로 구동하는 주소·제어·보호(PPROT) 및 쓰기 데이터·Strobe(PSTRB)(master out / slave in), 주황 선은 슬레이브에서 마스터로 반환하는 읽기 데이터 및 완료·오류 응답(master in / slave out)입니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_apb:apb4:all</code></td><td><code>apb4_00_PSEL</code>, <code>apb4_00_PENABLE</code>, <code>apb4_00_PWRITE</code>, <code>apb4_00_PADDR</code>, <code>apb4_00_PWDATA</code>, <code>apb4_00_PRDATA</code>, <code>apb4_00_PREADY</code>, <code>apb4_00_PSLVERR</code>, <code>apb4_00_PPROT</code>, <code>apb4_00_PSTRB</code>, <code>apb4_01_PSEL</code>, <code>apb4_01_PENABLE</code>, <code>apb4_01_PWRITE</code>, <code>apb4_01_PADDR</code>, <code>apb4_01_PWDATA</code>, <code>apb4_01_PRDATA</code>, <code>apb4_01_PREADY</code>, <code>apb4_01_PSLVERR</code>, <code>apb4_01_PPROT</code>, <code>apb4_01_PSTRB</code>, <code>apb4_02_PSEL</code>, <code>apb4_02_PENABLE</code>, <code>apb4_02_PWRITE</code>, <code>apb4_02_PADDR</code>, <code>apb4_02_PWDATA</code>, <code>apb4_02_PRDATA</code>, <code>apb4_02_PREADY</code>, <code>apb4_02_PSLVERR</code>, <code>apb4_02_PPROT</code>, <code>apb4_02_PSTRB</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:a0</code></td><td><code>apb4_00_PSEL</code>, <code>apb4_00_PENABLE</code>, <code>apb4_00_PWRITE</code>, <code>apb4_00_PADDR</code>, <code>apb4_00_PWDATA</code>, <code>apb4_00_PRDATA</code>, <code>apb4_00_PREADY</code>, <code>apb4_00_PSLVERR</code>, <code>apb4_00_PPROT</code>, <code>apb4_00_PSTRB</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:a1</code></td><td><code>apb4_01_PSEL</code>, <code>apb4_01_PENABLE</code>, <code>apb4_01_PWRITE</code>, <code>apb4_01_PADDR</code>, <code>apb4_01_PWDATA</code>, <code>apb4_01_PRDATA</code>, <code>apb4_01_PREADY</code>, <code>apb4_01_PSLVERR</code>, <code>apb4_01_PPROT</code>, <code>apb4_01_PSTRB</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:a2</code></td><td><code>apb4_02_PSEL</code>, <code>apb4_02_PENABLE</code>, <code>apb4_02_PWRITE</code>, <code>apb4_02_PADDR</code>, <code>apb4_02_PWDATA</code>, <code>apb4_02_PRDATA</code>, <code>apb4_02_PREADY</code>, <code>apb4_02_PSLVERR</code>, <code>apb4_02_PPROT</code>, <code>apb4_02_PSTRB</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PSEL_a</code></td><td><code>apb4_00_PSEL</code>, <code>apb4_01_PSEL</code>, <code>apb4_02_PSEL</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PSEL0</code></td><td><code>apb4_00_PSEL</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PSEL1</code></td><td><code>apb4_01_PSEL</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PSEL2</code></td><td><code>apb4_02_PSEL</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PENABLE_a</code></td><td><code>apb4_00_PENABLE</code>, <code>apb4_01_PENABLE</code>, <code>apb4_02_PENABLE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PENABLE0</code></td><td><code>apb4_00_PENABLE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PENABLE1</code></td><td><code>apb4_01_PENABLE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PENABLE2</code></td><td><code>apb4_02_PENABLE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PWRITE_a</code></td><td><code>apb4_00_PWRITE</code>, <code>apb4_01_PWRITE</code>, <code>apb4_02_PWRITE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PWRITE0</code></td><td><code>apb4_00_PWRITE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PWRITE1</code></td><td><code>apb4_01_PWRITE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PWRITE2</code></td><td><code>apb4_02_PWRITE</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PADDR_a</code></td><td><code>apb4_00_PADDR</code>, <code>apb4_01_PADDR</code>, <code>apb4_02_PADDR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PADDR0</code></td><td><code>apb4_00_PADDR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PADDR1</code></td><td><code>apb4_01_PADDR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PADDR2</code></td><td><code>apb4_02_PADDR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PWDATA_a</code></td><td><code>apb4_00_PWDATA</code>, <code>apb4_01_PWDATA</code>, <code>apb4_02_PWDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PWDATA0</code></td><td><code>apb4_00_PWDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PWDATA1</code></td><td><code>apb4_01_PWDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PWDATA2</code></td><td><code>apb4_02_PWDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PRDATA_a</code></td><td><code>apb4_00_PRDATA</code>, <code>apb4_01_PRDATA</code>, <code>apb4_02_PRDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PRDATA0</code></td><td><code>apb4_00_PRDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PRDATA1</code></td><td><code>apb4_01_PRDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PRDATA2</code></td><td><code>apb4_02_PRDATA</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PREADY_a</code></td><td><code>apb4_00_PREADY</code>, <code>apb4_01_PREADY</code>, <code>apb4_02_PREADY</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PREADY0</code></td><td><code>apb4_00_PREADY</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PREADY1</code></td><td><code>apb4_01_PREADY</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PREADY2</code></td><td><code>apb4_02_PREADY</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PSLVERR_a</code></td><td><code>apb4_00_PSLVERR</code>, <code>apb4_01_PSLVERR</code>, <code>apb4_02_PSLVERR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PSLVERR0</code></td><td><code>apb4_00_PSLVERR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PSLVERR1</code></td><td><code>apb4_01_PSLVERR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PSLVERR2</code></td><td><code>apb4_02_PSLVERR</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PPROT_a</code></td><td><code>apb4_00_PPROT</code>, <code>apb4_01_PPROT</code>, <code>apb4_02_PPROT</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PPROT0</code></td><td><code>apb4_00_PPROT</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PPROT1</code></td><td><code>apb4_01_PPROT</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PPROT2</code></td><td><code>apb4_02_PPROT</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PSTRB_a</code></td><td><code>apb4_00_PSTRB</code>, <code>apb4_01_PSTRB</code>, <code>apb4_02_PSTRB</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PSTRB0</code></td><td><code>apb4_00_PSTRB</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PSTRB1</code></td><td><code>apb4_01_PSTRB</code></td></tr>
+        <tr><td><code>asicland:if_apb:apb4:PSTRB2</code></td><td><code>apb4_02_PSTRB</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>absdef_ip[n] — If_reset_hw — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_reset_hw &rsaquo; absdef_ip[n]</nav>
+    <article>
+      <h1>absdef_ip[n]</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_reset_hw:reset:1.0</code></p>
+
+      <h2 id="ports">Abstract logical ports</h2>
+      <table>
+        <thead><tr><th>Peri</th><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><a href="system.html">system</a></td><td><code>system_[n]_sys_reset</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>시스템 HW reset</td></tr>
+        <tr><td rowspan="4"><a href="cpu.html">cpu</a></td><td><code>cpu_[n]_cm3_poresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>CPU 파워온 reset</td></tr>
+        <tr><td><code>cpu_[n]_cm3_sysresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>CPU 시스템 reset</td></tr>
+        <tr><td><code>cpu_[n]_ahb_bus_hresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>AHB 버스 reset</td></tr>
+        <tr><td><code>cpu_[n]_apb_ss_hresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>APB 서브시스템 reset</td></tr>
+        <tr><td><a href="sfr.html">sfr</a></td><td><code>sfr_[n]_presetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>SFR APB register reset</td></tr>
+        <tr><td rowspan="2"><a href="uart.html">uart</a></td><td><code>uart_[n]_presetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>APB Register Reset</td></tr>
+        <tr><td><code>uart_[n]_urstn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>동작 Reset</td></tr>
+        <tr><td><a href="gpio.html">gpio</a></td><td><code>gpio_[n]_presetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>GPIO APB reset</td></tr>
+        <tr><td rowspan="2"><a href="qspi.html">qspi</a></td><td><code>qspi_[n]_hresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>QSPI AHB reset</td></tr>
+        <tr><td><code>qspi_[n]_spi_rstn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>QSPI SPI 코어 reset</td></tr>
+        <tr><td rowspan="2"><a href="spi-dual.html">spi_dual</a></td><td><code>spi_dual_[n]_presetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>SPI APB reset</td></tr>
+        <tr><td><code>spi_dual_[n]_spi_rstn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>SPI 코어 reset</td></tr>
+        <tr><td><a href="timer.html">timer</a></td><td><code>timer_[n]_presetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>타이머 APB reset</td></tr>
+        <tr><td><a href="dma.html">dma</a></td><td><code>dma_[n]_hresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>DMA AHB reset</td></tr>
+        <tr><td><a href="sram.html">sram</a></td><td><code>sram_[n]_hresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>SRAM 시스템 버스 reset</td></tr>
+        <tr><td rowspan="2"><a href="wdt.html">wdt</a></td><td><code>wdt_[n]_presetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>워치독 APB reset</td></tr>
+        <tr><td><code>wdt_[n]_wdogresn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>워치독 카운터 reset</td></tr>
+        <tr><td rowspan="3"><a href="can.html">can</a></td><td><code>can_[n]_hresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>CAN AHB reset</td></tr>
+        <tr><td><code>can_[n]_resetn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>CAN 기능 reset</td></tr>
+        <tr><td><code>can_[n]_timer_rstn</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>CAN 타이머 reset</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_reset_hw:absdef_ip:0</code></td><td><code>system_00_sys_reset</code>, <code>cpu_00_cm3_poresetn</code>, <code>cpu_00_cm3_sysresetn</code>, <code>cpu_00_ahb_bus_hresetn</code>, <code>cpu_00_apb_ss_hresetn</code>, <code>sfr_00_presetn</code>, <code>uart_00_presetn</code>, <code>uart_00_urstn</code>, <code>gpio_00_presetn</code>, <code>qspi_00_hresetn</code>, <code>qspi_00_spi_rstn</code>, <code>spi_dual_00_presetn</code>, <code>spi_dual_00_spi_rstn</code>, <code>timer_00_presetn</code>, <code>dma_00_hresetn</code>, <code>sram_00_hresetn</code>, <code>wdt_00_presetn</code>, <code>wdt_00_wdogresn</code>, <code>can_00_hresetn</code>, <code>can_00_resetn</code>, <code>can_00_timer_rstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:absdef_ip:1</code></td><td><code>system_01_sys_reset</code>, <code>cpu_01_cm3_poresetn</code>, <code>cpu_01_cm3_sysresetn</code>, <code>cpu_01_ahb_bus_hresetn</code>, <code>cpu_01_apb_ss_hresetn</code>, <code>sfr_01_presetn</code>, <code>uart_01_presetn</code>, <code>uart_01_urstn</code>, <code>gpio_01_presetn</code>, <code>qspi_01_hresetn</code>, <code>qspi_01_spi_rstn</code>, <code>spi_dual_01_presetn</code>, <code>spi_dual_01_spi_rstn</code>, <code>timer_01_presetn</code>, <code>dma_01_hresetn</code>, <code>sram_01_hresetn</code>, <code>wdt_01_presetn</code>, <code>wdt_01_wdogresn</code>, <code>can_01_hresetn</code>, <code>can_01_resetn</code>, <code>can_01_timer_rstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:absdef_ip:2</code></td><td><code>system_02_sys_reset</code>, <code>cpu_02_cm3_poresetn</code>, <code>cpu_02_cm3_sysresetn</code>, <code>cpu_02_ahb_bus_hresetn</code>, <code>cpu_02_apb_ss_hresetn</code>, <code>sfr_02_presetn</code>, <code>uart_02_presetn</code>, <code>uart_02_urstn</code>, <code>gpio_02_presetn</code>, <code>qspi_02_hresetn</code>, <code>qspi_02_spi_rstn</code>, <code>spi_dual_02_presetn</code>, <code>spi_dual_02_spi_rstn</code>, <code>timer_02_presetn</code>, <code>dma_02_hresetn</code>, <code>sram_02_hresetn</code>, <code>wdt_02_presetn</code>, <code>wdt_02_wdogresn</code>, <code>can_02_hresetn</code>, <code>can_02_resetn</code>, <code>can_02_timer_rstn</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

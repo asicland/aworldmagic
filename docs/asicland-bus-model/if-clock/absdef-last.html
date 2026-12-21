@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>absdef_last — If_clock — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_clock &rsaquo; absdef_last</nav>
+    <article>
+      <h1>absdef_last</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_clock:clock:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <p>
+        <code>absdef_last</code>는 구현 Abstraction Definition이 마지막으로 상속(<code>extends</code>)받는 고정 부모 용도로 사용됩니다.
+        예를 들어 <code>absdef_ip:0</code> ~ <code>absdef_ip:2</code>까지 있던 상태에서 <code>absdef_ip:3</code>이 새로 추가되면, 모든 구현 Abstraction Definition의 부모를 일일이 바꿔야 하는 문제가 생깁니다.
+        이를 방지하기 위해 구현 Abstraction Definition은 항상 <code>absdef_last</code>를 상속하고, 새 <code>absdef_ip</code>가 추가될 때는 <code>absdef_last</code>의 부모만 최신 <code>absdef_ip</code>로 변경합니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_clock-absdef_last.svg"
+             alt="absdef_last absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Abstract logical ports</h2>
+      <p>이 Abstraction Definition에는 추가로 선언된 Logical Port가 없습니다.</p>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_clock:absdef_last:1.0</code></td><td>없음</td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

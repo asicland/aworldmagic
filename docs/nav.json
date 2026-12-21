@@ -297,6 +297,29 @@
       ]
     },
     {
+      "id": "bus-definition-editor",
+      "title": { "ko": "BusDefinition Editor", "en": "BusDefinition Editor" },
+      "children": [
+        { "title": { "ko": "Overview", "en": "Overview" }, "href": "bus-definition-editor/overview.html", "status": "draft" },
+        { "title": { "ko": "VLNV and Extend", "en": "VLNV and Extend" }, "href": "bus-definition-editor/vlnv.html", "status": "draft" },
+        { "title": { "ko": "Description", "en": "Description" }, "href": "bus-definition-editor/description.html", "status": "draft" },
+        { "title": { "ko": "System group names", "en": "System group names" }, "href": "bus-definition-editor/system-groups.html", "status": "draft" },
+        { "title": { "ko": "Constraints", "en": "Constraints" }, "href": "bus-definition-editor/constraints.html", "status": "draft" }
+      ]
+    },
+    {
+      "id": "abstraction-definition-editor",
+      "title": { "ko": "AbstractionDefinition Editor", "en": "AbstractionDefinition Editor" },
+      "children": [
+        { "title": { "ko": "Overview", "en": "Overview" }, "href": "abstraction-definition-editor/overview.html", "status": "draft" },
+        { "title": { "ko": "VLNV, Extend, and Bus", "en": "VLNV, Extend, and Bus" }, "href": "abstraction-definition-editor/vlnv.html", "status": "draft" },
+        { "title": { "ko": "Wire ports (local)", "en": "Wire ports (local)" }, "href": "abstraction-definition-editor/wire-ports-local.html", "status": "draft" },
+        { "title": { "ko": "Wire ports (inherit)", "en": "Wire ports (inherit)" }, "href": "abstraction-definition-editor/wire-ports-inherit.html", "status": "draft" },
+        { "title": { "ko": "Wire ports (illegal)", "en": "Wire ports (illegal)" }, "href": "abstraction-definition-editor/wire-ports-illegal.html", "status": "draft" },
+        { "title": { "ko": "Transactional ports", "en": "Transactional ports" }, "href": "abstraction-definition-editor/transactional-ports.html", "status": "draft" }
+      ]
+    },
+    {
       "id": "right-panel",
       "title": { "ko": "Right Panel", "en": "Right Panel" },
       "children": [
@@ -345,12 +368,103 @@
       "title": { "ko": "Asicland Bus Model", "en": "Asicland Bus Model" },
       "children": [
         { "title": { "ko": "Overview", "en": "Overview" }, "href": "asicland-bus-model/overview.html" },
-        { "title": { "ko": "If_pad", "en": "If_pad" }, "href": "asicland-bus-model/if-pad.html" },
-        { "title": { "ko": "If_reset", "en": "If_reset" }, "href": "asicland-bus-model/if-reset.html" },
-        { "title": { "ko": "If_clock", "en": "If_clock" }, "href": "asicland-bus-model/if-clock.html" },
-        { "title": { "ko": "If_intr", "en": "If_intr" }, "href": "asicland-bus-model/if-intr.html" },
-        { "title": { "ko": "If_ahb", "en": "If_ahb" }, "href": "asicland-bus-model/if-ahb.html" },
-        { "title": { "ko": "If_apb", "en": "If_apb" }, "href": "asicland-bus-model/if-apb.html" }
+        {
+          "id": "if-pad",
+          "title": { "ko": "If_pad", "en": "If_pad" },
+          "children": [
+            { "title": { "ko": "Overview", "en": "Overview" }, "href": "asicland-bus-model/if-pad/overview.html" },
+            { "title": { "ko": "absdef_ip[n]", "en": "absdef_ip[n]" }, "href": "asicland-bus-model/if-pad/absdef-ip.html" },
+            { "title": { "ko": "uart", "en": "uart" }, "href": "asicland-bus-model/if-pad/uart.html" },
+            { "title": { "ko": "qspi", "en": "qspi" }, "href": "asicland-bus-model/if-pad/qspi.html" },
+            { "title": { "ko": "spi_dual", "en": "spi_dual" }, "href": "asicland-bus-model/if-pad/spi-dual.html" },
+            { "title": { "ko": "can", "en": "can" }, "href": "asicland-bus-model/if-pad/can.html" },
+            { "title": { "ko": "gpio", "en": "gpio" }, "href": "asicland-bus-model/if-pad/gpio.html" }
+          ]
+        },
+        {
+          "id": "if_reset_hw",
+          "title": { "ko": "If_reset_hw", "en": "If_reset_hw" },
+          "children": [
+            { "title": { "ko": "Overview", "en": "Overview" }, "href": "asicland-bus-model/if_reset_hw/overview.html" },
+            { "title": { "ko": "absdef_ip[n]", "en": "absdef_ip[n]" }, "href": "asicland-bus-model/if_reset_hw/absdef-ip.html" },
+            { "title": { "ko": "absdef_last", "en": "absdef_last" }, "href": "asicland-bus-model/if_reset_hw/absdef-last.html" },
+            { "title": { "ko": "system", "en": "system" }, "href": "asicland-bus-model/if_reset_hw/system.html" },
+            { "title": { "ko": "cpu", "en": "cpu" }, "href": "asicland-bus-model/if_reset_hw/cpu.html" },
+            { "title": { "ko": "sfr", "en": "sfr" }, "href": "asicland-bus-model/if_reset_hw/sfr.html" },
+            { "title": { "ko": "uart", "en": "uart" }, "href": "asicland-bus-model/if_reset_hw/uart.html" },
+            { "title": { "ko": "gpio", "en": "gpio" }, "href": "asicland-bus-model/if_reset_hw/gpio.html" },
+            { "title": { "ko": "qspi", "en": "qspi" }, "href": "asicland-bus-model/if_reset_hw/qspi.html" },
+            { "title": { "ko": "spi_dual", "en": "spi_dual" }, "href": "asicland-bus-model/if_reset_hw/spi-dual.html" },
+            { "title": { "ko": "timer", "en": "timer" }, "href": "asicland-bus-model/if_reset_hw/timer.html" },
+            { "title": { "ko": "dma", "en": "dma" }, "href": "asicland-bus-model/if_reset_hw/dma.html" },
+            { "title": { "ko": "sram", "en": "sram" }, "href": "asicland-bus-model/if_reset_hw/sram.html" },
+            { "title": { "ko": "wdt", "en": "wdt" }, "href": "asicland-bus-model/if_reset_hw/wdt.html" },
+            { "title": { "ko": "can", "en": "can" }, "href": "asicland-bus-model/if_reset_hw/can.html" }
+          ]
+        },
+        {
+          "id": "if-clock",
+          "title": { "ko": "If_clock", "en": "If_clock" },
+          "children": [
+            { "title": { "ko": "Overview", "en": "Overview" }, "href": "asicland-bus-model/if-clock/overview.html" },
+            { "title": { "ko": "absdef_ip[n]", "en": "absdef_ip[n]" }, "href": "asicland-bus-model/if-clock/absdef-ip.html" },
+            { "title": { "ko": "absdef_last", "en": "absdef_last" }, "href": "asicland-bus-model/if-clock/absdef-last.html" },
+            { "title": { "ko": "system", "en": "system" }, "href": "asicland-bus-model/if-clock/system.html" },
+            { "title": { "ko": "cpu", "en": "cpu" }, "href": "asicland-bus-model/if-clock/cpu.html" },
+            { "title": { "ko": "sfr", "en": "sfr" }, "href": "asicland-bus-model/if-clock/sfr.html" },
+            { "title": { "ko": "uart", "en": "uart" }, "href": "asicland-bus-model/if-clock/uart.html" },
+            { "title": { "ko": "gpio", "en": "gpio" }, "href": "asicland-bus-model/if-clock/gpio.html" },
+            { "title": { "ko": "qspi", "en": "qspi" }, "href": "asicland-bus-model/if-clock/qspi.html" },
+            { "title": { "ko": "spi_dual", "en": "spi_dual" }, "href": "asicland-bus-model/if-clock/spi-dual.html" },
+            { "title": { "ko": "timer", "en": "timer" }, "href": "asicland-bus-model/if-clock/timer.html" },
+            { "title": { "ko": "dma", "en": "dma" }, "href": "asicland-bus-model/if-clock/dma.html" },
+            { "title": { "ko": "sram", "en": "sram" }, "href": "asicland-bus-model/if-clock/sram.html" },
+            { "title": { "ko": "wdt", "en": "wdt" }, "href": "asicland-bus-model/if-clock/wdt.html" },
+            { "title": { "ko": "can", "en": "can" }, "href": "asicland-bus-model/if-clock/can.html" },
+            { "title": { "ko": "Example1", "en": "Example1" }, "href": "asicland-bus-model/if-clock/example1.html" }
+          ]
+        },
+        {
+          "id": "if_irq",
+          "title": { "ko": "If_irq", "en": "If_irq" },
+          "children": [
+            { "title": { "ko": "Overview", "en": "Overview" }, "href": "asicland-bus-model/if_irq/overview.html" },
+            { "title": { "ko": "absdef_ip[n]", "en": "absdef_ip[n]" }, "href": "asicland-bus-model/if_irq/absdef-ip.html" },
+            { "title": { "ko": "absdef_last", "en": "absdef_last" }, "href": "asicland-bus-model/if_irq/absdef-last.html" },
+            { "title": { "ko": "gpio", "en": "gpio" }, "href": "asicland-bus-model/if_irq/gpio.html" },
+            { "title": { "ko": "uart", "en": "uart" }, "href": "asicland-bus-model/if_irq/uart.html" },
+            { "title": { "ko": "timer", "en": "timer" }, "href": "asicland-bus-model/if_irq/timer.html" },
+            { "title": { "ko": "dma", "en": "dma" }, "href": "asicland-bus-model/if_irq/dma.html" },
+            { "title": { "ko": "qspi", "en": "qspi" }, "href": "asicland-bus-model/if_irq/qspi.html" },
+            { "title": { "ko": "spi_dual", "en": "spi_dual" }, "href": "asicland-bus-model/if_irq/spi-dual.html" },
+            { "title": { "ko": "Example1", "en": "Example1" }, "href": "asicland-bus-model/if_irq/example1.html" }
+          ]
+        },
+        {
+          "id": "if-ahb",
+          "title": { "ko": "If_ahb", "en": "If_ahb" },
+          "children": [
+            { "title": { "ko": "Overview", "en": "Overview" }, "href": "asicland-bus-model/if-ahb/overview.html" },
+            { "title": { "ko": "absdef_ip[n]", "en": "absdef_ip[n]" }, "href": "asicland-bus-model/if-ahb/absdef-ip.html" },
+            { "title": { "ko": "absdef_last", "en": "absdef_last" }, "href": "asicland-bus-model/if-ahb/absdef-last.html" },
+            { "title": { "ko": "ahb3lite", "en": "ahb3lite" }, "href": "asicland-bus-model/if-ahb/ahb3lite.html" },
+            { "title": { "ko": "ahb5", "en": "ahb5" }, "href": "asicland-bus-model/if-ahb/ahb5.html" },
+            { "title": { "ko": "Example1", "en": "Example1" }, "href": "asicland-bus-model/if-ahb/example1.html" }
+          ]
+        },
+        {
+          "id": "if-apb",
+          "title": { "ko": "If_apb", "en": "If_apb" },
+          "children": [
+            { "title": { "ko": "Overview", "en": "Overview" }, "href": "asicland-bus-model/if-apb/overview.html" },
+            { "title": { "ko": "absdef_ip[n]", "en": "absdef_ip[n]" }, "href": "asicland-bus-model/if-apb/absdef-ip.html" },
+            { "title": { "ko": "absdef_last", "en": "absdef_last" }, "href": "asicland-bus-model/if-apb/absdef-last.html" },
+            { "title": { "ko": "apb3", "en": "apb3" }, "href": "asicland-bus-model/if-apb/apb3.html" },
+            { "title": { "ko": "apb4", "en": "apb4" }, "href": "asicland-bus-model/if-apb/apb4.html" },
+            { "title": { "ko": "apb5", "en": "apb5" }, "href": "asicland-bus-model/if-apb/apb5.html" },
+            { "title": { "ko": "Example1", "en": "Example1" }, "href": "asicland-bus-model/if-apb/example1.html" }
+          ]
+        }
       ]
     }
   ]

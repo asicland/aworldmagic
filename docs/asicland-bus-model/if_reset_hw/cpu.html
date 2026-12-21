@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cpu — If_reset_hw — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_reset_hw &rsaquo; cpu</nav>
+    <article>
+      <h1>cpu</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_reset_hw:reset:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_reset_hw-cpu.svg"
+             alt="cpu absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>cpu_[n]_cm3_poresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>CPU 파워온 reset</td></tr>
+        <tr><td><code>cpu_[n]_cm3_sysresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>CPU 시스템 reset</td></tr>
+        <tr><td><code>cpu_[n]_ahb_bus_hresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>AHB 버스 reset</td></tr>
+        <tr><td><code>cpu_[n]_apb_ss_hresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>APB 서브시스템 reset</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="reset-drive">리셋 구동</h2>
+      <p>
+        <code>cpu_[n]_cm3_poresetn</code>은 디버그 로직을 포함한 CPU 전체의 파워온 리셋이고,
+        <code>cpu_[n]_cm3_sysresetn</code>은 CPU 코어와 내부 상태의 시스템 리셋이며,
+        <code>cpu_[n]_ahb_bus_hresetn</code>은 AHB 버스 인터커넥트를,
+        <code>cpu_[n]_apb_ss_hresetn</code>은 APB 서브시스템 브리지를 초기화합니다.
+        리셋 마스터가 네 리셋을 모두 구동하고, CPU는 슬레이브로 받습니다.
+        n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfResetHw-Cpu-Reset.svg"
+             alt="일반적인 CPU IP의 cm3_poresetn, cm3_sysresetn, ahb_bus_hresetn, apb_ss_hresetn 구동">
+        <figcaption>주황 선은 CPU 파워온 리셋(cm3_poresetn), 파란 선은 CPU 시스템 리셋(cm3_sysresetn), 초록 선은 AHB 버스 리셋(ahb_bus_hresetn), 보라 선은 APB 서브시스템 리셋(apb_ss_hresetn)입니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_reset_hw:cpu:all</code></td><td><code>cpu_00_cm3_poresetn</code>, <code>cpu_00_cm3_sysresetn</code>, <code>cpu_00_ahb_bus_hresetn</code>, <code>cpu_00_apb_ss_hresetn</code>, <code>cpu_01_cm3_poresetn</code>, <code>cpu_01_cm3_sysresetn</code>, <code>cpu_01_ahb_bus_hresetn</code>, <code>cpu_01_apb_ss_hresetn</code>, <code>cpu_02_cm3_poresetn</code>, <code>cpu_02_cm3_sysresetn</code>, <code>cpu_02_ahb_bus_hresetn</code>, <code>cpu_02_apb_ss_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:a0</code></td><td><code>cpu_00_cm3_poresetn</code>, <code>cpu_00_cm3_sysresetn</code>, <code>cpu_00_ahb_bus_hresetn</code>, <code>cpu_00_apb_ss_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:a1</code></td><td><code>cpu_01_cm3_poresetn</code>, <code>cpu_01_cm3_sysresetn</code>, <code>cpu_01_ahb_bus_hresetn</code>, <code>cpu_01_apb_ss_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:a2</code></td><td><code>cpu_02_cm3_poresetn</code>, <code>cpu_02_cm3_sysresetn</code>, <code>cpu_02_ahb_bus_hresetn</code>, <code>cpu_02_apb_ss_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:cm3_poresetn_a</code></td><td><code>cpu_00_cm3_poresetn</code>, <code>cpu_01_cm3_poresetn</code>, <code>cpu_02_cm3_poresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:cm3_poresetn0</code></td><td><code>cpu_00_cm3_poresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:cm3_poresetn1</code></td><td><code>cpu_01_cm3_poresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:cm3_poresetn2</code></td><td><code>cpu_02_cm3_poresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:cm3_sysresetn_a</code></td><td><code>cpu_00_cm3_sysresetn</code>, <code>cpu_01_cm3_sysresetn</code>, <code>cpu_02_cm3_sysresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:cm3_sysresetn0</code></td><td><code>cpu_00_cm3_sysresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:cm3_sysresetn1</code></td><td><code>cpu_01_cm3_sysresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:cm3_sysresetn2</code></td><td><code>cpu_02_cm3_sysresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:ahb_bus_hresetn_a</code></td><td><code>cpu_00_ahb_bus_hresetn</code>, <code>cpu_01_ahb_bus_hresetn</code>, <code>cpu_02_ahb_bus_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:ahb_bus_hresetn0</code></td><td><code>cpu_00_ahb_bus_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:ahb_bus_hresetn1</code></td><td><code>cpu_01_ahb_bus_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:ahb_bus_hresetn2</code></td><td><code>cpu_02_ahb_bus_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:apb_ss_hresetn_a</code></td><td><code>cpu_00_apb_ss_hresetn</code>, <code>cpu_01_apb_ss_hresetn</code>, <code>cpu_02_apb_ss_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:apb_ss_hresetn0</code></td><td><code>cpu_00_apb_ss_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:apb_ss_hresetn1</code></td><td><code>cpu_01_apb_ss_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:cpu:apb_ss_hresetn2</code></td><td><code>cpu_02_apb_ss_hresetn</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

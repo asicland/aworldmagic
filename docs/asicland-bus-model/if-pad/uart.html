@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>uart — If_pad — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_pad &rsaquo; uart</nav>
+    <article>
+      <h1>uart</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_pad:pad:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <p>
+        아래 VLNV version은
+        <a href="absdef-ip.html"><code>asicland:if_pad:absdef_ip2:1.0</code></a>을 extends합니다.
+        이 블록의 핀만 <code>optional</code>로 엽니다.
+        접미 의미는 <a href="overview.html#pin">패드 핀의 여섯 신호</a>에 있습니다.
+      </p>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>uart_[n]_sin_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>UART 수신 패드</td></tr>
+        <tr><td><code>uart_[n]_sout_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>UART 송신 패드</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_pad:uart:all</code></td><td><code>uart_00_sin_{I,OE,DS,PUE,PDE,O}</code>, <code>uart_00_sout_{I,OE,DS,PUE,PDE,O}</code>, <code>uart_01_sin_{I,OE,DS,PUE,PDE,O}</code>, <code>uart_01_sout_{I,OE,DS,PUE,PDE,O}</code>, <code>uart_02_sin_{I,OE,DS,PUE,PDE,O}</code>, <code>uart_02_sout_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:uart:a0</code></td><td><code>uart_00_sin_{I,OE,DS,PUE,PDE,O}</code>, <code>uart_00_sout_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:uart:a1</code></td><td><code>uart_01_sin_{I,OE,DS,PUE,PDE,O}</code>, <code>uart_01_sout_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:uart:a2</code></td><td><code>uart_02_sin_{I,OE,DS,PUE,PDE,O}</code>, <code>uart_02_sout_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:uart:sin_a</code></td><td><code>uart_00_sin_{I,OE,DS,PUE,PDE,O}</code>, <code>uart_01_sin_{I,OE,DS,PUE,PDE,O}</code>, <code>uart_02_sin_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:uart:sin0</code></td><td><code>uart_00_sin_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:uart:sin1</code></td><td><code>uart_01_sin_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:uart:sin2</code></td><td><code>uart_02_sin_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:uart:sout_a</code></td><td><code>uart_00_sout_{I,OE,DS,PUE,PDE,O}</code>, <code>uart_01_sout_{I,OE,DS,PUE,PDE,O}</code>, <code>uart_02_sout_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:uart:sout0</code></td><td><code>uart_00_sout_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:uart:sout1</code></td><td><code>uart_01_sout_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:uart:sout2</code></td><td><code>uart_02_sout_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        </tbody>
+      </table>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

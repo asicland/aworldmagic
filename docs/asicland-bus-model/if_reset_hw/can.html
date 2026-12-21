@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>can — If_reset_hw — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_reset_hw &rsaquo; can</nav>
+    <article>
+      <h1>can</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_reset_hw:reset:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_reset_hw-can.svg"
+             alt="can absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>can_[n]_hresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>CAN AHB reset</td></tr>
+        <tr><td><code>can_[n]_resetn</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>CAN 기능 reset</td></tr>
+        <tr><td><code>can_[n]_timer_rstn</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>CAN 타이머 reset</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="reset-drive">리셋 구동</h2>
+      <p>
+        <code>can_[n]_hresetn</code>은 AHB 인터페이스와 메시지 버퍼를,
+        <code>can_[n]_timer_rstn</code>은 타임스탬프·타이머 카운터를,
+        <code>can_[n]_resetn</code>은 CAN 프로토콜 코어를 초기화합니다.
+        리셋 마스터가 셋 다 구동하고, CAN은 슬레이브로 받습니다.
+        n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfResetHw-Can-Reset.svg"
+             alt="일반적인 CAN IP의 hresetn, timer_rstn, resetn 구동">
+        <figcaption>파란 선은 AHB 리셋(hresetn), 초록 선은 타이머 리셋(timer_rstn), 주황 선은 CAN 기능 리셋(resetn)입니다. 버스/타이머 측과 CAN 프로토콜 코어는 각 리셋 도메인으로 분리됩니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_reset_hw:can:all</code></td><td><code>can_00_hresetn</code>, <code>can_00_resetn</code>, <code>can_00_timer_rstn</code>, <code>can_01_hresetn</code>, <code>can_01_resetn</code>, <code>can_01_timer_rstn</code>, <code>can_02_hresetn</code>, <code>can_02_resetn</code>, <code>can_02_timer_rstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:a0</code></td><td><code>can_00_hresetn</code>, <code>can_00_resetn</code>, <code>can_00_timer_rstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:a1</code></td><td><code>can_01_hresetn</code>, <code>can_01_resetn</code>, <code>can_01_timer_rstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:a2</code></td><td><code>can_02_hresetn</code>, <code>can_02_resetn</code>, <code>can_02_timer_rstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:hresetn_a</code></td><td><code>can_00_hresetn</code>, <code>can_01_hresetn</code>, <code>can_02_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:hresetn0</code></td><td><code>can_00_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:hresetn1</code></td><td><code>can_01_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:hresetn2</code></td><td><code>can_02_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:resetn_a</code></td><td><code>can_00_resetn</code>, <code>can_01_resetn</code>, <code>can_02_resetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:resetn0</code></td><td><code>can_00_resetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:resetn1</code></td><td><code>can_01_resetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:resetn2</code></td><td><code>can_02_resetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:timer_rstn_a</code></td><td><code>can_00_timer_rstn</code>, <code>can_01_timer_rstn</code>, <code>can_02_timer_rstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:timer_rstn0</code></td><td><code>can_00_timer_rstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:timer_rstn1</code></td><td><code>can_01_timer_rstn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:can:timer_rstn2</code></td><td><code>can_02_timer_rstn</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

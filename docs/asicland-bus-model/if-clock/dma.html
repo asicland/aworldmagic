@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dma — If_clock — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_clock &rsaquo; dma</nav>
+    <article>
+      <h1>dma</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_clock:clock:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_clock-dma.svg"
+             alt="dma absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>dma_[n]_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>DMA AHB clock</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="clock-drive">클럭 구동</h2>
+      <p>
+        <code>dma_[n]_hclk</code>는 DMA IP의 채널 제어와 AHB 버스 전송 전체를 구동하는 단일 클럭입니다.
+        클럭 마스터가 구동하고, DMA는 슬레이브로 받습니다.
+        n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfClock-Dma-Clock.svg"
+             alt="일반적인 DMA IP의 hclk 구동">
+        <figcaption>파란 선은 DMA AHB 클럭입니다. 채널 제어, 전송 엔진, AHB 마스터와 데이터 FIFO가 하나의 hclk 도메인에서 동작합니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_clock:dma:all</code></td><td><code>dma_00_hclk</code>, <code>dma_01_hclk</code>, <code>dma_02_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:dma:a0</code></td><td><code>dma_00_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:dma:a1</code></td><td><code>dma_01_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:dma:a2</code></td><td><code>dma_02_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:dma:hclk_a</code></td><td><code>dma_00_hclk</code>, <code>dma_01_hclk</code>, <code>dma_02_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:dma:hclk0</code></td><td><code>dma_00_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:dma:hclk1</code></td><td><code>dma_01_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:dma:hclk2</code></td><td><code>dma_02_hclk</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

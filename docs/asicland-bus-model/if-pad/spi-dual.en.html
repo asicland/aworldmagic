@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>spi_dual — If_pad — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="spi-dual.html">
+  <link rel="alternate" hreflang="en" href="spi-dual.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.en.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_pad &rsaquo; spi_dual</nav>
+    <article>
+      <h1>spi_dual</h1>
+      <p>This is the <code>asicland:if_pad:spi_dual:1.0</code> absDef. Its busType is <code>asicland:if_pad:pad:1.0</code>. This absDef extends <a href="absdef-ip.en.html"><code>asicland:if_pad:absdef_ip2:1.0</code></a>.</p>
+      <p>The table lists only wire ports whose presence is optional or required. illegal ports are omitted. Introduced by is the absDef that first declared that logical.</p>
+      <p>One pad pin is six wire ports. <code>_I</code>, <code>_OE</code>, <code>_DS</code>, <code>_PUE</code>, and <code>_PDE</code> are master <code>out</code> / slave <code>in</code>. <code>_O</code> is master <code>in</code> / slave <code>out</code>. One table row is those six ports.</p>
+      <h2 id="ports">Wire ports (inherit)</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master direction</th><th>Slave direction</th><th>Presence</th><th>Default</th><th>Introduced by</th></tr></thead>
+        <tbody>
+        <tr><td><code>spi_dual0_clk_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td><a href="absdef-ip.en.html"><code>asicland:if_pad:absdef_ip0:1.0</code></a></td></tr>
+        <tr><td><code>spi_dual0_cs_n_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td><a href="absdef-ip.en.html"><code>asicland:if_pad:absdef_ip0:1.0</code></a></td></tr>
+        <tr><td><code>spi_dual0_miso_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td><a href="absdef-ip.en.html"><code>asicland:if_pad:absdef_ip0:1.0</code></a></td></tr>
+        <tr><td><code>spi_dual0_mosi_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td><a href="absdef-ip.en.html"><code>asicland:if_pad:absdef_ip0:1.0</code></a></td></tr>
+        <tr><td><code>spi_dual1_clk_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td><a href="absdef-ip.en.html"><code>asicland:if_pad:absdef_ip1:1.0</code></a></td></tr>
+        <tr><td><code>spi_dual1_cs_n_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td><a href="absdef-ip.en.html"><code>asicland:if_pad:absdef_ip1:1.0</code></a></td></tr>
+        <tr><td><code>spi_dual1_miso_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td><a href="absdef-ip.en.html"><code>asicland:if_pad:absdef_ip1:1.0</code></a></td></tr>
+        <tr><td><code>spi_dual1_mosi_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td><a href="absdef-ip.en.html"><code>asicland:if_pad:absdef_ip1:1.0</code></a></td></tr>
+        <tr><td><code>spi_dual2_clk_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td><a href="absdef-ip.en.html"><code>asicland:if_pad:absdef_ip2:1.0</code></a></td></tr>
+        <tr><td><code>spi_dual2_cs_n_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td><a href="absdef-ip.en.html"><code>asicland:if_pad:absdef_ip2:1.0</code></a></td></tr>
+        <tr><td><code>spi_dual2_miso_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td><a href="absdef-ip.en.html"><code>asicland:if_pad:absdef_ip2:1.0</code></a></td></tr>
+        <tr><td><code>spi_dual2_mosi_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td><a href="absdef-ip.en.html"><code>asicland:if_pad:absdef_ip2:1.0</code></a></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

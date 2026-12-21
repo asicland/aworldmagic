@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="560" viewBox="0 0 860 560" role="img" aria-label="일반적인 UART IP의 presetn과 urstn 구동">
+  <rect width="860" height="560" fill="#f8fafc"/>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Reset master -->
+  <rect x="16" y="64" width="158" height="132" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="95" y="104" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1e293b">리셋 마스터</text>
+  <text x="95" y="126" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#64748b">master out</text>
+  <text x="36" y="158" font-family="Consolas, monospace" font-size="12" fill="#2563eb">presetn</text>
+  <text x="36" y="186" font-family="Consolas, monospace" font-size="12" fill="#ea580c">urstn</text>
+  <circle cx="174" cy="154" r="4" fill="#2563eb"/>
+  <circle cx="174" cy="178" r="4" fill="#ea580c"/>
+
+  <rect x="16" y="214" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="38" y="226" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">presetn  APB 레지스터 리셋</text>
+  <rect x="16" y="240" width="14" height="14" rx="2" fill="#ea580c"/>
+  <text x="38" y="252" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">urstn  동작 리셋</text>
+
+  <!-- presetn net -->
+  <line x1="178" y1="154" x2="340" y2="154" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="258" y="144" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">uart_[n]_presetn</text>
+
+  <!-- urstn net -->
+  <polyline points="178,178 308,178 308,444 340,444" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="300" y="312" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#9a3412">uart_[n]_urstn</text>
+
+  <!-- UART symbol -->
+  <rect x="340" y="16" width="502" height="528" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="591" y="42" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="16" font-weight="700" fill="#1e293b">UART IP</text>
+  <text x="591" y="62" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#64748b">slave in</text>
+
+  <text x="368" y="88" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#2563eb">presetn 도메인</text>
+  <rect x="368" y="98" width="450" height="112" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <line x1="340" y1="154" x2="368" y2="154" stroke="#2563eb" stroke-width="2"/>
+  <text x="593" y="132" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">APB 레지스터</text>
+  <text x="593" y="154" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1e293b">제어 · 상태 · 인터럽트</text>
+  <text x="593" y="176" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1e293b">보레이트 분주값 초기화</text>
+  <text x="593" y="196" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#2563eb">presetn</text>
+
+  <line x1="593" y1="210" x2="593" y2="226" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <rect x="368" y="228" width="450" height="108" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="593" y="262" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#334155">도메인 경계</text>
+  <text x="593" y="286" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1e293b">분주값 · 송신 데이터 → urstn 도메인</text>
+  <text x="593" y="310" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#1e293b">수신 상태 · 수신 데이터 → presetn 도메인</text>
+
+  <text x="368" y="358" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#ea580c">urstn 도메인</text>
+
+  <rect x="368" y="368" width="168" height="152" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <line x1="340" y1="444" x2="368" y2="444" stroke="#ea580c" stroke-width="2"/>
+  <line x1="470" y1="336" x2="470" y2="368" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+  <line x1="530" y1="368" x2="530" y2="336" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <text x="452" y="424" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#9a3412">보레이트 생성기</text>
+  <text x="452" y="448" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">카운터 · 타이밍 초기화</text>
+  <text x="452" y="470" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#ea580c">urstn</text>
+
+  <line x1="536" y1="408" x2="620" y2="408" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+  <line x1="536" y1="488" x2="620" y2="488" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+
+  <rect x="620" y="376" width="150" height="64" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="695" y="404" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#9a3412">송신 시프터</text>
+  <text x="695" y="424" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#ea580c">urstn</text>
+
+  <rect x="620" y="456" width="150" height="64" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="695" y="484" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#9a3412">수신 샘플러</text>
+  <text x="695" y="504" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#ea580c">urstn</text>
+
+  <line x1="770" y1="408" x2="842" y2="408" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+  <text x="806" y="400" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1e293b">TXD</text>
+  <line x1="842" y1="488" x2="770" y2="488" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+  <text x="806" y="480" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1e293b">RXD</text>
+</svg>

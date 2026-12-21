@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>qspi — If_pad — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_pad &rsaquo; qspi</nav>
+    <article>
+      <h1>qspi</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_pad:pad:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <p>
+        아래 VLNV version은
+        <a href="absdef-ip.html"><code>asicland:if_pad:absdef_ip2:1.0</code></a>을 extends합니다.
+        이 블록의 핀만 <code>optional</code>로 엽니다.
+        접미 의미는 <a href="overview.html#pin">패드 핀의 여섯 신호</a>에 있습니다.
+      </p>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>qspi_[n]_clk_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>QSPI 클럭 패드</td></tr>
+        <tr><td><code>qspi_[n]_cs_n_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>QSPI 칩 선택 패드</td></tr>
+        <tr><td><code>qspi_[n]_miso_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>QSPI 마스터 입력 패드</td></tr>
+        <tr><td><code>qspi_[n]_mosi_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>QSPI 마스터 출력 패드</td></tr>
+        <tr><td><code>qspi_[n]_hold_n_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>QSPI hold 패드</td></tr>
+        <tr><td><code>qspi_[n]_wp_n_{I,OE,DS,PUE,PDE,O}</code></td><td>1</td><td>out (I, OE, DS, PUE, PDE); in (O)</td><td>in (I, OE, DS, PUE, PDE); out (O)</td><td><code>optional</code></td><td><code>1&#x27;b0</code></td><td>QSPI 쓰기 보호 패드</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_pad:qspi:all</code></td><td><code>qspi_00_clk_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_00_cs_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_00_miso_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_00_mosi_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_00_hold_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_00_wp_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_clk_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_cs_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_miso_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_mosi_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_hold_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_wp_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_clk_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_cs_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_miso_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_mosi_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_hold_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_wp_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:a0</code></td><td><code>qspi_00_clk_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_00_cs_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_00_miso_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_00_mosi_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_00_hold_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_00_wp_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:a1</code></td><td><code>qspi_01_clk_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_cs_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_miso_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_mosi_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_hold_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_wp_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:a2</code></td><td><code>qspi_02_clk_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_cs_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_miso_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_mosi_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_hold_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_wp_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:clk_a</code></td><td><code>qspi_00_clk_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_clk_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_clk_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:clk0</code></td><td><code>qspi_00_clk_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:clk1</code></td><td><code>qspi_01_clk_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:clk2</code></td><td><code>qspi_02_clk_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:cs_n_a</code></td><td><code>qspi_00_cs_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_cs_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_cs_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:cs_n0</code></td><td><code>qspi_00_cs_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:cs_n1</code></td><td><code>qspi_01_cs_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:cs_n2</code></td><td><code>qspi_02_cs_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:miso_a</code></td><td><code>qspi_00_miso_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_miso_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_miso_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:miso0</code></td><td><code>qspi_00_miso_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:miso1</code></td><td><code>qspi_01_miso_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:miso2</code></td><td><code>qspi_02_miso_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:mosi_a</code></td><td><code>qspi_00_mosi_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_mosi_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_mosi_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:mosi0</code></td><td><code>qspi_00_mosi_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:mosi1</code></td><td><code>qspi_01_mosi_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:mosi2</code></td><td><code>qspi_02_mosi_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:hold_n_a</code></td><td><code>qspi_00_hold_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_hold_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_hold_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:hold_n0</code></td><td><code>qspi_00_hold_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:hold_n1</code></td><td><code>qspi_01_hold_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:hold_n2</code></td><td><code>qspi_02_hold_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:wp_n_a</code></td><td><code>qspi_00_wp_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_01_wp_n_{I,OE,DS,PUE,PDE,O}</code>, <code>qspi_02_wp_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:wp_n0</code></td><td><code>qspi_00_wp_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:wp_n1</code></td><td><code>qspi_01_wp_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        <tr><td><code>asicland:if_pad:qspi:wp_n2</code></td><td><code>qspi_02_wp_n_{I,OE,DS,PUE,PDE,O}</code></td></tr>
+        </tbody>
+      </table>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

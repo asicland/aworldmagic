@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sram — If_reset_hw — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_reset_hw &rsaquo; sram</nav>
+    <article>
+      <h1>sram</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_reset_hw:reset:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_reset_hw-sram.svg"
+             alt="sram absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>sram_[n]_hresetn</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>SRAM 시스템 버스 reset</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="reset-drive">리셋 구동</h2>
+      <p>
+        <code>sram_[n]_hresetn</code>은 SRAM 컨트롤러와 AHB 슬레이브 래퍼를 초기화하는 단일 HW 리셋입니다.
+        리셋 마스터가 구동하고, SRAM은 슬레이브로 받습니다.
+        n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfResetHw-Sram-Reset.svg"
+             alt="일반적인 SRAM IP의 hresetn 구동">
+        <figcaption>파란 선은 SRAM 시스템 버스 리셋입니다. AHB 슬레이브 래퍼와 SRAM 제어 로직이 하나의 hresetn 도메인에서 초기화됩니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_reset_hw:sram:all</code></td><td><code>sram_00_hresetn</code>, <code>sram_01_hresetn</code>, <code>sram_02_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:sram:a0</code></td><td><code>sram_00_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:sram:a1</code></td><td><code>sram_01_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:sram:a2</code></td><td><code>sram_02_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:sram:hresetn_a</code></td><td><code>sram_00_hresetn</code>, <code>sram_01_hresetn</code>, <code>sram_02_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:sram:hresetn0</code></td><td><code>sram_00_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:sram:hresetn1</code></td><td><code>sram_01_hresetn</code></td></tr>
+        <tr><td><code>asicland:if_reset_hw:sram:hresetn2</code></td><td><code>sram_02_hresetn</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

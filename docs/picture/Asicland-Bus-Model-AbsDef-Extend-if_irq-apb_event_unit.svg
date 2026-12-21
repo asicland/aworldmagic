@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" role="img" aria-label="프로젝트 전용 apb_event_unit if_irq absDef 상속">
+  <rect width="920" height="430" fill="#f8fafc"/>
+  <text x="460" y="32" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="18" font-weight="600" fill="#0f172a">프로젝트 전용 if_irq absDef 상속</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-dash" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="28" y="168" width="300" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="178" y="192" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1d4ed8">busDef</text>
+  <text x="178" y="210" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">asicland:if_irq:irq:1.0</text>
+
+  <rect x="430" y="52" width="460" height="44" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="660" y="79" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">absDef asicland:if_irq:absdef_ip:0</text>
+  <line x1="660" y1="96" x2="660" y2="112" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="430" y="114" width="460" height="44" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="660" y="141" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">absDef asicland:if_irq:absdef_ip:1</text>
+  <line x1="660" y1="158" x2="660" y2="174" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="430" y="176" width="460" height="44" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="660" y="203" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">absDef asicland:if_irq:absdef_ip:2</text>
+  <line x1="660" y1="220" x2="660" y2="236" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="430" y="238" width="460" height="44" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="660" y="265" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#713f12">absDef asicland:if_irq:absdef_last:1.0</text>
+  <line x1="660" y1="282" x2="660" y2="298" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="430" y="300" width="460" height="56" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="660" y="324" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#15803d">프로젝트 absDef</text>
+  <text x="660" y="344" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">aignacio:riscv_soc:apb_event_unit:if_irq</text>
+
+  <path d="M328 196 H390 V328 H428" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow-dash)"/>
+  <text x="352" y="188" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1d4ed8">busType</text>
+
+  <text x="460" y="400" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#475569">실선 화살표는 extends 상속, 점선은 busType 참조입니다.</text>
+</svg>

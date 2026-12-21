@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dma — If_irq — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_irq &rsaquo; dma</nav>
+    <article>
+      <h1>dma</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_irq:irq:1.0</code></p>
+
+      <h2 id="extends">Inheritance</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-AbsDef-Extend-if_irq-dma.svg"
+             alt="dma absDef extends 관계">
+        <figcaption>화살표는 부모에서 자식으로 상속입니다.</figcaption>
+      </figure>
+
+      <h2 id="ports">Inherited logical ports</h2>
+      <table>
+        <thead><tr><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td><code>dma_[n]</code></td><td>1</td><td>out</td><td>in</td><td><code>required</code></td><td><code>1&#x27;b0</code></td><td>DMA 전송 완료·오류 인터럽트</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="irq-drive">인터럽트 구동</h2>
+      <p>
+        <code>dma_[n]</code>은 DMA 채널의 전송 완료(Done)와 AHB 버스 오류(Error) 이벤트를 상태·마스크 레지스터로 통합해 출력하는 단일 인터럽트입니다.
+        DMA IP가 마스터(<code>master out</code>)로 구동하고, CPU/NVIC(또는 인터럽트 컨트롤러)가 슬레이브(<code>slave in</code>)로 받습니다.
+        n은 00, 01, 02입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../../picture/Asicland-Bus-Model-IfIrq-Dma-Irq.svg"
+             alt="일반적인 DMA IP의 인터럽트 구동">
+        <figcaption>파란 선은 DMA 인터럽트(dma_[n])입니다. 채널별 전송 완료·버스 오류 이벤트가 마스크·상태 레지스터를 거쳐 CPU/NVIC로 전달됩니다.</figcaption>
+      </figure>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_irq:dma:all</code></td><td><code>dma_00</code>, <code>dma_01</code>, <code>dma_02</code></td></tr>
+        <tr><td><code>asicland:if_irq:dma:a0</code></td><td><code>dma_00</code></td></tr>
+        <tr><td><code>asicland:if_irq:dma:a1</code></td><td><code>dma_01</code></td></tr>
+        <tr><td><code>asicland:if_irq:dma:a2</code></td><td><code>dma_02</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

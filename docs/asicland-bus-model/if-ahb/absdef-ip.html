@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>absdef_ip[n] — If_ahb — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_ahb &rsaquo; absdef_ip[n]</nav>
+    <article>
+      <h1>absdef_ip[n]</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_ahb:ahb:1.0</code></p>
+
+      <h2 id="ports">Abstract logical ports</h2>
+      <table>
+        <thead><tr><th>Peri</th><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td rowspan="13"><a href="ahb3lite.html">ahb3lite</a></td><td><code>ahb3lite_[n]_HSEL</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>슬레이브 선택 신호</td></tr>
+        <tr><td><code>ahb3lite_[n]_HADDR</code></td><td>32</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>32-bit 주소 버스</td></tr>
+        <tr><td><code>ahb3lite_[n]_HWDATA</code></td><td>32</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>32-bit 쓰기 데이터 버스</td></tr>
+        <tr><td><code>ahb3lite_[n]_HRDATA</code></td><td>32</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>32-bit 읽기 데이터 버스</td></tr>
+        <tr><td><code>ahb3lite_[n]_HWRITE</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>전송 방향 (1: 쓰기, 0: 읽기)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HSIZE</code></td><td>3</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>전송 크기 (Byte, Halfword, Word 등)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HBURST</code></td><td>3</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>버스트 유형 (SINGLE, INCR, WRAP 등)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HPROT</code></td><td>4</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>보호 제어 (Instruction/Data, Privileged 등)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HTRANS</code></td><td>2</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>전송 유형 (IDLE, BUSY, NONSEQ, SEQ)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HMASTLOCK</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>잠금 전송 표시 (Locked transfer)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HREADY</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>이전 전송 완료 입력 (버스 전역 Ready)</td></tr>
+        <tr><td><code>ahb3lite_[n]_HREADYOUT</code></td><td>1</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>슬레이브 전송 완료 출력</td></tr>
+        <tr><td><code>ahb3lite_[n]_HRESP</code></td><td>1</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>전송 응답 (0: OKAY, 1: ERROR)</td></tr>
+        <tr><td rowspan="17"><a href="ahb5.html">ahb5</a></td><td><code>ahb5_[n]_HSEL</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>슬레이브 선택 신호</td></tr>
+        <tr><td><code>ahb5_[n]_HADDR</code></td><td>32</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>32-bit 주소 버스</td></tr>
+        <tr><td><code>ahb5_[n]_HWDATA</code></td><td>32</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>32-bit 쓰기 데이터 버스</td></tr>
+        <tr><td><code>ahb5_[n]_HRDATA</code></td><td>32</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>32-bit 읽기 데이터 버스</td></tr>
+        <tr><td><code>ahb5_[n]_HWRITE</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>전송 방향 (1: 쓰기, 0: 읽기)</td></tr>
+        <tr><td><code>ahb5_[n]_HSIZE</code></td><td>3</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>전송 크기 (Byte, Halfword, Word 등)</td></tr>
+        <tr><td><code>ahb5_[n]_HBURST</code></td><td>3</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>버스트 유형 (SINGLE, INCR, WRAP 등)</td></tr>
+        <tr><td><code>ahb5_[n]_HPROT</code></td><td>7</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>확장 보호 제어 (HPROT[6:0], Extended Memory Types)</td></tr>
+        <tr><td><code>ahb5_[n]_HTRANS</code></td><td>2</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>전송 유형 (IDLE, BUSY, NONSEQ, SEQ)</td></tr>
+        <tr><td><code>ahb5_[n]_HMASTLOCK</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>잠금 전송 표시 (Locked transfer)</td></tr>
+        <tr><td><code>ahb5_[n]_HREADY</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>이전 전송 완료 입력 (버스 전역 Ready)</td></tr>
+        <tr><td><code>ahb5_[n]_HREADYOUT</code></td><td>1</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>슬레이브 전송 완료 출력</td></tr>
+        <tr><td><code>ahb5_[n]_HRESP</code></td><td>1</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>전송 응답 (0: OKAY, 1: ERROR)</td></tr>
+        <tr><td><code>ahb5_[n]_HNONSEC</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>보안 상태 표시 (0: Secure, 1: Non-secure, TrustZone)</td></tr>
+        <tr><td><code>ahb5_[n]_HEXCL</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>배타적 전송 요청 (Exclusive transfer)</td></tr>
+        <tr><td><code>ahb5_[n]_HMASTER</code></td><td>4</td><td>out</td><td>in</td><td><code>illegal</code></td><td></td><td>마스터 식별자 (Exclusive 모니터 구분용 Master ID)</td></tr>
+        <tr><td><code>ahb5_[n]_HEXOKAY</code></td><td>1</td><td>in</td><td>out</td><td><code>illegal</code></td><td></td><td>배타적 전송 응답 (1: Exclusive 성공, 0: 실패)</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_ahb:absdef_ip:0</code></td><td><code>ahb3lite_00_HSEL</code>, <code>ahb3lite_00_HADDR</code>, <code>ahb3lite_00_HWDATA</code>, <code>ahb3lite_00_HRDATA</code>, <code>ahb3lite_00_HWRITE</code>, <code>ahb3lite_00_HSIZE</code>, <code>ahb3lite_00_HBURST</code>, <code>ahb3lite_00_HPROT</code>, <code>ahb3lite_00_HTRANS</code>, <code>ahb3lite_00_HMASTLOCK</code>, <code>ahb3lite_00_HREADY</code>, <code>ahb3lite_00_HREADYOUT</code>, <code>ahb3lite_00_HRESP</code>, <code>ahb5_00_HSEL</code>, <code>ahb5_00_HADDR</code>, <code>ahb5_00_HWDATA</code>, <code>ahb5_00_HRDATA</code>, <code>ahb5_00_HWRITE</code>, <code>ahb5_00_HSIZE</code>, <code>ahb5_00_HBURST</code>, <code>ahb5_00_HPROT</code>, <code>ahb5_00_HTRANS</code>, <code>ahb5_00_HMASTLOCK</code>, <code>ahb5_00_HREADY</code>, <code>ahb5_00_HREADYOUT</code>, <code>ahb5_00_HRESP</code>, <code>ahb5_00_HNONSEC</code>, <code>ahb5_00_HEXCL</code>, <code>ahb5_00_HMASTER</code>, <code>ahb5_00_HEXOKAY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:absdef_ip:1</code></td><td><code>ahb3lite_01_HSEL</code>, <code>ahb3lite_01_HADDR</code>, <code>ahb3lite_01_HWDATA</code>, <code>ahb3lite_01_HRDATA</code>, <code>ahb3lite_01_HWRITE</code>, <code>ahb3lite_01_HSIZE</code>, <code>ahb3lite_01_HBURST</code>, <code>ahb3lite_01_HPROT</code>, <code>ahb3lite_01_HTRANS</code>, <code>ahb3lite_01_HMASTLOCK</code>, <code>ahb3lite_01_HREADY</code>, <code>ahb3lite_01_HREADYOUT</code>, <code>ahb3lite_01_HRESP</code>, <code>ahb5_01_HSEL</code>, <code>ahb5_01_HADDR</code>, <code>ahb5_01_HWDATA</code>, <code>ahb5_01_HRDATA</code>, <code>ahb5_01_HWRITE</code>, <code>ahb5_01_HSIZE</code>, <code>ahb5_01_HBURST</code>, <code>ahb5_01_HPROT</code>, <code>ahb5_01_HTRANS</code>, <code>ahb5_01_HMASTLOCK</code>, <code>ahb5_01_HREADY</code>, <code>ahb5_01_HREADYOUT</code>, <code>ahb5_01_HRESP</code>, <code>ahb5_01_HNONSEC</code>, <code>ahb5_01_HEXCL</code>, <code>ahb5_01_HMASTER</code>, <code>ahb5_01_HEXOKAY</code></td></tr>
+        <tr><td><code>asicland:if_ahb:absdef_ip:2</code></td><td><code>ahb3lite_02_HSEL</code>, <code>ahb3lite_02_HADDR</code>, <code>ahb3lite_02_HWDATA</code>, <code>ahb3lite_02_HRDATA</code>, <code>ahb3lite_02_HWRITE</code>, <code>ahb3lite_02_HSIZE</code>, <code>ahb3lite_02_HBURST</code>, <code>ahb3lite_02_HPROT</code>, <code>ahb3lite_02_HTRANS</code>, <code>ahb3lite_02_HMASTLOCK</code>, <code>ahb3lite_02_HREADY</code>, <code>ahb3lite_02_HREADYOUT</code>, <code>ahb3lite_02_HRESP</code>, <code>ahb5_02_HSEL</code>, <code>ahb5_02_HADDR</code>, <code>ahb5_02_HWDATA</code>, <code>ahb5_02_HRDATA</code>, <code>ahb5_02_HWRITE</code>, <code>ahb5_02_HSIZE</code>, <code>ahb5_02_HBURST</code>, <code>ahb5_02_HPROT</code>, <code>ahb5_02_HTRANS</code>, <code>ahb5_02_HMASTLOCK</code>, <code>ahb5_02_HREADY</code>, <code>ahb5_02_HREADYOUT</code>, <code>ahb5_02_HRESP</code>, <code>ahb5_02_HNONSEC</code>, <code>ahb5_02_HEXCL</code>, <code>ahb5_02_HMASTER</code>, <code>ahb5_02_HEXOKAY</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

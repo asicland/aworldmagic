@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620" role="img" aria-label="riscv_soc if_apb_w if_apb_r interconnection">
+  <rect width="980" height="620" fill="#f8fafc"/>
+  <text x="490" y="32" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="18" font-weight="600" fill="#0f172a">riscv_soc if_apb_w / if_apb_r interconnection</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="24" y="56" width="280" height="92" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="164" y="80" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#14532d">ahb_to_apb.if_apb_w (master)</text>
+  <text x="164" y="102" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#166534">aignacio:riscv_soc:</text>
+  <text x="164" y="120" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#166534">ahb_to_apb:if_apb_w</text>
+  <text x="164" y="138" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#166534">PWRITE PWDATA PENABLE PADDR</text>
+
+  <rect x="350" y="56" width="280" height="92" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="490" y="84" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#9a3412">apb_bus.paddr (slave)</text>
+  <text x="490" y="108" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#9a3412">asicland:if_apb:apb3:PADDR0</text>
+  <text x="490" y="128" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#9a3412">apb3_00_PADDR &lt;- MST_PADDR</text>
+
+  <rect x="676" y="56" width="280" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="816" y="80" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">slave if_apb_w</text>
+  <text x="816" y="102" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#1e40af">gpio uart timer</text>
+  <text x="816" y="120" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#1e40af">event_unit rst_ctrl</text>
+  <text x="816" y="138" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#1e40af">ahb_to_apb:if_apb_w</text>
+
+  <line x1="304" y1="90" x2="348" y2="90" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="304" y1="118" x2="674" y2="118" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="490" y="168" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#475569">apb_if_apb_w : PADDR는 mux에도, 나머지 쓰기 신호는 슬레이브에 방송</text>
+
+  <rect x="24" y="200" width="280" height="92" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="164" y="224" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#14532d">ahb_to_apb.if_apb_r (master)</text>
+  <text x="164" y="246" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#166534">aignacio:riscv_soc:</text>
+  <text x="164" y="264" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#166534">ahb_to_apb:if_apb_r</text>
+  <text x="164" y="282" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#166534">PSEL PRDATA PREADY PSLVERR</text>
+
+  <rect x="350" y="200" width="280" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="490" y="228" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">apb_bus.if_apb_r (slave)</text>
+  <text x="490" y="252" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#1e40af">aignacio:riscv_soc:</text>
+  <text x="490" y="270" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#1e40af">ahb_to_apb:if_apb_r</text>
+
+  <line x1="304" y1="246" x2="348" y2="246" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="490" y="312" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#475569">apb_mst_if_apb_r</text>
+
+  <rect x="24" y="340" width="280" height="200" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="164" y="366" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#14532d">apb_bus.slvN_if_apb_r (master)</text>
+  <text x="164" y="390" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#166534">aignacio:riscv_soc:apb_bus:if_apb_r</text>
+  <text x="44" y="422" font-family="Consolas, monospace" font-size="12" fill="#166534">slv0_if_apb_r -&gt; gpio</text>
+  <text x="44" y="446" font-family="Consolas, monospace" font-size="12" fill="#166534">slv1_if_apb_r -&gt; apb_uart</text>
+  <text x="44" y="470" font-family="Consolas, monospace" font-size="12" fill="#166534">slv2_if_apb_r -&gt; apb_timer</text>
+  <text x="44" y="494" font-family="Consolas, monospace" font-size="12" fill="#166534">slv3_if_apb_r -&gt; apb_event_unit</text>
+  <text x="44" y="518" font-family="Consolas, monospace" font-size="12" fill="#166534">slv4_if_apb_r -&gt; rst_ctrl</text>
+
+  <rect x="350" y="340" width="606" height="200" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="653" y="366" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">slave if_apb_r</text>
+  <text x="653" y="390" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#1e40af">aignacio:riscv_soc:apb_bus:if_apb_r</text>
+  <text x="374" y="422" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">gpio.if_apb_r</text>
+  <text x="374" y="446" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">apb_uart.if_apb_r</text>
+  <text x="374" y="470" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">apb_timer.if_apb_r</text>
+  <text x="374" y="494" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">apb_event_unit.if_apb_r</text>
+  <text x="374" y="518" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">rst_ctrl.if_apb_r</text>
+  <text x="620" y="422" font-family="Consolas, monospace" font-size="12" fill="#1e40af">apb_slv0_gpio_if_apb_r</text>
+  <text x="620" y="446" font-family="Consolas, monospace" font-size="12" fill="#1e40af">apb_slv1_apb_uart_if_apb_r</text>
+  <text x="620" y="470" font-family="Consolas, monospace" font-size="12" fill="#1e40af">apb_slv2_apb_timer_if_apb_r</text>
+  <text x="620" y="494" font-family="Consolas, monospace" font-size="12" fill="#1e40af">apb_slv3_apb_event_unit_if_apb_r</text>
+  <text x="620" y="518" font-family="Consolas, monospace" font-size="12" fill="#1e40af">apb_slv4_rst_ctrl_if_apb_r</text>
+
+  <line x1="304" y1="440" x2="348" y2="440" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="490" y="572" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#475569">slv_addr / slv_mask는 ad-hoc로 유지합니다. bridge PPROT / PSTRB는 portMap하지 않습니다.</text>
+  <text x="490" y="596" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" fill="#475569">gpio / uart / timer / event의 물리 PADDR 폭은 16이고, 논리 폭은 32입니다.</text>
+</svg>

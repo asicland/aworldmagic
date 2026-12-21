@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>absdef_ip[n] — If_clock — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+  <link rel="alternate" hreflang="ko" href="absdef-ip.html">
+  <link rel="alternate" hreflang="en" href="absdef-ip.en.html">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; Asicland Bus Model &rsaquo; If_clock &rsaquo; absdef_ip[n]</nav>
+    <article>
+      <h1>absdef_ip[n]</h1>
+
+      <h2 id="reference-bus">Reference BusDefinition</h2>
+      <p><code>asicland:if_clock:clock:1.0</code></p>
+
+      <h2 id="ports">Abstrace logical ports</h2>
+      <table>
+        <thead><tr><th>Peri</th><th>Logical</th><th>Width</th><th>Master<br>Direction</th><th>Slave<br>Direction</th><th>Presence</th><th>Default</th><th>Desc</th></tr></thead>
+        <tbody>
+        <tr><td rowspan="2"><a href="system.html">system</a></td><td><code>system_[n]_main_clk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>시스템 메인 clock</td></tr>
+        <tr><td><code>system_[n]_sync_clk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>시스템 동기화 clock</td></tr>
+        <tr><td rowspan="4"><a href="cpu.html">cpu</a></td><td><code>cpu_[n]_fclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>CPU 프리러닝 clock</td></tr>
+        <tr><td><code>cpu_[n]_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>CPU AHB clock</td></tr>
+        <tr><td><code>cpu_[n]_ahb_bus_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>AHB 버스 clock</td></tr>
+        <tr><td><code>cpu_[n]_apb_ss_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>APB 서브시스템 clock</td></tr>
+        <tr><td><a href="sfr.html">sfr</a></td><td><code>sfr_[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>SFR APB register clock</td></tr>
+        <tr><td rowspan="2"><a href="uart.html">uart</a></td><td><code>uart_[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>APB Register Clock</td></tr>
+        <tr><td><code>uart_[n]_uclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>동작 Clock</td></tr>
+        <tr><td rowspan="2"><a href="gpio.html">gpio</a></td><td><code>gpio_[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>GPIO APB clock</td></tr>
+        <tr><td><code>gpio_[n]_extclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>GPIO 외부 clock</td></tr>
+        <tr><td rowspan="2"><a href="qspi.html">qspi</a></td><td><code>qspi_[n]_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>QSPI AHB clock</td></tr>
+        <tr><td><code>qspi_[n]_sclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>QSPI SPI 시리얼 clock</td></tr>
+        <tr><td rowspan="2"><a href="spi-dual.html">spi_dual</a></td><td><code>spi_dual_[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>SPI APB clock</td></tr>
+        <tr><td><code>spi_dual_[n]_sclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>SPI 시리얼 clock</td></tr>
+        <tr><td rowspan="3"><a href="timer.html">timer</a></td><td><code>timer_[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>타이머 동작용 PCLK</td></tr>
+        <tr><td><code>timer_[n]_pclkg</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>게이트된 PCLK</td></tr>
+        <tr><td><code>timer_[n]_extin</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>외부 입력 clock</td></tr>
+        <tr><td><a href="dma.html">dma</a></td><td><code>dma_[n]_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>DMA AHB clock</td></tr>
+        <tr><td><a href="sram.html">sram</a></td><td><code>sram_[n]_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>SRAM 시스템 버스 clock</td></tr>
+        <tr><td rowspan="2"><a href="wdt.html">wdt</a></td><td><code>wdt_[n]_pclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>워치독 APB clock</td></tr>
+        <tr><td><code>wdt_[n]_wdogclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>워치독 카운터 clock</td></tr>
+        <tr><td rowspan="3"><a href="can.html">can</a></td><td><code>can_[n]_clk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>CAN 기능 clock</td></tr>
+        <tr><td><code>can_[n]_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>CAN AHB clock</td></tr>
+        <tr><td><code>can_[n]_timer_hclk</code></td><td>1</td><td>out</td><td>in</td><td><code>illegal</code></td><td><code>1&#x27;b0</code></td><td>CAN 타이머 clock</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="vlnv">VLNV</h2>
+      <table>
+        <thead><tr><th>VLNV</th><th>Logical ports</th></tr></thead>
+        <tbody>
+        <tr><td><code>asicland:if_clock:absdef_ip:0</code></td><td><code>system_00_main_clk</code>, <code>system_00_sync_clk</code>, <code>cpu_00_fclk</code>, <code>cpu_00_hclk</code>, <code>cpu_00_ahb_bus_hclk</code>, <code>cpu_00_apb_ss_hclk</code>, <code>sfr_00_pclk</code>, <code>uart_00_pclk</code>, <code>uart_00_uclk</code>, <code>gpio_00_pclk</code>, <code>gpio_00_extclk</code>, <code>qspi_00_hclk</code>, <code>qspi_00_sclk</code>, <code>spi_dual_00_pclk</code>, <code>spi_dual_00_sclk</code>, <code>timer_00_pclk</code>, <code>timer_00_pclkg</code>, <code>timer_00_extin</code>, <code>dma_00_hclk</code>, <code>sram_00_hclk</code>, <code>wdt_00_pclk</code>, <code>wdt_00_wdogclk</code>, <code>can_00_clk</code>, <code>can_00_hclk</code>, <code>can_00_timer_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:absdef_ip:1</code></td><td><code>system_01_main_clk</code>, <code>system_01_sync_clk</code>, <code>cpu_01_fclk</code>, <code>cpu_01_hclk</code>, <code>cpu_01_ahb_bus_hclk</code>, <code>cpu_01_apb_ss_hclk</code>, <code>sfr_01_pclk</code>, <code>uart_01_pclk</code>, <code>uart_01_uclk</code>, <code>gpio_01_pclk</code>, <code>gpio_01_extclk</code>, <code>qspi_01_hclk</code>, <code>qspi_01_sclk</code>, <code>spi_dual_01_pclk</code>, <code>spi_dual_01_sclk</code>, <code>timer_01_pclk</code>, <code>timer_01_pclkg</code>, <code>timer_01_extin</code>, <code>dma_01_hclk</code>, <code>sram_01_hclk</code>, <code>wdt_01_pclk</code>, <code>wdt_01_wdogclk</code>, <code>can_01_clk</code>, <code>can_01_hclk</code>, <code>can_01_timer_hclk</code></td></tr>
+        <tr><td><code>asicland:if_clock:absdef_ip:2</code></td><td><code>system_02_main_clk</code>, <code>system_02_sync_clk</code>, <code>cpu_02_fclk</code>, <code>cpu_02_hclk</code>, <code>cpu_02_ahb_bus_hclk</code>, <code>cpu_02_apb_ss_hclk</code>, <code>sfr_02_pclk</code>, <code>uart_02_pclk</code>, <code>uart_02_uclk</code>, <code>gpio_02_pclk</code>, <code>gpio_02_extclk</code>, <code>qspi_02_hclk</code>, <code>qspi_02_sclk</code>, <code>spi_dual_02_pclk</code>, <code>spi_dual_02_sclk</code>, <code>timer_02_pclk</code>, <code>timer_02_pclkg</code>, <code>timer_02_extin</code>, <code>dma_02_hclk</code>, <code>sram_02_hclk</code>, <code>wdt_02_pclk</code>, <code>wdt_02_wdogclk</code>, <code>can_02_clk</code>, <code>can_02_hclk</code>, <code>can_02_timer_hclk</code></td></tr>
+        </tbody>
+      </table>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-18</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122104"></script>
+</body>
+</html>

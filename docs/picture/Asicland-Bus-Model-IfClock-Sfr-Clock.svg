@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340" role="img" aria-label="일반적인 SFR IP의 pclk 구동">
+  <rect width="860" height="340" fill="#f8fafc"/>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Clock master -->
+  <rect x="16" y="64" width="158" height="108" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="95" y="102" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1e293b">클럭 마스터</text>
+  <text x="95" y="124" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#64748b">master out</text>
+  <text x="36" y="154" font-family="Consolas, monospace" font-size="12" fill="#2563eb">pclk</text>
+  <circle cx="174" cy="150" r="4" fill="#2563eb"/>
+
+  <rect x="16" y="192" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="38" y="204" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">pclk  SFR APB 레지스터 클럭</text>
+
+  <!-- pclk net -->
+  <line x1="178" y1="150" x2="340" y2="150" stroke="#2563eb" stroke-width="2"/>
+  <text x="258" y="140" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">sfr_[n]_pclk</text>
+
+  <!-- SFR symbol -->
+  <rect x="340" y="16" width="502" height="308" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="591" y="42" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="16" font-weight="700" fill="#1e293b">SFR IP</text>
+  <text x="591" y="62" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#64748b">slave in</text>
+
+  <polygon points="340,142 356,150 340,158" fill="#2563eb"/>
+
+  <text x="368" y="88" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#2563eb">pclk 도메인 (단일 클럭)</text>
+  <rect x="368" y="98" width="450" height="202" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <line x1="356" y1="150" x2="368" y2="150" stroke="#2563eb" stroke-width="2"/>
+
+  <rect x="388" y="122" width="180" height="154" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="478" y="166" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">APB 슬레이브</text>
+  <text x="478" y="190" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">주소 디코드</text>
+  <text x="478" y="210" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">읽기 · 쓰기 제어</text>
+  <text x="478" y="252" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#2563eb">pclk</text>
+
+  <line x1="568" y1="199" x2="618" y2="199" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <rect x="618" y="122" width="180" height="154" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="708" y="166" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">SFR 레지스터 뱅크</text>
+  <text x="708" y="190" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">시스템 제어 · 설정</text>
+  <text x="708" y="210" text-anchor="middle" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="12" fill="#1e293b">상태 · 구성 레지스터</text>
+  <text x="708" y="252" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#2563eb">pclk</text>
+</svg>

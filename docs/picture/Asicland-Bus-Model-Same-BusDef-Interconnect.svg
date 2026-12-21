@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="720" viewBox="0 0 980 720" role="img" aria-label="같은 busDef이면 absDef가 달라도 interconnection되고, Verilog Generate는 이름이 같은 논리 포트의 물리 포트만 연결합니다">
+  <rect width="980" height="720" fill="#f8fafc"/>
+  <text x="490" y="34" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#0f172a">같은 busDef, 다른 absDef interconnection</text>
+  <text x="490" y="58" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">예: AHB3-Lite. 전체 신호 인터페이스와 HADDR만 연 인터페이스를 연결합니다.</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="270" y="74" width="440" height="50" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="490" y="95" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1e3a8a">공통 busDef</text>
+  <text x="490" y="114" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#1e40af">asicland:if_ahb:ahb:1.0</text>
+
+  <line x1="330" y1="124" x2="190" y2="156" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="650" y1="124" x2="790" y2="156" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="20" y="164" width="330" height="292" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="185" y="192" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#14532d">전체 신호 인터페이스</text>
+  <text x="185" y="214" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#166534">absDef ahb3lite:a0</text>
+  <text x="40" y="242" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#78716c">물리 포트</text>
+  <text x="158" y="242" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#78716c">논리 포트</text>
+  <text x="258" y="242" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#78716c">presence</text>
+
+  <rect x="36" y="252" width="298" height="36" rx="6" fill="#f0fdf4"/>
+  <text x="48" y="275" font-family="Consolas, monospace" font-size="13" fill="#1e293b">haddr_o</text>
+  <text x="158" y="275" font-family="Consolas, monospace" font-size="13" fill="#1e293b">HADDR</text>
+  <text x="258" y="275" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#15803d">required</text>
+
+  <rect x="36" y="294" width="298" height="36" rx="6" fill="#f8fafc"/>
+  <text x="48" y="317" font-family="Consolas, monospace" font-size="13" fill="#1e293b">hwdata_o</text>
+  <text x="158" y="317" font-family="Consolas, monospace" font-size="13" fill="#1e293b">HWDATA</text>
+  <text x="258" y="317" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#15803d">required</text>
+
+  <rect x="36" y="336" width="298" height="36" rx="6" fill="#f8fafc"/>
+  <text x="48" y="359" font-family="Consolas, monospace" font-size="13" fill="#1e293b">hrdata_i</text>
+  <text x="158" y="359" font-family="Consolas, monospace" font-size="13" fill="#1e293b">HRDATA</text>
+  <text x="258" y="359" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#15803d">required</text>
+
+  <rect x="36" y="378" width="298" height="36" rx="6" fill="#f8fafc"/>
+  <text x="48" y="401" font-family="Consolas, monospace" font-size="13" fill="#1e293b">hready_i</text>
+  <text x="158" y="401" font-family="Consolas, monospace" font-size="13" fill="#1e293b">HREADY</text>
+  <text x="258" y="401" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#15803d">required</text>
+
+  <text x="185" y="438" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#166534">보이는 신호는 일부입니다</text>
+
+  <rect x="378" y="214" width="224" height="192" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="490" y="244" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#9a3412">Design</text>
+  <text x="490" y="268" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#c2410c">interconnection</text>
+  <text x="490" y="300" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="13" fill="#9a3412">같은 busDef</text>
+  <text x="490" y="320" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="13" fill="#9a3412">다른 absDef</text>
+  <text x="490" y="340" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="13" fill="#9a3412">연결 가능</text>
+  <text x="490" y="372" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#c2410c">일치 논리 포트</text>
+  <text x="490" y="392" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="600" fill="#9a3412">HADDR</text>
+
+  <line x1="350" y1="270" x2="376" y2="270" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <line x1="602" y1="270" x2="628" y2="270" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+  <rect x="630" y="164" width="330" height="292" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="795" y="192" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#1e3a8a">신호별 인터페이스</text>
+  <text x="795" y="214" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1e40af">absDef ahb3lite:HADDR0</text>
+  <text x="650" y="242" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#78716c">물리 포트</text>
+  <text x="768" y="242" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#78716c">논리 포트</text>
+  <text x="868" y="242" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#78716c">presence</text>
+
+  <rect x="646" y="252" width="298" height="36" rx="6" fill="#eff6ff"/>
+  <text x="658" y="275" font-family="Consolas, monospace" font-size="13" fill="#1e293b">addr_in</text>
+  <text x="768" y="275" font-family="Consolas, monospace" font-size="13" fill="#1e293b">HADDR</text>
+  <text x="868" y="275" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#15803d">required</text>
+
+  <rect x="646" y="294" width="298" height="36" rx="6" fill="#f8fafc"/>
+  <text x="658" y="317" font-family="Consolas, monospace" font-size="13" fill="#94a3b8">—</text>
+  <text x="768" y="317" font-family="Consolas, monospace" font-size="13" fill="#64748b">HWDATA</text>
+  <text x="868" y="317" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#b91c1c">illegal</text>
+
+  <rect x="646" y="336" width="298" height="36" rx="6" fill="#f8fafc"/>
+  <text x="658" y="359" font-family="Consolas, monospace" font-size="13" fill="#94a3b8">—</text>
+  <text x="768" y="359" font-family="Consolas, monospace" font-size="13" fill="#64748b">HRDATA</text>
+  <text x="868" y="359" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#b91c1c">illegal</text>
+
+  <rect x="646" y="378" width="298" height="36" rx="6" fill="#f8fafc"/>
+  <text x="658" y="401" font-family="Consolas, monospace" font-size="13" fill="#94a3b8">—</text>
+  <text x="768" y="401" font-family="Consolas, monospace" font-size="13" fill="#64748b">HREADY</text>
+  <text x="868" y="401" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#b91c1c">illegal</text>
+
+  <text x="795" y="438" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#1e40af">illegal 포트는 연결하지 않습니다</text>
+
+  <rect x="20" y="476" width="940" height="208" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="490" y="506" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#4c1d95">Verilog Generate</text>
+  <text x="490" y="530" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="13" fill="#5b21b6">양쪽에서 이름이 일치하는 논리 포트를 찾아, 그 논리 포트에 매핑된 물리 포트끼리 연결합니다.</text>
+
+  <rect x="48" y="552" width="200" height="52" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="148" y="574" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#14532d">haddr_o</text>
+  <text x="148" y="592" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="11" fill="#166534">전체 신호 쪽 물리 포트</text>
+
+  <line x1="248" y1="578" x2="392" y2="578" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <text x="320" y="568" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1d4ed8">HADDR</text>
+
+  <rect x="400" y="552" width="180" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="490" y="574" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">addr_in</text>
+  <text x="490" y="592" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="11" fill="#1e40af">신호별 쪽 물리 포트</text>
+
+  <rect x="620" y="552" width="312" height="96" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="776" y="578" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#475569">이 interconnection에서는 배선 없음</text>
+  <text x="776" y="602" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#64748b">hwdata_o  hrdata_i  hready_i</text>
+  <text x="776" y="624" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">오른쪽에 같은 논리 이름이 없습니다</text>
+
+  <text x="490" y="706" text-anchor="middle" font-family="Malgun Gothic, Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">부모 absDef에서 논리 포트 이름을 맞춰 두면, 전체 신호와 신호별 인터페이스를 연결해도 원하는 물리 신호만 배선됩니다.</text>
+</svg>

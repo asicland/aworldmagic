@@ -81,6 +81,16 @@ namespace AL_MainWindow
 				 */
 				void FlushVisiblePanel();
 
+				/*!
+				 * Paint the dock and its panel immediately when the dock is visible.
+				 * Added: 18.12.2026
+				 *
+				 * The first tear-off component selection shows this dock while the frameless
+				 * main window is inactive. repaint() on both the dock and the panel flushes
+				 * that first show without waiting for WM_PAINT.
+				 */
+				void FlushShownDock();
+
 				virtual QSharedPointer<QWidget> CreateWidget(QWidget* parent) = 0;
 
 			private slots:

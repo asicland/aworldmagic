@@ -9,6 +9,42 @@
 #include <UI/HWDesign/HWDesignDiagram.h>
 #include <UI/HWDesign/HWComponentItem.h>
 
+namespace
+{
+	namespace Local
+	{
+		//-----
+		// Function: RepaintRightToolBar()
+		// Date: 18.12.2026
+		// Paint the main-window right toolbar after a tear-off selection checks its icon.
+		//-----
+		void RepaintRightToolBar(QWidget* mainWindow)
+		{
+			if (mainWindow == nullptr)
+			{
+				return;
+			}
+
+			QToolBar* rightToolBar = mainWindow->findChild<QToolBar*>(QStringLiteral("AwmRightToolBar"));
+			if (rightToolBar == nullptr)
+			{
+				return;
+			}
+
+			rightToolBar->repaint();
+			// QToolBar places the QML view under an internal layout widget. Added: 18.12.2026
+			const QList<QWidget*> toolBarChildren = rightToolBar->findChildren<QWidget*>();
+			for (QWidget* child : toolBarChildren)
+			{
+				if (child != nullptr && child->isVisible())
+				{
+					child->repaint();
+				}
+			}
+		}
+	}
+}
+
 namespace AL_MainWindow
 {
 	namespace DockWidget
@@ -160,12 +196,17 @@ namespace AL_MainWindow
 				QSharedPointer<AL_IPXACTModels::Design> containingDesign = designDiagram->getDesign();
 				_Widget->setComponentInstance(component, hwDesignWidget->getEditProvider(), containingDesign, designDiagram->getDesignConfiguration(), hwDesignWidget->getOpenViewName());
 
+				// Changed: 18.12.2026 — A tear-off click shows this dock even when every right
+				// dock is still hidden, then repaints the dock and AwmRightToolBar. The
+				// frameless main window is inactive, so update() is not painted.
 				// Changed: 15.09.2026 — RequestChecked alone no longer shows docks (QML does not
 				// re-emit DesignButtonChecked); ActionChecked drives Base mutual-exclusive dock visibility.
 				// Changed: 15.09.2026 — Auto-show only when a Right dock is already visible;
 				// otherwise update exclusive icons only.
+				// True when the selected instance is on a tear-off HW Design. Added: 18.12.2026
+				const bool selectionFromTearOff = hwDesignWidget->window() != GetMainWnd();
 				emit AwmSignal::GetInst()->signalMenuRequestChecked(this->GetMenuId(), true, 0);
-				if (Base::IsAnyDockVisible())
+				if (selectionFromTearOff || Base::IsAnyDockVisible())
 				{
 					emit AwmSignal::GetInst()->signalMenuActionChecked(this->GetMenuId());
 				}
@@ -174,8 +215,17 @@ namespace AL_MainWindow
 					Base::UncheckOtherIcons(this->GetMenuId());
 				}
 
+				// Changed: 18.12.2026 — Tear-off repaints the dock that just became visible.
 				// Changed: 29.10.2026 — Tear-off leaves the main window inactive, so repaint the dock now.
-				FlushVisiblePanel();
+				if (selectionFromTearOff)
+				{
+					FlushShownDock();
+					Local::RepaintRightToolBar(GetMainWnd());
+				}
+				else
+				{
+					FlushVisiblePanel();
+				}
 			}
 
 			void ComponentInstanceDetail::slotDesignDiagramNotifyUserInterfaceSelected(QObject* diagram, QObject* inf)

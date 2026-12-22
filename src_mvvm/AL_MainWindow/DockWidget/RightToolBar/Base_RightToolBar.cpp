@@ -175,6 +175,25 @@ namespace AL_MainWindow
 				_Widget->repaint();
 			}
 
+			//-----
+			// Function: Base::FlushShownDock()
+			// Date: 18.12.2026
+			// Repaint a just-shown right dock and its panel on an inactive main window.
+			//-----
+			void Base::FlushShownDock()
+			{
+				if (_Dock.isNull() || !_Dock->isVisible())
+				{
+					return;
+				}
+
+				_Dock->repaint();
+				if (!_Widget.isNull())
+				{
+					_Widget->repaint();
+				}
+			}
+
 			// Changed: 05.09.2026 — Tag Qt-widget Right docks for scoped Metro QSS.
 			// Skip QML simulation docks so their chrome is unchanged.
 			bool Base::Init()

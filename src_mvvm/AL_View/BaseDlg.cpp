@@ -12,6 +12,8 @@ namespace AL_View
 		: Base(qmlUrl, viewModel, parent, name)
 	{
 		this->setFixedSize(dlgWidth, dlgHeight);
+		// Changed: 22.12.2026 — Load QML after Base context setup and dialog size.
+		this->LoadQml();
 	}
 
 	

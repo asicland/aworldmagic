@@ -11,6 +11,7 @@ namespace AL_View
         {
 
             this->rootContext()->setContextProperty("ClipboardHelper", _ClipboardHelper.get());
+            // Changed: 22.12.2026 — ClipboardHelper must exist before Log/DesignerShell LoadQml().
         };
 
     }

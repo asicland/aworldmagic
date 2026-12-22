@@ -9,7 +9,8 @@ namespace AL_View
 		Design::Design(QSharedPointer<AL_Interface::ViewModel> viewModel, QWidget* parent)
 			: Base(QUrl("qrc:/qml/Project/Design.qml"), viewModel, parent)
 		{
-
+			// Changed: 22.12.2026 — Load QML after Base can bind ModelData in LoadQml().
+			this->LoadQml();
 		}
 	}
 

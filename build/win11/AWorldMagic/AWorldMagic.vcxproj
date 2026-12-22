@@ -144,6 +144,16 @@ xcopy /Y /V $(SolutionDir)..\..\src_qt\UI\Help\AwmHelp.qhc  $(OutputPath)
 echo Deploying Qt libraries...
 C:\QT\6.9.3\release\bin\windeployqt.exe --release --dir %AWM_PATH% --qmlimport C:\QT\6.9.3\release\qml --qmldir $(SolutionDir)..\..\src_mvvm\AL_View $(TargetPath)
 
+echo Checking QML Controls deployment...
+if not exist "%AWM_PATH%qml\QtQuick\Controls\qmldir" (
+    echo windeployqt did not deploy qml\QtQuick\Controls; copying Qt QML imports...
+    xcopy /E /I /Y /Q "C:\QT\6.9.3\release\qml" "%AWM_PATH%qml\"
+)
+if not exist "%AWM_PATH%qml\QtQuick\Controls\qmldir" (
+    echo ERROR: qml\QtQuick\Controls\qmldir was not deployed to %AWM_PATH%
+    exit /b 1
+)
+
 echo Copy AWorldMagic.exe to Release Folder
 copy $(TargetPath) %AWM_PATH%
 

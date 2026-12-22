@@ -6,6 +6,7 @@ import AL_Model 1.0
 ToolBar {
 
     id: mainToolBar
+    implicitWidth: 36
 
     signal signalManualReloadClicked()
     signal signalProjectConfigureClicked()

@@ -6,6 +6,7 @@ import AL_Model 1.0
 ToolBar {
 
     id: mainToolBar
+    implicitHeight: 36
 
     signal signalNormalButtonClicked(int menuId)
     signal signalDesignButtonChecked(int menuId, bool checked)

@@ -199,6 +199,15 @@ namespace AL_MainWindow
 
         // Restore program settings.
         restoreSettings();
+        // Changed: 22.12.2026 — restoreState can leave QML toolbars collapsed; show them again.
+        if (QToolBar* mainToolBar = this->findChild<QToolBar*>(QStringLiteral("AwmMainToolBar")))
+        {
+            mainToolBar->show();
+        }
+        if (QToolBar* rightToolBar = this->findChild<QToolBar*>(QStringLiteral("AwmRightToolBar")))
+        {
+            rightToolBar->show();
+        }
 
         // don't display empty editors
         updateWindows();
@@ -307,6 +316,15 @@ namespace AL_MainWindow
         QSettings settings;
         restoreGeometry(settings.value("geometry").toByteArray());
         restoreState(settings.value("AwmWindowState").toByteArray());
+        // Changed: 22.12.2026 — AwmWindowState restore runs after restoreSettings; show toolbars again.
+        if (QToolBar* mainToolBar = this->findChild<QToolBar*>(QStringLiteral("AwmMainToolBar")))
+        {
+            mainToolBar->show();
+        }
+        if (QToolBar* rightToolBar = this->findChild<QToolBar*>(QStringLiteral("AwmRightToolBar")))
+        {
+            rightToolBar->show();
+        }
 #endif
 
         _DispatcherTimer = new QTimer(this);
@@ -2775,6 +2793,16 @@ namespace AL_MainWindow
     //    actWorkspaces_->setText(workspace_.getCurrentWorkspace());
 
         dockHandler_->applySettings();
+
+        // Changed: 22.12.2026 — Workspace restoreState must not leave the QML toolbars hidden.
+        if (QToolBar* mainToolBar = this->findChild<QToolBar*>(QStringLiteral("AwmMainToolBar")))
+        {
+            mainToolBar->show();
+        }
+        if (QToolBar* rightToolBar = this->findChild<QToolBar*>(QStringLiteral("AwmRightToolBar")))
+        {
+            rightToolBar->show();
+        }
     }
 
     //-----------------------------------------------------------------------------

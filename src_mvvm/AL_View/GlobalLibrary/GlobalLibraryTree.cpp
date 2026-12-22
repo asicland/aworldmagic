@@ -8,6 +8,8 @@ namespace AL_View
 	GlobalLibraryTree::GlobalLibraryTree(QSharedPointer<AL_Interface::ViewModel> viewModel, QWidget* parent) 
 		: Base(QUrl("qrc:/qml/GlobalLibrary/GlobalLibraryTree.qml"), viewModel, parent)
 	{
+		// Changed: 22.12.2026 — Load QML after Base can bind ModelData in LoadQml().
+		this->LoadQml();
 #if 0
         // Set the QML source file
         this->setSource(QUrl("qrc:/qml/GlobalLibrary/GlobalLibraryTree.qml"));

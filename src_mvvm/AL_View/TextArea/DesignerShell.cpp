@@ -8,7 +8,8 @@ namespace AL_View
         DesignerShell::DesignerShell(QSharedPointer<AL_Interface::ViewModel> viewModel, QWidget* parent)
             : Base(QUrl("qrc:/qml/TextArea/DesignerShell.qml"), viewModel, parent)
         {
-
+            // Changed: 22.12.2026 — Load QML after TextArea::Base sets ClipboardHelper.
+            this->LoadQml();
         };
 
     }

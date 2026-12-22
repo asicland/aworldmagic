@@ -188,7 +188,9 @@
 //QtXml
 #include <QtXml/QDomNode>
 #include <QtXml/QDomDocument>
-#include <QtQml/QQmlContext> 
+#include <QtQml/QQmlContext>
+// QQmlError for AL_View::Base QML load diagnostics. Added: 22.12.2026
+#include <QtQml/QQmlError> 
 
 //QtQuick
 #include <QtQuick/QQuickItem> 

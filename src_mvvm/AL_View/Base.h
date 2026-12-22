@@ -13,9 +13,21 @@ namespace AL_View
     private:
         QSharedPointer<AL_Interface::ViewModel> _ViewModel;
         QString _Name;
+        //! QML file loaded by LoadQml() after context properties are ready. Added: 22.12.2026
+        QUrl _QmlUrl;
 
     protected:
         explicit Base(QUrl qmlUrl, QSharedPointer<AL_Interface::ViewModel> viewModel, QWidget* parent, const QString& name="");
+
+        /*!
+         * Load the stored QML source after context properties are set.
+         * Added: 22.12.2026
+         *
+         * Base no longer calls setSource() in the constructor so derived views
+         * can expose ModelData, AwmSignal, and toolBarHostId before QML binds.
+         * Resize mode is SizeRootObjectToView. QML load errors are written with qWarning.
+         */
+        void LoadQml();
 
     public:
         virtual QString GetName() override;

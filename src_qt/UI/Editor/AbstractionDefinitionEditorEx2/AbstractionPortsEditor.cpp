@@ -27,6 +27,7 @@
 namespace AL_UI_ABSDEF_EDITOR
 {
 
+    // Changed: 18.12.2026 — Wire port Name column default width is three times the width from setModel.
     // Changed: 17.12.2026 — Inherit wire tab connects Change All Presence To illegal.
     // Changed: 30.10.2026 — wirePortScope filters wire rows; inherited tabs cannot add or remove rows.
     //-----------------------------------------------------------------------------
@@ -77,6 +78,14 @@ namespace AL_UI_ABSDEF_EDITOR
         portProxy_->setSourceModel(portModel_);
     
         portView_.setModel(portProxy_);
+        // Changed: 18.12.2026 — Wire port Name column default width is three times the
+        // header-based width set by EditableTableView::setModel. Transactional ports stay unchanged.
+        if (type == LogicalPortColumns::AbstractionType::WIRE)
+        {
+            // Width already applied by setModel for the empty Name header. Added: 18.12.2026
+            const int nameColumnWidth = portView_.columnWidth(LogicalPortColumns::NAME) * 3;
+            portView_.setColumnWidth(LogicalPortColumns::NAME, nameColumnWidth);
+        }
         portView_.setSortingEnabled(true);
         portView_.setItemDelegate(portDelegate_);
         portView_.setAllowImportExport(structuralEdits);

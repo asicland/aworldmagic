@@ -224,6 +224,8 @@ namespace AL_View
 
         //-----
         // Function: MenuBar::Setup_SubMenu_Simulation()
+        // Changed: 22.12.2026 — GitHub Release hides Simulation Sync Files, Force Sync Files,
+        // and FileSync Option (including Shift+F8). Make Tb Option and Delete TestBench remain.
         // Changed: 20.11.2026 — Make Tb Option is a submenu: FileSync Option and Delete TestBench.
         // Changed: 20.11.2026 — Windows draws a separator under Make Tb Option, before Build All TestCase.
         // Changed: 20.11.2026 — Windows places Sync Files and Force Sync Files under Verilog List,
@@ -335,19 +337,14 @@ namespace AL_View
                 },
             };
 
+            // Changed: 22.12.2026 — GitHub Release hides FileSync Option and Shift+F8.
+            // Delete TestBench stays on both Windows and Linux.
             // Changed: 20.11.2026 — FileSync Option stays Windows-only. Delete TestBench is on both.
             auto addMakeTbOptionSubMenu = [this, menu, wnd]()
             {
                 QMenu* subMenu = menu->addMenu(QObject::tr("Make Tb Option"));
                 subMenu->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_simulation_make_testbench.svg")));
 #if (AWM_OS == AWM_OS_WIN)
-                QAction* fileSyncAction = new QAction(QObject::tr("FileSync Option"), wnd);
-                fileSyncAction->setData(QVariant::fromValue(EMainMenu::Simulation_Make_TestBench_Option));
-                fileSyncAction->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_simulation_make_testbench.svg")));
-                fileSyncAction->setShortcut(QKeySequence(Qt::ShiftModifier | Qt::Key_F8));
-                _SimulationActionsByMenuId.insert(EMainMenu::Simulation_Make_TestBench_Option, fileSyncAction);
-                _ViewModel->SetupSignal(fileSyncAction);
-                subMenu->addAction(fileSyncAction);
 #endif
                 QAction* deleteAction = new QAction(QObject::tr("Delete TestBench"), wnd);
                 deleteAction->setData(QVariant::fromValue(EMainMenu::Simulation_Delete_TestBench));
@@ -358,50 +355,6 @@ namespace AL_View
             };
 
 #if (AWM_OS == AWM_OS_WIN)
-            // Changed: 20.11.2026 — Inserted under Verilog List, with a separator after Force Sync Files.
-            // Windows Sync Files and Force Sync Files follow Make Tb Option. Added: 20.11.2026
-            auto addSyncSubMenu = [this, menu, wnd](const QString& title, bool force)
-            {
-                QMenu* subMenu = menu->addMenu(title);
-                subMenu->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_simulation_make_testbench.svg")));
-
-                struct SyncMenuRow
-                {
-                    EMainMenu Id;
-                    QString Text;
-                };
-                const SyncMenuRow rows[] = {
-                    {
-                        force ? EMainMenu::Simulation_FileSyncForce_All : EMainMenu::Simulation_FileSync_All,
-                        QObject::tr("All repositories")
-                    },
-                    {
-                        force ? EMainMenu::Simulation_FileSyncForce_Awm : EMainMenu::Simulation_FileSync_Awm,
-                        QObject::tr("AWM files")
-                    },
-                    {
-                        force ? EMainMenu::Simulation_FileSyncForce_Design : EMainMenu::Simulation_FileSync_Design,
-                        QObject::tr("Design files")
-                    },
-                    {
-                        force ? EMainMenu::Simulation_FileSyncForce_Sim : EMainMenu::Simulation_FileSync_Sim,
-                        QObject::tr("Simulation files")
-                    },
-                    {
-                        force ? EMainMenu::Simulation_FileSyncForce_Tool : EMainMenu::Simulation_FileSync_Tool,
-                        QObject::tr("Tool files")
-                    },
-                };
-                for (const SyncMenuRow& row : rows)
-                {
-                    QAction* syncAction = new QAction(row.Text, wnd);
-                    syncAction->setData(QVariant::fromValue(row.Id));
-                    syncAction->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_simulation_make_testbench.svg")));
-                    _SimulationActionsByMenuId.insert(row.Id, syncAction);
-                    _ViewModel->SetupSignal(syncAction);
-                    subMenu->addAction(syncAction);
-                }
-            };
 #endif
 
             for (const SimulationMenuItem& item : items)
@@ -439,10 +392,6 @@ namespace AL_View
                     _ViewModel->SetupSignal(openExternallyAction);
                     verilogListMenu->addAction(openExternallyAction);
 #if (AWM_OS == AWM_OS_WIN)
-                    // Changed: 20.11.2026 — Sync Files and Force Sync Files follow Verilog List.
-                    addSyncSubMenu(QObject::tr("Sync Files"), false);
-                    addSyncSubMenu(QObject::tr("Force Sync Files"), true);
-                    menu->addSeparator();
 #endif
                 }
                 else

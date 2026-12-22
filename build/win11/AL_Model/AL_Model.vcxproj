@@ -142,10 +142,8 @@
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Design.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Loader.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Facade.h" />
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\RemoteFileSync.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseBuild.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\MakeTestBench.h" />
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\FileSync.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Model\Project\ModelSet.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseRegression.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Analyze.h">
@@ -160,19 +158,12 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </QtMoc>
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\Base_prjv1.h" />
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ImplFiles.h" />
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ToolFiles.h" />
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\DesignFiles.h" />
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\FlowFiles.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Base_syn.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\make_syn.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_syn_list_f.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_sdc.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\Base_simul.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Base_provider.h" />
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\SimFiles.h" />
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\AwmFiles.h" />
     <ClInclude Include="al_model_global.h" />
     <ClInclude Include="AL_Model.h" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\BuildOptions.cpp">

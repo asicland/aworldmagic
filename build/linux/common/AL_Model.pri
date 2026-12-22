@@ -62,13 +62,6 @@ HEADERS += \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/FileFilter.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/FileModel.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectList.h \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectV1/AwmFiles.h \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectV1/Base_prjv1.h \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectV1/DesignFiles.h \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectV1/ImplFiles.h \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectV1/SimFiles.h \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectV1/ToolFiles.h \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/RemoteFileSync.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/Simulation/Regression.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/Simulation/Synthesis.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/Simulation/ToolServer.h \
@@ -81,7 +74,6 @@ HEADERS += \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Loader.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Simulation/Base_simul.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Simulation/MakeTestBench.h \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Simulation/FileSync.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Simulation/TestCaseBuild.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Simulation/TestCaseRegression.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/Base_syn.h \

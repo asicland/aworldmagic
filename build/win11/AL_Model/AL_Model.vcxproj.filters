@@ -69,17 +69,11 @@
     <Filter Include="src_mvvm\AL_Model\Project\_AAAAA">
       <UniqueIdentifier>{5c9e00f0-9c98-4f8a-ab61-b30dfbc3863f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src_mvvm\AL_Model\Project\Model\_RemoteFileSync">
-      <UniqueIdentifier>{f9ac75dd-fa74-4bf9-a407-0f4ee1a3b9eb}</UniqueIdentifier>
-    </Filter>
     <Filter Include="src_mvvm\AL_Model\Project\Provider\Simulation">
       <UniqueIdentifier>{9eddfd1f-b9b7-451c-9a9c-49e1a25b98ea}</UniqueIdentifier>
     </Filter>
     <Filter Include="src_mvvm\AL_Model\Project\Provider\Synthesis">
       <UniqueIdentifier>{256478e6-063f-468a-95a9-2e12ab45fb69}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src_mvvm\AL_Model\Project\Model\ProjectV1">
-      <UniqueIdentifier>{cead3d84-c1dd-481a-b171-3d528604e56b}</UniqueIdentifier>
     </Filter>
     <Filter Include="src_mvvm\AL_Model\Project\Provider\__AAAAA">
       <UniqueIdentifier>{386d0ae4-c1f6-4e9d-92c6-172e9d8e4ebf}</UniqueIdentifier>
@@ -285,16 +279,10 @@
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Facade.h">
       <Filter>src_mvvm\AL_Model\Project\_AAAAA</Filter>
     </QtMoc>
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\RemoteFileSync.h">
-      <Filter>src_mvvm\AL_Model\Project\Model\_RemoteFileSync</Filter>
-    </QtMoc>
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseBuild.h">
       <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
     </QtMoc>
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\MakeTestBench.h">
-      <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
-    </QtMoc>
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\FileSync.h">
       <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
     </QtMoc>
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseRegression.h">
@@ -308,21 +296,6 @@
     </QtMoc>
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Compile.h">
       <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
-    </QtMoc>
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\Base_prjv1.h">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
-    </QtMoc>
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ImplFiles.h">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
-    </QtMoc>
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ToolFiles.h">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
-    </QtMoc>
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\DesignFiles.h">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
-    </QtMoc>
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\FlowFiles.h">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
     </QtMoc>
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\make_syn.h">
       <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
@@ -350,12 +323,6 @@
     </QtMoc>
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Loader.h">
       <Filter>src_mvvm\AL_Model\Project\Provider\__AAAAA</Filter>
-    </QtMoc>
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\SimFiles.h">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
-    </QtMoc>
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\AwmFiles.h">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
     </QtMoc>
   </ItemGroup>
 </Project>

@@ -85,9 +85,9 @@ namespace AL_Model
 						<< QStringLiteral("*.pat")
 						<< QStringLiteral("*.c") << QStringLiteral("*.h") << QStringLiteral("*.s") << QStringLiteral("*.ld") << QStringLiteral("*.rc")
 						<< QStringLiteral("*.cpp") << QStringLiteral("*.hpp") 
-						<< QStringLiteral("*.xml")
+						<< QStringLiteral("*.xml") << QStringLiteral("*.tcl") << QStringLiteral("*.sdc")
 						<< QStringLiteral("*.json") << QStringLiteral("*.sh") << QStringLiteral("*.txt") << QStringLiteral("*.py")
-						<< QStringLiteral("Makefile") << QStringLiteral("makefile")	<< QStringLiteral("*.vars")	<< QStringLiteral("*.rules")
+						<< QStringLiteral("Makefile") << QStringLiteral("makefile")	<< QStringLiteral("*.vars")	<< QStringLiteral("*.rules") << QStringLiteral("*.mk")
 						;
 
 					this->UpdateDataList(rootPath, nameFilters, _FileSyncItemList);

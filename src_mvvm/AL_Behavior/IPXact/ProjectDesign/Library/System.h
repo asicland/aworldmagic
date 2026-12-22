@@ -35,6 +35,7 @@ namespace AL_Behavior
                         bool isRemote,
                         VLNV const& componentVlnv,
                         QString const& viewName) const override final;
+                    // Changed: 16.12.2026 — A stored ${REPO_*} path is written unchanged. $(REPO_*) is written as ${REPO_*}.
                     // Changed: 28.11.2026 — Paths follow the caller's ToolServer. isRemote is no longer an argument.
                     // Changed: 18.11.2026 — Caller supplies rtlListPathFileName. The output is no longer always system_rtl.f.
                     /*!
@@ -58,10 +59,12 @@ namespace AL_Behavior
                         const QString& rtlListPathFileName,
                         QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer,
                         QString* error) const override final;
+                    // Changed: 14.12.2026 — Match the base signature. This override still does not write a list.
                     // Changed: 12.10.2026 — Same arguments as the base. VLNV and view name are not on this override.
                     void SynthesisGenerateVerilogList(
                         const QString& rtllistPathFileName,
-                        bool isRemote) const override final;
+                        bool isRemote,
+                        bool resolveRepoMacros = true) const override final;
                     bool GenerateVerilog() const override final;
                 };
             }

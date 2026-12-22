@@ -115,6 +115,51 @@ namespace AL_UI
 
     namespace
     {
+        namespace Local
+        {
+            //-----
+            // Function: VlnvFromDragMime()
+            // Date: 17.12.2026
+            // Prefers the in-process image VLNV. Falls back to application/x-vlnv
+            // (vendor|library|name|version|type) when another top-level window
+            // no longer carries the custom QVariant. '|' is used because type
+            // strings such as ipxact:abstractionDefinition contain ':'.
+            //-----
+            VLNV VlnvFromDragMime(QMimeData const* mime)
+            {
+                if (mime == nullptr)
+                {
+                    return VLNV();
+                }
+
+                if (mime->hasImage())
+                {
+                    QVariant const image = mime->imageData();
+                    if (image.canConvert<VLNV>())
+                    {
+                        VLNV const fromImage = image.value<VLNV>();
+                        if (fromImage.isValid())
+                        {
+                            return fromImage;
+                        }
+                    }
+                }
+
+                if (!mime->hasFormat(QStringLiteral("application/x-vlnv")))
+                {
+                    return VLNV();
+                }
+
+                QStringList const parts = QString::fromUtf8(mime->data(QStringLiteral("application/x-vlnv"))).split(QLatin1Char('|'));
+                if (parts.size() != 5)
+                {
+                    return VLNV();
+                }
+
+                return VLNV(parts.at(4), parts.at(0), parts.at(1), parts.at(2), parts.at(3));
+            }
+        }
+
         // Component VLNV of the single selected instance, or an invalid VLNV. Added: 27.10.2026
         VLNV SingleSelectedComponentVlnv(QGraphicsScene* scene, bool singleSelection)
         {
@@ -473,6 +518,8 @@ namespace AL_UI
     //NOTE:여기서 스케메틱 도구 실행시 로그 기록
     //-----------------------------------------------------------------------------
     // Function: HWDesignDiagram::HWDesignDiagram()
+    // Changed: 17.12.2026 — Blank-canvas Drawing starts with Refresh, then a separator,
+    // then Enable/Disable All Off-Page.
     // Changed: 04.11.2026 — Build the blank-canvas Drawing submenu for Enable/Disable All Off-Page.
     //-----------------------------------------------------------------------------
     //-----------------------------------------------------------------------------
@@ -499,6 +546,7 @@ namespace AL_UI
         _EnableAllBusOffPageAction(tr("Enable All Bus Off-Page"), this),
         _DisableAllBusOffPageAction(tr("Disable All Bus Off-Page"), this),
         _BlankDrawingMenu(tr("Drawing")),
+        _RefreshAction(tr("Refresh"), this),
         _EnableAllOffPageAction(tr("Enable All Off-Page"), this),
         _DisableAllOffPageAction(tr("Disable All Off-Page"), this)
     {
@@ -518,10 +566,15 @@ namespace AL_UI
         connect(&_DisableAllBusOffPageAction, &QAction::triggered,
             this, &HWDesignDiagram::slotDisableAllBusOffPage, Qt::UniqueConnection);
 
+        // Changed: 17.12.2026 — Refresh is the first item, then a separator, then the Off-Page actions.
         // Blank canvas Drawing holds only the diagram-wide Off-Page actions.
         // QMenu is not parented to the diagram: QGraphicsScene is not a QWidget. Added: 04.11.2026
+        _BlankDrawingMenu.addAction(&_RefreshAction);
+        _BlankDrawingMenu.addSeparator();
         _BlankDrawingMenu.addAction(&_EnableAllOffPageAction);
         _BlankDrawingMenu.addAction(&_DisableAllOffPageAction);
+        connect(&_RefreshAction, &QAction::triggered,
+            this, &HWDesignDiagram::slotRefreshSchematic, Qt::UniqueConnection);
         connect(&_EnableAllOffPageAction, &QAction::triggered,
             this, &HWDesignDiagram::slotEnableAllOffPage, Qt::UniqueConnection);
         connect(&_DisableAllOffPageAction, &QAction::triggered,
@@ -819,6 +872,32 @@ namespace AL_UI
     void HWDesignDiagram::slotDisableAllOffPage()
     {
         SetAllInstancesBusOffPage(false);
+    }
+
+    //-----
+    // Function: HWDesignDiagram::slotRefreshSchematic()
+    // Date: 17.12.2026
+    // Confirms, then reloads the open HW Schematic through DesignWidget::refresh().
+    //-----
+    void HWDesignDiagram::slotRefreshSchematic()
+    {
+        DesignWidget* designWidget = getParent();
+        if (designWidget == nullptr)
+        {
+            return;
+        }
+
+        if (MetroMessageDialog::ShowWarning(
+            designWidget,
+            tr("Warning : Refresh HW Schematic"),
+            tr("The HW Schematic view will be reloaded and refreshed. Do you want to refresh?"),
+            tr("Yes"),
+            tr("No")) != EMessageDialogResult::Affirmative)
+        {
+            return;
+        }
+
+        designWidget->refresh();
     }
 
     //-----------------------------------------------------------------------------
@@ -1480,6 +1559,8 @@ namespace AL_UI
 
     //-----------------------------------------------------------------------------
     // Function: HWDesignDiagram::dragEnterEvent()
+    // Changed: 17.12.2026 — Accept image VLNV or application/x-vlnv so a tear-off
+    // window still receives the dragged document type.
     // Changed: 14.09.2026 — Only Abstraction Definition may set dragBus_ (BusDef drop is rejected).
     //-----------------------------------------------------------------------------
     void HWDesignDiagram::dragEnterEvent(QGraphicsSceneDragDropEvent * event)
@@ -1495,41 +1576,20 @@ namespace AL_UI
         }
 
 
-        // Allow drag only if the diagram is not locked and the dragged object is a vlnv.
-#if 0 //def __AL_AWM_MODIFY__
+        // Changed: 17.12.2026 — Locked diagrams still reject the drag. A missing
+        // image VLNV falls back to application/x-vlnv instead of failing the enter.
+        if (isProtected())
+        {
+            return;
+        }
 
-        if (isProtected() || !event->mimeData()->hasFormat("application/x-vlnv"))
+        VLNV const draggedVLNV = Local::VlnvFromDragMime(event->mimeData());
+        if (!draggedVLNV.isValid())
         {
             return;
         }
-#else
-        if (isProtected() || !event->mimeData()->hasImage() || !event->mimeData()->imageData().canConvert<VLNV>())
-        {
-            return;
-        }
-#endif
 
         event->acceptProposedAction();
-
-#if 0 //def __AL_AWM_MODIFY__
-        // Parse VLNV from string format "vendor:library:name:version"
-        QString vlnvString = event->mimeData()->data("application/x-vlnv");
-        QStringList parts = vlnvString.split(":");
-        if (parts.size() != 4)
-        {
-            return;  // Invalid VLNV format
-        }
-
-        VLNV draggedVLNV;
-        draggedVLNV.setVendor(parts[0]);
-        draggedVLNV.setLibrary(parts[1]);
-        draggedVLNV.setName(parts[2]);
-        draggedVLNV.setVersion(parts[3]);
-        draggedVLNV.setType(VLNV::COMPONENT);
-
-#else
-        VLNV draggedVLNV = event->mimeData()->imageData().value<VLNV>();
-#endif
 
         AL_KactusAPI::LibraryInterface* libraryInterface = getInterface(draggedVLNV);
 
@@ -1600,17 +1660,16 @@ namespace AL_UI
 
     //-----------------------------------------------------------------------------
     // Function: HWDesignDiagram::dropEvent()
+    // Changed: 17.12.2026 — Read image VLNV, then application/x-vlnv, for tear-off drops.
     //-----------------------------------------------------------------------------
     void HWDesignDiagram::dropEvent(QGraphicsSceneDragDropEvent *event)
     {
-        // Retrieve the vlnv.
-        QVariant data = event->mimeData()->imageData();
-        if (!data.canConvert<VLNV>())
+        // Changed: 17.12.2026 — Same VLNV resolution as dragEnterEvent.
+        VLNV const droppedVLNV = Local::VlnvFromDragMime(event->mimeData());
+        if (!droppedVLNV.isValid())
         {
             return;
         }
-
-        VLNV droppedVLNV = data.value<VLNV>();
 
         AL_KactusAPI::LibraryInterface* libraryInterface = getInterface(droppedVLNV);
 

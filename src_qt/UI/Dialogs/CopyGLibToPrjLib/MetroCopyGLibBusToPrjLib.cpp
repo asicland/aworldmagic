@@ -69,7 +69,8 @@ void MetroCopyGLibBusToPrjLib::SetupForm()
         rootLayout->setSpacing(16);
     }
 
-    _Form.AddColumnsTo(rootLayout, host, _SrcVlnv, VLNV::BUSDEFINITION, false);
+    // Changed: 17.12.2026 — Project Library suggestions are not limited to Bus Definition.
+    _Form.AddColumnsTo(rootLayout, host, _SrcVlnv, false);
     CopyGLibToPrjLibForm::ApplyWideDialogLayout(TitleLabel(), host);
 
     auto* buttonRow = new QHBoxLayout;

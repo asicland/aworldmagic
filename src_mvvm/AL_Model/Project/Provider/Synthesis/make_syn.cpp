@@ -1,12 +1,76 @@
 #include <AL_Model/BuildOptions.h>
 #include <AL_Comm/AwmConst.h>
 #include <AL_Comm/AwmSignal.h>
-#include <AL_Comm/Props/AwmProperties.h>
 #include <AL_Behavior/Factory.h>
 #include <AL_Signal2/AwmSignal2.h>
 
 #include <AL_Model/Project/Provider/Synthesis/make_syn.h>
+#include <AL_Behavior/IPXActModels/Sdc.h>
 #include <UI/Editor/TextEditor/TextEditorSyntaxHighlighter.h>
+
+namespace
+{
+	namespace Local
+	{
+		//-----
+		// Function: Local::WriteSdcFileList()
+		// Date: 14.12.2026
+		// Writes one stored file name per line. ${...} in those names is not resolved.
+		// An empty list still creates the file. An empty path returns false.
+		//-----
+		bool WriteSdcFileList(
+			const QString& pathFileName,
+			const QVector<AL_Behavior::IPXActModels::Sdc::ComponentSdcFile>& files)
+		{
+			if (pathFileName.isEmpty())
+			{
+				return false;
+			}
+
+			const QFileInfo fileInfo(pathFileName);
+			if (!QDir().mkpath(fileInfo.absolutePath()))
+			{
+				return false;
+			}
+
+			QFile outFile(pathFileName);
+			if (!outFile.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
+			{
+				return false;
+			}
+
+			QTextStream stream(&outFile);
+			for (AL_Behavior::IPXActModels::Sdc::ComponentSdcFile const& file : files)
+			{
+				stream << file._FileName << QLatin1Char('\n');
+			}
+			stream.flush();
+			const bool wrote = stream.status() == QTextStream::Ok && outFile.error() == QFile::NoError;
+			outFile.close();
+			return wrote;
+		}
+
+		//-----
+		// Function: Local::QueueAwmFile()
+		// Date: 14.12.2026
+		// Marks one generated list for the AWM file sync. An empty path is skipped.
+		//-----
+		void QueueAwmFile(
+			QSharedPointer<AL_Model::Project::Model::ProjectV1::AwmFiles> const& awmFiles,
+			const QString& pathFileName)
+		{
+			if (awmFiles.isNull() || pathFileName.isEmpty())
+			{
+				return;
+			}
+			if (!awmFiles->IsThisFile(pathFileName))
+			{
+				awmFiles->UpdateData();
+			}
+			awmFiles->SavedThisFile(pathFileName);
+		}
+	}
+}
 
 #define eWorkType EWorkType::Synthesis_make_syn
 
@@ -20,6 +84,7 @@ namespace AL_Model
 			{
 				//-----
 				// Function: make_syn::make_syn()
+				// Changed: 15.12.2026 — Connect make all and make only stub slots.
 				// Changed: 13.09.2026 — Linux-only: connect Synthesis Break to slotBreak.
 				// Changed: 13.09.2026 — Windows: connect Synthesis Break for remote agent kill.
 				//-----
@@ -28,7 +93,16 @@ namespace AL_Model
 					, _FutrueWatcher(new QFutureWatcher<void>(this))
 					
 				{
-					connect(AwmSignal2::GetInst(), &AwmSignal2::signalProjectDesignSynthesis_make_syn, this, &make_syn::slot_make_syn);
+					// Changed: 15.12.2026 — Make signals carry chip VLNV and view from Select Design View.
+					connect(AwmSignal2::GetInst(), &AwmSignal2::signalProjectDesignSynthesisMakeSyn, this, &make_syn::slotMakeSyn);
+					connect(AwmSignal2::GetInst(), &AwmSignal2::signalProjectDesignSynthesisMakeAll, this, &make_syn::slotMakeAll);
+					connect(AwmSignal2::GetInst(), &AwmSignal2::signalProjectDesignSynthesisMakeSdcPrep, this, &make_syn::slotMakeSdcPrep);
+					connect(AwmSignal2::GetInst(), &AwmSignal2::signalProjectDesignSynthesisMakeSdcAudit, this, &make_syn::slotMakeSdcAudit);
+					connect(AwmSignal2::GetInst(), &AwmSignal2::signalProjectDesignSynthesisMakeSdcLift, this, &make_syn::slotMakeSdcLift);
+					connect(AwmSignal2::GetInst(), &AwmSignal2::signalProjectDesignSynthesisMakeSdcAll, this, &make_syn::slotMakeSdcAll);
+					connect(AwmSignal2::GetInst(), &AwmSignal2::signalProjectDesignSynthesisMakeVcSdc, this, &make_syn::slotMakeVcSdc);
+					connect(AwmSignal2::GetInst(), &AwmSignal2::signalProjectDesignSynthesisMakeSta, this, &make_syn::slotMakeSta);
+					connect(AwmSignal2::GetInst(), &AwmSignal2::signalProjectDesignSynthesisMakeVcStatic, this, &make_syn::slotMakeVcStatic);
 #if (AWM_OS == AWM_OS_LINUX)
 					// Linux native: menu Synthesis→Break had no receiver; wire force stop.
 					// Added: 13.09.2026
@@ -156,51 +230,125 @@ namespace AL_Model
 #endif
 				}
 
-				void make_syn::slot_make_syn()
+				//-----
+				// Function: make_syn::RunSynthesisCommand()
+				// Changed: 15.12.2026 — syn_list.f from ViewFileList using chip VLNV and view.
+				// Date: 15.12.2026
+				// Write list files, sync on Windows, and run remote make_syn with synthesisCommand.
+				//-----
+				void make_syn::RunSynthesisCommand(
+					const VLNV& chipVlnv,
+					const QString& selectedView,
+					const QString& synthesisCommand)
 				{
 					// One clock for the synthesis exports and the monitored log path. Added: 24.11.2026
 					const QDateTime dateTime = QDateTime::currentDateTime();
 
-					// Changed: 13.09.2026 — Do not emit generate_syn_list_f menu signal (demo
-					//   writes synthesis/f_list). Regenerate analyze/system_rtl.f for Run Synthesis.
-					// Changed: 22.09.2026 — Drop CA53 Adapt; always IP-XACT-generate system_rtl.f.
+					// Changed: 14.12.2026 — Read the synthesis item before the list files are written.
+					// The worker below uses the same pointer.
+					const QSharedPointer<AL_Sim::Config::Item::Synthesis> synthesis =
+						this->GetModelSet()->SimulationSynthesisModel()->GetSimConfigSynthesis();
+					// Changed: 15.12.2026 — Tool server roots match simulation ViewFileList path rewrite.
+					const QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServerForList =
+						this->GetModelSet()->SimulationToolServerModel()->GetSimConfigToolServer();
+					QString sdcListPath;
+					QString verilogListPath;
+					if (!synthesis.isNull())
 					{
-						QSharedPointer<AL_Interface::BehaviorIPXact_ProjectDesignComponent> chip =
-							AL_Behavior::IPXact::Factory::ChipComponent(
-								this->GetModelSet()->ProjectDesignHandler(),
+						sdcListPath = synthesis->GetAwmGenFileSdcListLocalPathFileName();
+						verilogListPath = synthesis->GetAwmGenFileVerilogListLocalPathFileName();
+					}
+
+					// Changed: 14.12.2026 — Write the SDC list from ListComponentSdcFiles before the Verilog list.
+					// Stored file names are not resolved.
+					if (synthesis.isNull())
+					{
+						emit AwmSignal::GetInst()->signalLogWork(
+							eWorkType,
+							ELogType::Error,
+							QStringLiteral(
+								"make_syn: cannot write sdc_list.f or syn_list.f (synthesis config is missing)."));
+						return;
+					}
+
+					if (sdcListPath.isEmpty())
+					{
+						emit AwmSignal::GetInst()->signalLogWork(
+							eWorkType,
+							ELogType::Error,
+							QStringLiteral(
+								"make_syn: cannot write sdc_list.f (synthesis.awm_gen_file_sdc_list is empty)."));
+					}
+					else
+					{
+						AL_Behavior::IPXActModels::Sdc const behaviorSdc(
+							this->GetModelSet()->ProjectDesignHandler());
+						QVector<AL_Behavior::IPXActModels::Sdc::ComponentSdcFile> const sdcFiles =
+							behaviorSdc.ListComponentSdcFiles(
 								this->GetModelSet()->ProjectLibraryHandler());
-						if (chip && chip->IsValid())
-						{
-							// Default overload → synthesis_analyze__system_rtl_f (remote paths).
-							chip->SynthesisGenerateVerilogList(/*isRemote:*/ true);
-						}
-						else
+						if (!Local::WriteSdcFileList(sdcListPath, sdcFiles))
 						{
 							emit AwmSignal::GetInst()->signalLogWork(
 								eWorkType,
 								ELogType::Error,
-								QStringLiteral(
-									"make_syn: cannot regenerate system_rtl.f (invalid Chip)."));
+								QStringLiteral("make_syn: cannot write sdc_list.f: %1").arg(sdcListPath));
+							sdcListPath.clear();
 						}
 					}
 
+					// Changed: 15.12.2026 — ViewFileList on the Select Design View chip VLNV and view.
+					// Changed: 13.09.2026 — Do not emit generate_syn_list_f menu signal (demo
+					//   writes synthesis/f_list). Regenerate analyze/system_rtl.f for Run Synthesis.
+					// Changed: 22.09.2026 — Drop CA53 Adapt; always IP-XACT-generate system_rtl.f.
+					// Changed: 14.12.2026 — Write awm_gen_file_verilog_list. Stored ${REPO_*} stays.
+					QSharedPointer<AL_Interface::BehaviorIPXact_ProjectDesignComponentChip> chip =
+						AL_Behavior::IPXact::Factory::ChipComponent(
+							this->GetModelSet()->ProjectDesignHandler(),
+							this->GetModelSet()->ProjectLibraryHandler());
+					if (verilogListPath.isEmpty())
+					{
+						emit AwmSignal::GetInst()->signalLogWork(
+							eWorkType,
+							ELogType::Error,
+							QStringLiteral(
+								"make_syn: cannot write syn_list.f (synthesis.awm_gen_file_verilog_list is empty)."));
+						return;
+					}
+					if (!chip || !chip->IsValid())
+					{
+						emit AwmSignal::GetInst()->signalLogWork(
+							eWorkType,
+							ELogType::Error,
+							QStringLiteral(
+								"make_syn: cannot regenerate syn_list.f (invalid Chip)."));
+						return;
+					}
+
+					QString listError;
+					if (!chip->SynthesisGenerateVerilogListFromView(
+							chipVlnv,
+							selectedView,
+							verilogListPath,
+							toolServerForList,
+							&listError))
+					{
+						emit AwmSignal::GetInst()->signalLogWork(
+							eWorkType,
+							ELogType::Error,
+							QStringLiteral("make_syn: cannot write syn_list.f: %1")
+								.arg(listError.isEmpty() ? verilogListPath : listError));
+						return;
+					}
+
 #if (AWM_OS == AWM_OS_WIN)
+					// Changed: 14.12.2026 — Queue the generated SDC and Verilog lists instead of system_rtl.f.
 					// Changed: 11.09.2026 — Ensure adapted/generated synthesis system_rtl.f is queued.
 					// Changed: 22.09.2026 — Drop CA53 AdaptSynthesisSystemRtlCm3FToSystemRtlF.
 					{
-						const QString rtlF = AwmProperties::Inst()
-							->Project_Default_awm()
-							->synthesis_analyze__system_rtl_f();
 						QSharedPointer<Model::ProjectV1::AwmFiles> awmFiles =
 							this->GetModelSet()->AwmFilesModel();
-						if (awmFiles)
-						{
-							if (!awmFiles->IsThisFile(rtlF))
-							{
-								awmFiles->UpdateData();
-							}
-							awmFiles->SavedThisFile(rtlF);
-						}
+						Local::QueueAwmFile(awmFiles, sdcListPath);
+						Local::QueueAwmFile(awmFiles, verilogListPath);
 					}
 
 					this->Sync_AwmFiles();
@@ -214,10 +362,9 @@ namespace AL_Model
 
 					VLNV synVlnv = this->GetModelSet()->GetSimulationDesignSystemVlnvFromSystemVlnv(VLNV());
 
+					// Changed: 14.12.2026 — The synthesis item was read above and is passed into the worker.
 					// Changed: 24.11.2026 — Read the owned synthesis item and the tool-server item
 					// before the worker starts. make_syn exports them and sources synthesis.sh.
-					const QSharedPointer<AL_Sim::Config::Item::Synthesis> synthesis =
-						this->GetModelSet()->SimulationSynthesisModel()->GetSimConfigSynthesis();
 					const QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServer =
 						this->GetModelSet()->SimulationToolServerModel()->GetSimConfigToolServer();
 
@@ -225,7 +372,8 @@ namespace AL_Model
 						const VLNV& synVlnv,
 						QSharedPointer<AL_Sim::Config::Item::Synthesis> synthesis,
 						QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServer,
-						QDateTime dateTime) {
+						QDateTime dateTime,
+						QString synthesisCommand) {
 
 							bool bRet;
 
@@ -277,13 +425,15 @@ namespace AL_Model
 									serverAddr = toolServer->RemoteServerAddr();
 									serverPortNum = toolServer->RemoteServerPortNum();
 								}
+								// Changed: 15.12.2026 — Pass synthesisCommand for AWM_SYNTHESIS_COMMAND.
 								QSharedPointer<AL_Interface::BehaviorClient> behavior = AL_Behavior::Client::Factory::impl_make_syn(
 									serverAddr,
 									serverPortNum,
 									synVlnv,
 									synthesis,
 									toolServer,
-									dateTime);
+									dateTime,
+									synthesisCommand);
 								if (behavior != nullptr) {
 									behavior->moveToThread(QCoreApplication::instance()->thread());  //To Main Thread
 									bRet = behavior->RunAsync();
@@ -301,11 +451,108 @@ namespace AL_Model
 								}
 							}
 
-						}, synVlnv, synthesis, toolServer, dateTime);
+						}, synVlnv, synthesis, toolServer, dateTime, synthesisCommand);
 					_FutrueWatcher->setFuture(future);
 				}
 
-				
+				//-----
+				// Function: make_syn::slotMakeSyn()
+				// Changed: 15.12.2026 — Renamed from slot_make_syn; takes chip VLNV and view.
+				// Changed: 15.12.2026 — Quote so GenExportString keeps the space in the value.
+				// Changed: 14.12.2026 — Write awm_gen_file_sdc_list and awm_gen_file_verilog_list.
+				//-----
+				void make_syn::slotMakeSyn(const VLNV& chipVlnv, const QString& selectedView)
+				{
+					RunSynthesisCommand(chipVlnv, selectedView, QStringLiteral("\"make syn\""));
+				}
+
+				//-----
+				// Function: make_syn::slotMakeAll()
+				// Changed: 15.12.2026 — Takes chip VLNV and view.
+				// Changed: 15.12.2026 — Quote so GenExportString keeps the space in the value.
+				// Date: 15.12.2026
+				//-----
+				void make_syn::slotMakeAll(const VLNV& chipVlnv, const QString& selectedView)
+				{
+					RunSynthesisCommand(chipVlnv, selectedView, QStringLiteral("\"make all\""));
+				}
+
+				//-----
+				// Function: make_syn::slotMakeSdcPrep()
+				// Changed: 15.12.2026 — Takes chip VLNV and view.
+				// Changed: 15.12.2026 — Quote so GenExportString keeps the space in the value.
+				// Date: 15.12.2026
+				//-----
+				void make_syn::slotMakeSdcPrep(const VLNV& chipVlnv, const QString& selectedView)
+				{
+					RunSynthesisCommand(chipVlnv, selectedView, QStringLiteral("\"make sdc_prep\""));
+				}
+
+				//-----
+				// Function: make_syn::slotMakeSdcAudit()
+				// Changed: 15.12.2026 — Takes chip VLNV and view.
+				// Changed: 15.12.2026 — Quote so GenExportString keeps the space in the value.
+				// Date: 15.12.2026
+				//-----
+				void make_syn::slotMakeSdcAudit(const VLNV& chipVlnv, const QString& selectedView)
+				{
+					RunSynthesisCommand(chipVlnv, selectedView, QStringLiteral("\"make sdc_audit\""));
+				}
+
+				//-----
+				// Function: make_syn::slotMakeSdcLift()
+				// Changed: 15.12.2026 — Takes chip VLNV and view.
+				// Changed: 15.12.2026 — Quote so GenExportString keeps the space in the value.
+				// Date: 15.12.2026
+				//-----
+				void make_syn::slotMakeSdcLift(const VLNV& chipVlnv, const QString& selectedView)
+				{
+					RunSynthesisCommand(chipVlnv, selectedView, QStringLiteral("\"make sdc_lift\""));
+				}
+
+				//-----
+				// Function: make_syn::slotMakeSdcAll()
+				// Changed: 15.12.2026 — Takes chip VLNV and view.
+				// Changed: 15.12.2026 — Quote so GenExportString keeps the space in the value.
+				// Date: 15.12.2026
+				//-----
+				void make_syn::slotMakeSdcAll(const VLNV& chipVlnv, const QString& selectedView)
+				{
+					RunSynthesisCommand(chipVlnv, selectedView, QStringLiteral("\"make sdc_all\""));
+				}
+
+				//-----
+				// Function: make_syn::slotMakeVcSdc()
+				// Changed: 15.12.2026 — Takes chip VLNV and view.
+				// Changed: 15.12.2026 — Quote so GenExportString keeps the space in the value.
+				// Date: 15.12.2026
+				//-----
+				void make_syn::slotMakeVcSdc(const VLNV& chipVlnv, const QString& selectedView)
+				{
+					RunSynthesisCommand(chipVlnv, selectedView, QStringLiteral("\"make vc_sdc\""));
+				}
+
+				//-----
+				// Function: make_syn::slotMakeSta()
+				// Changed: 15.12.2026 — Takes chip VLNV and view.
+				// Changed: 15.12.2026 — Quote so GenExportString keeps the space in the value.
+				// Date: 15.12.2026
+				//-----
+				void make_syn::slotMakeSta(const VLNV& chipVlnv, const QString& selectedView)
+				{
+					RunSynthesisCommand(chipVlnv, selectedView, QStringLiteral("\"make sta\""));
+				}
+
+				//-----
+				// Function: make_syn::slotMakeVcStatic()
+				// Changed: 15.12.2026 — Takes chip VLNV and view.
+				// Changed: 15.12.2026 — Quote so GenExportString keeps the space in the value.
+				// Date: 15.12.2026
+				//-----
+				void make_syn::slotMakeVcStatic(const VLNV& chipVlnv, const QString& selectedView)
+				{
+					RunSynthesisCommand(chipVlnv, selectedView, QStringLiteral("\"make vc_static\""));
+				}
 
 			}// end of 'namespace Synthesis'
 		}// end of 'namespace Provider'

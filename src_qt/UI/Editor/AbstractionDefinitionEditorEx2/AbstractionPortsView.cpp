@@ -15,6 +15,7 @@
 namespace AL_UI_ABSDEF_EDITOR
 {
 
+    // Changed: 17.12.2026 — Inherit wire tab action marks every inherited presence illegal.
     //-----------------------------------------------------------------------------
     // Function: AbstractionPortsView::AbstractionPortsView()
     //-----------------------------------------------------------------------------
@@ -25,13 +26,18 @@ namespace AL_UI_ABSDEF_EDITOR
     addSystemAction_(tr("Add system signal"), this),
     addAllSystemsAction_(tr("Add all unconnected system signals"), this),
     resetExtendPortsAction_(tr("Reset extend ports"), this),
-    _StructuralEditsEnabled(true)
+    _StructuralEditsEnabled(true),
+    _ShowChangeAllPresenceToIllegal(false),
+    _ChangeAllPresenceToIllegalAction(tr("Change All Presence To illegal"), this)
     {
         connect(&addMasterAction_, SIGNAL(triggered()), this, SIGNAL(addMaster()), Qt::UniqueConnection);
         connect(&addSlaveAction_, SIGNAL(triggered()), this, SIGNAL(addSlave()), Qt::UniqueConnection);
         connect(&addSystemAction_, SIGNAL(triggered()), this, SIGNAL(addSystem()), Qt::UniqueConnection);
         connect(&addAllSystemsAction_, SIGNAL(triggered()), this, SIGNAL(addAllSystems()), Qt::UniqueConnection);
         connect(&resetExtendPortsAction_, SIGNAL(triggered()), this, SIGNAL(resetExtendPorts()), Qt::UniqueConnection);
+        // Changed: 17.12.2026 — Menu action asks the editor to confirm and mark inherited wire presence illegal.
+        connect(&_ChangeAllPresenceToIllegalAction, &QAction::triggered,
+            this, &AbstractionPortsView::signalChangeAllPresenceToIllegal, Qt::UniqueConnection);
     }
 
     //-----------------------------------------------------------------------------
@@ -68,6 +74,17 @@ namespace AL_UI_ABSDEF_EDITOR
 #endif
     }
 
+    //-----
+    // Function: AbstractionPortsView::SetShowChangeAllPresenceToIllegal()
+    // Date: 17.12.2026
+    // Show the bulk illegal action only on the inherit wire tab.
+    //-----
+    void AbstractionPortsView::SetShowChangeAllPresenceToIllegal(bool showChangeAllPresenceToIllegal)
+    {
+        _ShowChangeAllPresenceToIllegal = showChangeAllPresenceToIllegal;
+    }
+
+    // Changed: 17.12.2026 — Inherit wire tab appends Change All Presence To illegal after Copy.
     //-----------------------------------------------------------------------------
     // Function: AbstractionPortsView::contextMenuEvent()
     // Changed: 30.10.2026 — Inherited wire tabs keep copy and editable-cell clear only.
@@ -124,6 +141,16 @@ namespace AL_UI_ABSDEF_EDITOR
             }
             menu.addAction(&clearAction_);
             menu.addAction(&copyAction_);    
+        }
+        // Changed: 17.12.2026 — Inherit wire tab appends the bulk illegal action after Copy,
+        // and still shows it when the click misses a cell.
+        if (_ShowChangeAllPresenceToIllegal)
+        {
+            if (!menu.isEmpty())
+            {
+                menu.addSeparator();
+            }
+            menu.addAction(&_ChangeAllPresenceToIllegalAction);
         }
         if (_StructuralEditsEnabled)
         {

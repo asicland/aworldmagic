@@ -43,6 +43,18 @@ public:
     void SetSuggestionDatabase(QStringList const& database);
 
     /*!
+     * When the typed text matches nothing, show the suggestion database.
+     * Added: 17.12.2026
+     *
+     * Empty focus also opens that list. Prefix and contains matches stay
+     * unchanged. Used by cascading VLNV fields whose current text can belong
+     * to a different parent.
+     *
+     * @param [in] enabled True to show the database when Rank() is empty.
+     */
+    void SetShowDatabaseWhenUnmatched(bool enabled);
+
+    /*!
      * Switch the inner line edit between editable and read-only.
      * Added: 01.09.2026
      *
@@ -97,5 +109,7 @@ private:
     bool _SelectAllOnFocus;
     bool _SearchStyle;
     bool _AutocompleteEnabled;
+    //! Show the database when the typed text matches nothing. Added: 17.12.2026
+    bool _ShowDatabaseWhenUnmatched;
     Qt::Alignment _WatermarkAlignment;
 };

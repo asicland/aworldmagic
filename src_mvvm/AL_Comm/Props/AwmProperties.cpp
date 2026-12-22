@@ -58,6 +58,8 @@ void AwmProperties::RebuildProjectDefaultSubtrees()
 	_Project_Default_impl = QSharedPointer<AL_Comm::Props::Project::Default_impl const>(new AL_Comm::Props::Project::Default_impl(_Project_Default));
 	_Project_Default_sim = QSharedPointer<AL_Comm::Props::Project::Default_sim const>(new AL_Comm::Props::Project::Default_sim(_Project_Default));
 	_Project_Default_tool = QSharedPointer<AL_Comm::Props::Project::Default_tool const>(new AL_Comm::Props::Project::Default_tool(_Project_Default));
+	// Added: 14.12.2026 — Local flow root for REPO_FLOW.
+	_Project_Default_flow = QSharedPointer<AL_Comm::Props::Project::Default_flow const>(new AL_Comm::Props::Project::Default_flow(_Project_Default));
 	_Project_Default_doc = QSharedPointer<AL_Comm::Props::Project::Default_doc const>(new AL_Comm::Props::Project::Default_doc(_Project_Default));
 
 	bool isRemote;
@@ -72,6 +74,8 @@ void AwmProperties::RebuildProjectDefaultSubtrees()
 	_RemoteProject_Default_impl = QSharedPointer<AL_Comm::Props::Project::Default_impl const>(new AL_Comm::Props::Project::Default_impl(_RemoteProject_Default));
 	_RemoteProject_Default_sim = QSharedPointer<AL_Comm::Props::Project::Default_sim const>(new AL_Comm::Props::Project::Default_sim(_RemoteProject_Default));
 	_RemoteProject_Default_tool = QSharedPointer<AL_Comm::Props::Project::Default_tool const>(new AL_Comm::Props::Project::Default_tool(_RemoteProject_Default));
+	// Added: 14.12.2026 — Remote flow root for REPO_FLOW.
+	_RemoteProject_Default_flow = QSharedPointer<AL_Comm::Props::Project::Default_flow const>(new AL_Comm::Props::Project::Default_flow(_RemoteProject_Default));
 	_RemoteProject_Default_doc = QSharedPointer<AL_Comm::Props::Project::Default_doc const>(new AL_Comm::Props::Project::Default_doc(_RemoteProject_Default));
 }
 
@@ -99,6 +103,8 @@ void AwmProperties::ResetRemoteProjectDefaults(const QString& remoteProjectRootP
 	_RemoteProject_Default_impl = QSharedPointer<AL_Comm::Props::Project::Default_impl const>(new AL_Comm::Props::Project::Default_impl(_RemoteProject_Default));
 	_RemoteProject_Default_sim = QSharedPointer<AL_Comm::Props::Project::Default_sim const>(new AL_Comm::Props::Project::Default_sim(_RemoteProject_Default));
 	_RemoteProject_Default_tool = QSharedPointer<AL_Comm::Props::Project::Default_tool const>(new AL_Comm::Props::Project::Default_tool(_RemoteProject_Default));
+	// Added: 14.12.2026 — Remote flow root for REPO_FLOW.
+	_RemoteProject_Default_flow = QSharedPointer<AL_Comm::Props::Project::Default_flow const>(new AL_Comm::Props::Project::Default_flow(_RemoteProject_Default));
 	_RemoteProject_Default_doc = QSharedPointer<AL_Comm::Props::Project::Default_doc const>(new AL_Comm::Props::Project::Default_doc(_RemoteProject_Default));
 }
 
@@ -130,6 +136,16 @@ QSharedPointer<AL_Comm::Props::Project::Default_sim const> AwmProperties::Projec
 QSharedPointer<AL_Comm::Props::Project::Default_tool const> AwmProperties::Project_Default_tool()
 {
 	return _Project_Default_tool;
+}
+
+//-----
+// Function: AwmProperties::Project_Default_flow()
+// Date: 14.12.2026
+// Returns the local flow root.
+//-----
+QSharedPointer<AL_Comm::Props::Project::Default_flow const> AwmProperties::Project_Default_flow()
+{
+	return _Project_Default_flow;
 }
 
 QSharedPointer<AL_Comm::Props::Project::Default_doc const> AwmProperties::Project_Default_doc()
@@ -193,6 +209,16 @@ QSharedPointer<AL_Comm::Props::Project::Default_sim const> AwmProperties::Remote
 QSharedPointer<AL_Comm::Props::Project::Default_tool const> AwmProperties::RemoteProject_Default_tool()
 {
 	return _RemoteProject_Default_tool;
+}
+
+//-----
+// Function: AwmProperties::RemoteProject_Default_flow()
+// Date: 14.12.2026
+// Returns the remote flow root.
+//-----
+QSharedPointer<AL_Comm::Props::Project::Default_flow const> AwmProperties::RemoteProject_Default_flow()
+{
+	return _RemoteProject_Default_flow;
 }
 
 QSharedPointer<AL_Comm::Props::Project::Default_doc const> AwmProperties::RemoteProject_Default_doc()

@@ -614,6 +614,9 @@
     <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_tool.h">
       <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_flow.h">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Define.h">
       <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
     </ClInclude>
@@ -806,6 +809,9 @@
       <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_tool.cpp">
+      <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_flow.cpp">
       <Filter>src_mvvm\AL_Comm\Props\Project</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\..\AWorldMagicData\AMagic\core\project\template_cm3_v1\template_cm3_sim\source\test_case\top_gpio0_input_test\GPIO.c">

@@ -46,6 +46,11 @@
 
 namespace AL_UI
 {
+    //-----
+    // Function: DesignWidgetEx::DesignWidgetEx()
+    // Changed: 17.12.2026 — Register the graphics viewport as a drop target so
+    // library drags reach the diagram after the tab moves to a tear-off window.
+    //-----
     //-----------------------------------------------------------------------------
     // Function: DesignWidgetEx::DesignWidgetEx()
     //-----------------------------------------------------------------------------
@@ -69,6 +74,11 @@ namespace AL_UI
         view_->setViewportUpdateMode(QGraphicsView::MinimalViewportUpdate);
         view_->setTransformationAnchor(QGraphicsView::AnchorUnderMouse);
         view_->setAlignment(Qt::AlignLeft | Qt::AlignTop);
+
+        // Changed: 17.12.2026 — QGraphicsView::setAcceptDrops does not mark the viewport.
+        // A tear-off host stops drag propagation at the top-level window, so the viewport must accept drops.
+        view_->setAcceptDrops(true);
+        view_->viewport()->setAcceptDrops(true);
         //    view_->setDragMode(QGraphicsView::RubberBandDrag);
         //    view_->setRubberBandSelectionMode(Qt::IntersectsItemShape);
 

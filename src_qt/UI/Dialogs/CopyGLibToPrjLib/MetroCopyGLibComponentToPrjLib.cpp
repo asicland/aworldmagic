@@ -69,7 +69,8 @@ void MetroCopyGLibComponentToPrjLib::SetupForm()
         rootLayout->setSpacing(16);
     }
 
-    _Form.AddColumnsTo(rootLayout, host, _SrcVlnv, VLNV::COMPONENT, true);
+    // Changed: 17.12.2026 — Project Library suggestions are not limited to Component.
+    _Form.AddColumnsTo(rootLayout, host, _SrcVlnv, true);
     CopyGLibToPrjLibForm::ApplyWideDialogLayout(TitleLabel(), host);
 
     auto* buttonRow = new QHBoxLayout;

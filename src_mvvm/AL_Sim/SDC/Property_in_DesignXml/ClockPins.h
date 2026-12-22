@@ -33,19 +33,21 @@ namespace AL_Sim
 				void Add(const QSharedPointer<ClockPin>& clockPin);
 
 				/*!
-				 * Pin with this id.
-				 * Added: 11.12.2026
+				 * Pin with this clockName.
+				 * Added: 14.12.2026
 				 *
-				 * @param [in] id awm:clockPin id.
+				 * clockName is the unique pin identifier. An empty name matches nothing.
+				 *
+				 * @param [in] clockName awm:clockPin clockName, also stored as pinRef.
 				 * @return Matching pin, or null.
 				 */
-				QSharedPointer<ClockPin> FindById(const QString& id) const;
+				QSharedPointer<ClockPin> FindByClockName(const QString& clockName) const;
 
 				/*!
 				 * Pin with this objectInstanceHier.
 				 * Added: 11.12.2026
 				 *
-				 * @param [in] objectInstanceHier SDC pin path.
+				 * @param [in] objectInstanceHier SDC pin path relative to the TOP design.
 				 * @return Matching pin, or null.
 				 */
 				QSharedPointer<ClockPin> FindByObjectInstanceHier(const QString& objectInstanceHier) const;

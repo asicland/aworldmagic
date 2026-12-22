@@ -13,10 +13,12 @@ namespace AL_Sim
 			 * Added: 10.12.2026
 			 *
 			 * sourceIdx is the CMU_OUT_SRC_INFO element position. 0 is the first source.
+			 * ipClkKey is the IP_INST_LIST clock key for this TOP clock.
 			 */
 			class AL_SIM_EXPORT CmuOutInfo
 			{
 			public:
+				// Changed: 16.12.2026 — Optional ipClkKey is the IP_INST_LIST clock key for this TOP clock.
 				// Changed: 11.12.2026 — clockName and objectInstanceHier are the ClockPin argument.
 				/*!
 				 * Store one clock-output row.
@@ -27,7 +29,8 @@ namespace AL_Sim
 				 * @param [in] componentRef Design instance name, or @top.
 				 * @param [in] busRef Bus interface name.
 				 * @param [in] logicalPort Logical port name.
-				 * @param [in] physicalPort Physical port name.
+				 * @param [in] physicalPort Physical port path relative to the TOP design.
+				 * @param [in] ipClkKey IP_INST_LIST IP_CLK_KEY. Empty when unset.
 				 */
 				CmuOutInfo(
 					const QSharedPointer<ClockPin>& clockPin,
@@ -35,7 +38,8 @@ namespace AL_Sim
 					const QString& componentRef = QString(),
 					const QString& busRef = QString(),
 					const QString& logicalPort = QString(),
-					const QString& physicalPort = QString());
+					const QString& physicalPort = QString(),
+					const QString& ipClkKey = QString());
 
 				QSharedPointer<ClockPin> GetClockPin() const;
 				int GetSourceIdx() const;
@@ -45,6 +49,8 @@ namespace AL_Sim
 				QString GetBusRef() const;
 				QString GetLogicalPort() const;
 				QString GetPhysicalPort() const;
+				//! IP_INST_LIST IP_CLK_KEY for this TOP clock. Added: 16.12.2026
+				QString GetIpClkKey() const;
 				void DebugPrint() const;
 
 			private:
@@ -58,8 +64,11 @@ namespace AL_Sim
 				QString _BusRef;
 				//! Port-map logicalPort. Added: 10.12.2026
 				QString _LogicalPort;
+				// Changed: 14.12.2026 — Stored physicalPort is the path relative to the TOP design root.
 				//! Port-map physicalPort. Added: 10.12.2026
 				QString _PhysicalPort;
+				//! IP_INST_LIST IP_CLK_KEY. Added: 16.12.2026
+				QString _IpClkKey;
 			};
 
 		}

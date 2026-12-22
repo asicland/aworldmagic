@@ -8,10 +8,14 @@
 #include "ComponentTreeView.h"
 #include "ComponentEditorItem.h"
 #include <UI/Editor/ComponentEditor/treeStructure/ComponentEditorTreeSortProxyModel.h>
+#include <UI/Widgets/TabDocument/TabDocument.h>
+
+#include <AL_Theme/Widgets/Dialogs/MetroMessageDialog.h>
 
 namespace AL_UI
 {
 
+    // Changed: 17.12.2026 — Add Refresh for the empty-space context menu.
     //-----------------------------------------------------------------------------
     // Function: ComponentTreeView::ComponentTreeView()
     //-----------------------------------------------------------------------------
@@ -26,7 +30,8 @@ namespace AL_UI
         expandAllItemsAction_(new QAction(tr("Expand all"), this)),
         collapseAllItemsAction_(new QAction(tr("Collapse all"), this)),
         itemExpandAction_(new QAction("Expand", this)),
-        itemCollapseAction_(new QAction("Collapse", this))
+        itemCollapseAction_(new QAction("Collapse", this)),
+        refreshAction_(new QAction(tr("Refresh"), this))
     {
         // can be used in debugging to identify the object
         setObjectName(tr("ComponentTreeView"));
@@ -48,6 +53,9 @@ namespace AL_UI
 
         connect(itemExpandAction_, SIGNAL(triggered()), this, SLOT(onExpandItem()), Qt::UniqueConnection);
         connect(itemCollapseAction_, SIGNAL(triggered()), this, SLOT(onCollapseItem()), Qt::UniqueConnection);
+
+        // Changed: 17.12.2026 — Empty-space Refresh asks before reloading the editor.
+        connect(refreshAction_, &QAction::triggered, this, &ComponentTreeView::slotRefresh, Qt::UniqueConnection);
     }
 
     //-----------------------------------------------------------------------------
@@ -169,6 +177,7 @@ namespace AL_UI
         selectionModel()->select(index, QItemSelectionModel::ClearAndSelect);
     }
 
+    // Changed: 17.12.2026 — Empty space adds Refresh under Expand all and Collapse all.
     //-----------------------------------------------------------------------------
     // Function: ComponentTreeView::contextMenuEvent()
     //-----------------------------------------------------------------------------
@@ -205,6 +214,13 @@ namespace AL_UI
         menu.addAction(expandAllItemsAction_);
         menu.addAction(collapseAllItemsAction_);
 
+        // Changed: 17.12.2026 — Empty space only: separator, then Refresh.
+        if (item == nullptr)
+        {
+            menu.addSeparator();
+            menu.addAction(refreshAction_);
+        }
+
         menu.exec(event->globalPos());
 
         event->accept();
@@ -224,6 +240,41 @@ namespace AL_UI
     void ComponentTreeView::onCollapseItem()
     {
         collapse(menuIndex_);
+    }
+
+    //-----
+    // Function: ComponentTreeView::slotRefresh()
+    // Date: 17.12.2026
+    // Confirm, then reload the Component Editor that owns this tree.
+    //-----
+    void ComponentTreeView::slotRefresh()
+    {
+        QWidget* const owner = window() != nullptr ? window() : this;
+        if (MetroMessageDialog::ShowYesNo(
+                owner,
+                QStringLiteral("Refresh"),
+                QStringLiteral("Do you want to reload the entire Component Editor?"))
+            != EMessageDialogResult::Affirmative)
+        {
+            return;
+        }
+
+        TabDocument* document = nullptr;
+        for (QWidget* widget = parentWidget(); widget != nullptr; widget = widget->parentWidget())
+        {
+            document = qobject_cast<TabDocument*>(widget);
+            if (document != nullptr)
+            {
+                break;
+            }
+        }
+
+        if (document == nullptr)
+        {
+            return;
+        }
+
+        document->refresh();
     }
 
     //-----------------------------------------------------------------------------

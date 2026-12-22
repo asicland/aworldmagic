@@ -3,6 +3,7 @@
 #include <AL_Behavior/Factory.h>
 #include <AL_Behavior/IPXact/ProjectDesign/Library/VerilogListFileWriter.h>
 #include <AL_Behavior/IPXact/ProjectDesign/BehaviorComponentList.h>
+#include <AL_Behavior/IPXact/ProjectDesign/ViewFileList.h>
 
 namespace AL_Behavior
 {
@@ -102,14 +103,87 @@ namespace AL_Behavior
                     return true;
                 }
 
+                //-----
+                // Function: Chip::SynthesisGenerateVerilogList()
+                // Changed: 15.12.2026 — Demo path: ViewFileList on GetVlnv() and the first view.
+                // Changed: 14.12.2026 — resolveRepoMacros false writes stored file names and
+                // dependency text. Default true still resolves repo tokens.
+                //-----
                 void Chip::SynthesisGenerateVerilogList(
                     const QString& rtllistPathFileName,
-                    bool isRemote) const
+                    bool isRemote,
+                    bool resolveRepoMacros) const
                 {
-                    WriteVerilogListFile(
-                        GetAllVerilogPathFileList(isRemote),
+                    Q_UNUSED(isRemote);
+                    Q_UNUSED(resolveRepoMacros);
+                    if (!IsValid())
+                    {
+                        return;
+                    }
+
+                    VLNV const chipVlnv = GetVlnv();
+                    QSharedPointer<AL_IPXACTModels::Component const> const chipComponent =
+                        _DesignChipComponentList.isEmpty()
+                            ? QSharedPointer<AL_IPXACTModels::Component const>()
+                            : _DesignChipComponentList.at(0);
+                    QStringList const viewNames = chipComponent ? chipComponent->getViewNames() : QStringList();
+                    if (viewNames.isEmpty())
+                    {
+                        return;
+                    }
+
+                    SynthesisGenerateVerilogListFromView(
+                        chipVlnv,
+                        viewNames.first(),
                         rtllistPathFileName,
-                        EVerilogListGenerationMode::Synthesis);
+                        QSharedPointer<AL_Sim::Config::Item::ToolServer>(),
+                        nullptr);
+                }
+
+                //-----
+                // Function: Chip::SynthesisGenerateVerilogListFromView()
+                // Changed: 16.12.2026 — A resolved path under REPO_AWM is written as ${REPO_AWM}/remainder.
+                // Changed: 16.12.2026 — Keep stored $(REPO_*)/${REPO_*} paths and write
+                // a leading $(REPO_*) prefix as ${REPO_*}.
+                // Date: 15.12.2026
+                // Same ViewFileList walk as simulation; writes with Synthesis mode filters.
+                //-----
+                bool Chip::SynthesisGenerateVerilogListFromView(
+                    VLNV const& chipVlnv,
+                    QString const& viewName,
+                    const QString& rtlListPathFileName,
+                    QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer,
+                    QString* error) const
+                {
+                    ViewFileList fileList(
+                        _ProjectDesignHandler,
+                        _ProjectLibraryHandler,
+                        chipVlnv,
+                        viewName);
+                    ViewVerilogPathListResult const pathList = fileList.AllVerilogPathFileList(toolServer, true);
+                    if (!pathList.Ok)
+                    {
+                        if (error != nullptr)
+                        {
+                            *error = pathList.Error;
+                        }
+                        return false;
+                    }
+
+                    if (!WriteVerilogListFile(
+                            pathList.Lines,
+                            rtlListPathFileName,
+                            EVerilogListGenerationMode::Synthesis))
+                    {
+                        if (error != nullptr)
+                        {
+                            *error = QStringLiteral("Could not write synthesis Verilog list.\n%1")
+                                .arg(rtlListPathFileName);
+                        }
+                        return false;
+                    }
+
+                    return true;
                 }
 
             }

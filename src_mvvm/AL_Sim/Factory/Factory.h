@@ -64,20 +64,19 @@ namespace AL_Sim
 			const QString& testCaseXmlPath,
 			const QString& testCaseDirectory);
 
+		// Changed: 14.12.2026 — Drop id. clockName is the unique pin name.
 		/*!
 		 * Create one awm:clockPin.
 		 * Added: 11.12.2026
 		 *
 		 * The caller owns the pointer. Empty strings stay empty.
 		 *
-		 * @param [in] id Unique id inside one awm:sdc. Empty until XML assigns one.
-		 * @param [in] clockName SDC clock name.
+		 * @param [in] clockName SDC clock name. Unique inside one awm:sdc.
 		 * @param [in] objectType get_pins or get_ports.
-		 * @param [in] objectInstanceHier SDC pin path.
+		 * @param [in] objectInstanceHier SDC pin path relative to the TOP design.
 		 * @return Clock pin. Empty strings are stored as given.
 		 */
 		static QSharedPointer<SDC::Property_in_DesignXml::ClockPin> CreateSdcPropertyClockPin(
-			const QString& id = QString(),
 			const QString& clockName = QString(),
 			const QString& objectType = QString(),
 			const QString& objectInstanceHier = QString());
@@ -154,6 +153,7 @@ namespace AL_Sim
 			const QString& logicalPort = QString(),
 			const QString& physicalPort = QString());
 
+		// Changed: 16.12.2026 — Optional ipClkKey is the IP_INST_LIST clock key.
 		// Changed: 11.12.2026 — Take QSharedPointer<ClockPin> instead of clock name and path.
 		// Changed: 10.12.2026 — Renamed from CreateCmuOutInfo to CreateSdcPropertyCmuOutInfo.
 		/*!
@@ -168,6 +168,7 @@ namespace AL_Sim
 		 * @param [in] busRef Bus interface name.
 		 * @param [in] logicalPort Logical port name.
 		 * @param [in] physicalPort Physical port name.
+		 * @param [in] ipClkKey IP_INST_LIST IP_CLK_KEY. Empty when unset.
 		 * @return CMU_OUT_INFO property. Empty strings and 0 are stored as given.
 		 */
 		static QSharedPointer<SDC::Property_in_DesignXml::CmuOutInfo> CreateSdcPropertyCmuOutInfo(
@@ -176,7 +177,8 @@ namespace AL_Sim
 			const QString& componentRef = QString(),
 			const QString& busRef = QString(),
 			const QString& logicalPort = QString(),
-			const QString& physicalPort = QString());
+			const QString& physicalPort = QString(),
+			const QString& ipClkKey = QString());
 
 		// Changed: 11.12.2026 — Take QSharedPointer<ClockPin> instead of clock name, object type, and path.
 		// Changed: 10.12.2026 — Renamed from CreateCmuOutSrcInfo to CreateSdcPropertyCmuOutSrcInfo.

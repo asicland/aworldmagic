@@ -8,6 +8,63 @@
 #include <AL_Behavior/IPXact/ProjectDesign/BehaviorComponent.h>
 #include <AL_Behavior/Factory.h>
 
+namespace
+{
+	namespace Local
+	{
+		//-----
+		// Function: Local::AppendStoredVerilogNames()
+		// Date: 14.12.2026
+		// Appends +incdir+ lines and Verilog file lines from the stored text.
+		// ${REPO_*} and other tokens are not resolved. Flags stay in front of the name.
+		//-----
+		void AppendStoredVerilogNames(
+			QSharedPointer<AL_IPXACTModels::FileSet> const& fileSet,
+			QStringList* result)
+		{
+			if (fileSet.isNull() || result == nullptr)
+			{
+				return;
+			}
+
+			QSharedPointer<QStringList> const dependencies = fileSet->getDependencies();
+			if (!dependencies.isNull())
+			{
+				for (const QString& dependency : *dependencies)
+				{
+					if (dependency.isEmpty())
+					{
+						continue;
+					}
+					result->append(QStringLiteral("+incdir+") + dependency);
+				}
+			}
+
+			if (fileSet->getFiles().isNull())
+			{
+				return;
+			}
+
+			for (QSharedPointer<AL_IPXACTModels::File> const& file : *fileSet->getFiles())
+			{
+				if (file.isNull() || !file->isVerilogFile() || file->isIncludeFile())
+				{
+					continue;
+				}
+
+				QString line;
+				const QString flags = file->getFlags();
+				if (!flags.isEmpty())
+				{
+					line += flags + QLatin1Char(' ');
+				}
+				line += file->name();
+				result->append(line);
+			}
+		}
+	}
+}
+
 
 
 
@@ -127,7 +184,12 @@ namespace AL_Behavior
                 return result;
             }
 
-            QStringList BehaviorComponent::GetAllVerilogPathFileList(bool isRemote) const
+            //-----
+            // Function: BehaviorComponent::GetAllVerilogPathFileList()
+            // Changed: 14.12.2026 — resolveRepoMacros false keeps file->name() and dependency text.
+            // Default true still resolves $(REPO_*) and ${REPO_*}.
+            //-----
+            QStringList BehaviorComponent::GetAllVerilogPathFileList(bool isRemote, bool resolveRepoMacros) const
             {
                 QStringList result;
 
@@ -140,7 +202,25 @@ namespace AL_Behavior
                     QSharedPointer<AL_Interface::BehaviorIPXact_ProjectDesignDesignR> designR =
                         IPXact::Factory::ProjectDesignDesignR(design, _ProjectDesignHandler, _ProjectLibraryHandler);
                     if (designR)
-                        result.append(designR->GetAllVerilogPathFileList(isRemote));
+                        result.append(designR->GetAllVerilogPathFileList(isRemote, resolveRepoMacros));
+                }
+
+                // Changed: 14.12.2026 — This component's file sets keep the stored text.
+                if (!resolveRepoMacros)
+                {
+                    if (_IPXActComponent)
+                    {
+                        QSharedPointer<QList<QSharedPointer<AL_IPXACTModels::FileSet>>> const storedFileSets =
+                            _IPXActComponent->getFileSets();
+                        if (!storedFileSets.isNull())
+                        {
+                            for (QSharedPointer<AL_IPXACTModels::FileSet> const& fileSet : *storedFileSets)
+                            {
+                                Local::AppendStoredVerilogNames(fileSet, &result);
+                            }
+                        }
+                    }
+                    return result;
                 }
 
                 // From this component's file sets: Verilog files only, local path

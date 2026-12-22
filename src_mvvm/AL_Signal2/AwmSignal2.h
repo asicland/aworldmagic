@@ -157,11 +157,30 @@ signals:
 	void signalProjectDesignSynthesisElaborate();
 	void signalProjectDesignSynthesisCompile();
 	void signalProjectDesignSynthesisBreak();
-	void signalProjectDesignSynthesis_make_syn();
-	void signalProjectDesignSynthesis_generate_syn_list_f();
+	// Changed: 15.12.2026 — Renamed from signalProjectDesignSynthesis_make_syn; chip VLNV and view after Select Design View.
+	void signalProjectDesignSynthesisMakeSyn(VLNV const& chipVlnv, QString const& selectedView);
+	// Changed: 15.12.2026 — Renamed from signalProjectDesignSynthesis_generate_syn_list_f; chip VLNV and view after Select Design View.
+	void signalProjectDesignSynthesisGenerateVerilogList(VLNV const& chipVlnv, QString const& selectedView);
 	void signalProjectDesignSynthesisFileSync();
 	// Added: 13.09.2026 — Synthesis menu Generate SDC.
 	void signalProjectDesignSynthesis_GenerateSdc();
+	// Changed: 15.12.2026 — Pass chip VLNV and view chosen in Select Design View for Synthesis / SDC.
+	//! Synthesis / make all. Added: 15.12.2026
+	void signalProjectDesignSynthesisMakeAll(VLNV const& chipVlnv, QString const& selectedView);
+	//! Synthesis / make only / make sdc_prep. Added: 15.12.2026
+	void signalProjectDesignSynthesisMakeSdcPrep(VLNV const& chipVlnv, QString const& selectedView);
+	//! Synthesis / make only / make sdc_audit. Added: 15.12.2026
+	void signalProjectDesignSynthesisMakeSdcAudit(VLNV const& chipVlnv, QString const& selectedView);
+	//! Synthesis / make only / make sdc_lift. Added: 15.12.2026
+	void signalProjectDesignSynthesisMakeSdcLift(VLNV const& chipVlnv, QString const& selectedView);
+	//! Synthesis / make only / make sdc_all. Added: 15.12.2026
+	void signalProjectDesignSynthesisMakeSdcAll(VLNV const& chipVlnv, QString const& selectedView);
+	//! Synthesis / make only / make vc_sdc. Added: 15.12.2026
+	void signalProjectDesignSynthesisMakeVcSdc(VLNV const& chipVlnv, QString const& selectedView);
+	//! Synthesis / make only / make sta. Added: 15.12.2026
+	void signalProjectDesignSynthesisMakeSta(VLNV const& chipVlnv, QString const& selectedView);
+	//! Synthesis / make only / make vc_static. Added: 15.12.2026
+	void signalProjectDesignSynthesisMakeVcStatic(VLNV const& chipVlnv, QString const& selectedView);
 
 	void signalProjectLibraryRequestOpenVlnv(const VLNV& vlnv);
 	// Added: 08.10.2026 — Replaces Open XML and Open AbsDef. xmlKind 0 is the
@@ -389,6 +408,19 @@ signals:
 		QSharedPointer<AL_IPXACTModels::Design> const& design);
 	//! Open the chip design-view card and write the top CLK_IN_INFO SDC. Added: 10.12.2026
 	void signalWindowDialogSdcGenerateTop();
+	// Added: 15.12.2026 — Open Select Design View for Synthesis, then emit the matching make signal.
+	void signalWindowDialogSynthesisMakeSyn();
+	void signalWindowDialogSynthesisMakeAll();
+	void signalWindowDialogSynthesisMakeVcSdc();
+	void signalWindowDialogSynthesisMakeSta();
+	void signalWindowDialogSynthesisMakeVcStatic();
+	//! Open Select Design View for Synthesis, then generate the Verilog list. Added: 15.12.2026
+	void signalWindowDialogSynthesisGenerateVerilogList();
+	// Added: 15.12.2026 — Open Select Design View for SDC, then emit the matching make signal.
+	void signalWindowDialogSynthesisMakeSdcPrep();
+	void signalWindowDialogSynthesisMakeSdcAudit();
+	void signalWindowDialogSynthesisMakeSdcLift();
+	void signalWindowDialogSynthesisMakeSdcAll();
 	//! Open the test-bench select card to delete remote benches. Added: 20.11.2026
 	void signalWindowDialogSimulationDeleteTestBench();
 	//! Queue changed files in one simulation repository. Added: 20.11.2026
@@ -399,6 +431,10 @@ signals:
 	void signalSynthesisFileSync();
 	//! Mark every inventoried implementation file, then queue them. Added: 23.11.2026
 	void signalSynthesisFileSyncForce();
+	//! Queue flow files that already need sync. Added: 14.12.2026
+	void signalSynthesisFileSyncFlow();
+	//! Mark every inventoried flow file, then queue them. Added: 14.12.2026
+	void signalSynthesisFileSyncForceFlow();
 	
 
 	//Message Box

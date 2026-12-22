@@ -32,12 +32,14 @@ bool IsProjectDirectoryOpen()
 
 //-----
 // Function: MetroGenerateTopSdcDialog::MetroGenerateTopSdcDialog()
+// Changed: 15.12.2026 — Title comes from the caller (SDC / Synthesis / Generate TOP SDC).
 // Date: 10.12.2026
 // Chip component list and view list. There is no checkbox.
 //-----
 MetroGenerateTopSdcDialog::MetroGenerateTopSdcDialog(
     QWidget* parent,
-    MetroDialogSettings const& settings)
+    MetroDialogSettings const& settings,
+    QString const& title)
     : MetroBaseDialog(parent, settings)
     , _ComponentList(nullptr)
     , _ViewList(nullptr)
@@ -46,7 +48,7 @@ MetroGenerateTopSdcDialog::MetroGenerateTopSdcDialog(
     , _SelectedView()
     , _Accepted(false)
 {
-    SetTitle(QStringLiteral("Select Design View for Generate TOP SDC"));
+    SetTitle(title);
 
     auto* bodyLayout = qobject_cast<QVBoxLayout*>(ContentHost()->layout());
 
@@ -96,10 +98,29 @@ MetroGenerateTopSdcDialog::MetroGenerateTopSdcDialog(
 
 //-----
 // Function: MetroGenerateTopSdcDialog::Exec()
+// Changed: 15.12.2026 — Forwards to the titled Exec overload.
 // Date: 10.12.2026
 // Host the card. Cancel and a missing project leave the outputs empty.
 //-----
 bool MetroGenerateTopSdcDialog::Exec(QWidget* owner, VLNV* componentVlnv, QString* viewName)
+{
+    return Exec(
+        owner,
+        QStringLiteral("Select Design View for Generate TOP SDC"),
+        componentVlnv,
+        viewName);
+}
+
+//-----
+// Function: MetroGenerateTopSdcDialog::Exec()
+// Date: 15.12.2026
+// Host the chip card with the caller title. Cancel leaves the outputs empty.
+//-----
+bool MetroGenerateTopSdcDialog::Exec(
+    QWidget* owner,
+    QString const& title,
+    VLNV* componentVlnv,
+    QString* viewName)
 {
     if (componentVlnv != nullptr)
     {
@@ -114,7 +135,7 @@ bool MetroGenerateTopSdcDialog::Exec(QWidget* owner, VLNV* componentVlnv, QStrin
     {
         MetroMessageDialog::ShowError(
             owner,
-            QStringLiteral("Select Design View for Generate TOP SDC"),
+            title,
             QStringLiteral("No project is open."));
         return false;
     }
@@ -127,7 +148,7 @@ bool MetroGenerateTopSdcDialog::Exec(QWidget* owner, VLNV* componentVlnv, QStrin
     settings.AnimateHide = false;
     settings.ContentSideMarginPx = 16;
 
-    auto* dialog = new MetroGenerateTopSdcDialog(nullptr, settings);
+    auto* dialog = new MetroGenerateTopSdcDialog(nullptr, settings, title);
     auto* window = new MetroWidgetDialog(owner);
     window->SetShrinkToHintOnCenter(false);
     window->SetDialog(dialog);
@@ -149,6 +170,34 @@ bool MetroGenerateTopSdcDialog::Exec(QWidget* owner, VLNV* componentVlnv, QStrin
     }
     window->deleteLater();
     return accepted;
+}
+
+//-----
+// Function: MetroGenerateTopSdcDialog::ExecForSdc()
+// Date: 15.12.2026
+// Chip card for synthesis make sdc_* targets.
+//-----
+bool MetroGenerateTopSdcDialog::ExecForSdc(QWidget* owner, VLNV* componentVlnv, QString* viewName)
+{
+    return Exec(
+        owner,
+        QStringLiteral("Select Design View for SDC"),
+        componentVlnv,
+        viewName);
+}
+
+//-----
+// Function: MetroGenerateTopSdcDialog::ExecForSynthesis()
+// Date: 15.12.2026
+// Chip card for synthesis make syn / all / vc_sdc / sta / vc_static.
+//-----
+bool MetroGenerateTopSdcDialog::ExecForSynthesis(QWidget* owner, VLNV* componentVlnv, QString* viewName)
+{
+    return Exec(
+        owner,
+        QStringLiteral("Select Design View for Synthesis"),
+        componentVlnv,
+        viewName);
 }
 
 //-----

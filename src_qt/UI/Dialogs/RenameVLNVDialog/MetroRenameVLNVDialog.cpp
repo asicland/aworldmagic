@@ -2,6 +2,8 @@
 #include <AL_Signal2/AwmSignal2.h>
 #include <AL_Comm/Validation/Library/Rename.h>
 #include <AL_Theme/Widgets/MetroLineEdit.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestions.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestionsOfType.h>
 #include <AL_Theme/Widgets/Dialogs/MetroWidgetDialog.h>
 
 #include "MetroRenameVLNVDialog.h"
@@ -350,41 +352,21 @@ void MetroRenameVLNVDialog::ApplyTabOrder()
 //-----
 // Function: MetroRenameVLNVDialog::FillDestSuggestions()
 // Date: 05.11.2026
-// Vendor, Library, and Name suggestions come from the same IP-XACT type in the Project Library.
+// Changed: 17.12.2026 — Project Library documents of every IP-XACT type go through
+// VlnvFieldSuggestions so Library, Name, and Version follow the parent fields.
 //-----
 void MetroRenameVLNVDialog::FillDestSuggestions()
 {
-    QStringList vendorCandidates;
-    QStringList libraryCandidates;
-    QStringList nameCandidates;
+    QList<VLNV> documents;
     AL_AwmApi::ProjectLibraryHandler* handler = AL_AwmApi::ProjectLibraryHandler::getInstance();
     if (handler != nullptr)
     {
-        VLNV::IPXactType const docType = _CurrentVlnv.getType();
-        for (VLNV const& vlnv : handler->getAllVLNVs())
-        {
-            if (vlnv.getType() != docType)
-            {
-                continue;
-            }
-            vendorCandidates.append(vlnv.getVendor());
-            libraryCandidates.append(vlnv.getLibrary());
-            nameCandidates.append(vlnv.getName());
-        }
-        vendorCandidates.removeDuplicates();
-        libraryCandidates.removeDuplicates();
-        nameCandidates.removeDuplicates();
-        vendorCandidates.sort(Qt::CaseInsensitive);
-        libraryCandidates.sort(Qt::CaseInsensitive);
-        nameCandidates.sort(Qt::CaseInsensitive);
+        documents = handler->getAllVLNVs();
     }
 
-    _NewVendor->EnableAutocomplete(true);
-    _NewLibrary->EnableAutocomplete(true);
-    _NewName->EnableAutocomplete(true);
-    _NewVendor->SetSuggestionDatabase(vendorCandidates);
-    _NewLibrary->SetSuggestionDatabase(libraryCandidates);
-    _NewName->SetSuggestionDatabase(nameCandidates);
+    auto* suggestions = new VlnvFieldSuggestions(this);
+    suggestions->SetDocuments(VlnvFieldDocuments(documents));
+    suggestions->Bind(_NewVendor, _NewLibrary, _NewName, _NewVersion);
 }
 
 //-----

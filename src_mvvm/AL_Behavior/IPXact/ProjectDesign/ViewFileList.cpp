@@ -2,6 +2,7 @@
 #include <AL_Behavior/IPXact/ProjectDesign/ViewFileList.h>
 #include <AL_Comm/AwmSignal.h>
 #include <AL_Comm/Props/AwmProperties.h>
+#include <AL_Comm/Props/RepoMacroPathResolve.h>
 #include <AL_Comm/Props/Project/Default_awm.h>
 #include <AL_Comm/Props/Project/Default_design.h>
 #include <AL_Comm/Props/Project/Default_impl.h>
@@ -159,6 +160,95 @@ namespace AL_Behavior
 					result.Ok = false;
 					result.Error = error;
 					return result;
+				}
+
+				namespace Local
+				{
+					//-----
+					// Function: StoredRepoMacroFlistPath()
+					// Date: 16.12.2026
+					// Return a stored REPO_* path for the synthesis flist.
+					// Empty means the text is not a known REPO_* macro. $(REPO_name) becomes ${REPO_name}.
+					//-----
+					QString StoredRepoMacroFlistPath(QString const& storedPath)
+					{
+						QString const trimmed = storedPath.trimmed();
+						if (trimmed.isEmpty())
+						{
+							return QString();
+						}
+
+						QString ignored;
+						const bool knownRepoMacro = AL_Comm::Props::TryResolveRepoMacroFilePath(
+							trimmed,
+							QString(),
+							QString(),
+							QString(),
+							QString(),
+							QString(),
+							&ignored);
+						if (!knownRepoMacro)
+						{
+							return QString();
+						}
+
+						if (!trimmed.startsWith(QLatin1String("$(")))
+						{
+							return trimmed;
+						}
+
+						const int closeIndex = trimmed.indexOf(QLatin1Char(')'));
+						if (closeIndex < 3)
+						{
+							return trimmed;
+						}
+
+						QString const macroName = trimmed.mid(2, closeIndex - 2);
+						return QStringLiteral("${") + macroName + QStringLiteral("}") + trimmed.mid(closeIndex + 1);
+					}
+
+					//-----
+					// Function: EncodeRepoAwmFlistPath()
+					// Date: 16.12.2026
+					// Write a resolved path under repoAwmDir as ${REPO_AWM}/remainder.
+					// A path outside that root is returned unchanged.
+					//-----
+					QString EncodeRepoAwmFlistPath(QString const& absolutePath, QString const& repoAwmDir)
+					{
+						if (absolutePath.isEmpty() || repoAwmDir.isEmpty())
+						{
+							return absolutePath;
+						}
+
+						QString fileNorm = absolutePath;
+						fileNorm.replace(QLatin1Char('\\'), QLatin1Char('/'));
+						QString rootNorm = repoAwmDir;
+						rootNorm.replace(QLatin1Char('\\'), QLatin1Char('/'));
+						while (rootNorm.endsWith(QLatin1Char('/')) && rootNorm.size() > 1)
+						{
+							rootNorm.chop(1);
+						}
+						if (rootNorm.isEmpty())
+						{
+							return absolutePath;
+						}
+
+						const Qt::CaseSensitivity matchCase = rootNorm.startsWith(QLatin1Char('/'))
+							? Qt::CaseSensitive
+							: Qt::CaseInsensitive;
+						if (fileNorm.compare(rootNorm, matchCase) == 0)
+						{
+							return QStringLiteral("${REPO_AWM}");
+						}
+
+						QString const prefix = rootNorm + QLatin1Char('/');
+						if (!fileNorm.startsWith(prefix, matchCase))
+						{
+							return absolutePath;
+						}
+
+						return QStringLiteral("${REPO_AWM}/") + fileNorm.mid(prefix.size());
+					}
 				}
 
 				//! Mark the walk failed and drop files and optional flist lines. Added: 13.10.2026
@@ -325,12 +415,15 @@ namespace AL_Behavior
 
 			//-----
 			// Function: ViewFileList::AllVerilogPathFileList()
+			// Changed: 16.12.2026 — keepStoredRepoMacro leaves a stored REPO_* path unresolved
+			// and rewrites a leading $(REPO_*) prefix to ${REPO_*}.
 			// Changed: 28.11.2026 — Pass the caller's ToolServer through the view walk.
 			// Date: 13.10.2026
 			// Same descent as AllFileList(), plus +incdir+ and Verilog path lines.
 			//-----
 			ViewVerilogPathListResult ViewFileList::AllVerilogPathFileList(
-				QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer) const
+				QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer,
+				bool keepStoredRepoMacro) const
 			{
 				QString error;
 				QSharedPointer<AL_IPXACTModels::Component const> const component = LoadRoot(&error);
@@ -344,7 +437,15 @@ namespace AL_Behavior
 				// Flist lines filled while AppendTree reads each view's file sets. Added: 13.10.2026
 				QStringList lines;
 				QSet<QString> visited;
-				AppendTree(component, _RootViewName, visited, fileResult, &lines, toolServer);
+				AppendTree(
+					component,
+					_RootViewName,
+					visited,
+					fileResult,
+					&lines,
+					toolServer,
+					nullptr,
+					keepStoredRepoMacro);
 
 				if (!fileResult.Ok)
 				{
@@ -359,6 +460,7 @@ namespace AL_Behavior
 
 			//-----
 			// Function: ViewFileList::AppendViewFiles()
+			// Changed: 16.12.2026 — Forward keepStoredRepoMacro into each referenced file set.
 			// Changed: 28.11.2026 — Path roots come from the caller's ToolServer.
 			// Changed: 13.10.2026 — When verilogLines is set, append +incdir+ and Verilog
 			// paths for the instantiation file sets and clear those lines on failure.
@@ -370,7 +472,8 @@ namespace AL_Behavior
 				QString const& viewName,
 				ViewFileListResult& result,
 				QStringList* verilogLines,
-				QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer) const
+				QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer,
+				bool keepStoredRepoMacro) const
 			{
 				if (!result.Ok || !component)
 				{
@@ -459,7 +562,8 @@ namespace AL_Behavior
 							repoToolDir,
 							repoAwmDir,
 							result,
-							verilogLines);
+							verilogLines,
+							keepStoredRepoMacro);
 						if (!result.Ok)
 						{
 							return;
@@ -522,6 +626,7 @@ namespace AL_Behavior
 
 			//-----
 			// Function: ViewFileList::AppendTree()
+			// Changed: 16.12.2026 — Forward keepStoredRepoMacro through the view walk.
 			// Changed: 08.12.2026 — Record a design-cache component when its view's
 			// design configuration resolves. Library instances stay out of that list.
 			// Changed: 28.11.2026 — Forward the caller's ToolServer instead of isRemote.
@@ -536,7 +641,8 @@ namespace AL_Behavior
 				ViewFileListResult& result,
 				QStringList* verilogLines,
 				QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer,
-				QList<ViewDesignComponent>* designComponents) const
+				QList<ViewDesignComponent>* designComponents,
+				bool keepStoredRepoMacro) const
 			{
 				if (!result.Ok || !component)
 				{
@@ -552,7 +658,7 @@ namespace AL_Behavior
 				}
 				visited.insert(visitKey);
 
-				AppendViewFiles(component, viewName, result, verilogLines, toolServer);
+				AppendViewFiles(component, viewName, result, verilogLines, toolServer, keepStoredRepoMacro);
 				if (!result.Ok)
 				{
 					return;
@@ -669,12 +775,15 @@ namespace AL_Behavior
 						result,
 						verilogLines,
 						toolServer,
-						designComponents);
+						designComponents,
+						keepStoredRepoMacro);
 				}
 			}
 
 			//-----
 			// Function: ViewFileList::AppendFileSetVerilogLines()
+			// Changed: 16.12.2026 — keepStoredRepoMacro writes a stored $(REPO_*)/${REPO_*}
+			// path without resolving it, and rewrites $(REPO_*) to ${REPO_*}.
 			// Changed: 28.11.2026 — Pass repoAwmDir so $(REPO_AWM) expands instead of joining baseDir.
 			// Changed: 05.11.2026 — An unresolved Verilog path fails the walk with the stored name.
 			// Date: 13.10.2026
@@ -689,25 +798,60 @@ namespace AL_Behavior
 				QString const& repoToolDir,
 				QString const& repoAwmDir,
 				ViewFileListResult& result,
-				QStringList* verilogLines) const
+				QStringList* verilogLines,
+				bool keepStoredRepoMacro) const
 			{
 				if (!fileSet || verilogLines == nullptr)
 				{
 					return;
 				}
 
-				QSharedPointer<QStringList> const depList = fileSet->GetDependenciesAbsolutePath(
-					baseDir,
-					repoDesignDir,
-					repoSimDir,
-					repoImplDir,
-					repoToolDir,
-					repoAwmDir);
-				if (depList)
+				// Changed: 16.12.2026 — A stored REPO_* dependency stays unresolved.
+				// $(REPO_*) is written as ${REPO_*}. Other dependencies still resolve.
+				if (keepStoredRepoMacro)
 				{
-					for (QString const& dependency : *depList)
+					QSharedPointer<QStringList> const rawDependencies = fileSet->getDependencies();
+					if (rawDependencies)
 					{
-						verilogLines->append(QStringLiteral("+incdir+") + dependency);
+						for (QString const& dependency : *rawDependencies)
+						{
+							QString pathPart = Local::StoredRepoMacroFlistPath(dependency);
+							if (pathPart.isEmpty())
+							{
+								AL_IPXACTModels::File const dependencyFile(dependency);
+								pathPart = dependencyFile.GetAbsolutePathFileName(
+									baseDir,
+									repoDesignDir,
+									repoSimDir,
+									repoImplDir,
+									repoToolDir,
+									repoAwmDir);
+							}
+							if (!pathPart.isEmpty())
+							{
+								// Changed: 16.12.2026 — A resolved dependency under REPO_AWM
+								// is written as ${REPO_AWM}/remainder.
+								verilogLines->append(QStringLiteral("+incdir+")
+									+ Local::EncodeRepoAwmFlistPath(pathPart, repoAwmDir));
+							}
+						}
+					}
+				}
+				else
+				{
+					QSharedPointer<QStringList> const depList = fileSet->GetDependenciesAbsolutePath(
+						baseDir,
+						repoDesignDir,
+						repoSimDir,
+						repoImplDir,
+						repoToolDir,
+						repoAwmDir);
+					if (depList)
+					{
+						for (QString const& dependency : *depList)
+						{
+							verilogLines->append(QStringLiteral("+incdir+") + dependency);
+						}
 					}
 				}
 
@@ -721,25 +865,62 @@ namespace AL_Behavior
 				{
 					if (file && file->isVerilogFile() && !file->isIncludeFile())
 					{
-						// Changed: 28.11.2026 — Expand $(REPO_AWM) with the tool-server awm root.
-						// Changed: 05.11.2026 — Empty means a drive-letter absolute path.
-						// Fail the walk instead of appending a blank flist line.
-						QString const resolvedPath = file->GetAbsolutePathFileName(
-							baseDir,
-							repoDesignDir,
-							repoSimDir,
-							repoImplDir,
-							repoToolDir,
-							repoAwmDir);
-						if (resolvedPath.isEmpty())
+						// Changed: 16.12.2026 — A stored REPO_* file name stays unresolved.
+						// $(REPO_*) is written as ${REPO_*}. Flags stay in front of the path.
+						// Other paths still resolve. An empty resolve fails the walk.
+						QString const kept = keepStoredRepoMacro
+							? Local::StoredRepoMacroFlistPath(file->name())
+							: QString();
+						if (!kept.isEmpty())
 						{
-							FailWalk(
-								result,
-								verilogLines,
-								QStringLiteral("File path cannot be resolved: %1").arg(file->name()));
-							return;
+							QString const flags = file->getFlags();
+							QString const line = flags.isEmpty()
+								? kept
+								: flags + QLatin1Char(' ') + kept;
+							verilogLines->append(line);
 						}
-						verilogLines->append(resolvedPath);
+						else
+						{
+							// Changed: 28.11.2026 — Expand $(REPO_AWM) with the tool-server awm root.
+							// Changed: 05.11.2026 — Empty means a drive-letter absolute path.
+							// Fail the walk instead of appending a blank flist line.
+							QString const resolvedPath = file->GetAbsolutePathFileName(
+								baseDir,
+								repoDesignDir,
+								repoSimDir,
+								repoImplDir,
+								repoToolDir,
+								repoAwmDir);
+							if (resolvedPath.isEmpty())
+							{
+								FailWalk(
+									result,
+									verilogLines,
+									QStringLiteral("File path cannot be resolved: %1").arg(file->name()));
+								return;
+							}
+
+							if (keepStoredRepoMacro)
+							{
+								// Changed: 16.12.2026 — A resolved file under REPO_AWM is written
+								// as ${REPO_AWM}/remainder. Flags stay in front of the path.
+								QString pathPart = resolvedPath;
+								QString const flags = file->getFlags();
+								if (!flags.isEmpty() && resolvedPath.startsWith(flags + QLatin1Char(' ')))
+								{
+									pathPart = resolvedPath.mid(flags.size() + 1);
+								}
+								pathPart = Local::EncodeRepoAwmFlistPath(pathPart, repoAwmDir);
+								QString const line = flags.isEmpty()
+									? pathPart
+									: flags + QLatin1Char(' ') + pathPart;
+								verilogLines->append(line);
+							}
+							else
+							{
+								verilogLines->append(resolvedPath);
+							}
+						}
 					}
 				}
 			}

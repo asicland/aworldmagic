@@ -45,6 +45,12 @@
     <QtMoc Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroLineEdit.h">
       <Filter>Header Files</Filter>
     </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Theme\Widgets\VlnvFieldSuggestions.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Theme\Widgets\VlnvFieldSuggestionsOfType.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <QtMoc Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroFilterBar.h">
       <Filter>Widgets</Filter>
     </QtMoc>
@@ -115,6 +121,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroLineEdit.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Theme\Widgets\VlnvFieldSuggestions.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroFilterBar.cpp">

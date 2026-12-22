@@ -224,19 +224,23 @@ namespace AL_UI2
 
         /*!
          * Apply the filter sent by the test-bench MetroFilterBar.
+         * Changed: 17.12.2026 — filterGroup is the selected combo text. Bench rows still match the name.
          * Added: 19.11.2026
          *
-         * @param [in] filterText Typed text. Empty shows every row.
+         * @param [in] filterGroup Selected combo text. This bar's only group is Name.
+         * @param [in] filterText  Typed text. Empty shows every row.
          */
-        void slotTestBenchFilterStringSent(QString const& filterText);
+        void slotTestBenchFilterStringSent(QString const& filterGroup, QString const& filterText);
 
         /*!
          * Apply the filter sent by MetroFilterBar.
+         * Changed: 17.12.2026 — filterGroup is the selected combo text. Case rows still match the name.
          * Added: 19.11.2026
          *
-         * @param [in] filterText Typed text. Empty shows every row.
+         * @param [in] filterGroup Selected combo text. This bar's only group is Name.
+         * @param [in] filterText  Typed text. Empty shows every row.
          */
-        void slotFilterStringSent(QString const& filterText);
+        void slotFilterStringSent(QString const& filterGroup, QString const& filterText);
 
         /*!
          * Check or clear every test-case row from the select-all box.

@@ -198,6 +198,9 @@ namespace AL_Sim
 					new AL_Comm::Props::Project::Default_impl(_WslProject_Default));
 				_WslProject_Default_tool = QSharedPointer<AL_Comm::Props::Project::Default_tool const>(
 					new AL_Comm::Props::Project::Default_tool(_WslProject_Default));
+				// Added: 14.12.2026 — WSL flow root follows the rewritten project directory.
+				_WslProject_Default_flow = QSharedPointer<AL_Comm::Props::Project::Default_flow const>(
+					new AL_Comm::Props::Project::Default_flow(_WslProject_Default));
 				_WslProject_Default_doc = QSharedPointer<AL_Comm::Props::Project::Default_doc const>(
 					new AL_Comm::Props::Project::Default_doc(_WslProject_Default));
 				_WslSourceDir = localProject->Dir();
@@ -422,6 +425,40 @@ namespace AL_Sim
 				else
 				{
 					return props->Project_Default_tool();
+				}
+			}
+
+			//-----
+			// Function: ToolServer::Project_Default_flow()
+			// Date: 14.12.2026
+			// Remote true is the remote flow root. Remote false is the local flow root.
+			//-----
+			QSharedPointer<AL_Comm::Props::Project::Default_flow const> ToolServer::Project_Default_flow() const
+			{
+				AwmProperties* props = AwmProperties::Inst();
+				if (props == nullptr)
+				{
+					return {};
+				}
+
+				const QSharedPointer<AL_Comm::Props::Project::Default const> localProject = props->Project_Default();
+				if (_Type == EType::Remote)
+				{
+					return props->RemoteProject_Default_flow();
+				}
+				else if (_Type == EType::WSL)
+				{
+					if (localProject.isNull() || localProject->Dir().isEmpty())
+					{
+						return props->Project_Default_flow();
+					}
+
+					EnsureWslProjects(localProject);
+					return _WslProject_Default_flow;
+				}
+				else
+				{
+					return props->Project_Default_flow();
 				}
 			}
 

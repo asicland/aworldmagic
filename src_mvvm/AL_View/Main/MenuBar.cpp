@@ -475,63 +475,126 @@ namespace AL_View
         }
 
 
+        //-----
+        // Function: MenuBar::Setup_SubMenu_Synthesis()
+        // Changed: 15.12.2026 — Rename SDC to Generate, move Generate Verilog List under it,
+        // add make all and make only, replace Run Synthesis with make syn, sync after make only.
+        // Changed: 13.09.2026 — Explicit order with Generate Verilog List and Generate SDC.
+        // Changed: 23.11.2026 — Windows inserts Sync Files and Force Sync Files before Break.
+        //-----
         void MenuBar::Setup_SubMenu_Synthesis(QMenuBar* menuBar, QMainWindow* wnd)
         {
             QMenu* menu = menuBar->addMenu(QObject::tr("&Synthesis"));
             _SynthesisMenu = menu;
 
-            // Changed: 13.09.2026 — Explicit order: Generate Verilog List, Generate SDC,
-            // separator, Run Synthesis, Break (icons + F6-family shortcuts).
-            // Changed: 23.11.2026 — Windows inserts a separator, Sync Files, Force Sync Files,
-            // and another separator between Run Synthesis and Break.
-            struct SynthesisMenuItem
+            const QString generateIconPath =
+                QStringLiteral(":/icon/Resource/main_menubar_synthesis_generate_sdc.svg");
+            const QString runIconPath =
+                QStringLiteral(":/icon/Resource/main_menubar_run_synthesis.svg");
+
+            // Generate submenu: Verilog list and TOP SDC. Added: 15.12.2026
+            QMenu* generateMenu = menu->addMenu(QObject::tr("Generate"));
+            generateMenu->setIcon(QIcon(generateIconPath));
+
+            QAction* verilogListAction = new QAction(QObject::tr("Generate Verilog List"), wnd);
+            verilogListAction->setData(QVariant::fromValue(EMainMenu::Synthesis_Generate_Verilog_List));
+            verilogListAction->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_synthesis_generate_verilog_list.svg")));
+            verilogListAction->setShortcut(QKeySequence(Qt::ControlModifier | Qt::Key_F6));
+            _ViewModel->SetupSignal(verilogListAction);
+            generateMenu->addAction(verilogListAction);
+
+            QAction* topSdcAction = new QAction(QObject::tr("Generate TOP SDC"), wnd);
+            topSdcAction->setData(QVariant::fromValue(EMainMenu::Synthesis_SDC_Generate_Top));
+            topSdcAction->setIcon(QIcon(generateIconPath));
+            topSdcAction->setShortcut(QKeySequence(Qt::ShiftModifier | Qt::Key_F6));
+            _ViewModel->SetupSignal(topSdcAction);
+            generateMenu->addAction(topSdcAction);
+
+            menu->addSeparator();
+
+            QAction* makeAllAction = new QAction(QObject::tr("make all"), wnd);
+            makeAllAction->setData(QVariant::fromValue(EMainMenu::Synthesis_Make_All));
+            makeAllAction->setIcon(QIcon(runIconPath));
+            _ViewModel->SetupSignal(makeAllAction);
+            menu->addAction(makeAllAction);
+
+            // make only submenu. make syn reuses Synthesis_Run_Synthesis. Added: 15.12.2026
+            QMenu* makeOnlyMenu = menu->addMenu(QObject::tr("make only"));
+            makeOnlyMenu->setIcon(QIcon(runIconPath));
+
+            struct MakeOnlyRow
             {
                 EMainMenu MenuId;
                 QString Text;
-                QString IconPath;
                 QKeySequence Shortcut;
-                bool AddSeparatorAfter;
             };
-
-            const SynthesisMenuItem items[] = {
-                {
-                    EMainMenu::Synthesis_Generate_Verilog_List,
-                    QObject::tr("Generate Verilog List"),
-                    QStringLiteral(":/icon/Resource/main_menubar_synthesis_generate_verilog_list.svg"),
-                    QKeySequence(Qt::ControlModifier | Qt::Key_F6),
-                    false
-                },
-                {
-                    EMainMenu::Synthesis_SDC_Generate_Top,
-                    QObject::tr("Generate TOP SDC"),
-                    QStringLiteral(":/icon/Resource/main_menubar_synthesis_generate_sdc.svg"),
-                    QKeySequence(Qt::ShiftModifier | Qt::Key_F6),
-                    true
-                },
-                {
-                    EMainMenu::Synthesis_Run_Synthesis,
-                    QObject::tr("Run Synthesis"),
-                    QStringLiteral(":/icon/Resource/main_menubar_run_synthesis.svg"),
-                    QKeySequence(Qt::Key_F6),
-                    false
-                },
-                {
-                    EMainMenu::Synthesis_Break,
-                    QObject::tr("Break"),
-                    QStringLiteral(":/icon/Resource/main_menubar_synthesis_break.svg"),
-                    QKeySequence(Qt::ShiftModifier | Qt::Key_F10),
-                    false
-                },
+            const MakeOnlyRow makeOnlyRows[] = {
+                { EMainMenu::Synthesis_Make_Sdc_Prep, QObject::tr("make sdc_prep"), QKeySequence() },
+                { EMainMenu::Synthesis_Make_Sdc_Audit, QObject::tr("make sdc_audit"), QKeySequence() },
+                { EMainMenu::Synthesis_Make_Sdc_Lift, QObject::tr("make sdc_lift"), QKeySequence() },
+                { EMainMenu::Synthesis_Make_Sdc_All, QObject::tr("make sdc_all"), QKeySequence() },
+                { EMainMenu::Synthesis_Make_Vc_Sdc, QObject::tr("make vc_sdc"), QKeySequence() },
+                { EMainMenu::Synthesis_Run_Synthesis, QObject::tr("make syn"), QKeySequence(Qt::Key_F6) },
+                { EMainMenu::Synthesis_Make_Sta, QObject::tr("make sta"), QKeySequence() },
+                { EMainMenu::Synthesis_Make_Vc_Static, QObject::tr("make vc_static"), QKeySequence() },
             };
+            for (const MakeOnlyRow& row : makeOnlyRows)
+            {
+                QAction* action = new QAction(row.Text, wnd);
+                action->setData(QVariant::fromValue(row.MenuId));
+                action->setIcon(QIcon(runIconPath));
+                if (!row.Shortcut.isEmpty())
+                {
+                    action->setShortcut(row.Shortcut);
+                }
+                _ViewModel->SetupSignal(action);
+                makeOnlyMenu->addAction(action);
+            }
 
 #if (AWM_OS == AWM_OS_WIN)
+            // Changed: 15.12.2026 — Sync menus sit after make only, before Break.
+            // Changed: 14.12.2026 — Each submenu has All repositories, AWM files, Design files,
+            // Tool files, Synthesis files, then Flow Files. Simulation files are omitted.
             // Changed: 23.11.2026 — Each submenu has one item, Synthesis files.
             auto addSyncSubMenu = [this, menu, wnd](const QString& title, bool force)
             {
                 QMenu* subMenu = menu->addMenu(title);
                 subMenu->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_simulation_make_testbench.svg")));
 
-                // Sync Files or Force Sync Files id for the single impl item. Added: 23.11.2026
+                struct SyncMenuRow
+                {
+                    EMainMenu Id;
+                    QString Text;
+                };
+                // Shared repository rows placed before Synthesis files. Added: 14.12.2026
+                const SyncMenuRow rows[] = {
+                    {
+                        force ? EMainMenu::Synthesis_FileSyncForce_All : EMainMenu::Synthesis_FileSync_All,
+                        QObject::tr("All repositories")
+                    },
+                    {
+                        force ? EMainMenu::Synthesis_FileSyncForce_Awm : EMainMenu::Synthesis_FileSync_Awm,
+                        QObject::tr("AWM files")
+                    },
+                    {
+                        force ? EMainMenu::Synthesis_FileSyncForce_Design : EMainMenu::Synthesis_FileSync_Design,
+                        QObject::tr("Design files")
+                    },
+                    {
+                        force ? EMainMenu::Synthesis_FileSyncForce_Tool : EMainMenu::Synthesis_FileSync_Tool,
+                        QObject::tr("Tool files")
+                    },
+                };
+                for (const SyncMenuRow& row : rows)
+                {
+                    QAction* repoAction = new QAction(row.Text, wnd);
+                    repoAction->setData(QVariant::fromValue(row.Id));
+                    repoAction->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_simulation_make_testbench.svg")));
+                    _ViewModel->SetupSignal(repoAction);
+                    subMenu->addAction(repoAction);
+                }
+
+                // Sync Files or Force Sync Files id for the impl item. Added: 23.11.2026
                 const EMainMenu menuId = force
                     ? EMainMenu::Synthesis_FileSyncForce_Impl
                     : EMainMenu::Synthesis_FileSync_Impl;
@@ -540,51 +603,30 @@ namespace AL_View
                 syncAction->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_simulation_make_testbench.svg")));
                 _ViewModel->SetupSignal(syncAction);
                 subMenu->addAction(syncAction);
+
+                // Sync Files or Force Sync Files id for the flow item. Added: 14.12.2026
+                const EMainMenu flowMenuId = force
+                    ? EMainMenu::Synthesis_FileSyncForce_Flow
+                    : EMainMenu::Synthesis_FileSync_Flow;
+                QAction* flowAction = new QAction(QObject::tr("Flow Files"), wnd);
+                flowAction->setData(QVariant::fromValue(flowMenuId));
+                flowAction->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_simulation_make_testbench.svg")));
+                _ViewModel->SetupSignal(flowAction);
+                subMenu->addAction(flowAction);
             };
+
+            menu->addSeparator();
+            addSyncSubMenu(QObject::tr("Sync Files"), false);
+            addSyncSubMenu(QObject::tr("Force Sync Files"), true);
+            menu->addSeparator();
 #endif
 
-            for (const SynthesisMenuItem& item : items)
-            {
-                // Changed: 10.12.2026 — Generate TOP SDC sits under the SDC submenu.
-                // The parent menu has no shortcut. Shift+F6 stays on the child.
-                if (item.MenuId == EMainMenu::Synthesis_SDC_Generate_Top)
-                {
-                    QMenu* sdcMenu = menu->addMenu(QObject::tr("SDC"));
-                    sdcMenu->setIcon(QIcon(item.IconPath));
-                    QAction* topAction = new QAction(item.Text, wnd);
-                    topAction->setData(QVariant::fromValue(item.MenuId));
-                    topAction->setIcon(QIcon(item.IconPath));
-                    topAction->setShortcut(item.Shortcut);
-                    _ViewModel->SetupSignal(topAction);
-                    sdcMenu->addAction(topAction);
-                    if (item.AddSeparatorAfter)
-                    {
-                        menu->addSeparator();
-                    }
-                    continue;
-                }
-
-                QAction* action = new QAction(item.Text, wnd);
-                action->setData(QVariant::fromValue(item.MenuId));
-                action->setIcon(QIcon(item.IconPath));
-                action->setShortcut(item.Shortcut);
-                _ViewModel->SetupSignal(action);
-                menu->addAction(action);
-#if (AWM_OS == AWM_OS_WIN)
-                // Changed: 23.11.2026 — Separator, Sync Files, Force Sync Files, then a separator before Break.
-                if (item.MenuId == EMainMenu::Synthesis_Run_Synthesis)
-                {
-                    menu->addSeparator();
-                    addSyncSubMenu(QObject::tr("Sync Files"), false);
-                    addSyncSubMenu(QObject::tr("Force Sync Files"), true);
-                    menu->addSeparator();
-                }
-#endif
-                if (item.AddSeparatorAfter)
-                {
-                    menu->addSeparator();
-                }
-            }
+            QAction* breakAction = new QAction(QObject::tr("Break"), wnd);
+            breakAction->setData(QVariant::fromValue(EMainMenu::Synthesis_Break));
+            breakAction->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_synthesis_break.svg")));
+            breakAction->setShortcut(QKeySequence(Qt::ShiftModifier | Qt::Key_F10));
+            _ViewModel->SetupSignal(breakAction);
+            menu->addAction(breakAction);
 
             SetProjectVersionMenuEnabled(_SynthesisMenu, false);
         }

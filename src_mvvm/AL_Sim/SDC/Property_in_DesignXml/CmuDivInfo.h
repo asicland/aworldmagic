@@ -28,7 +28,7 @@ namespace AL_Sim
 				 * @param [in] componentRef Design instance name, or @top.
 				 * @param [in] busRef Bus interface name.
 				 * @param [in] logicalPort Logical port name.
-				 * @param [in] physicalPort Physical port name.
+				 * @param [in] physicalPort Physical port path relative to the TOP design.
 				 */
 				CmuDivInfo(
 					const QSharedPointer<ClockPin>& clockPin,
@@ -63,6 +63,7 @@ namespace AL_Sim
 				QString _BusRef;
 				//! Port-map logicalPort. Added: 10.12.2026
 				QString _LogicalPort;
+				// Changed: 14.12.2026 — Stored physicalPort is the path relative to the TOP design root.
 				//! Port-map physicalPort. Added: 10.12.2026
 				QString _PhysicalPort;
 			};

@@ -5,6 +5,8 @@
 #include <AL_Theme/Widgets/Dialogs/MetroWidgetDialog.h>
 #include <AL_Theme/Widgets/MetroComboBox.h>
 #include <AL_Theme/Widgets/MetroLineEdit.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestions.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestionsOfType.h>
 #include <AWorldMagicAPI/ProjectLibraryHandler.h>
 
 #include "MetroNewDesignWrapperDialog.h"
@@ -23,42 +25,6 @@ namespace
 		field->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 		field->setMinimumWidth(360);
 		return field;
-	}
-
-	void FillProjectLibraryComponentSuggestions(MetroLineEdit* vendorField,
-		MetroLineEdit* libraryField,
-		MetroLineEdit* nameField)
-	{
-		QStringList vendorCandidates;
-		QStringList libraryCandidates;
-		QStringList nameCandidates;
-		AL_KactusAPI::LibraryInterface* handler = AL_AwmApi::ProjectLibraryHandler::getInstance();
-		if (handler != nullptr)
-		{
-			for (VLNV const& vlnv : handler->getAllVLNVs())
-			{
-				if (vlnv.getType() != VLNV::COMPONENT)
-				{
-					continue;
-				}
-				vendorCandidates.append(vlnv.getVendor());
-				libraryCandidates.append(vlnv.getLibrary());
-				nameCandidates.append(vlnv.getName());
-			}
-			vendorCandidates.removeDuplicates();
-			libraryCandidates.removeDuplicates();
-			nameCandidates.removeDuplicates();
-			vendorCandidates.sort(Qt::CaseInsensitive);
-			libraryCandidates.sort(Qt::CaseInsensitive);
-			nameCandidates.sort(Qt::CaseInsensitive);
-		}
-
-		vendorField->EnableAutocomplete(true);
-		libraryField->EnableAutocomplete(true);
-		nameField->EnableAutocomplete(true);
-		vendorField->SetSuggestionDatabase(vendorCandidates);
-		libraryField->SetSuggestionDatabase(libraryCandidates);
-		nameField->SetSuggestionDatabase(nameCandidates);
 	}
 
 	QLabel* CreateColumnHeader(QWidget* parent, QString const& text)
@@ -165,7 +131,16 @@ void MetroNewDesignWrapperDialog::SetupForm()
 	_DestLibrary->ComboBox()->addItem(QStringLiteral("subplat1"));
 	_DestLibrary->ComboBox()->setCurrentIndex(0);
 
-	FillProjectLibraryComponentSuggestions(_SourceVendor, _SourceLibrary, _SourceName);
+	// Changed: 17.12.2026 — Source candidates are every Project Library document type.
+	// Dest Library stays the subplat0/subplat1 combo.
+	QList<VLNV> documents;
+	if (AL_KactusAPI::LibraryInterface* handler = AL_AwmApi::ProjectLibraryHandler::getInstance())
+	{
+		documents = handler->getAllVLNVs();
+	}
+	auto* suggestions = new VlnvFieldSuggestions(this);
+	suggestions->SetDocuments(VlnvFieldDocuments(documents));
+	suggestions->Bind(_SourceVendor, _SourceLibrary, _SourceName, _SourceVersion);
 
 	auto* columns = new QHBoxLayout;
 	columns->setSpacing(32);

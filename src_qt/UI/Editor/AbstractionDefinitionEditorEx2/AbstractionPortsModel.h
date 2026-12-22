@@ -145,6 +145,25 @@ namespace AL_UI_ABSDEF_EDITOR
          */
         bool isExtendedRow(int row) const;
 
+        /*!
+         * True when an inherited wire mode is not already illegal.
+         * Added: 17.12.2026
+         *
+         * Ignores the name filter, local rows, and rows already illegal.
+         *
+         * @return True when SetAllInheritedWirePresenceIllegal() would change a row.
+         */
+        bool HasInheritedWirePresenceToMakeIllegal() const;
+
+        /*!
+         * Set presence of every inherited non-illegal wire mode to illegal.
+         * Added: 17.12.2026
+         *
+         * Emits dataChanged on the Presence column when at least one row changes.
+         * Does not modify local rows or the ancestor document.
+         */
+        void SetAllInheritedWirePresenceIllegal();
+
     public slots:
 
 	    /*!
@@ -236,6 +255,16 @@ namespace AL_UI_ABSDEF_EDITOR
          *     @return True, if the index is locked, otherwise false.
          */
         bool isLocked(QModelIndex const& index) const;
+
+        /*!
+         * True when this source row is an inherited wire mode that is not illegal.
+         * Added: 17.12.2026
+         *
+         * @param [in] row Source row in portInterface_.
+         *
+         * @return True when the row should move to the illegal wire tab.
+         */
+        bool IsInheritedWireRowToMarkIllegal(int row) const;
 
         /*!
          * Check if the parent extend abstraction defines a port with the given name.

@@ -29,6 +29,7 @@ MetroLineEdit::MetroLineEdit(QWidget* parent)
     , _SelectAllOnFocus(false)
     , _SearchStyle(false)
     , _AutocompleteEnabled(false)
+    , _ShowDatabaseWhenUnmatched(false)
     , _WatermarkAlignment(Qt::AlignLeft | Qt::AlignTop)
 {
     _ClearButton->setText(QStringLiteral("\xC3\x97"));
@@ -168,6 +169,16 @@ void MetroLineEdit::SetSuggestionDatabase(QStringList const& database)
 }
 
 //-----
+// Function: MetroLineEdit::SetShowDatabaseWhenUnmatched()
+// Date: 17.12.2026
+// Cascading VLNV fields show their scoped list when the current text matches nothing.
+//-----
+void MetroLineEdit::SetShowDatabaseWhenUnmatched(bool enabled)
+{
+    _ShowDatabaseWhenUnmatched = enabled;
+}
+
+//-----
 // Function: MetroLineEdit::SetReadOnly()
 // Date: 01.09.2026
 // Locks typing via QLineEdit::setReadOnly, hides the clear button, and closes
@@ -195,7 +206,9 @@ bool MetroLineEdit::eventFilter(QObject* watched, QEvent* event)
             }
             UpdateFloatingLabel();
             // Changed: 01.09.2026 — Skip autocomplete while the field is read-only.
-            if (_AutocompleteEnabled && !_LineEdit->isReadOnly() && !_LineEdit->text().isEmpty())
+            // Changed: 17.12.2026 — Unmatched mode also opens the list when the field is empty.
+            bool const hasSuggestionText = !_LineEdit->text().isEmpty() || _ShowDatabaseWhenUnmatched;
+            if (_AutocompleteEnabled && !_LineEdit->isReadOnly() && hasSuggestionText)
             {
                 UpdateAutocompleteSuggestions(true);
             }
@@ -322,7 +335,13 @@ void MetroLineEdit::UpdateAutocompleteSuggestions(bool forceShow)
         return;
     }
 
-    QStringList const matches = MetroSuggestionRanker::Rank(typed, _SuggestionDatabase);
+    QStringList matches = MetroSuggestionRanker::Rank(typed, _SuggestionDatabase);
+    // Changed: 17.12.2026 — A parent change can leave text that matches no child.
+    // Show the scoped database instead of an empty popup.
+    if (matches.isEmpty() && _ShowDatabaseWhenUnmatched && !_SuggestionDatabase.isEmpty())
+    {
+        matches = MetroSuggestionRanker::Rank(QString(), _SuggestionDatabase);
+    }
 
     if (matches.isEmpty())
     {

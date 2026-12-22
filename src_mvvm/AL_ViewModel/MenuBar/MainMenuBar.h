@@ -91,6 +91,22 @@ namespace AL_ViewModel
         void slotSynthesis_generate_syn_list_f();
         void slotSynthesis_GenerateSdc();
         void slotSynthesis_GenerateTopSdc();
+        //! Synthesis / make all. Added: 15.12.2026
+        void slotSynthesisMakeAll();
+        //! Synthesis / make only / make sdc_prep. Added: 15.12.2026
+        void slotSynthesisMakeSdcPrep();
+        //! Synthesis / make only / make sdc_audit. Added: 15.12.2026
+        void slotSynthesisMakeSdcAudit();
+        //! Synthesis / make only / make sdc_lift. Added: 15.12.2026
+        void slotSynthesisMakeSdcLift();
+        //! Synthesis / make only / make sdc_all. Added: 15.12.2026
+        void slotSynthesisMakeSdcAll();
+        //! Synthesis / make only / make vc_sdc. Added: 15.12.2026
+        void slotSynthesisMakeVcSdc();
+        //! Synthesis / make only / make sta. Added: 15.12.2026
+        void slotSynthesisMakeSta();
+        //! Synthesis / make only / make vc_static. Added: 15.12.2026
+        void slotSynthesisMakeVcStatic();
         void slotSynthesisFileSync();
 
 
@@ -110,6 +126,8 @@ namespace AL_ViewModel
         void slotViewShowDesignerShell();
         //! View / Log Window. Added: 07.11.2026
         void slotViewShowLogWindow();
+        // Changed: 14.12.2026 — All repositories, AWM, Design, and Tool emit the Simulation signals.
+        // Changed: 14.12.2026 — Flow Files emits the flow sync signals.
         /*!
          * Emit the synthesis file-sync signal for Sync Files or Force Sync Files.
          * Added: 23.11.2026

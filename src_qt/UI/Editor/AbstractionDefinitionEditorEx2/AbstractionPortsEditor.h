@@ -118,53 +118,6 @@ namespace AL_UI_ABSDEF_EDITOR
          */
         void ClearNameFilter();
 
-    signals:
-
-        /*!
-         *  Emitted when contents of this editor changes.
-         */
-        void contentChanged();
-
-        /*!
-         *  Emitted when an error should be printed to user.
-         */
-        void errorMessage(QString const& message);
-
-        /*!
-         *  Emitted when a notification should be printed to user.
-         */
-        void noticeMessage(QString const& message);
-
-        /*!
-         *  Inform that a port abstraction has been removed.
-         *
-         *      @param [in] portName    Name of the removed port abstraction.
-         *      @param [in] mode        Mode of the removed port abstraction.
-         */
-        void portRemoved(QString const& portName, General::InterfaceMode const mode);
-
-    private slots:
-
-        /*!
-         *  Handles the adding of new master signals.
-         */
-        void onAddMaster();
-
-        /*!
-         *  Handles the adding of new slave signals.
-         */
-        void onAddSlave();
-
-        /*!
-         *  Handles the adding of new system signals.
-         */
-        void onAddSystem();
-
-        /*!
-         *  Handles the adding of missing system group signals.
-         */
-        void onAddAllSystems();
-
     private:
         //! No copying. No assignment.
         AbstractionPortsEditor(const AbstractionPortsEditor& other);
@@ -224,10 +177,64 @@ namespace AL_UI_ABSDEF_EDITOR
     signals:
 
         /*!
+         *  Emitted when contents of this editor changes.
+         */
+        void contentChanged();
+
+        /*!
+         *  Emitted when an error should be printed to user.
+         */
+        void errorMessage(QString const& message);
+
+        /*!
+         *  Emitted when a notification should be printed to user.
+         */
+        void noticeMessage(QString const& message);
+
+        /*!
+         *  Inform that a port abstraction has been removed.
+         *
+         *      @param [in] portName    Name of the removed port abstraction.
+         *      @param [in] mode        Mode of the removed port abstraction.
+         */
+        void portRemoved(QString const& portName, General::InterfaceMode const mode);
+
+        /*!
          * Emitted when this wire tab's visible row count may have changed.
          * Added: 30.10.2026
          */
         void signalVisibleRowsChanged();
+
+    private slots:
+
+        /*!
+         *  Handles the adding of new master signals.
+         */
+        void onAddMaster();
+
+        /*!
+         *  Handles the adding of new slave signals.
+         */
+        void onAddSlave();
+
+        /*!
+         *  Handles the adding of new system signals.
+         */
+        void onAddSystem();
+
+        /*!
+         *  Handles the adding of missing system group signals.
+         */
+        void onAddAllSystems();
+
+        /*!
+         * Confirm, then mark every inherited non-illegal wire presence illegal.
+         * Added: 17.12.2026
+         *
+         * No and Esc leave the ports unchanged. Does nothing when no inherited
+         * wire row still has a non-illegal presence.
+         */
+        void slotChangeAllPresenceToIllegal();
 
     };
 

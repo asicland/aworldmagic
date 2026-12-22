@@ -16,6 +16,7 @@
 #include <AL_Theme/Widgets/Dialogs/MetroMessageDialog.h>
 #include <AL_Theme/Widgets/Dialogs/MetroPasswordDialog.h>
 #include <AL_Theme/Widgets/Dialogs/MetroCopyGLibToGLibDialog.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestionsOfType.h>
 #include <AL_Theme/Widgets/Dialogs/MetroProgressDialog.h>
 #include <AL_Theme/Widgets/Dialogs/MetroWidgetDialog.h>
 
@@ -1835,25 +1836,9 @@ namespace AL_Model
         srcFields.name = srcVlnv.getName();
         srcFields.version = srcVlnv.getVersion();
 
-        QStringList vendorSuggestions;
-        QStringList librarySuggestions;
-        QStringList nameSuggestions;
-        for (VLNV const& vlnv : _GlobalLibraryHandler->getAllVLNVs())
-        {
-            if (vlnv.getType() != VLNV::COMPONENT)
-            {
-                continue;
-            }
-            vendorSuggestions.append(vlnv.getVendor());
-            librarySuggestions.append(vlnv.getLibrary());
-            nameSuggestions.append(vlnv.getName());
-        }
-        vendorSuggestions.removeDuplicates();
-        librarySuggestions.removeDuplicates();
-        nameSuggestions.removeDuplicates();
-        vendorSuggestions.sort(Qt::CaseInsensitive);
-        librarySuggestions.sort(Qt::CaseInsensitive);
-        nameSuggestions.sort(Qt::CaseInsensitive);
+        // Changed: 17.12.2026 — Every Global Library document. The dialog cascades parent fields.
+        QList<VlnvFieldDocument> const documents = VlnvFieldDocuments(
+            _GlobalLibraryHandler->getAllVLNVs());
 
         QSharedPointer<AL_KactusAPI::GlobalLibraryHandler> handler = _GlobalLibraryHandler;
         auto destExists = [handler](
@@ -1872,9 +1857,7 @@ namespace AL_Model
                 QStringLiteral("Copy Component to Global Library"),
                 srcFields,
                 destExists,
-                vendorSuggestions,
-                librarySuggestions,
-                nameSuggestions,
+                documents,
                 &destFields))
         {
             return;
@@ -1930,25 +1913,9 @@ namespace AL_Model
         srcFields.name = srcVlnv.getName();
         srcFields.version = srcVlnv.getVersion();
 
-        QStringList vendorSuggestions;
-        QStringList librarySuggestions;
-        QStringList nameSuggestions;
-        for (VLNV const& vlnv : _GlobalLibraryHandler->getAllVLNVs())
-        {
-            if (vlnv.getType() != VLNV::BUSDEFINITION)
-            {
-                continue;
-            }
-            vendorSuggestions.append(vlnv.getVendor());
-            librarySuggestions.append(vlnv.getLibrary());
-            nameSuggestions.append(vlnv.getName());
-        }
-        vendorSuggestions.removeDuplicates();
-        librarySuggestions.removeDuplicates();
-        nameSuggestions.removeDuplicates();
-        vendorSuggestions.sort(Qt::CaseInsensitive);
-        librarySuggestions.sort(Qt::CaseInsensitive);
-        nameSuggestions.sort(Qt::CaseInsensitive);
+        // Changed: 17.12.2026 — Every Global Library document. The dialog cascades parent fields.
+        QList<VlnvFieldDocument> const documents = VlnvFieldDocuments(
+            _GlobalLibraryHandler->getAllVLNVs());
 
         QSharedPointer<AL_KactusAPI::GlobalLibraryHandler> handler = _GlobalLibraryHandler;
         auto destExists = [handler](
@@ -1967,9 +1934,7 @@ namespace AL_Model
                 QStringLiteral("Copy Bus to Global Library"),
                 srcFields,
                 destExists,
-                vendorSuggestions,
-                librarySuggestions,
-                nameSuggestions,
+                documents,
                 &destFields))
         {
             return;

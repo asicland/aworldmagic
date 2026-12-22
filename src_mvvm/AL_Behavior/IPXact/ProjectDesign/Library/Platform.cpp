@@ -101,12 +101,18 @@ namespace AL_Behavior
                     return true;
                 }
 
+                //-----
+                // Function: Platform::SynthesisGenerateVerilogList()
+                // Changed: 14.12.2026 — Accept resolveRepoMacros. This override still does not write a list.
+                //-----
                 void Platform::SynthesisGenerateVerilogList(
                     const QString& rtllistPathFileName,
-                    bool isRemote) const
+                    bool isRemote,
+                    bool resolveRepoMacros) const
                 {
                     Q_UNUSED(rtllistPathFileName);
                     Q_UNUSED(isRemote);
+                    Q_UNUSED(resolveRepoMacros);
                 }
             }
 

@@ -86,24 +86,26 @@ namespace AL_Model
 							QString filePath = QFileInfo(vFilePathName).canonicalFilePath();
 							QString basePath = QFileInfo(simPath).canonicalFilePath();
 
-							Q_ASSERT(!filePath.isEmpty());
-							Q_ASSERT(!basePath.isEmpty());
-							// if canonical fail(not exist/failt to access), fallback
-							//if (filePath.isEmpty()) filePath = QDir::cleanPath(QFileInfo(vFilePathName).absoluteFilePath());
-							//if (basePath.isEmpty()) basePath = QDir::cleanPath(QFileInfo(simPath).absoluteFilePath());
-
-							//ALOGD("filePath=" << filePath);
-							//ALOGD("basePath=" << basePath);
-
-							bool bIsSimulation =
-								(filePath == basePath) ||
-								filePath.startsWith(basePath);
-							if (bIsSimulation)
+							if (!filePath.isEmpty())
 							{
-								if (document->isModified())
+								Q_ASSERT(!basePath.isEmpty());
+								// if canonical fail(not exist/failt to access), fallback
+								//if (filePath.isEmpty()) filePath = QDir::cleanPath(QFileInfo(vFilePathName).absoluteFilePath());
+								//if (basePath.isEmpty()) basePath = QDir::cleanPath(QFileInfo(simPath).absoluteFilePath());
+
+								//ALOGD("filePath=" << filePath);
+								//ALOGD("basePath=" << basePath);
+
+								bool bIsSimulation =
+									(filePath == basePath) ||
+									filePath.startsWith(basePath);
+								if (bIsSimulation)
 								{
-									document->save();
-									awmFiles->SavedThisFile(vFilePathName);
+									if (document->isModified())
+									{
+										document->save();
+										awmFiles->SavedThisFile(vFilePathName);
+									}
 								}
 							}
 						}
@@ -188,7 +190,11 @@ namespace AL_Model
 						QString filePath = QFileInfo(vFilePathName).canonicalFilePath();
 						QString basePath = QFileInfo(toolPath).canonicalFilePath();
 
-						Q_ASSERT(!filePath.isEmpty());
+						if (filePath.isEmpty())
+						{
+							continue;
+						}
+
 						Q_ASSERT(!basePath.isEmpty());
 						// if canonical fail(not exist/failt to access), fallback
 						//if (filePath.isEmpty()) filePath = QDir::cleanPath(QFileInfo(vFilePathName).absoluteFilePath());
@@ -240,7 +246,11 @@ namespace AL_Model
 						QString filePath = QFileInfo(vFilePathName).canonicalFilePath();
 						QString basePath = QFileInfo(designPath).canonicalFilePath();
 
-						Q_ASSERT(!filePath.isEmpty());
+						if (filePath.isEmpty())
+						{
+							continue;
+						}
+
 						Q_ASSERT(!basePath.isEmpty());
 						// if canonical fail(not exist/failt to access), fallback
 						//if (filePath.isEmpty()) filePath = QDir::cleanPath(QFileInfo(vFilePathName).absoluteFilePath());
@@ -279,6 +289,115 @@ namespace AL_Model
 				}
 				}
 				return designFiles->Sync();
+			}
+
+			//-----
+			// Function: Base::Sync_ImplFiles()
+			// Changed: 14.12.2026 — Moved from Synthesis::Base so Simulation FileSync can queue impl files.
+			// Changed: 23.11.2026 — Return the number of implementation files queued for upload.
+			//-----
+			int Base::Sync_ImplFiles()
+			{
+				AL_UI::DrawingBoard* designTab = this->GetModelSet()->DesignTab();
+				QSharedPointer<Model::RemoteFileSync> remoteFileSyncModel = this->GetModelSet()->RemoteFileSyncModel();
+
+
+				//Sync ImplFiles
+				QSharedPointer<Model::ProjectV1::ImplFiles> implFiles = this->GetModelSet()->ImplFilesModel();
+				QString implPath = AwmProperties::Inst()->Project_Default_impl()->Dir();
+				for (int i = 0; i < designTab->count(); i++)
+				{
+					AL_UI::TextEditorSyntaxHighlighter* document = dynamic_cast<AL_UI::TextEditorSyntaxHighlighter*>(designTab->widget(i));
+					if (document != nullptr)
+					{
+						QString vFilePathName = document->getDocumentName();
+
+						QString filePath = QFileInfo(vFilePathName).canonicalFilePath();
+						QString basePath = QFileInfo(implPath).canonicalFilePath();
+
+						if (filePath.isEmpty())
+						{
+							continue;
+						}
+
+						Q_ASSERT(!basePath.isEmpty());
+						// if canonical fail(not exist/failt to access), fallback
+						//if (filePath.isEmpty()) filePath = QDir::cleanPath(QFileInfo(vFilePathName).absoluteFilePath());
+						//if (basePath.isEmpty()) basePath = QDir::cleanPath(QFileInfo(implPath).absoluteFilePath());
+						bool bIsImpl =
+							(filePath == basePath) ||
+							filePath.startsWith(basePath + QDir::separator());
+						if (bIsImpl)
+						{
+							bool bIsMakefile = QFileInfo(vFilePathName).fileName().compare(QStringLiteral("Makefile"), Qt::CaseInsensitive) == 0;
+
+							QString ext = QFileInfo(vFilePathName).suffix();
+							// Changed: 14.12.2026 — Also save a modified *.mk editor under REPO_IMPL.
+							if (ext == QStringLiteral("sdc")
+								|| ext == QStringLiteral("sgdc")
+								|| ext == QStringLiteral("tcl")
+								|| ext == QStringLiteral("mk")
+								|| bIsMakefile
+								)
+							{
+								if (document->isModified())
+								{
+									document->save();
+									implFiles->SavedThisFile(vFilePathName);
+								}
+							}
+						}
+					}
+				}
+				return implFiles->Sync();
+			}
+
+			//-----
+			// Function: Base::Sync_FlowFiles()
+			// Changed: 14.12.2026 — Moved from Synthesis::Base so Simulation FileSync can queue flow files.
+			// Date: 14.12.2026
+			// Saves modified editors under the flow directory, then queues flow files that need sync.
+			//-----
+			int Base::Sync_FlowFiles()
+			{
+				QSharedPointer<Model::ProjectV1::FlowFiles> flowFiles = this->GetModelSet()->FlowFilesModel();
+				QString flowPath = AwmProperties::Inst()->Project_Default_flow()->Dir();
+				QString basePath = QFileInfo(flowPath).canonicalFilePath();
+
+				for (AL_UI::DrawingBoard* designTab : this->GetModelSet()->AllDesignTabs())
+				{
+					if (designTab == nullptr)
+					{
+						continue;
+					}
+
+					for (int i = 0; i < designTab->count(); i++)
+					{
+						AL_UI::TextEditorSyntaxHighlighter* document = dynamic_cast<AL_UI::TextEditorSyntaxHighlighter*>(designTab->widget(i));
+						if (document == nullptr)
+						{
+							continue;
+						}
+
+						QString vFilePathName = document->getDocumentName();
+						QString filePath = QFileInfo(vFilePathName).canonicalFilePath();
+						if (filePath.isEmpty() || basePath.isEmpty())
+						{
+							continue;
+						}
+
+						// Changed: 14.12.2026 — Any modified document under the flow root is saved.
+						const bool bIsFlow =
+							(filePath == basePath) ||
+							filePath.startsWith(basePath + QDir::separator());
+						if (bIsFlow && document->isModified())
+						{
+							document->save();
+							flowFiles->SavedThisFile(vFilePathName);
+						}
+					}
+				}
+				return flowFiles->Sync();
 			}
 
 			QSharedPointer<ModelSet> Base::GetModelSet()

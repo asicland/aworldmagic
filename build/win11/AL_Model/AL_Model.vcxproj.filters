@@ -205,6 +205,9 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\DesignFiles.cpp">
       <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\FlowFiles.cpp">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Base_syn.cpp">
       <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
     </ClCompile>
@@ -215,9 +218,6 @@
       <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_sdc.cpp">
-      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\FileSync_prj_provider_syn.cpp">
       <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\Base_simul.cpp">
@@ -348,6 +348,9 @@
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\DesignFiles.h">
       <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
     </QtMoc>
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\FlowFiles.h">
+      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
+    </QtMoc>
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\make_syn.h">
       <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
     </QtMoc>
@@ -358,9 +361,6 @@
       <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
     </QtMoc>
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_sdc.h">
-      <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
-    </QtMoc>
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\FileSync_syn.h">
       <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
     </QtMoc>
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\Base_simul.h">

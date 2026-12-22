@@ -19,7 +19,8 @@ namespace AL_Behavior
             public:
                 QList<QSharedPointer<AL_IPXACTModels::Design const>> GetAllDesignList(QList<QSharedPointer<AL_IPXACTModels::Component const>> componentList) const;
                 QList<QSharedPointer<AL_IPXACTModels::File const>>  GetAllFileList(QList<QSharedPointer<AL_IPXACTModels::Component const>> componentList) const;
-                QStringList GetAllVerilogPathFileList(QList<QSharedPointer<AL_IPXACTModels::Component const>> componentList, bool isRemote) const;
+                // Changed: 14.12.2026 — Pass resolveRepoMacros through. False keeps stored names.
+                QStringList GetAllVerilogPathFileList(QList<QSharedPointer<AL_IPXACTModels::Component const>> componentList, bool isRemote, bool resolveRepoMacros = true) const;
                 bool GenerateVerilog(QList<QSharedPointer<AL_IPXACTModels::Component const>> componentList) const;
             };
             

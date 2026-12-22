@@ -105,12 +105,17 @@ namespace AL_Sim
 				 */
 				virtual const Item::Regression& GetRegression() const = 0;
 
+				// Changed: 14.12.2026 — Also holds awm_gen_file_path, awm_gen_file_sdc_list, and
+				// awm_gen_file_verilog_list. #{...} in the list paths is expanded before the repo prefix.
 				/*!
-				 * Synthesis script and log paths loaded from synthesis in awm.sim_cfg.json.
+				 * Synthesis script, log, and generated-list paths loaded from synthesis in awm.sim_cfg.json.
 				 * Added: 24.11.2026
 				 *
 				 * sh_path_file is the script. awm_log_path_file is the log file.
-				 * Context strings stay raw. On Linux the remote getters return the local paths.
+				 * awm_gen_file_path is the generated-file directory. awm_gen_file_sdc_list and
+				 * awm_gen_file_verilog_list are the list files. #{...} in those list paths is
+				 * expanded before the repo prefix is resolved. Context strings stay raw.
+				 * On Linux the remote getters return the local paths.
 				 *
 				 * @return Stored synthesis item. Paths are empty when the config cannot be read.
 				 */

@@ -239,7 +239,8 @@ MetroSimRegressionSelectDialog::MetroSimRegressionSelectDialog(QWidget* parent,
     connect(_TestBenchList, &QListWidget::currentItemChanged,
         this, &MetroSimRegressionSelectDialog::slotTestBenchCurrentChanged);
 
-    _TestBenchFilterBar = new MetroFilterBar(testBenchColumn);
+    // Changed: 17.12.2026 — One group, Name. Bench rows still match the name.
+    _TestBenchFilterBar = new MetroFilterBar(QStringList{ QStringLiteral("Name") }, testBenchColumn);
     testBenchLayout->addWidget(_TestBenchFilterBar);
     connect(_TestBenchFilterBar, &MetroFilterBar::signalFilterStringSent,
         this, &MetroSimRegressionSelectDialog::slotTestBenchFilterStringSent);
@@ -273,7 +274,8 @@ MetroSimRegressionSelectDialog::MetroSimRegressionSelectDialog(QWidget* parent,
         AddTestCaseRow(row._Name, row._Argument, row._AbsolutePath);
     }
 
-    _FilterBar = new MetroFilterBar(testCaseColumn);
+    // Changed: 17.12.2026 — One group, Name. Case rows still match the name.
+    _FilterBar = new MetroFilterBar(QStringList{ QStringLiteral("Name") }, testCaseColumn);
     testCaseLayout->addWidget(_FilterBar);
     connect(_FilterBar, &MetroFilterBar::signalFilterStringSent,
         this, &MetroSimRegressionSelectDialog::slotFilterStringSent);
@@ -768,21 +770,31 @@ void MetroSimRegressionSelectDialog::slotTestBenchCurrentChanged(QListWidgetItem
 
 //-----
 // Function: MetroSimRegressionSelectDialog::slotTestBenchFilterStringSent()
+// Changed: 17.12.2026 — Accept the group name. The only group is Name, so rows still match the name.
+//-----
+//-----
+// Function: MetroSimRegressionSelectDialog::slotTestBenchFilterStringSent()
 // Date: 19.11.2026
 // Test-bench MetroFilterBar Send and Enter apply the name filter.
 //-----
-void MetroSimRegressionSelectDialog::slotTestBenchFilterStringSent(QString const& filterText)
+void MetroSimRegressionSelectDialog::slotTestBenchFilterStringSent(QString const& filterGroup, QString const& filterText)
 {
+    Q_UNUSED(filterGroup);
     ApplyTestBenchNameFilter(filterText);
 }
 
 //-----
 // Function: MetroSimRegressionSelectDialog::slotFilterStringSent()
+// Changed: 17.12.2026 — Accept the group name. The only group is Name, so rows still match the name.
+//-----
+//-----
+// Function: MetroSimRegressionSelectDialog::slotFilterStringSent()
 // Date: 19.11.2026
 // MetroFilterBar Send and Enter apply the name filter.
 //-----
-void MetroSimRegressionSelectDialog::slotFilterStringSent(QString const& filterText)
+void MetroSimRegressionSelectDialog::slotFilterStringSent(QString const& filterGroup, QString const& filterText)
 {
+    Q_UNUSED(filterGroup);
     ApplyNameFilter(filterText);
 }
 

@@ -161,9 +161,11 @@ namespace AL_Model
 								bool bIsMakefile = QFileInfo(vFilePathName).fileName().compare(QStringLiteral("Makefile"), Qt::CaseInsensitive) == 0;
 
 								QString ext = QFileInfo(vFilePathName).suffix();
+								// Changed: 14.12.2026 — Also save a modified *.mk editor under REPO_IMPL.
 								if (ext == QStringLiteral("sdc") 
 									|| ext == QStringLiteral("sgdc")
 									|| ext == QStringLiteral("tcl")
+									|| ext == QStringLiteral("mk")
 									|| bIsMakefile
 									)
 								{
@@ -326,13 +328,15 @@ namespace AL_Model
 									serverAddr = toolServer->RemoteServerAddr();
 									serverPortNum = toolServer->RemoteServerPortNum();
 								}
+								// Changed: 15.12.2026 — Quote so GenExportString keeps the space in the value.
 								QSharedPointer<AL_Interface::BehaviorClient> behavior = AL_Behavior::Client::Factory::impl_make_syn(
 									serverAddr,
 									serverPortNum,
 									synVlnv,
 									synthesis,
 									toolServer,
-									dateTime);
+									dateTime,
+									QStringLiteral("\"make syn\""));
 								if (behavior != nullptr) {
 									behavior->moveToThread(QCoreApplication::instance()->thread());  //To Main Thread
 									bRet = behavior->RunAsync();

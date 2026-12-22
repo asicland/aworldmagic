@@ -1,7 +1,12 @@
 #include <AL_Theme/BuildOptions.h>
 #include <AL_Theme/Widgets/MetroFilterBar.h>
+#include <AL_Theme/Widgets/MetroComboBox.h>
 #include <AL_Theme/Widgets/MetroLineEdit.h>
 
+//-----
+// Function: MetroFilterBar::MetroFilterBar()
+// Changed: 17.12.2026 — Left combo is filled from filterGroups and sent with the filter text.
+//-----
 //-----
 // Function: MetroFilterBar::MetroFilterBar()
 // Changed: 16.11.2026 — Send is half its previous width and the same height as the filter field.
@@ -11,8 +16,9 @@
 // Date: 16.11.2026
 // Filter label, Metro field, Send, and the yellow Current Filter value.
 //-----
-MetroFilterBar::MetroFilterBar(QWidget* parent)
+MetroFilterBar::MetroFilterBar(QStringList const& filterGroups, QWidget* parent)
     : QWidget(parent)
+    , _GroupCombo(nullptr)
     , _Field(nullptr)
     , _CurrentValue(nullptr)
 {
@@ -21,6 +27,21 @@ MetroFilterBar::MetroFilterBar(QWidget* parent)
     auto* layout = new QHBoxLayout(this);
     layout->setContentsMargins(0, 8, 0, 0);
     layout->setSpacing(10);
+
+    // Changed: 17.12.2026 — Group combo is the leftmost control. "Physical Port" sets the width.
+    _GroupCombo = new MetroComboBox(this);
+    _GroupCombo->SetFloatingWatermark(false);
+    _GroupCombo->SetClearButton(false);
+    _GroupCombo->setMinimumWidth(140);
+    if (_GroupCombo->ComboBox() != nullptr)
+    {
+        _GroupCombo->ComboBox()->addItems(filterGroups);
+        if (_GroupCombo->ComboBox()->count() > 0)
+        {
+            _GroupCombo->ComboBox()->setCurrentIndex(0);
+        }
+    }
+    layout->addWidget(_GroupCombo);
 
     auto* filterLabel = new QLabel(QStringLiteral("Filter"), this);
     layout->addWidget(filterLabel);
@@ -55,6 +76,13 @@ MetroFilterBar::MetroFilterBar(QWidget* parent)
     sendButton->setFixedSize(sendWidth, fieldHeight);
     layout->addWidget(sendButton, 0, Qt::AlignVCenter);
 
+    // Changed: 17.12.2026 — Group combo matches the filter field height.
+    _GroupCombo->setFixedHeight(fieldHeight);
+    if (_GroupCombo->ComboBox() != nullptr)
+    {
+        _GroupCombo->ComboBox()->setFixedHeight(fieldHeight);
+    }
+
     auto* currentLabel = new QLabel(QStringLiteral("Current Filter :"), this);
     layout->addWidget(currentLabel);
 
@@ -73,10 +101,14 @@ MetroFilterBar::MetroFilterBar(QWidget* parent)
 
 //-----
 // Function: MetroFilterBar::PublishFilter()
+// Changed: 17.12.2026 — Emit the selected group name together with the filter text.
+//-----
+//-----
+// Function: MetroFilterBar::PublishFilter()
 // Date: 16.11.2026
 // Remember the sent text, show "*" when it is empty, clear the field, then emit.
 //-----
-void MetroFilterBar::PublishFilter(QString const& text)
+void MetroFilterBar::PublishFilter(QString const& filterGroup, QString const& text)
 {
     _AppliedFilter = text;
     if (_CurrentValue != nullptr)
@@ -87,9 +119,13 @@ void MetroFilterBar::PublishFilter(QString const& text)
     {
         _Field->LineEdit()->clear();
     }
-    emit signalFilterStringSent(text);
+    emit signalFilterStringSent(filterGroup, text);
 }
 
+//-----
+// Function: MetroFilterBar::slotSend()
+// Changed: 17.12.2026 — Read the combo selection and send it with the field text.
+//-----
 //-----
 // Function: MetroFilterBar::slotSend()
 // Date: 16.11.2026
@@ -102,5 +138,12 @@ void MetroFilterBar::slotSend()
     {
         text = _Field->LineEdit()->text();
     }
-    PublishFilter(text);
+
+    // Selected group name sent with the filter text. Added: 17.12.2026
+    QString filterGroup;
+    if (_GroupCombo != nullptr && _GroupCombo->ComboBox() != nullptr)
+    {
+        filterGroup = _GroupCombo->ComboBox()->currentText();
+    }
+    PublishFilter(filterGroup, text);
 }

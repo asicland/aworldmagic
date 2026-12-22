@@ -2,6 +2,7 @@
 
 #include <UI/BuildOptionsH.h>
 #include <AL_Theme/Widgets/Dialogs/MetroBaseDialog.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestions.h>
 
 class MetroLineEdit;
 class QLabel;
@@ -67,10 +68,8 @@ namespace AL_UI2
          */
         static bool Exec(QWidget* owner, VLNV const& srcVlnv, VLNV* destVlnv);
 
-        void SetSuggestionLists(
-            QStringList const& vendorSuggestions,
-            QStringList const& librarySuggestions,
-            QStringList const& nameSuggestions);
+        // Changed: 17.12.2026 — Cascading dest suggestions replace three flat lists.
+        void SetDocuments(QList<VlnvFieldDocument> const& documents);
 
     protected:
         void showEvent(QShowEvent* event) override;

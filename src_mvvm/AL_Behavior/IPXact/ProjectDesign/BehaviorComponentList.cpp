@@ -45,14 +45,21 @@ namespace AL_Behavior
                 return fileList;
             }
 
-            QStringList BehaviorComponentList::GetAllVerilogPathFileList(QList<QSharedPointer<AL_IPXACTModels::Component const>> componentList, bool isRemote) const
+            //-----
+            // Function: BehaviorComponentList::GetAllVerilogPathFileList()
+            // Changed: 14.12.2026 — Pass resolveRepoMacros through. False keeps stored names.
+            //-----
+            QStringList BehaviorComponentList::GetAllVerilogPathFileList(
+                QList<QSharedPointer<AL_IPXACTModels::Component const>> componentList,
+                bool isRemote,
+                bool resolveRepoMacros) const
             {
                 QStringList result;
                 for (auto designSystemComponent : componentList)
                 {
                     QScopedPointer<BehaviorComponent const> componentR(new BehaviorComponent(designSystemComponent, _ProjectDesignHandler, _ProjectLibraryHandler));
                     if (componentR)
-                        result.append(componentR->GetAllVerilogPathFileList(isRemote));
+                        result.append(componentR->GetAllVerilogPathFileList(isRemote, resolveRepoMacros));
                 }
                 return result;
             }

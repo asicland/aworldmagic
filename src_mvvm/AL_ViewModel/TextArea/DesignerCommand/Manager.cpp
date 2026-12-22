@@ -21,6 +21,7 @@
 #include <AL_ViewModel/TextArea/DesignerCommand/SubClass/System/System.h>
 #include <AL_ViewModel/TextArea/DesignerCommand/SubClass/Sim/Base.h>
 #include <AL_ViewModel/TextArea/DesignerCommand/SubClass/Sdc/Base.h>
+#include <AL_ViewModel/TextArea/DesignerCommand/SubClass/CurDesign/Base.h>
 #include <AL_ViewModel/TextArea/DesignerCommand/SubClass/Settings/Settings.h>
 #include <AL_ViewModel/TextArea/DesignerCommand/SubClass/Help/HelpCommand.h>
 #include <AL_ViewModel/TextArea/DesignerCommand/SubClass/HDL/HDL.h>
@@ -83,6 +84,8 @@ namespace AL_ViewModel
                 // Changed: 14.11.2026 — Register sim testcase filename before help so the command list includes it.
                 this->InitCommand(QSharedPointer<Base>(new Sim::Base(_TCL_Interp, modelMain)));
                 this->InitCommand(QSharedPointer<Base>(new Sdc::Base(_TCL_Interp, modelMain)));
+                // Changed: 17.12.2026 — Register CurDesign::Base. vlnv, adhoc_connection, and bus_connection are its subcommands.
+                this->InitCommand(QSharedPointer<Base>(new CurDesign::Base(_TCL_Interp, modelMain)));
                 // Changed: 05.10.2026 — Register settings file_types -gui.
                 this->InitCommand(QSharedPointer<Base>(new Settings(_TCL_Interp, modelMain)));
                 this->InitCommand(QSharedPointer<Base>(new HDL(_TCL_Interp, modelMain)));

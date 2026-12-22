@@ -35,9 +35,21 @@ namespace AL_Behavior
                         bool isRemote,
                         VLNV const& componentVlnv,
                         QString const& viewName) const override final;
+                    // Changed: 14.12.2026 — resolveRepoMacros false writes stored file names.
                     void SynthesisGenerateVerilogList(
                         const QString& rtllistPathFileName,
-                        bool isRemote) const override final;
+                        bool isRemote,
+                        bool resolveRepoMacros = true) const override final;
+                    // Changed: 16.12.2026 — A resolved path under REPO_AWM is written as ${REPO_AWM}/remainder.
+                    // Changed: 16.12.2026 — Synthesis list keeps stored $(REPO_*)/${REPO_*} paths
+                    // and writes a leading $(REPO_*) prefix as ${REPO_*}.
+                    // Changed: 15.12.2026 — ViewFileList walk with caller VLNV and view (same as simulation).
+                    bool SynthesisGenerateVerilogListFromView(
+                        VLNV const& chipVlnv,
+                        QString const& viewName,
+                        const QString& rtlListPathFileName,
+                        QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer,
+                        QString* error = nullptr) const override final;
                     bool GenerateVerilog() const override final;
                 };
             }

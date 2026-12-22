@@ -87,7 +87,7 @@ namespace AL_Model
 					// upload during Windows Make Test Bench file sync.
 					nameFilters << QStringLiteral("*.v") << QStringLiteral("*.vh") << QStringLiteral("*.sv") << QStringLiteral("*.svh")
 						<< QStringLiteral("*.h") << QStringLiteral("*.c") << QStringLiteral("*.hpp") << QStringLiteral("*.cpp") << QStringLiteral("Makefile") << QStringLiteral("*.ld")
-						<< QStringLiteral("*.inc")
+						<< QStringLiteral("*.inc") << QStringLiteral("*.sdc")
 						<< QStringLiteral("*.pat");
 
 					this->UpdateDataList(rootPath, nameFilters, _FileSyncItemListVerilog);

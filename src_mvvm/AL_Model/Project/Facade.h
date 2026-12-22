@@ -27,7 +27,6 @@
 #include <AL_Model/Project/Provider/Synthesis/make_syn.h>
 #include <AL_Model/Project/Provider/Synthesis/generate_syn_list_f.h>
 #include <AL_Model/Project/Provider/Synthesis/generate_sdc.h>
-#include <AL_Model/Project/Provider/Synthesis/FileSync_syn.h>
 
 namespace AL_Model
 {
@@ -47,6 +46,7 @@ namespace AL_Model
 			QScopedPointer<Provider::Simulation::TestCaseBuild> _ProviderSimulationTestCaseBuild;
 			QScopedPointer<Provider::Simulation::MakeTestBench> _ProviderSimulationMakeTestBench;
 			QScopedPointer<Provider::Simulation::TestCaseRegression> _ProviderSimulationTestCaseRegression;
+			// Changed: 14.12.2026 — Also handles Synthesis Sync Files and Force Sync Files.
 			//! Manual Simulation file sync. Added: 20.11.2026
 			QScopedPointer<Provider::Simulation::FileSync> _ProviderSimulationFileSync;
 
@@ -58,8 +58,6 @@ namespace AL_Model
 			QScopedPointer<Provider::Synthesis::generate_syn_list_f> _ProviderSynthesis_generate_syn_list_f;
 			//! Stub for Synthesis → Generate SDC. Added: 13.09.2026
 			QScopedPointer<Provider::Synthesis::generate_sdc> _ProviderSynthesis_generate_sdc;
-			//! Manual Synthesis file sync. Added: 23.11.2026
-			QScopedPointer<Provider::Synthesis::FileSync> _ProviderSynthesisFileSync;
 
 		public:
 			Facade(QSharedPointer<MessageMediator> mediator, QSharedPointer<AL_KactusAPI::GlobalLibraryHandler> globalLibraryHandler);

@@ -21,8 +21,9 @@ namespace AL_Model
 			{
 				//-----
 				// Function: generate_syn_list_f::generate_syn_list_f()
+				// Changed: 15.12.2026 — Connect GenerateVerilogList with chip VLNV and view.
 				// Date: 13.09.2026
-				// Connect menu signal and FutureWatcher finished for demo flist reveal/open.
+				// Connect menu signal and FutureWatcher finished for flist reveal/open.
 				//-----
 				generate_syn_list_f::generate_syn_list_f(
 					QSharedPointer<AL_Model::Project::ModelSet> modelSet,
@@ -31,7 +32,7 @@ namespace AL_Model
 					, _FutureWatcher(new QFutureWatcher<QString>(this))
 				{
 					connect(AwmSignal2::GetInst(),
-						&AwmSignal2::signalProjectDesignSynthesis_generate_syn_list_f,
+						&AwmSignal2::signalProjectDesignSynthesisGenerateVerilogList,
 						this,
 						&generate_syn_list_f::slot_generate_syn_list_f);
 					connect(_FutureWatcher.get(),
@@ -43,7 +44,7 @@ namespace AL_Model
 				//-----
 				// Function: generate_syn_list_f::LogProjectDesignAndLibraryVlnvs()
 				// Date: 13.09.2026
-				// Emit one Info line per Design / Library VLNV while preparing the demo flist.
+				// Emit one Info line per Design / Library VLNV while preparing the flist.
 				//-----
 				void generate_syn_list_f::LogProjectDesignAndLibraryVlnvs()
 				{
@@ -84,10 +85,13 @@ namespace AL_Model
 
 				//-----
 				// Function: generate_syn_list_f::slot_generate_syn_list_f()
+				// Changed: 15.12.2026 — Chip VLNV/view FromView into awm_gen verilog list path.
 				// Changed: 13.09.2026 — Demo only: write synthesis/f_list/system_rtl.f
 				// (same algorithm as analyze/system_rtl.f; does not affect Run Synthesis).
 				//-----
-				void generate_syn_list_f::slot_generate_syn_list_f()
+				void generate_syn_list_f::slot_generate_syn_list_f(
+					const VLNV& chipVlnv,
+					const QString& selectedView)
 				{
 					if (_FutureWatcher->isRunning())
 					{
@@ -98,44 +102,57 @@ namespace AL_Model
 						return;
 					}
 
-					emit AwmSignal2::GetInst()->signalWindowBusyDialogShow(
-						QStringLiteral("Generate Verilog List"),
-						QStringLiteral("Building demo flist (synthesis/f_list)..."));
-
-					LogProjectDesignAndLibraryVlnvs();
-
-					const QString demoPath =
-						AwmProperties::Inst()->Project_Default_awm()->synthesis_f_list__system_rtl_f();
-					const QString demoDir =
-						AwmProperties::Inst()->Project_Default_awm()->synthesis_f_list();
-
-					if (!QDir().mkpath(demoDir))
+					const QSharedPointer<AL_Sim::Config::Item::Synthesis> synthesis =
+						this->GetModelSet()->SimulationSynthesisModel()->GetSimConfigSynthesis();
+					const QString verilogListPath = synthesis.isNull()
+						? QString()
+						: synthesis->GetAwmGenFileVerilogListLocalPathFileName();
+					if (synthesis.isNull() || verilogListPath.isEmpty())
 					{
 						emit AwmSignal::GetInst()->signalLogWork(
 							eWorkType,
 							ELogType::Error,
-							QStringLiteral("Cannot create demo flist folder: %1").arg(demoDir));
-						emit AwmSignal2::GetInst()->signalWindowBusyDialogHide();
+							QStringLiteral(
+								"Generate Verilog List failed: synthesis.awm_gen_file_verilog_list was not resolved."));
 						return;
 					}
+
+					const QString listDir = QFileInfo(verilogListPath).path();
+					if (!listDir.isEmpty() && !QDir(listDir).exists())
+					{
+						if (!QDir().mkpath(listDir))
+						{
+							emit AwmSignal::GetInst()->signalLogWork(
+								eWorkType,
+								ELogType::Error,
+								QStringLiteral("Cannot create Verilog list folder: %1").arg(listDir));
+							return;
+						}
+					}
+
+					emit AwmSignal2::GetInst()->signalWindowBusyDialogShow(
+						QStringLiteral("Generate Verilog List"),
+						QStringLiteral("Building synthesis Verilog list..."));
+
+					LogProjectDesignAndLibraryVlnvs();
 
 					emit AwmSignal::GetInst()->signalLogWork(
 						eWorkType,
 						ELogType::Info,
-						QStringLiteral(
-							"Demo Generate Verilog List → %1 "
-							"(does not affect Run Synthesis / analyze/system_rtl.f).")
-							.arg(demoPath));
+						QStringLiteral("Generate Verilog List → %1 (chip=%2 view=%3)")
+							.arg(verilogListPath, chipVlnv.toString(), selectedView));
 
 					QSharedPointer<AL_KactusAPI::ProjectDesignHandler> designHandler =
 						this->GetModelSet()->ProjectDesignHandler();
 					QSharedPointer<AL_AwmApi::ProjectLibraryHandler> libraryHandler =
 						this->GetModelSet()->ProjectLibraryHandler();
+					const QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServer =
+						this->GetModelSet()->SimulationToolServerModel()->GetSimConfigToolServer();
 
 					QFuture<QString> future = QtConcurrent::run(
-						[designHandler, libraryHandler, demoPath]() -> QString
+						[designHandler, libraryHandler, toolServer, chipVlnv, selectedView, verilogListPath]() -> QString
 						{
-							QSharedPointer<AL_Interface::BehaviorIPXact_ProjectDesignComponent> chip =
+							QSharedPointer<AL_Interface::BehaviorIPXact_ProjectDesignComponentChip> chip =
 								AL_Behavior::IPXact::Factory::ChipComponent(
 									designHandler, libraryHandler);
 							if (!chip || !chip->IsValid())
@@ -144,14 +161,27 @@ namespace AL_Model
 									eWorkType,
 									ELogType::Error,
 									QStringLiteral(
-										"Demo Generate Verilog List failed: invalid Chip component."));
+										"Generate Verilog List failed: invalid Chip component."));
 								return QString();
 							}
 
-							// Same WriteVerilogListFile algorithm; local paths for editor.
-							// Added: 13.09.2026
-							chip->SynthesisGenerateVerilogList(demoPath, /*isRemote:*/ false);
-							return demoPath;
+							QString listError;
+							if (!chip->SynthesisGenerateVerilogListFromView(
+									chipVlnv,
+									selectedView,
+									verilogListPath,
+									toolServer,
+									&listError))
+							{
+								emit AwmSignal::GetInst()->signalLogWork(
+									eWorkType,
+									ELogType::Error,
+									QStringLiteral("Generate Verilog List failed: %1")
+										.arg(listError.isEmpty() ? verilogListPath : listError));
+								return QString();
+							}
+
+							return verilogListPath;
 						});
 
 					_FutureWatcher->setFuture(future);
@@ -159,31 +189,32 @@ namespace AL_Model
 
 				//-----
 				// Function: generate_syn_list_f::slot_GenerateFinished()
+				// Changed: 15.12.2026 — Reveal awm_gen verilog list instead of demo f_list path.
 				// Date: 13.09.2026
-				// Hide Busy, reveal demo file in Prj-File, open built-in text editor.
+				// Hide Busy, reveal file in Prj-File, open built-in text editor.
 				//-----
 				void generate_syn_list_f::slot_GenerateFinished()
 				{
 					emit AwmSignal2::GetInst()->signalWindowBusyDialogHide();
 
-					const QString demoPath = _FutureWatcher->result();
-					if (demoPath.isEmpty() || !QFileInfo::exists(demoPath))
+					const QString listPath = _FutureWatcher->result();
+					if (listPath.isEmpty() || !QFileInfo::exists(listPath))
 					{
 						emit AwmSignal::GetInst()->signalLogWork(
 							eWorkType,
 							ELogType::Error,
-							QStringLiteral("Demo Generate Verilog List did not produce a file."));
+							QStringLiteral("Generate Verilog List did not produce a file."));
 						return;
 					}
 
 					emit AwmSignal::GetInst()->signalLogWork(
 						eWorkType,
 						ELogType::Info,
-						QStringLiteral("Demo flist ready: %1").arg(demoPath));
+						QStringLiteral("Verilog list ready: %1").arg(listPath));
 
 					emit AwmSignal2::GetInst()->signalWindowActivateProjectFileTab();
-					emit AwmSignal2::GetInst()->signalProjectFileRequestRevealPath(demoPath);
-					emit AwmSignal::GetInst()->signalOpenTextEditor(demoPath, 0, 0);
+					emit AwmSignal2::GetInst()->signalProjectFileRequestRevealPath(listPath);
+					emit AwmSignal::GetInst()->signalOpenTextEditor(listPath, 0, 0);
 				}
 			}
 		}

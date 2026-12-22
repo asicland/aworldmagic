@@ -486,6 +486,9 @@ namespace AL_Sim
 		{
 			//-----
 			// Function: Json::Json()
+			// Changed: 14.12.2026 — Read synthesis.awm_gen_file_path, awm_gen_file_sdc_list, and
+			// awm_gen_file_verilog_list. #{...} in the list paths is expanded before the repo
+			// prefix. Context strings stay raw. A missing key leaves only that field empty.
 			// Changed: 27.11.2026 — Store tool_server.remote_server_prject_root_path and rebuild
 			// remote project roots before Windows remote path resolution. A missing path stays empty.
 			// Changed: 24.11.2026 — Read synthesis.sh_path_file and awm_log_path_file.
@@ -748,6 +751,35 @@ namespace AL_Sim
 					repoImplDir,
 					repoToolDir,
 					repoAwmDir);
+				// Changed: 14.12.2026 — Read awm_gen_file_path. The context stays raw.
+				const QString synthesisAwmGenFilePathContext = Local::ReadJsonString(synthesis, QStringLiteral("awm_gen_file_path"));
+				const QString synthesisAwmGenFilePathLocal = Local::ResolveRepoPrefix(
+					synthesisAwmGenFilePathContext,
+					repoDesignDir,
+					repoSimDir,
+					repoImplDir,
+					repoToolDir,
+					repoAwmDir);
+				// Changed: 14.12.2026 — Expand #{...} in the list paths before the repo prefix.
+				// The context strings stay raw.
+				const QString synthesisAwmGenFileSdcListContext = Local::ReadJsonString(synthesis, QStringLiteral("awm_gen_file_sdc_list"));
+				const QString synthesisAwmGenFileSdcListTemplate = Local::ExpandHashKeys(synthesisAwmGenFileSdcListContext, root, 0);
+				const QString synthesisAwmGenFileSdcListLocal = Local::ResolveRepoPrefix(
+					synthesisAwmGenFileSdcListTemplate,
+					repoDesignDir,
+					repoSimDir,
+					repoImplDir,
+					repoToolDir,
+					repoAwmDir);
+				const QString synthesisAwmGenFileVerilogListContext = Local::ReadJsonString(synthesis, QStringLiteral("awm_gen_file_verilog_list"));
+				const QString synthesisAwmGenFileVerilogListTemplate = Local::ExpandHashKeys(synthesisAwmGenFileVerilogListContext, root, 0);
+				const QString synthesisAwmGenFileVerilogListLocal = Local::ResolveRepoPrefix(
+					synthesisAwmGenFileVerilogListTemplate,
+					repoDesignDir,
+					repoSimDir,
+					repoImplDir,
+					repoToolDir,
+					repoAwmDir);
 
 				// Windows resolves the same keys against the remote roots. Linux leaves them empty. Added: 16.11.2026
 				QString xmlRemote;
@@ -764,6 +796,9 @@ namespace AL_Sim
 				QString regressionAwmLogRemote;
 				QString synthesisShPathRemote;
 				QString synthesisAwmLogRemote;
+				QString synthesisAwmGenFilePathRemote;
+				QString synthesisAwmGenFileSdcListRemote;
+				QString synthesisAwmGenFileVerilogListRemote;
 #if (AWM_OS == AWM_OS_WIN)
 				// Changed: 27.11.2026 — Use the remote dirs rebuilt from
 				// tool_server.remote_server_prject_root_path. The constructor arguments
@@ -920,6 +955,28 @@ namespace AL_Sim
 					implRoot,
 					toolRoot,
 					awmRoot);
+				// Changed: 14.12.2026 — Remote root resolves awm_gen_file_path and the expanded list paths.
+				synthesisAwmGenFilePathRemote = Local::ResolveRepoPrefix(
+					synthesisAwmGenFilePathContext,
+					designRoot,
+					simRoot,
+					implRoot,
+					toolRoot,
+					awmRoot);
+				synthesisAwmGenFileSdcListRemote = Local::ResolveRepoPrefix(
+					synthesisAwmGenFileSdcListTemplate,
+					designRoot,
+					simRoot,
+					implRoot,
+					toolRoot,
+					awmRoot);
+				synthesisAwmGenFileVerilogListRemote = Local::ResolveRepoPrefix(
+					synthesisAwmGenFileVerilogListTemplate,
+					designRoot,
+					simRoot,
+					implRoot,
+					toolRoot,
+					awmRoot);
 #else
 				Q_UNUSED(remoteRepoDesignDir);
 				Q_UNUSED(remoteRepoSimDir);
@@ -964,6 +1021,8 @@ namespace AL_Sim
 					regressionAwmLogContext,
 					regressionAwmLogLocal,
 					regressionAwmLogRemote);
+				// Changed: 14.12.2026 — Also store awm_gen_file_path, awm_gen_file_sdc_list, and
+				// awm_gen_file_verilog_list. List contexts keep #{...}.
 				// Changed: 24.11.2026 — Store synthesis.sh_path_file and awm_log_path_file.
 				_Synthesis = Item::Synthesis(
 					synthesisShPathContext,
@@ -971,7 +1030,16 @@ namespace AL_Sim
 					synthesisShPathRemote,
 					synthesisAwmLogContext,
 					synthesisAwmLogLocal,
-					synthesisAwmLogRemote);
+					synthesisAwmLogRemote,
+					synthesisAwmGenFilePathContext,
+					synthesisAwmGenFilePathLocal,
+					synthesisAwmGenFilePathRemote,
+					synthesisAwmGenFileSdcListContext,
+					synthesisAwmGenFileSdcListLocal,
+					synthesisAwmGenFileSdcListRemote,
+					synthesisAwmGenFileVerilogListContext,
+					synthesisAwmGenFileVerilogListLocal,
+					synthesisAwmGenFileVerilogListRemote);
 			}
 
 			//-----

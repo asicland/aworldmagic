@@ -68,13 +68,6 @@ public:
      */
 	void selectItem(const QModelIndex& index);
 
-signals:
-
-	/*!
-     *  Emitted when user wants to move item from one place to another.
-     */
-	void moveItem(const QModelIndex& source, const QModelIndex& target);
-
 protected:
 
 	/*!
@@ -112,18 +105,6 @@ protected:
      *  The handler for mouse double clicks.
      */
 	virtual void mouseDoubleClickEvent(QMouseEvent* event);
-
-private slots:
-
-    /*!
-     *  Handle the expand of the selected item.
-     */
-    void onExpandItem();
-
-    /*!
-     *  Handle the collapse of the selected item.
-     */
-    void onCollapseItem();
 
 private:
 
@@ -170,6 +151,37 @@ private:
 
     //! Action for hiding all the child items of the selected item.
     QAction* itemCollapseAction_;
+
+    //! Reloads the owning Component Editor from the empty-space menu. Added: 17.12.2026
+    QAction* refreshAction_;
+
+signals:
+
+	/*!
+     *  Emitted when user wants to move item from one place to another.
+     */
+	void moveItem(const QModelIndex& source, const QModelIndex& target);
+
+private slots:
+
+    /*!
+     *  Handle the expand of the selected item.
+     */
+    void onExpandItem();
+
+    /*!
+     *  Handle the collapse of the selected item.
+     */
+    void onCollapseItem();
+
+    /*!
+     *  Ask whether to reload the Component Editor, then refresh the owning document.
+     *  Added: 17.12.2026
+     *
+     *  Shown from the empty-space context menu. Yes calls TabDocument::refresh()
+     *  on the parent editor. No and Esc leave the editor unchanged.
+     */
+    void slotRefresh();
     };
 
 }; // end of 'namespace AL_UI'

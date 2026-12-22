@@ -2,6 +2,7 @@
 
 #include <AL_Theme/BuildOptionsH.h>
 #include <AL_Theme/Widgets/Dialogs/MetroBaseDialog.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestions.h>
 
 class MetroLineEdit;
 class QLabel;
@@ -64,26 +65,21 @@ public:
      * @param [in] title Card title.
      * @param [in] src Source VLNV strings.
      * @param [in] destExists Dest uniqueness callback.
-     * @param [in] vendorSuggestions Dest Vendor autocomplete.
-     * @param [in] librarySuggestions Dest Library autocomplete.
-     * @param [in] nameSuggestions Dest Name autocomplete.
+     * @param [in] documents Dest field records for one document type.
      * @param [out] dest Dest VLNV strings on Copy.
      * @return True when Copy succeeded; false on Cancel.
      */
+    // Changed: 17.12.2026 — Documents replace the three flat suggestion lists.
     static bool Exec(
         QWidget* owner,
         QString const& title,
         Fields const& src,
         std::function<bool(QString const&, QString const&, QString const&, QString const&)> destExists,
-        QStringList const& vendorSuggestions,
-        QStringList const& librarySuggestions,
-        QStringList const& nameSuggestions,
+        QList<VlnvFieldDocument> const& documents,
         Fields* dest);
 
-    void SetSuggestionLists(
-        QStringList const& vendorSuggestions,
-        QStringList const& librarySuggestions,
-        QStringList const& nameSuggestions);
+    // Changed: 17.12.2026 — Bind VlnvFieldSuggestions instead of three flat lists.
+    void SetDocuments(QList<VlnvFieldDocument> const& documents);
 
 private:
     void SetupForm();

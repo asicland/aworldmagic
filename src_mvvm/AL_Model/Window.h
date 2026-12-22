@@ -257,6 +257,57 @@ namespace AL_Model
 		void slotWindowDialogSdcGenerateTop();
 
 		/*!
+		 * Open Select Design View for Synthesis, then emit make syn.
+		 * Added: 15.12.2026
+		 */
+		void slotWindowDialogSynthesisMakeSyn();
+		/*!
+		 * Open Select Design View for Synthesis, then emit Generate Verilog List.
+		 * Added: 15.12.2026
+		 */
+		void slotWindowDialogSynthesisGenerateVerilogList();
+		/*!
+		 * Open Select Design View for Synthesis, then emit make all.
+		 * Added: 15.12.2026
+		 */
+		void slotWindowDialogSynthesisMakeAll();
+		/*!
+		 * Open Select Design View for Synthesis, then emit make vc_sdc.
+		 * Added: 15.12.2026
+		 */
+		void slotWindowDialogSynthesisMakeVcSdc();
+		/*!
+		 * Open Select Design View for Synthesis, then emit make sta.
+		 * Added: 15.12.2026
+		 */
+		void slotWindowDialogSynthesisMakeSta();
+		/*!
+		 * Open Select Design View for Synthesis, then emit make vc_static.
+		 * Added: 15.12.2026
+		 */
+		void slotWindowDialogSynthesisMakeVcStatic();
+		/*!
+		 * Open Select Design View for SDC, then emit make sdc_prep.
+		 * Added: 15.12.2026
+		 */
+		void slotWindowDialogSynthesisMakeSdcPrep();
+		/*!
+		 * Open Select Design View for SDC, then emit make sdc_audit.
+		 * Added: 15.12.2026
+		 */
+		void slotWindowDialogSynthesisMakeSdcAudit();
+		/*!
+		 * Open Select Design View for SDC, then emit make sdc_lift.
+		 * Added: 15.12.2026
+		 */
+		void slotWindowDialogSynthesisMakeSdcLift();
+		/*!
+		 * Open Select Design View for SDC, then emit make sdc_all.
+		 * Added: 15.12.2026
+		 */
+		void slotWindowDialogSynthesisMakeSdcAll();
+
+		/*!
 		 * Open the test-bench select card and emit the delete signal.
 		 * Added: 20.11.2026
 		 *

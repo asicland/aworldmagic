@@ -10,39 +10,18 @@ namespace AL_Sim
 		{
 			//-----
 			// Function: ClockPin::ClockPin()
+			// Changed: 14.12.2026 — Drop id. clockName is the unique pin name.
 			// Date: 11.12.2026
 			// Stores one awm:clockPin. Empty strings stay empty.
 			//-----
 			ClockPin::ClockPin(
-				const QString& id,
 				const QString& clockName,
 				const QString& objectType,
 				const QString& objectInstanceHier)
-				: _Id(id)
-				, _ClockName(clockName)
+				: _ClockName(clockName)
 				, _ObjectType(objectType)
 				, _ObjectInstanceHier(objectInstanceHier)
 			{
-			}
-
-			//-----
-			// Function: ClockPin::GetId()
-			// Date: 11.12.2026
-			// Returns the awm:clockPin id.
-			//-----
-			QString ClockPin::GetId() const
-			{
-				return _Id;
-			}
-
-			//-----
-			// Function: ClockPin::SetId()
-			// Date: 11.12.2026
-			// Stores the id assigned when the pin is written.
-			//-----
-			void ClockPin::SetId(const QString& id)
-			{
-				_Id = id;
 			}
 
 			//-----
@@ -87,6 +66,7 @@ namespace AL_Sim
 
 			//-----
 			// Function: ClockPin::SetObjectInstanceHier()
+			// Changed: 14.12.2026 — Store the path relative to the TOP design root.
 			// Date: 11.12.2026
 			// Stores the path built from the instance name and physical port.
 			//-----
@@ -97,13 +77,15 @@ namespace AL_Sim
 
 			//-----
 			// Function: ClockPin::DebugPrint()
+			// Changed: 14.12.2026 — Do not print id. clockName is the pin identifier.
 			// Date: 11.12.2026
 			// ALOGDs the clock pin fields.
 			//-----
 			void ClockPin::DebugPrint() const
 			{
-				ALOGD(QStringLiteral("clockPin id=%1 clockName=%2 objectType=%3 objectInstanceHier=%4")
-					.arg(_Id, _ClockName, _ObjectType, _ObjectInstanceHier));
+				// Changed: 14.12.2026 — Print clockName, objectType, and the TOP-root path.
+				ALOGD(QStringLiteral("clockPin clockName=%1 objectType=%2 objectInstanceHier=%3")
+					.arg(_ClockName, _ObjectType, _ObjectInstanceHier));
 			}
 
 		}

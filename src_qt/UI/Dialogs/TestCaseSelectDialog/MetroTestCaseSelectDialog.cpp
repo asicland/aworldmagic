@@ -199,7 +199,8 @@ MetroTestCaseSelectDialog::MetroTestCaseSelectDialog(QWidget* parent,
         AddRow(row._Name, row._Argument, row._AbsolutePath);
     }
 
-    _FilterBar = new MetroFilterBar(ContentHost());
+    // Changed: 17.12.2026 — One group, Name. The list still filters the test-case name.
+    _FilterBar = new MetroFilterBar(QStringList{ QStringLiteral("Name") }, ContentHost());
     bodyLayout->addWidget(_FilterBar);
     connect(_FilterBar, &MetroFilterBar::signalFilterStringSent,
         this, &MetroTestCaseSelectDialog::slotFilterStringSent);
@@ -496,11 +497,16 @@ void MetroTestCaseSelectDialog::ApplyNameFilter(QString const& filterText)
 
 //-----
 // Function: MetroTestCaseSelectDialog::slotFilterStringSent()
+// Changed: 17.12.2026 — Accept the group name. The only group is Name, so rows still match the name.
+//-----
+//-----
+// Function: MetroTestCaseSelectDialog::slotFilterStringSent()
 // Date: 16.11.2026
 // MetroFilterBar Send and Enter apply the name filter.
 //-----
-void MetroTestCaseSelectDialog::slotFilterStringSent(QString const& filterText)
+void MetroTestCaseSelectDialog::slotFilterStringSent(QString const& filterGroup, QString const& filterText)
 {
+    Q_UNUSED(filterGroup);
     ApplyNameFilter(filterText);
 }
 

@@ -1,4 +1,4 @@
-# ipxact curdesign adhoc_connection
+# curdesign adhoc_connection
 
 포커스된 design 탭에서 IP-XACT `adHocConnection`을 조회·변경하는 Designer Shell 명령입니다.
 
@@ -15,13 +15,13 @@
 ### 전체 목록
 
 ```text
-ipxact curdesign adhoc_connection show all
+curdesign adhoc_connection show all
 ```
 
 ### 한 component instance
 
 ```text
-ipxact curdesign adhoc_connection show <compInst>
+curdesign adhoc_connection show <compInst>
 ```
 
 - 해당 instance를 **internal port reference**에 포함하는 ad hoc connection만 표시합니다.
@@ -29,13 +29,13 @@ ipxact curdesign adhoc_connection show <compInst>
 **예시**
 
 ```text
-ipxact curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3
+curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3
 ```
 
 ### 두 component instance 사이
 
 ```text
-ipxact curdesign adhoc_connection show <compInst0> <compInst1>
+curdesign adhoc_connection show <compInst0> <compInst1>
 ```
 
 - internal reference에 **두 instance가 모두** 포함된 connection만 표시합니다.
@@ -44,13 +44,13 @@ ipxact curdesign adhoc_connection show <compInst0> <compInst1>
 **예시**
 
 ```text
-ipxact curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3 u_bus
+curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3 u_bus
 ```
 
 ### 한 포트 또는 bus interface
 
 ```text
-ipxact curdesign adhoc_connection show <compInst>/<suffix>
+curdesign adhoc_connection show <compInst>/<suffix>
 ```
 
 **구분 규칙 (bus 우선)**
@@ -65,7 +65,7 @@ ipxact curdesign adhoc_connection show <compInst>/<suffix>
 **예시**
 
 ```text
-ipxact curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3/HADDRD
+curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3/HADDRD
 ```
 
 #### bus interface (`suffix` = bus 이름)
@@ -79,13 +79,13 @@ ipxact curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3/HADDRD
 **예시**
 
 ```text
-ipxact curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3/AHBLite
+curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3/AHBLite
 ```
 
 ### 두 포트 사이
 
 ```text
-ipxact curdesign adhoc_connection show <compInst0>/<port0> <compInst1>/<port1>
+curdesign adhoc_connection show <compInst0>/<port0> <compInst1>/<port1>
 ```
 
 - **두 포트 reference가 모두** 포함된 connection만 표시합니다.
@@ -94,7 +94,7 @@ ipxact curdesign adhoc_connection show <compInst0>/<port0> <compInst1>/<port1>
 **예시**
 
 ```text
-ipxact curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3/HADDRD u_bus/HADDR_m_cm3_data
+curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3/HADDRD u_bus/HADDR_m_cm3_data
 ```
 
 ## `delete` — 포트·bus 관련 연결 삭제
@@ -105,7 +105,7 @@ ipxact curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3/HADDRD u_bus/HA
 ### 한 포트 또는 bus interface
 
 ```text
-ipxact curdesign adhoc_connection delete <compInst>/<suffix>
+curdesign adhoc_connection delete <compInst>/<suffix>
 ```
 
 **구분 규칙 (bus 우선)** — `show <compInst>/<suffix>`와 동일
@@ -122,7 +122,7 @@ ipxact curdesign adhoc_connection delete <compInst>/<suffix>
 **예시**
 
 ```text
-ipxact curdesign adhoc_connection delete u_CORTEXM3INTEGRATION_cm3/HADDRD
+curdesign adhoc_connection delete u_CORTEXM3INTEGRATION_cm3/HADDRD
 ```
 
 #### bus interface (`suffix` = bus 이름)
@@ -137,7 +137,7 @@ ipxact curdesign adhoc_connection delete u_CORTEXM3INTEGRATION_cm3/HADDRD
 **예시**
 
 ```text
-ipxact curdesign adhoc_connection delete u_CORTEXM3INTEGRATION_cm3/AHB_System
+curdesign adhoc_connection delete u_CORTEXM3INTEGRATION_cm3/AHB_System
 ```
 
 - `u_CORTEXM3INTEGRATION_cm3`이 가리키는 component(예: `arm.com` / `cpu` / `CORTEXM3INTEGRATION` / `roa`)의 `AHB_System` bus portMap physical port들에 대해 위 2·3단계가 수행됩니다.
@@ -145,7 +145,7 @@ ipxact curdesign adhoc_connection delete u_CORTEXM3INTEGRATION_cm3/AHB_System
 ### 두 포트 사이
 
 ```text
-ipxact curdesign adhoc_connection delete <compInst0>/<port0> <compInst1>/<port1>
+curdesign adhoc_connection delete <compInst0>/<port0> <compInst1>/<port1>
 ```
 
 - `show ... <port0> <port1>`와 **동일한 조건**으로 매칭되는 **모든** `adHocConnection`을 design에서 제거합니다.
@@ -157,15 +157,15 @@ ipxact curdesign adhoc_connection delete <compInst0>/<port0> <compInst1>/<port1>
 **예시**
 
 ```text
-ipxact curdesign adhoc_connection delete u_CORTEXM3INTEGRATION_cm3/HADDRD u_bus/HADDR_m_cm3_data
+curdesign adhoc_connection delete u_CORTEXM3INTEGRATION_cm3/HADDRD u_bus/HADDR_m_cm3_data
 ```
 
 ## `route offpage` (요약)
 
 ```text
-ipxact curdesign adhoc_connection route offpage <true|false> <connectionName>
-ipxact curdesign adhoc_connection route offpage <true|false> all
-ipxact curdesign adhoc_connection route offpage <true|false> all -recurse
+curdesign adhoc_connection route offpage <true|false> <connectionName>
+curdesign adhoc_connection route offpage <true|false> all
+curdesign adhoc_connection route offpage <true|false> all -recurse
 ```
 
 ## 출력 형식
@@ -185,9 +185,9 @@ ipxact curdesign adhoc_connection route offpage <true|false> all -recurse
 | `show all`에 추가 인자 | `Argument error` |
 | `delete` 두 인자에 bus suffix | `Argument error` — bus는 단일 인자 `delete <compInst>/<bus>`만 지원 |
 | bus 삭제 후 component `adHocVisible` 저장 실패 | `Save error` — component port adHocVisible 갱신 실패 |
-| 인자 개수 오류 | `help ipxact curdesign adhoc_connection` 참조 |
+| 인자 개수 오류 | `help curdesign adhoc_connection` 참조 |
 
 ## 관련 소스
 
-- [`IPXActCurDesign_adhoc_connection.cpp`](IPXActCurDesign_adhoc_connection.cpp)
+- [`AdHocConnection_designcmd_curdesign.cpp`](AdHocConnection_designcmd_curdesign.cpp)
 - [`AL_Behavior/IPXActModels/Design.cpp`](../../../../AL_Behavior/IPXActModels/Design.cpp)

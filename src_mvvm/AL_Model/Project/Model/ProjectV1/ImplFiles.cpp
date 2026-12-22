@@ -60,6 +60,8 @@ namespace AL_Model
 					this->UpdateData_SDC();
 					this->UpdateData_TCL();
 					this->UpdateData_SGDC();
+					// Added: 14.12.2026 — Inventory *.mk files under REPO_IMPL.
+					this->UpdateData_Build();
 					
 				}
 								
@@ -90,7 +92,7 @@ namespace AL_Model
 
 					QString rootPath = AwmProperties::Inst()->Project_Default_impl()->Dir();
 					QStringList nameFilters;
-					nameFilters << QStringLiteral("*.sdc");
+					nameFilters << QStringLiteral("*.sdc") << QStringLiteral("*.json");
 
 					this->UpdateDataList(rootPath, nameFilters, _FileSyncItemListSDC);
 				}
@@ -101,7 +103,7 @@ namespace AL_Model
 
 					QString rootPath = AwmProperties::Inst()->Project_Default_impl()->Dir();
 					QStringList nameFilters;
-					nameFilters << QStringLiteral("*.tcl");
+					nameFilters << QStringLiteral("*.tcl") << QStringLiteral("*.py");
 
 					this->UpdateDataList(rootPath, nameFilters, _FileSyncItemListTCL);
 				}
@@ -117,9 +119,26 @@ namespace AL_Model
 
 					this->UpdateDataList(rootPath, nameFilters, _FileSyncItemListSGDC);
 				}
+
+				//-----
+				// Function: ImplFiles::UpdateData_Build()
+				// Date: 14.12.2026
+				// Collects *.mk files under the impl root, including nested folders such as config/.
+				//-----
+				void ImplFiles::UpdateData_Build()
+				{
+					_FileSyncItemListBuild.clear();
+
+					QString rootPath = AwmProperties::Inst()->Project_Default_impl()->Dir();
+					QStringList nameFilters;
+					nameFilters << QStringLiteral("*.mk");
+
+					this->UpdateDataList(rootPath, nameFilters, _FileSyncItemListBuild);
+				}
 				
 				//-----
 				// Function: ImplFiles::Sync()
+				// Changed: 14.12.2026 — Also queue *.mk files that need sync.
 				// Changed: 20.11.2026 — Return the number of implementation files queued for upload.
 				//-----
 				int ImplFiles::Sync()
@@ -167,6 +186,18 @@ namespace AL_Model
 							}
 						}
 					}
+
+					//MK
+					if (true)
+					{
+						// Added: 14.12.2026 — Queue *.mk files inventoried in _FileSyncItemListBuild.
+						for (auto fileSyncItem : _FileSyncItemListBuild)
+						{
+							if (fileSyncItem->IsNeedSync()) {
+								fileSyncItemList.append(fileSyncItem);
+							}
+						}
+					}
 					
 					this->RemoteFileSyncAddFile(fileSyncItemList);
 					return static_cast<int>(fileSyncItemList.size());
@@ -174,6 +205,7 @@ namespace AL_Model
 
 				//-----
 				// Function: ImplFiles::MarkAllNeedSync()
+				// Changed: 14.12.2026 — Also mark *.mk files in _FileSyncItemListBuild.
 				// Date: 23.11.2026
 				// Marks the current implementation inventory. Does not rescan the disk.
 				//-----
@@ -190,6 +222,8 @@ namespace AL_Model
 					Local::MarkNeedSync(_FileSyncItemListSDC);
 					Local::MarkNeedSync(_FileSyncItemListTCL);
 					Local::MarkNeedSync(_FileSyncItemListSGDC);
+					// Added: 14.12.2026 — Force Sync also marks *.mk files.
+					Local::MarkNeedSync(_FileSyncItemListBuild);
 				}
 
 				QSharedPointer<AL_Sim::FileSync::Item> ImplFiles::GetFileSyncItem(const QString& pathFileName)
@@ -229,6 +263,18 @@ namespace AL_Model
 					if (true)
 					{
 						for (auto fileSyncItem : _FileSyncItemListSGDC)
+						{
+							if (fileSyncItem->IsThisLocalPathFileName(pathFileName)) {
+								return fileSyncItem;
+							}
+						}
+					}
+
+					//MK
+					if (true)
+					{
+						// Added: 14.12.2026 — Match *.mk files inventoried in _FileSyncItemListBuild.
+						for (auto fileSyncItem : _FileSyncItemListBuild)
 						{
 							if (fileSyncItem->IsThisLocalPathFileName(pathFileName)) {
 								return fileSyncItem;

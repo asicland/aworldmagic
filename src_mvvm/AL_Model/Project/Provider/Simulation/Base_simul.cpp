@@ -159,7 +159,10 @@ namespace AL_Model
 							QString filePath = QFileInfo(vFilePathName).canonicalFilePath();
 							QString basePath = QFileInfo(simPath).canonicalFilePath();
 
-							Q_ASSERT(!filePath.isEmpty());
+							if (filePath.isEmpty())
+							{
+								continue;
+							}
 							Q_ASSERT(!basePath.isEmpty());
 							// if canonical fail(not exist/failt to access), fallback
 							//if (filePath.isEmpty()) filePath = QDir::cleanPath(QFileInfo(vFilePathName).absoluteFilePath());

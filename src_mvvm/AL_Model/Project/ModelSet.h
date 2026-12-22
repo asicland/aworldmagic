@@ -19,6 +19,7 @@
 #include <AL_Model/Project/Model/ProjectV1/ImplFiles.h>
 #include <AL_Model/Project/Model/ProjectV1/ToolFiles.h>
 #include <AL_Model/Project/Model/ProjectV1/DesignFiles.h>
+#include <AL_Model/Project/Model/ProjectV1/FlowFiles.h>
 
 namespace AL_Model
 {
@@ -61,6 +62,8 @@ namespace AL_Model
 			QSharedPointer<Model::ProjectV1::ImplFiles> _ImplFiles;
 			QSharedPointer<Model::ProjectV1::ToolFiles> _ToolFiles;
 			QSharedPointer<Model::ProjectV1::DesignFiles> _DesignFiles;
+			//! Flow directory inventory. Added: 14.12.2026
+			QSharedPointer<Model::ProjectV1::FlowFiles> _FlowFiles;
 
 		public:
 			ModelSet(QSharedPointer<MessageMediator> mediator, 
@@ -132,6 +135,14 @@ namespace AL_Model
 			QSharedPointer<Model::ProjectV1::ImplFiles> ImplFilesModel();
 			QSharedPointer<Model::ProjectV1::ToolFiles> ToolFilesModel();
 			QSharedPointer<Model::ProjectV1::DesignFiles> DesignFilesModel();
+
+			/*!
+			 * Flow file inventory created with this set.
+			 * Added: 14.12.2026
+			 *
+			 * @return The model. Never null after construction.
+			 */
+			QSharedPointer<Model::ProjectV1::FlowFiles> FlowFilesModel();
 
 			VLNV GetSimulationDesignSystemVlnvFromSystemVlnv(const VLNV& systemVlnv);
 		};

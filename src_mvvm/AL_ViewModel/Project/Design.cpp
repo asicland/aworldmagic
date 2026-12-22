@@ -11,6 +11,36 @@ namespace
 {
 	namespace Local
 	{
+		//-----
+		// Function: DragSourceWidget()
+		// Date: 17.12.2026
+		// QDrag must be owned by a QWidget. The design leaf is a QML item, so the
+		// source is the QQuickWidget under the cursor.
+		//-----
+		QWidget* DragSourceWidget()
+		{
+			return QApplication::widgetAt(QCursor::pos());
+		}
+
+		//-----
+		// Function: SetVlnvDragPayload()
+		// Date: 17.12.2026
+		// Keeps the in-window image VLNV and adds a five-field text form.
+		// Type strings such as ipxact:abstractionDefinition contain ':', so '|' separates the fields.
+		//-----
+		void SetVlnvDragPayload(QMimeData* mimeData, VLNV const& vlnv)
+		{
+			mimeData->setImageData(QVariant::fromValue(vlnv));
+
+			QString const payload =
+				vlnv.getVendor() + QLatin1Char('|')
+				+ vlnv.getLibrary() + QLatin1Char('|')
+				+ vlnv.getName() + QLatin1Char('|')
+				+ vlnv.getVersion() + QLatin1Char('|')
+				+ vlnv.getTypestr();
+			mimeData->setData(QStringLiteral("application/x-vlnv"), payload.toUtf8());
+		}
+
 		// Prefer AWM NewDesign view name "hierarchical"; else first hierarchical view
 		// (e.g. RVM "hierarchy"). Empty if the component has no hierarchical view.
 		// Added: 26.11.2026
@@ -122,6 +152,11 @@ namespace AL_ViewModel
 
 		//-----
 		// Function: Design::slotDragStarted()
+		// Changed: 17.12.2026 — Drag from the QQuickWidget under the cursor and also
+		// store vendor|library|name|version|type so a tear-off window can rebuild the VLNV.
+		//-----
+		//-----
+		// Function: Design::slotDragStarted()
 		// Date: 22.10.2026
 		// Starts a VLNV image drag for a Project Design leaf (see header).
 		//-----
@@ -141,10 +176,17 @@ namespace AL_ViewModel
 				return;
 			}
 
-			QMimeData* mimeData = new QMimeData();
-			mimeData->setImageData(QVariant::fromValue(vlnv));
+			// Changed: 17.12.2026 — A QQuickItem source does not cross into the tear-off HWND.
+			QWidget* dragSource = Local::DragSourceWidget();
+			if (dragSource == nullptr)
+			{
+				return;
+			}
 
-			QDrag* drag = new QDrag(_QmlObject);
+			QMimeData* mimeData = new QMimeData();
+			Local::SetVlnvDragPayload(mimeData, vlnv);
+
+			QDrag* drag = new QDrag(dragSource);
 			drag->setMimeData(mimeData);
 			drag->exec(Qt::CopyAction | Qt::MoveAction);
 		}

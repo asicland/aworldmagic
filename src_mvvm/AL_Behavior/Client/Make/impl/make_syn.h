@@ -31,6 +31,7 @@ namespace AL_Behavior
 #endif
 
                 public:
+                    // Changed: 15.12.2026 — Take synthesisCommand for AWM_SYNTHESIS_COMMAND export.
                     // Changed: 24.11.2026 — Take the caller's clock as dt. This constructor does not sample currentDateTime().
                     // Changed: 24.11.2026 — Take the loaded synthesis and tool-server items.
                     // A null item or a missing project tree leaves the command empty.
@@ -40,7 +41,8 @@ namespace AL_Behavior
                         const VLNV& simulVlnv,
                         QSharedPointer<AL_Sim::Config::Item::Synthesis> synthesis,
                         QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServer,
-                        const QDateTime& dt);
+                        const QDateTime& dt,
+                        const QString& synthesisCommand);
 
                 protected:
                     QString LocalLogPathFileName(int repeatIdx, int threadIndex) const override;

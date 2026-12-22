@@ -71,7 +71,9 @@ namespace AL_Interface
         virtual QStringList GetAllVerilogPathFileList(bool isRemote, VLNV const& componentVlnv = VLNV(), QString const& viewName = QString()) const = 0;
         // Changed: 13.10.2026 — Returns false when the Verilog list file cannot be written.
         virtual bool SimulationGenerateVerilogList(const QString& rtllistPathFileName, bool isRemote, VLNV const& componentVlnv, QString const& viewName) const = 0;
-        virtual void SynthesisGenerateVerilogList(const QString& rtllistPathFileName, bool isRemote) const = 0;
+        // Changed: 14.12.2026 — resolveRepoMacros false writes stored file names and dependency text.
+        // Default true still resolves $(REPO_*) and ${REPO_*}.
+        virtual void SynthesisGenerateVerilogList(const QString& rtllistPathFileName, bool isRemote, bool resolveRepoMacros = true) const = 0;
         // Changed: 13.10.2026 — Returns the file-write result of the path overload.
         // Changed: 12.10.2026 — Accept the selected component VLNV and view name. Not used yet.
         virtual bool SimulationGenerateVerilogList(bool isRemote, VLNV const& componentVlnv, QString const& viewName) const;
@@ -108,7 +110,27 @@ namespace AL_Interface
 
     class AL_INTERFACE_EXPORT BehaviorIPXact_ProjectDesignComponentChip : public BehaviorIPXact_ProjectDesignComponent
     {
-
+    public:
+        /*!
+         * Write the synthesis Verilog list from one chip component view tree.
+         * Added: 15.12.2026
+         *
+         * Uses the same ViewFileList walk as simulation. Path roots come from toolServer.
+         * The file is written with EVerilogListGenerationMode::Synthesis.
+         *
+         * @param [in] chipVlnv Root chip component.
+         * @param [in] viewName Root view name.
+         * @param [in] rtlListPathFileName Output syn_list path.
+         * @param [in] toolServer Loaded tool server. Null keeps local project directories.
+         * @param [out] error Set when the walk or the file write fails. May be null.
+         * @return True when the Verilog list file was written.
+         */
+        virtual bool SynthesisGenerateVerilogListFromView(
+            VLNV const& chipVlnv,
+            QString const& viewName,
+            const QString& rtlListPathFileName,
+            QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer,
+            QString* error = nullptr) const = 0;
     };
 
     class AL_INTERFACE_EXPORT BehaviorIPXact_ProjectDesignComponentPlatform : public BehaviorIPXact_ProjectDesignComponent
@@ -127,7 +149,8 @@ namespace AL_Interface
 
         virtual QList<QSharedPointer<AL_IPXACTModels::Component>> GetAllComponentList() = 0;
         virtual QList<QSharedPointer<AL_IPXACTModels::File const>>  GetAllFileList() = 0;
-        virtual QStringList GetAllVerilogPathFileList(bool isRemote) = 0;
+        // Changed: 14.12.2026 — resolveRepoMacros false keeps stored file names and dependency text.
+        virtual QStringList GetAllVerilogPathFileList(bool isRemote, bool resolveRepoMacros = true) = 0;
     };
 
     class AL_INTERFACE_EXPORT BehaviorIPXact_ProjectLibraryComponentR
@@ -137,7 +160,8 @@ namespace AL_Interface
 
     public:
         virtual QList<QSharedPointer<AL_IPXACTModels::File const>>  GetAllFileList() = 0;
-        virtual QStringList GetAllVerilogPathFileList(bool isRemote) = 0;
+        // Changed: 14.12.2026 — resolveRepoMacros false keeps stored file names and dependency text.
+        virtual QStringList GetAllVerilogPathFileList(bool isRemote, bool resolveRepoMacros = true) = 0;
     };
 
     class AL_INTERFACE_EXPORT BehaviorIPXact_ProjectLibraryBusR

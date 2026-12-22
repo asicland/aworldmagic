@@ -47,17 +47,16 @@ namespace AL_UI2
          * Build column headers, VLNV fields, and the error label into rootLayout.
          * Added: 01.09.2026
          * Changed: 11.09.2026 — Optional checkbox above the inline error (Component only).
+         * Changed: 17.12.2026 — Dest autocomplete uses every Project Library document.
          *
          * @param [in] rootLayout Dialog content layout.
          * @param [in] host Content host widget.
          * @param [in] srcVlnv Global source VLNV (fills both columns).
-         * @param [in] destType COMPONENT or BUSDEFINITION for dest autocomplete.
          * @param [in] showCopyInternalBuses Show "Also copy buses..." checkbox (Component).
          */
         void AddColumnsTo(QVBoxLayout* rootLayout,
             QWidget* host,
             VLNV const& srcVlnv,
-            VLNV::IPXactType destType,
             bool showCopyInternalBuses = false);
 
         /*!

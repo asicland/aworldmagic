@@ -162,12 +162,14 @@
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryComponentWizard.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryList.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryRemove.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\AdHocConnection.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\Base.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\BusConnection.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\Context.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\TopIo.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\Vlnv.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXAct.h" />
-    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_adhoc_connection.h" />
-    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_bus_connection.h" />
-    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesignContext.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActFList.h" />
-    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Open.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\Project.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectClose.h" />
@@ -212,6 +214,8 @@
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\TestCase.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\Base.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\FileList.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\SearchCmuOutInfo.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\SearchRstSyncFfObj.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\System.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\SystemInfo.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\SystemUserID.h" />
@@ -266,12 +270,14 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryComponentWizard.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryList.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\GlobalLibrary\GlobalLibraryRemove.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\AdHocConnection_designcmd_curdesign.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\Base_designcmd_curdesign.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\BusConnection_designcmd_curdesign.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\Context_designcmd_curdesign.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\TopIo_designcmd_curdesign.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\Vlnv_designcmd_curdesign.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXAct.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_adhoc_connection.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_bus_connection.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesignContext.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActFList.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Open.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\Project.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectClose.cpp" />
@@ -316,6 +322,8 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\TestCase_designcmd_sim.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\Base_designcmd_sdc.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\FileList_designcmd_sdc.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\SearchCmuOutInfo_designcmd_sdc.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\SearchRstSyncFfObj_designcmd_sdc.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\System.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\SystemInfo.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\SystemUserID.cpp" />
@@ -363,7 +371,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\DesignerCommand.md" />
-    <None Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_adhoc_connection.md" />
+    <None Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\AdHocConnection.md" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">

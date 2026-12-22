@@ -89,9 +89,10 @@ system userid                            [활성]
 system info                              [활성]
 
 ipxact flist                             [활성]
-ipxact curdesign vlnv                    [활성]
-ipxact curdesign adhoc_connection ...    [활성]  (show/delete/route: -key=value)
-ipxact curdesign bus_connection show all [활성, 미구현]
+curdesign vlnv                    [활성]
+curdesign adhoc_connection ...    [활성]  (show/delete/route: -key=value)
+curdesign bus_connection show all [활성, 미구현]
+curdesign topio -bus_name=BUS [-action=show|get|set]  [활성]
 
 texteditor goto -line=N                  [활성]
 hdl verilog import -file=... [-module=...]  [활성]
@@ -304,9 +305,9 @@ testpy                                   [미등록]
 | **동작** | `GetAllVerilogPathFileList(isRemote=true)` — 한 줄에 한 경로 |
 | **소스** | [`IPXActFList.cpp`](SubClass/IPXAct/IPXActFList.cpp) |
 
-### 4.2 `ipxact curdesign`
+### 4.2 `curdesign`
 
-라우터: [`IPXActCurDesign.cpp`](SubClass/IPXAct/IPXActCurDesign.cpp)
+라우터: [`Base_designcmd_curdesign.cpp`](SubClass/CurDesign/Base_designcmd_curdesign.cpp)
 
 **전제 조건 (공통)**
 
@@ -314,17 +315,17 @@ testpy                                   [미등록]
 - 지원: **DesignWidget**(설계 다이어그램) 또는 design configuration이 있는 **ComponentEditor**
 - 미지원: ComponentEditorEx, 일반 텍스트 에디터 등
 
-#### 4.2.1 `ipxact curdesign vlnv`
+#### 4.2.1 `curdesign vlnv`
 
 | 항목 | 내용 |
 |------|------|
-| **구문** | `ipxact curdesign vlnv` |
+| **구문** | `curdesign vlnv` |
 | **설명** | 포커스 탭의 design VLNV·component VLNV 출력 |
 | **출력** | `design: ...`, `component: ...` (display string) |
 
-#### 4.2.2 `ipxact curdesign adhoc_connection`
+#### 4.2.2 `curdesign adhoc_connection`
 
-소스: [`IPXActCurDesign_adhoc_connection.cpp`](SubClass/IPXAct/IPXActCurDesign_adhoc_connection.cpp)
+소스: [`AdHocConnection_designcmd_curdesign.cpp`](SubClass/CurDesign/AdHocConnection_designcmd_curdesign.cpp)
 
 포커스 design 탭에서 IP-XACT `adHocConnection` 조회·삭제·route(offPage) 설정.
 
@@ -350,10 +351,10 @@ testpy                                   [미등록]
 **예시**
 
 ```text
-ipxact curdesign adhoc_connection show -all=
-ipxact curdesign adhoc_connection show -t0=u_CORTEXM3INTEGRATION_cm3/HADDRD
-ipxact curdesign adhoc_connection show -t0=u_CORTEXM3INTEGRATION_cm3 -t1=u_bus
-ipxact curdesign adhoc_connection show -target0=u_CORTEXM3INTEGRATION_cm3/AHBLite
+curdesign adhoc_connection show -all=
+curdesign adhoc_connection show -t0=u_CORTEXM3INTEGRATION_cm3/HADDRD
+curdesign adhoc_connection show -t0=u_CORTEXM3INTEGRATION_cm3 -t1=u_bus
+curdesign adhoc_connection show -target0=u_CORTEXM3INTEGRATION_cm3/AHBLite
 ```
 
 ##### delete
@@ -388,14 +389,24 @@ ipxact curdesign adhoc_connection show -target0=u_CORTEXM3INTEGRATION_cm3/AHBLit
 | delete 두 인자에 bus suffix | Argument error |
 | bus 삭제 후 component 저장 실패 | Save error |
 
-#### 4.2.3 `ipxact curdesign bus_connection`
+#### 4.2.3 `curdesign bus_connection`
 
 | 항목 | 내용 |
 |------|------|
-| **구문** | `ipxact curdesign bus_connection show all` |
+| **구문** | `curdesign bus_connection show all` |
 | **설명** | bus connection 목록 |
 | **동작** | **미구현 stub** — `(command received; not implemented yet)` |
-| **소스** | [`IPXActCurDesign_bus_connection.cpp`](SubClass/IPXAct/IPXActCurDesign_bus_connection.cpp) |
+| **소스** | [`BusConnection_designcmd_curdesign.cpp`](SubClass/CurDesign/BusConnection_designcmd_curdesign.cpp) |
+
+#### 4.2.4 `curdesign topio`
+
+| 항목 | 내용 |
+|------|------|
+| **구문** | `curdesign topio -bus_name=BUS [-action=show\|get\|set]` |
+| **설명** | 포커스 Design을 소유한 컴포넌트의 bus interface PortMap |
+| **show** | logical / physical / tie-off 한 줄씩. 없으면 `port maps (0)` |
+| **get/set** | `ALOGD`만. 설계는 바꾸지 않음 |
+| **소스** | [`TopIo_designcmd_curdesign.cpp`](SubClass/CurDesign/TopIo_designcmd_curdesign.cpp) |
 
 ---
 
@@ -674,7 +685,7 @@ addtop -design_vendor=... -design_library=... -design_name=... -design_version=.
 
 | 상태 | 의미 | 예 |
 |------|------|-----|
-| **완료** | 실제 Model/Behavior/Signal 연동 | `project design new`, `ipxact curdesign adhoc_connection`, `componenteditor cur businterface portmap show`, `design_to_ipxact roa loadxml` |
+| **완료** | 실제 Model/Behavior/Signal 연동 | `project design new`, `curdesign adhoc_connection`, `componenteditor cur businterface portmap show`, `design_to_ipxact roa loadxml` |
 | **UI 연동** | 시그널로 대화상자만 | `project open`, `project export` |
 | **stub** | 인자 검증 또는 Done만 | `library list`, `run sim` |
 | **미구현** | 수신만 | `bus_connection show all` |
@@ -687,8 +698,8 @@ addtop -design_vendor=... -design_library=... -design_name=... -design_version=.
 | 명령 등록·실행 | [`Manager.cpp`](Manager.cpp), [`Manager.h`](Manager.h) |
 | 명령 베이스 | [`BaseTa.cpp`](BaseTa.cpp), [`BaseTa.h`](BaseTa.h) |
 | dash 인자 SSOT | [`ArgParse.h`](ArgParse.h), [`ArgParse.cpp`](ArgParse.cpp) |
-| adhoc 상세 (기존) | [`SubClass/IPXAct/IPXActCurDesign_adhoc_connection.md`](SubClass/IPXAct/IPXActCurDesign_adhoc_connection.md) |
+| adhoc 상세 (기존) | [`SubClass/CurDesign/AdHocConnection.md`](SubClass/CurDesign/AdHocConnection.md) |
 
 ---
 
-*문서 기준: SubClass `*.cpp` 52개 및 Manager.cpp. Debug/Release 등록 차이와 무관하게 소스에 존재하는 모든 leaf 명령을 포함.*
+*문서 기준: SubClass `*.cpp` 및 Manager.cpp. Debug/Release 등록 차이와 무관하게 소스에 존재하는 모든 leaf 명령을 포함.*

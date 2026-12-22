@@ -27,7 +27,8 @@ namespace AL_Behavior
                 bool IsValid() const;
                 QList<QSharedPointer<AL_IPXACTModels::Design const>> GetAllDesignList() const;
                 QList<QSharedPointer<AL_IPXACTModels::File const>> GetAllFileList() const;
-                QStringList GetAllVerilogPathFileList(bool isRemote) const;
+                // Changed: 14.12.2026 — resolveRepoMacros false keeps stored file names and dependency text.
+                QStringList GetAllVerilogPathFileList(bool isRemote, bool resolveRepoMacros = true) const;
                 bool GenerateVerilog() const;
             };
 

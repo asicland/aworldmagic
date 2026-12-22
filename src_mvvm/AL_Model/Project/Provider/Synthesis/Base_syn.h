@@ -16,10 +16,6 @@ namespace AL_Model
 
 				public:
 					explicit Base(QSharedPointer<AL_Model::Project::ModelSet> modelSet, QObject* parent);
-
-				protected:
-					// Changed: 23.11.2026 — Returns the number of implementation files queued for upload.
-					int Sync_ImplFiles();
 				};
 			}
 		}

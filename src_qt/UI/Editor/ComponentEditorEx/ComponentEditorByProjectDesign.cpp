@@ -679,8 +679,17 @@ namespace AL_UI
 
         connect(genEditor, SIGNAL(hierarchyChanged(QSettings&)), this, SLOT(setRowVisibility(QSettings&)));
 
+        // Changed: 17.12.2026 — Resolve file-set paths from the handler that stores
+        // the component XML. ProjectDesignHandler::getPath() is empty for a Project
+        // Library VLNV, so a relative name such as rtl/if_sig_else_0.v was missing.
+        AL_KactusAPI::LibraryInterface* fileSetHandler = ComponentFileWriter();
+        if (fileSetHandler == nullptr)
+        {
+            fileSetHandler = designInterface_;
+        }
+
         root->addChildItem(QSharedPointer<ComponentEditorFileSetsItem>( new ComponentEditorFileSetsItem(
-            &navigationModel_, designInterface_, component, referenceCounter_, parameterFinder_,
+            &navigationModel_, fileSetHandler, component, referenceCounter_, parameterFinder_,
             expressionParser_, expressionFormatter_, root)));
 
         if (component->getImplementation() == AL_IPXACTModels::KactusAttribute::HW)

@@ -6,8 +6,9 @@ namespace AL_Sim
 	{
 		namespace Property_in_DesignXml
 		{
+			// Changed: 14.12.2026 — clockName is the unique pin id. awm:clockPin no longer stores id.
 			/*!
-			 * One awm:clockPin: id, clock name, object type, and pin path.
+			 * One awm:clockPin: clock name, object type, and pin path.
 			 * Added: 11.12.2026
 			 *
 			 * Rows that name this pin keep a shared pointer to this object.
@@ -16,38 +17,21 @@ namespace AL_Sim
 			class AL_SIM_EXPORT ClockPin
 			{
 			public:
+				// Changed: 14.12.2026 — Drop id. clockName identifies the pin inside one awm:sdc.
 				/*!
 				 * Store one clock pin.
 				 * Added: 11.12.2026
 				 *
-				 * Empty strings are kept. id may be empty until the design XML assigns one.
+				 * Empty strings are kept. clockName is the unique name inside one awm:sdc.
 				 *
-				 * @param [in] id Unique id inside one awm:sdc.
-				 * @param [in] clockName SDC clock name.
+				 * @param [in] clockName SDC clock name. Unique inside one awm:sdc.
 				 * @param [in] objectType get_pins or get_ports.
-				 * @param [in] objectInstanceHier SDC pin path.
+				 * @param [in] objectInstanceHier SDC pin path relative to the TOP design.
 				 */
 				ClockPin(
-					const QString& id = QString(),
 					const QString& clockName = QString(),
 					const QString& objectType = QString(),
 					const QString& objectInstanceHier = QString());
-
-				/*!
-				 * awm:clockPin id.
-				 * Added: 11.12.2026
-				 *
-				 * @return Stored id. Empty until XML assigns one.
-				 */
-				QString GetId() const;
-
-				/*!
-				 * Replace the id after the design XML assigns one.
-				 * Added: 11.12.2026
-				 *
-				 * @param [in] id Unique id inside one awm:sdc.
-				 */
-				void SetId(const QString& id);
 
 				/*!
 				 * SDC clock name.
@@ -81,11 +65,12 @@ namespace AL_Sim
 				 */
 				QString GetObjectInstanceHier() const;
 
+				// Changed: 14.12.2026 — The stored path is relative to the TOP design root.
 				/*!
 				 * Store the pin path built from the instance name and physical port.
 				 * Added: 11.12.2026
 				 *
-				 * @param [in] objectInstanceHier SDC pin path.
+				 * @param [in] objectInstanceHier SDC pin path relative to the TOP design.
 				 */
 				void SetObjectInstanceHier(const QString& objectInstanceHier);
 
@@ -96,12 +81,11 @@ namespace AL_Sim
 				void DebugPrint() const;
 
 			private:
-				//! awm:clockPin id. Added: 11.12.2026
-				QString _Id;
-				//! SDC clock name. Added: 11.12.2026
+				//! SDC clock name. Unique inside one awm:sdc. Added: 11.12.2026
 				QString _ClockName;
 				//! SDC object type. Added: 11.12.2026
 				QString _ObjectType;
+				// Changed: 14.12.2026 — Path is relative to the TOP design root.
 				//! SDC pin path. Added: 11.12.2026
 				QString _ObjectInstanceHier;
 			};

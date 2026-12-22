@@ -127,6 +127,51 @@ namespace AL_UI
 {
     namespace
     {
+        namespace Local
+        {
+            //-----
+            // Function: VlnvFromDragMime()
+            // Date: 17.12.2026
+            // Prefers the in-process image VLNV. Falls back to application/x-vlnv
+            // (vendor|library|name|version|type) when another top-level window
+            // no longer carries the custom QVariant. '|' is used because type
+            // strings such as ipxact:abstractionDefinition contain ':'.
+            //-----
+            VLNV VlnvFromDragMime(QMimeData const* mime)
+            {
+                if (mime == nullptr)
+                {
+                    return VLNV();
+                }
+
+                if (mime->hasImage())
+                {
+                    QVariant const image = mime->imageData();
+                    if (image.canConvert<VLNV>())
+                    {
+                        VLNV const fromImage = image.value<VLNV>();
+                        if (fromImage.isValid())
+                        {
+                            return fromImage;
+                        }
+                    }
+                }
+
+                if (!mime->hasFormat(QStringLiteral("application/x-vlnv")))
+                {
+                    return VLNV();
+                }
+
+                QStringList const parts = QString::fromUtf8(mime->data(QStringLiteral("application/x-vlnv"))).split(QLatin1Char('|'));
+                if (parts.size() != 5)
+                {
+                    return VLNV();
+                }
+
+                return VLNV(parts.at(4), parts.at(0), parts.at(1), parts.at(2), parts.at(3));
+            }
+        }
+
         static QString const AWM_SCHEMATIC = QStringLiteral("awm:schematic");
         static QString const AWM_ITEM_POS  = QStringLiteral("awm:itemPos");
         static QString const AWM_ITEM_SIZE = QStringLiteral("awm:itemSize");
@@ -1387,6 +1432,8 @@ namespace AL_UI
 
     //-----------------------------------------------------------------------------
     // Function: HWDesignDiagramEx::dragEnterEvent()
+    // Changed: 17.12.2026 — Accept image VLNV or application/x-vlnv so a tear-off
+    // window still receives the dragged document type.
     // Changed: 14.09.2026 — Only Abstraction Definition may set dragBus_ (BusDef drop is rejected).
     //-----------------------------------------------------------------------------
     void HWDesignDiagramEx::dragEnterEvent(QGraphicsSceneDragDropEvent * event)
@@ -1394,15 +1441,14 @@ namespace AL_UI
         dragCompType_ = DRAG_COMPONENT_NONE;
         dragBus_ = false;
 
-        // Allow drag only if the diagram is not locked and the dragged object is a vlnv.
-        if (!event->mimeData()->hasImage() || !event->mimeData()->imageData().canConvert<VLNV>())
+        // Changed: 17.12.2026 — A missing image VLNV falls back to application/x-vlnv.
+        VLNV const draggedVLNV = Local::VlnvFromDragMime(event->mimeData());
+        if (!draggedVLNV.isValid())
         {
             return;
         }
 
         event->acceptProposedAction();
-
-        VLNV draggedVLNV = event->mimeData()->imageData().value<VLNV>();
 
         AL_KactusAPI::LibraryInterface* libraryInterface = getInterface(draggedVLNV);
 
@@ -1473,16 +1519,16 @@ namespace AL_UI
 
     //-----------------------------------------------------------------------------
     // Function: HWDesignDiagramEx::dropEvent()
+    // Changed: 17.12.2026 — Read image VLNV, then application/x-vlnv, for tear-off drops.
     //-----------------------------------------------------------------------------
     void HWDesignDiagramEx::dropEvent(QGraphicsSceneDragDropEvent *event)
     {
-        QVariant data = event->mimeData()->imageData();
-        if (!data.canConvert<VLNV>())
+        // Changed: 17.12.2026 — Same VLNV resolution as dragEnterEvent.
+        VLNV const droppedVLNV = Local::VlnvFromDragMime(event->mimeData());
+        if (!droppedVLNV.isValid())
         {
             return;
         }
-
-        VLNV droppedVLNV = data.value<VLNV>();
         AL_KactusAPI::LibraryInterface* libraryInterface = getInterface(droppedVLNV);
 
         // Changed: 22.10.2026 — Reject a design-hierarchy library that is not the

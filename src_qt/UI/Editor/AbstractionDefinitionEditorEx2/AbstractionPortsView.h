@@ -54,32 +54,15 @@ namespace AL_UI_ABSDEF_EDITOR
          */
         void SetStructuralEditsEnabled(bool structuralEditsEnabled);
 
-    signals:
-
         /*!
-         *  Emitted when a master mode should be added to the selected signal.
+         * Show the inherit-tab action that marks every inherited wire presence illegal.
+         * Added: 17.12.2026
+         *
+         * Local, illegal, and transactional tabs leave this hidden.
+         *
+         * @param [in] showChangeAllPresenceToIllegal True only on Wire ports (inherit).
          */
-        void addMaster();
-
-        /*!
-         *  Emitted when a slave mode should be added to the selected signal.
-         */
-        void addSlave();
-
-        /*!
-         *  Emitted when a system mode should be added to the selected signal.
-         */
-        void addSystem();
-
-        /*!
-         *  Emitted when the missing system group modes should be added to the selected signal.
-         */
-        void addAllSystems();
-
-        /*!
-         *  Emitted when the extend ports need to be reloaded from the extend abstraction definition.
-         */
-        void resetExtendPorts();
+        void SetShowChangeAllPresenceToIllegal(bool showChangeAllPresenceToIllegal);
 
     protected:
 
@@ -114,6 +97,45 @@ namespace AL_UI_ABSDEF_EDITOR
 
         //! When false, hide add, remove, paste, and extend reset. Added: 30.10.2026
         bool _StructuralEditsEnabled;
+
+        //! When true, the context menu can mark every inherited wire presence illegal. Added: 17.12.2026
+        bool _ShowChangeAllPresenceToIllegal;
+
+        //! Inherit-tab action that marks every inherited wire presence illegal. Added: 17.12.2026
+        QAction _ChangeAllPresenceToIllegalAction;
+
+    signals:
+
+        /*!
+         *  Emitted when a master mode should be added to the selected signal.
+         */
+        void addMaster();
+
+        /*!
+         *  Emitted when a slave mode should be added to the selected signal.
+         */
+        void addSlave();
+
+        /*!
+         *  Emitted when a system mode should be added to the selected signal.
+         */
+        void addSystem();
+
+        /*!
+         *  Emitted when the missing system group modes should be added to the selected signal.
+         */
+        void addAllSystems();
+
+        /*!
+         *  Emitted when the extend ports need to be reloaded from the extend abstraction definition.
+         */
+        void resetExtendPorts();
+
+        /*!
+         * Ask to mark every inherited non-illegal wire presence illegal.
+         * Added: 17.12.2026
+         */
+        void signalChangeAllPresenceToIllegal();
     };
 
 } // namespace AL_UI_ABSDEF_EDITOR

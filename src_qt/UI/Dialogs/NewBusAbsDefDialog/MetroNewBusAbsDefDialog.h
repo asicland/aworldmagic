@@ -45,11 +45,13 @@ namespace AL_UI2
         void CloseSuggestionPopups();
         static QString TrimString(QString const& text);
         static QString PartOrDash(QString const& text);
-        static void FillCandidates(
+        // Changed: 17.12.2026 — Candidates are every Project Library document, not one IP-XACT type.
+        // Changed: 17.12.2026 — Version joins the cascading suggestion fields.
+        void FillCandidates(
             MetroLineEdit* vendorField,
             MetroLineEdit* libraryField,
             MetroLineEdit* nameField,
-            VLNV::IPXactType documentType);
+            MetroLineEdit* versionField);
 
         void SetErrorMessage(QString const& message);
         void ClearErrorMessage();

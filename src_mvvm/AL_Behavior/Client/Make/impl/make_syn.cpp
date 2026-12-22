@@ -43,6 +43,9 @@ namespace AL_Behavior
                 //-----
                 //-----
                 // Function: make_syn::make_syn()
+                // Changed: 15.12.2026 — Export AWM_SYNTHESIS_COMMAND from synthesisCommand.
+                // Changed: 14.12.2026 — Export AWM_GEN_FILE_PATH, AWM_GEN_FILE_SDC_LIST, and
+                // AWM_GEN_FILE_VERILOG_LIST from the resolved remote synthesis paths.
                 // Changed: 24.11.2026 — Use the caller's dt for exports and the monitored log path.
                 // Changed: 24.11.2026 — Export the regression variable set plus REPO_IMPL,
                 // then source synthesis.sh. The monitored log is awm_log_path_file with
@@ -54,7 +57,8 @@ namespace AL_Behavior
                     const VLNV& simulVlnv,
                     QSharedPointer<AL_Sim::Config::Item::Synthesis> synthesis,
                     QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServer,
-                    const QDateTime& dt)
+                    const QDateTime& dt,
+                    const QString& synthesisCommand)
                     : Base(srvAddr, srvPortNum, simulVlnv, EWorkType::Synthesis_Compile, toolServer)
                 {
                     AwmProperties* props = AwmProperties::Inst();
@@ -100,6 +104,8 @@ namespace AL_Behavior
                         return;
                     }
 
+                    const QSharedPointer<AL_Comm::Props::Project::Default const> projectRoot =
+                        toolServer->Project_Default();
                     const QSharedPointer<AL_Comm::Props::Project::Default_awm const> projectAwm =
                         toolServer->Project_Default_awm();
                     const QSharedPointer<AL_Comm::Props::Project::Default_sim const> projectSim =
@@ -145,6 +151,15 @@ namespace AL_Behavior
                     fullCmd += AL_Comm::Utils::String::Sh::GenExportString(toolOs, QStringLiteral("MAIN_APP"), QStringLiteral("AWorldMagic"), true);
                     fullCmd += AL_Comm::Utils::String::Sh::GenExportString(toolOs, QStringLiteral("AWM_SYNTHESIS_LOG_PATH"), remoteLogPath, true);
                     fullCmd += AL_Comm::Utils::String::Sh::GenExportString(toolOs, QStringLiteral("AWM_SYNTHESIS_LOG_PATH_FILE"), _RemoteLogPathFileName, true);
+                    // Changed: 14.12.2026 — Export the resolved remote awm_gen paths. Raw ${REPO_*}
+                    // would expand empty because REPO_* is exported below this line.
+                    fullCmd += AL_Comm::Utils::String::Sh::GenExportString(toolOs, QStringLiteral("AWM_GEN_FILE_PATH"), synthesis->GetAwmGenFilePathRemote(), true);
+                    fullCmd += AL_Comm::Utils::String::Sh::GenExportString(toolOs, QStringLiteral("AWM_GEN_FILE_SDC_LIST"), synthesis->GetAwmGenFileSdcListRemotePathFileName(), true);
+                    fullCmd += AL_Comm::Utils::String::Sh::GenExportString(toolOs, QStringLiteral("AWM_GEN_FILE_VERILOG_LIST"), synthesis->GetAwmGenFileVerilogListRemotePathFileName(), true);
+                    // Changed: 15.12.2026 — Export the make target chosen by the Synthesis menu.
+                    fullCmd += AL_Comm::Utils::String::Sh::GenExportString(toolOs, QStringLiteral("AWM_SYNTHESIS_COMMAND"), synthesisCommand, true);
+
+                    fullCmd += AL_Comm::Utils::String::Sh::GenExportString(toolOs, QStringLiteral("REPO_PROJECT"), projectRoot->Dir(), true);
                     fullCmd += AL_Comm::Utils::String::Sh::GenExportString(toolOs, QStringLiteral("REPO_AWM"), projectAwm->Dir(), true);
                     fullCmd += AL_Comm::Utils::String::Sh::GenExportString(toolOs, QStringLiteral("REPO_SIM"), projectSim->Dir(), true);
                     fullCmd += AL_Comm::Utils::String::Sh::GenExportString(toolOs, QStringLiteral("REPO_TOOL"), projectTool->Dir(), true);

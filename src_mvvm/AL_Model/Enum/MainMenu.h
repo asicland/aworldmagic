@@ -119,6 +119,24 @@ namespace AL_Model
             Q_PROPERTY(int Synthesis_Generate_Verilog_List READ getSynthesis_Generate_Verilog_List CONSTANT)
             Q_PROPERTY(int Synthesis_Generate_SDC READ getSynthesis_Generate_SDC CONSTANT)
             Q_PROPERTY(int Synthesis_SDC_Generate_Top READ getSynthesis_SDC_Generate_Top CONSTANT)
+            Q_PROPERTY(int Synthesis_FileSync_Flow READ getSynthesis_FileSync_Flow CONSTANT)
+            Q_PROPERTY(int Synthesis_FileSyncForce_Flow READ getSynthesis_FileSyncForce_Flow CONSTANT)
+            Q_PROPERTY(int Synthesis_FileSync_All READ getSynthesis_FileSync_All CONSTANT)
+            Q_PROPERTY(int Synthesis_FileSync_Awm READ getSynthesis_FileSync_Awm CONSTANT)
+            Q_PROPERTY(int Synthesis_FileSync_Design READ getSynthesis_FileSync_Design CONSTANT)
+            Q_PROPERTY(int Synthesis_FileSync_Tool READ getSynthesis_FileSync_Tool CONSTANT)
+            Q_PROPERTY(int Synthesis_FileSyncForce_All READ getSynthesis_FileSyncForce_All CONSTANT)
+            Q_PROPERTY(int Synthesis_FileSyncForce_Awm READ getSynthesis_FileSyncForce_Awm CONSTANT)
+            Q_PROPERTY(int Synthesis_FileSyncForce_Design READ getSynthesis_FileSyncForce_Design CONSTANT)
+            Q_PROPERTY(int Synthesis_FileSyncForce_Tool READ getSynthesis_FileSyncForce_Tool CONSTANT)
+            Q_PROPERTY(int Synthesis_Make_All READ getSynthesis_Make_All CONSTANT)
+            Q_PROPERTY(int Synthesis_Make_Sdc_Prep READ getSynthesis_Make_Sdc_Prep CONSTANT)
+            Q_PROPERTY(int Synthesis_Make_Sdc_Audit READ getSynthesis_Make_Sdc_Audit CONSTANT)
+            Q_PROPERTY(int Synthesis_Make_Sdc_Lift READ getSynthesis_Make_Sdc_Lift CONSTANT)
+            Q_PROPERTY(int Synthesis_Make_Sdc_All READ getSynthesis_Make_Sdc_All CONSTANT)
+            Q_PROPERTY(int Synthesis_Make_Vc_Sdc READ getSynthesis_Make_Vc_Sdc CONSTANT)
+            Q_PROPERTY(int Synthesis_Make_Sta READ getSynthesis_Make_Sta CONSTANT)
+            Q_PROPERTY(int Synthesis_Make_Vc_Static READ getSynthesis_Make_Vc_Static CONSTANT)
             int getSynthesis_Analyze() const { return static_cast<int>(EMainMenu::Synthesis_Analyze); }
             int getSynthesis_Elaborate() const { return static_cast<int>(EMainMenu::Synthesis_Elaborate); }
             int getSynthesis_Compile() const { return static_cast<int>(EMainMenu::Synthesis_Compile); }
@@ -132,7 +150,43 @@ namespace AL_Model
             int getSynthesis_FileSync_Impl() const { return static_cast<int>(EMainMenu::Synthesis_FileSync_Impl); }
             //! Synthesis / Force Sync Files / Synthesis files. Added: 23.11.2026
             int getSynthesis_FileSyncForce_Impl() const { return static_cast<int>(EMainMenu::Synthesis_FileSyncForce_Impl); }
-            
+            //! Synthesis / Sync Files / Flow Files. Added: 14.12.2026
+            int getSynthesis_FileSync_Flow() const { return static_cast<int>(EMainMenu::Synthesis_FileSync_Flow); }
+            //! Synthesis / Force Sync Files / Flow Files. Added: 14.12.2026
+            int getSynthesis_FileSyncForce_Flow() const { return static_cast<int>(EMainMenu::Synthesis_FileSyncForce_Flow); }
+            //! Synthesis / Sync Files / All repositories. Added: 14.12.2026
+            int getSynthesis_FileSync_All() const { return static_cast<int>(EMainMenu::Synthesis_FileSync_All); }
+            //! Synthesis / Sync Files / AWM files. Added: 14.12.2026
+            int getSynthesis_FileSync_Awm() const { return static_cast<int>(EMainMenu::Synthesis_FileSync_Awm); }
+            //! Synthesis / Sync Files / Design files. Added: 14.12.2026
+            int getSynthesis_FileSync_Design() const { return static_cast<int>(EMainMenu::Synthesis_FileSync_Design); }
+            //! Synthesis / Sync Files / Tool files. Added: 14.12.2026
+            int getSynthesis_FileSync_Tool() const { return static_cast<int>(EMainMenu::Synthesis_FileSync_Tool); }
+            //! Synthesis / Force Sync Files / All repositories. Added: 14.12.2026
+            int getSynthesis_FileSyncForce_All() const { return static_cast<int>(EMainMenu::Synthesis_FileSyncForce_All); }
+            //! Synthesis / Force Sync Files / AWM files. Added: 14.12.2026
+            int getSynthesis_FileSyncForce_Awm() const { return static_cast<int>(EMainMenu::Synthesis_FileSyncForce_Awm); }
+            //! Synthesis / Force Sync Files / Design files. Added: 14.12.2026
+            int getSynthesis_FileSyncForce_Design() const { return static_cast<int>(EMainMenu::Synthesis_FileSyncForce_Design); }
+            //! Synthesis / Force Sync Files / Tool files. Added: 14.12.2026
+            int getSynthesis_FileSyncForce_Tool() const { return static_cast<int>(EMainMenu::Synthesis_FileSyncForce_Tool); }
+            //! Synthesis / make all. Added: 15.12.2026
+            int getSynthesis_Make_All() const { return static_cast<int>(EMainMenu::Synthesis_Make_All); }
+            //! Synthesis / make only / make sdc_prep. Added: 15.12.2026
+            int getSynthesis_Make_Sdc_Prep() const { return static_cast<int>(EMainMenu::Synthesis_Make_Sdc_Prep); }
+            //! Synthesis / make only / make sdc_audit. Added: 15.12.2026
+            int getSynthesis_Make_Sdc_Audit() const { return static_cast<int>(EMainMenu::Synthesis_Make_Sdc_Audit); }
+            //! Synthesis / make only / make sdc_lift. Added: 15.12.2026
+            int getSynthesis_Make_Sdc_Lift() const { return static_cast<int>(EMainMenu::Synthesis_Make_Sdc_Lift); }
+            //! Synthesis / make only / make sdc_all. Added: 15.12.2026
+            int getSynthesis_Make_Sdc_All() const { return static_cast<int>(EMainMenu::Synthesis_Make_Sdc_All); }
+            //! Synthesis / make only / make vc_sdc. Added: 15.12.2026
+            int getSynthesis_Make_Vc_Sdc() const { return static_cast<int>(EMainMenu::Synthesis_Make_Vc_Sdc); }
+            //! Synthesis / make only / make sta. Added: 15.12.2026
+            int getSynthesis_Make_Sta() const { return static_cast<int>(EMainMenu::Synthesis_Make_Sta); }
+            //! Synthesis / make only / make vc_static. Added: 15.12.2026
+            int getSynthesis_Make_Vc_Static() const { return static_cast<int>(EMainMenu::Synthesis_Make_Vc_Static); }
+
             // System
             Q_PROPERTY(int File_Manual_Reload READ getFile_Manual_Reload CONSTANT)
             Q_PROPERTY(int System_Edit_TextFile READ getSystem_Edit_TextFile CONSTANT)

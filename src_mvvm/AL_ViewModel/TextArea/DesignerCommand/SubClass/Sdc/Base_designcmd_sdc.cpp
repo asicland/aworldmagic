@@ -3,6 +3,8 @@
 #include <AL_ViewModel/TextArea/DesignerCommand/BaseTa.h>
 #include <AL_ViewModel/TextArea/DesignerCommand/SubClass/Sdc/Base.h>
 #include <AL_ViewModel/TextArea/DesignerCommand/SubClass/Sdc/FileList.h>
+#include <AL_ViewModel/TextArea/DesignerCommand/SubClass/Sdc/SearchCmuOutInfo.h>
+#include <AL_ViewModel/TextArea/DesignerCommand/SubClass/Sdc/SearchRstSyncFfObj.h>
 
 namespace AL_ViewModel
 {
@@ -26,6 +28,8 @@ namespace AL_ViewModel
 
                 //-----
                 // Function: Base::Help()
+                // Changed: 16.12.2026 — Add sdc search rst_sync_ff_obj to the command list.
+                // Changed: 16.12.2026 — Add sdc search cmu_out_info to the command list.
                 // Date: 12.12.2026
                 // Lists sdc filelist. Details stay on that subcommand.
                 //-----
@@ -36,11 +40,15 @@ namespace AL_ViewModel
                         "\n"
                         "Commands:\n"
                         "  - help sdc [SUBCOMMAND] : Get information about a subcommand.\n"
-                        "  - sdc filelist : List component files whose fileType is sdc.\n");
+                        "  - sdc filelist : List component files whose fileType is sdc.\n"
+                        "  - sdc search cmu_out_info : List if_clock physical ports on one instance.\n"
+                        "  - sdc search rst_sync_ff_obj : List instances of one component under a design root.\n");
                 }
 
                 //-----
                 // Function: Base::CmdProc()
+                // Changed: 16.12.2026 — Dispatch sdc search rst_sync_ff_obj beside cmu_out_info.
+                // Changed: 16.12.2026 — Dispatch sdc search cmu_out_info and its help.
                 // Date: 12.12.2026
                 // Dispatches sdc filelist. Unknown verbs point at help sdc.
                 //-----
@@ -69,6 +77,31 @@ namespace AL_ViewModel
                                     resultValue = TCL_OK;
                                     resultText = cmd->Help();
                                 }
+                                else if (subCommandType.compare(QStringLiteral("search"), Qt::CaseInsensitive) == 0)
+                                {
+                                    const QString searchName = argc >= 4
+                                        ? QString::fromUtf8(argv[3])
+                                        : QString();
+                                    if (searchName.compare(QStringLiteral("cmu_out_info"), Qt::CaseInsensitive) == 0)
+                                    {
+                                        QSharedPointer<SearchCmuOutInfo> cmd = QSharedPointer<SearchCmuOutInfo>::create(_TCL_Interp, _ModelMain);
+                                        resultValue = TCL_OK;
+                                        resultText = cmd->Help();
+                                    }
+                                    else if (searchName.compare(QStringLiteral("rst_sync_ff_obj"), Qt::CaseInsensitive) == 0)
+                                    {
+                                        QSharedPointer<SearchRstSyncFfObj> cmd = QSharedPointer<SearchRstSyncFfObj>::create(_TCL_Interp, _ModelMain);
+                                        resultValue = TCL_OK;
+                                        resultText = cmd->Help();
+                                    }
+                                    else
+                                    {
+                                        resultValue = TCL_ERROR;
+                                        resultText = QStringLiteral("[ ERROR ] | Sdc | Command error.\n"
+                                            "    : No help for unknown command : search %1\n"
+                                            "    : Type \"help sdc\" or \"? sdc\" to get command information.").arg(searchName);
+                                    }
+                                }
                                 else
                                 {
                                     resultValue = TCL_ERROR;
@@ -89,6 +122,33 @@ namespace AL_ViewModel
                             _Result = cmd->Execute(argc, argv);
                             resultValue = _Result.first;
                             resultText = _Result.second;
+                        }
+                        else if (commandType.compare(QStringLiteral("search"), Qt::CaseInsensitive) == 0)
+                        {
+                            const QString searchName = argc >= 3
+                                ? QString::fromUtf8(argv[2])
+                                : QString();
+                            if (searchName.compare(QStringLiteral("cmu_out_info"), Qt::CaseInsensitive) == 0)
+                            {
+                                QSharedPointer<SearchCmuOutInfo> cmd = QSharedPointer<SearchCmuOutInfo>::create(_TCL_Interp, _ModelMain);
+                                _Result = cmd->Execute(argc, argv);
+                                resultValue = _Result.first;
+                                resultText = _Result.second;
+                            }
+                            else if (searchName.compare(QStringLiteral("rst_sync_ff_obj"), Qt::CaseInsensitive) == 0)
+                            {
+                                QSharedPointer<SearchRstSyncFfObj> cmd = QSharedPointer<SearchRstSyncFfObj>::create(_TCL_Interp, _ModelMain);
+                                _Result = cmd->Execute(argc, argv);
+                                resultValue = _Result.first;
+                                resultText = _Result.second;
+                            }
+                            else
+                            {
+                                resultValue = TCL_ERROR;
+                                resultText = QStringLiteral("[ ERROR ] | Sdc | Command error.\n"
+                                    "    : Unknown command : search %1\n"
+                                    "    : Type \"help sdc\" or \"? sdc\" to get command information.").arg(searchName);
+                            }
                         }
                         else
                         {

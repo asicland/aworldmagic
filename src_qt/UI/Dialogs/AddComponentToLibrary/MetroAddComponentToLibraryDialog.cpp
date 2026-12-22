@@ -13,6 +13,8 @@
 #include <AL_Comm/Props/AwmProperties.h>
 #include <AL_Theme/Widgets/MetroComboBox.h>
 #include <AL_Theme/Widgets/MetroLineEdit.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestions.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestionsOfType.h>
 #include <AL_Theme/Widgets/Dialogs/MetroWidgetDialog.h>
 #include <UI/Widgets/tagEditor/TagEditorContainer.h>
 
@@ -245,34 +247,15 @@ void MetroAddComponentToLibraryDialog::SetupMetroFields()
     _VersionField = CreateMetroField(host, tr("Version"));
     _VersionField->LineEdit()->setText(QStringLiteral("1.0"));
 
-    QStringList vendorCandidates;
-    QStringList libraryCandidates;
-    QStringList nameCandidates;
+    // Changed: 17.12.2026 — Every Project Library document type. Parent fields still cascade.
+    QList<VLNV> documents;
     if (_Library != nullptr)
     {
-        for (VLNV const& vlnv : _Library->getAllVLNVs())
-        {
-            if (vlnv.getType() != VLNV::COMPONENT)
-            {
-                continue;
-            }
-            vendorCandidates.append(vlnv.getVendor());
-            libraryCandidates.append(vlnv.getLibrary());
-            nameCandidates.append(vlnv.getName());
-        }
-        vendorCandidates.removeDuplicates();
-        libraryCandidates.removeDuplicates();
-        nameCandidates.removeDuplicates();
-        vendorCandidates.sort(Qt::CaseInsensitive);
-        libraryCandidates.sort(Qt::CaseInsensitive);
-        nameCandidates.sort(Qt::CaseInsensitive);
+        documents = _Library->getAllVLNVs();
     }
-    _VendorField->EnableAutocomplete(true);
-    _LibraryField->EnableAutocomplete(true);
-    _NameField->EnableAutocomplete(true);
-    _VendorField->SetSuggestionDatabase(vendorCandidates);
-    _LibraryField->SetSuggestionDatabase(libraryCandidates);
-    _NameField->SetSuggestionDatabase(nameCandidates);
+    auto* suggestions = new VlnvFieldSuggestions(this);
+    suggestions->SetDocuments(VlnvFieldDocuments(documents));
+    suggestions->Bind(_VendorField, _LibraryField, _NameField, _VersionField);
 }
 
 //-----

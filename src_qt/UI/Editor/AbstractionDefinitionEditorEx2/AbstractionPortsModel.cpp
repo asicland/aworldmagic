@@ -811,6 +811,93 @@ namespace AL_UI_ABSDEF_EDITOR
             portInterface_->getModeString(row), portInterface_->getSystemGroup(row));
     }
 
+    //-----
+    // Function: AbstractionPortsModel::IsInheritedWireRowToMarkIllegal()
+    // Date: 17.12.2026
+    // Inherited wire modes that are not already illegal move to the illegal tab.
+    //-----
+    bool AbstractionPortsModel::IsInheritedWireRowToMarkIllegal(int row) const
+    {
+        if (portInterface_ == nullptr || row < 0 || row >= portInterface_->itemCount())
+        {
+            return false;
+        }
+
+        const std::string portName = portInterface_->getIndexedItemName(row);
+        if (!portInterface_->portIsWire(portName))
+        {
+            return false;
+        }
+
+        if (!isExtendedRow(row))
+        {
+            return false;
+        }
+
+        return portInterface_->getPresence(row) != AL_IPXACTModels::PresenceTypes::ILLEGAL;
+    }
+
+    //-----
+    // Function: AbstractionPortsModel::HasInheritedWirePresenceToMakeIllegal()
+    // Date: 17.12.2026
+    // Report whether any inherited wire mode still has a non-illegal presence.
+    //-----
+    bool AbstractionPortsModel::HasInheritedWirePresenceToMakeIllegal() const
+    {
+        if (portInterface_ == nullptr)
+        {
+            return false;
+        }
+
+        const int rowCount = portInterface_->itemCount();
+        for (int row = 0; row < rowCount; ++row)
+        {
+            if (IsInheritedWireRowToMarkIllegal(row))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    //-----
+    // Function: AbstractionPortsModel::SetAllInheritedWirePresenceIllegal()
+    // Date: 17.12.2026
+    // Mark every inherited non-illegal wire mode illegal and refresh the Presence column.
+    //-----
+    void AbstractionPortsModel::SetAllInheritedWirePresenceIllegal()
+    {
+        if (portInterface_ == nullptr)
+        {
+            return;
+        }
+
+        const int rowCount = portInterface_->itemCount();
+        bool changed = false;
+        for (int row = 0; row < rowCount; ++row)
+        {
+            if (!IsInheritedWireRowToMarkIllegal(row))
+            {
+                continue;
+            }
+
+            if (portInterface_->setPresence(row, QStringLiteral("illegal").toStdString()))
+            {
+                changed = true;
+            }
+        }
+
+        if (!changed || rowCount <= 0)
+        {
+            return;
+        }
+
+        const QModelIndex first = index(0, LogicalPortColumns::PRESENCE);
+        const QModelIndex last = index(rowCount - 1, LogicalPortColumns::PRESENCE);
+        emit dataChanged(first, last);
+    }
+
     //-----------------------------------------------------------------------------
     // Function: AbstractionPortsModel::extendWireMode()
     //-----------------------------------------------------------------------------

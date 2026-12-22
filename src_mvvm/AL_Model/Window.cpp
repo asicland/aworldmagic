@@ -286,6 +286,112 @@ namespace AL_Model
 
             return nullptr;
         }
+
+        //-----
+        // Function: Local::DocumentOf()
+        // Date: 14.12.2026
+        // Read a document from the design cache, then the project library.
+        //-----
+        QSharedPointer<AL_IPXACTModels::Document const> DocumentOf(
+            QSharedPointer<AL_KactusAPI::ProjectDesignHandler> const& designHandler,
+            QSharedPointer<AL_AwmApi::ProjectLibraryHandler> const& libraryHandler,
+            VLNV const& vlnv)
+        {
+            if (!vlnv.isValid())
+            {
+                return QSharedPointer<AL_IPXACTModels::Document const>();
+            }
+
+            if (!designHandler.isNull() && designHandler->containsInDesignCache(vlnv))
+            {
+                return designHandler->getModelReadOnly(vlnv);
+            }
+
+            if (!libraryHandler.isNull() && libraryHandler->contains(vlnv))
+            {
+                return libraryHandler->getModelReadOnly(vlnv);
+            }
+
+            return QSharedPointer<AL_IPXACTModels::Document const>();
+        }
+
+        //-----
+        // Function: Local::ViewDesignVlnv()
+        // Date: 14.12.2026
+        // Design VLNV of the selected view. A design configuration follows getDesignRef().
+        //-----
+        VLNV ViewDesignVlnv(
+            QSharedPointer<AL_KactusAPI::ProjectDesignHandler> const& designHandler,
+            QSharedPointer<AL_AwmApi::ProjectLibraryHandler> const& libraryHandler,
+            VLNV const& componentVlnv,
+            QString const& viewName)
+        {
+            QSharedPointer<AL_IPXACTModels::Component const> const component =
+                DocumentOf(designHandler, libraryHandler, componentVlnv)
+                    .dynamicCast<AL_IPXACTModels::Component const>();
+            if (component.isNull())
+            {
+                return VLNV();
+            }
+
+            VLNV const hierRef = component->getHierRef(viewName);
+            QSharedPointer<AL_IPXACTModels::Document const> const document =
+                DocumentOf(designHandler, libraryHandler, hierRef);
+            QSharedPointer<AL_IPXACTModels::DesignConfiguration const> const configuration =
+                document.dynamicCast<AL_IPXACTModels::DesignConfiguration const>();
+            if (!configuration.isNull())
+            {
+                return configuration->getDesignRef();
+            }
+
+            if (document.dynamicCast<AL_IPXACTModels::Design const>().isNull())
+            {
+                return VLNV();
+            }
+
+            return hierRef;
+        }
+
+        //-----
+        // Function: Local::OpenDesignWidgetByVlnv()
+        // Date: 14.12.2026
+        // Finds the open design tab whose diagram design has this VLNV.
+        //-----
+        AL_UI::DesignWidget* OpenDesignWidgetByVlnv(
+            AL_UI::DrawingBoard* primaryBoard,
+            VLNV const& vlnv)
+        {
+            if (!vlnv.isValid())
+            {
+                return nullptr;
+            }
+
+            for (AL_UI::DrawingBoard* board : AllOpenDrawingBoards(primaryBoard))
+            {
+                if (board == nullptr)
+                {
+                    continue;
+                }
+
+                for (int index = 0; index < board->count(); ++index)
+                {
+                    auto* designWidget = dynamic_cast<AL_UI::DesignWidget*>(board->widget(index));
+                    if (designWidget == nullptr || designWidget->getDiagram() == nullptr)
+                    {
+                        continue;
+                    }
+
+                    QSharedPointer<AL_IPXACTModels::Design> const openDesign =
+                        designWidget->getDiagram()->getDesign();
+                    if (!openDesign.isNull() && openDesign->getVlnv() == vlnv)
+                    {
+                        return designWidget;
+                    }
+                }
+            }
+
+            return nullptr;
+        }
         }
     }
 
@@ -349,6 +455,17 @@ namespace AL_Model
         connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSdcPortMap, this, &Window::slotWindowDialogSdcPortMap);
         // Added: 10.12.2026 — Synthesis / SDC / Generate TOP SDC.
         connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSdcGenerateTop, this, &Window::slotWindowDialogSdcGenerateTop);
+        // Added: 15.12.2026 — Chip Select Design View before synthesis make targets.
+        connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSynthesisMakeSyn, this, &Window::slotWindowDialogSynthesisMakeSyn);
+        connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSynthesisGenerateVerilogList, this, &Window::slotWindowDialogSynthesisGenerateVerilogList);
+        connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSynthesisMakeAll, this, &Window::slotWindowDialogSynthesisMakeAll);
+        connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSynthesisMakeVcSdc, this, &Window::slotWindowDialogSynthesisMakeVcSdc);
+        connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSynthesisMakeSta, this, &Window::slotWindowDialogSynthesisMakeSta);
+        connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSynthesisMakeVcStatic, this, &Window::slotWindowDialogSynthesisMakeVcStatic);
+        connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSynthesisMakeSdcPrep, this, &Window::slotWindowDialogSynthesisMakeSdcPrep);
+        connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSynthesisMakeSdcAudit, this, &Window::slotWindowDialogSynthesisMakeSdcAudit);
+        connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSynthesisMakeSdcLift, this, &Window::slotWindowDialogSynthesisMakeSdcLift);
+        connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSynthesisMakeSdcAll, this, &Window::slotWindowDialogSynthesisMakeSdcAll);
         // Added: 20.11.2026 — Delete TestBench opens the select card.
         connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSimulationDeleteTestBench, this, &Window::slotWindowDialogSimulationDeleteTestBench);
         
@@ -647,6 +764,7 @@ namespace AL_Model
 
     //-----
     // Function: Window::slotWindowDialogSdcPortMap()
+    // Changed: 14.12.2026 — Read and write awm:sdc on the TOP design. Mark that tab when it is open.
     // Changed: 10.12.2026 — Use the diagram design from the click. Do not call FindDesign.
     // Changed: 10.12.2026 — Load the stored facade before the card. The same instance is not saved.
     // Changed: 10.12.2026 — Apply the Facade to the open design and mark that tab modified.
@@ -674,10 +792,29 @@ namespace AL_Model
         
         Q_ASSERT(!designHandler.isNull());
 
-        QSharedPointer<AL_Behavior::IPXActModels::Sdc> const sdcBehavior = AL_Behavior::IPXActModels::Factory::Sdc(designHandler);
+        QSharedPointer<AL_Behavior::IPXActModels::Sdc> const sdcBehavior = AL_Behavior::IPXActModels::Factory::CreateSdc(designHandler);
         Q_ASSERT(!sdcBehavior.isNull());
 
-        QSharedPointer<AL_Sim::SDC::Property_in_DesignXml::FacadeOnePhysicalPin> const current = sdcBehavior->ReadPortMap(design, componentInstance, logicalPort, physicalPort);
+        // Changed: 14.12.2026 — Keep the clicked design for the root path. Copy the open TOP awm:sdc before reading.
+        QSharedPointer<AL_IPXACTModels::Design> const topDesign = sdcBehavior->FindSdcDesign(design);
+        AL_UI::DesignWidget* topWidget = nullptr;
+        QSharedPointer<AL_IPXACTModels::Design> liveTop;
+        if (!topDesign.isNull())
+        {
+            topWidget = Local::OpenDesignWidgetByVlnv(_ActiveDesignTab, topDesign->getVlnv());
+            if (topWidget != nullptr && topWidget->getDiagram() != nullptr)
+            {
+                liveTop = topWidget->getDiagram()->getDesign();
+            }
+        }
+
+        if (!liveTop.isNull() && !topDesign.isNull() && liveTop.data() != topDesign.data())
+        {
+            sdcBehavior->CopySdc(liveTop, topDesign);
+        }
+
+        QSharedPointer<AL_Sim::SDC::Property_in_DesignXml::FacadeOnePhysicalPin> const current =
+            sdcBehavior->ReadPortMap(design, componentInstance, logicalPort, physicalPort);
 
         // Changed: 11.12.2026 — The card shows FacadeOnePhysicalPin. Cancel is null. An unchanged OK returns current.
         // Changed: 10.12.2026 — The card shows current. Cancel is null. An unchanged OK returns current.
@@ -692,7 +829,7 @@ namespace AL_Model
         // Changed: 10.12.2026 — Print the Facade. Each stored row prints itself.
         sdcProperty->DebugPrint();
 
-        // Changed: 10.12.2026 — Update awm:sdc in memory and mark the design tab. Do not write the file.
+        // Changed: 14.12.2026 — Write awm:sdc on the TOP design. Mark the TOP tab when it is open.
         AL_UI::DesignWidget* designWidget = Local::OpenDesignWidget(_ActiveDesignTab, design);
         if (designWidget == nullptr)
         {
@@ -702,12 +839,26 @@ namespace AL_Model
 
         if (sdcBehavior->ApplyPortMap(design, componentInstance, sdcProperty))
         {
-            designWidget->slotSetModified(true);
+            // Changed: 14.12.2026 — Keep the open TOP design in step with the stored awm:sdc.
+            if (!liveTop.isNull() && !topDesign.isNull() && liveTop.data() != topDesign.data())
+            {
+                sdcBehavior->CopySdc(topDesign, liveTop);
+            }
+
+            if (topWidget != nullptr)
+            {
+                topWidget->slotSetModified(true);
+            }
+            else
+            {
+                designWidget->slotSetModified(true);
+            }
         }
     }
 
     //-----
     // Function: Window::slotWindowDialogSdcGenerateTop()
+    // Changed: 14.12.2026 — Copy the open TOP design awm:sdc onto the cache design before writing [name].sdc.
     // Date: 10.12.2026
     // Chip design-view card, then write [name].sdc. Cancel writes nothing.
     //-----
@@ -739,7 +890,32 @@ namespace AL_Model
         }
 
         QSharedPointer<AL_Behavior::IPXActModels::Sdc> const sdcBehavior =
-            AL_Behavior::IPXActModels::Factory::Sdc(designHandler);
+            AL_Behavior::IPXActModels::Factory::CreateSdc(designHandler);
+        // Changed: 14.12.2026 — Use the open TOP diagram awm:sdc when that tab is a different object from the cache.
+        QSharedPointer<AL_AwmApi::ProjectLibraryHandler> const libraryHandler =
+            _ModelProject->GetProjectLibraryHandler();
+        VLNV const designVlnv = Local::ViewDesignVlnv(
+            designHandler, libraryHandler, selectedVlnv, selectedView);
+        if (designVlnv.isValid() && designHandler->containsInDesignCache(designVlnv))
+        {
+            QSharedPointer<AL_IPXACTModels::Design> const cachedDesign =
+                designHandler->getModelReadOnly(designVlnv)
+                    .dynamicCast<AL_IPXACTModels::Design const>()
+                    .constCast<AL_IPXACTModels::Design>();
+            AL_UI::DesignWidget* const topWidget =
+                Local::OpenDesignWidgetByVlnv(_ActiveDesignTab, designVlnv);
+            QSharedPointer<AL_IPXACTModels::Design> liveTop;
+            if (topWidget != nullptr && topWidget->getDiagram() != nullptr)
+            {
+                liveTop = topWidget->getDiagram()->getDesign();
+            }
+
+            if (!liveTop.isNull() && !cachedDesign.isNull() && liveTop.data() != cachedDesign.data())
+            {
+                sdcBehavior->CopySdc(liveTop, cachedDesign);
+            }
+        }
+
         QString errorMessage;
         if (!sdcBehavior->GenerateTopSdc(
                 _ModelProject->GetProjectLibraryHandler(),
@@ -753,6 +929,166 @@ namespace AL_Model
                     ? QStringLiteral("Could not write the SDC file.")
                     : errorMessage);
         }
+    }
+
+    //-----
+    // Function: Window::slotWindowDialogSynthesisMakeSyn()
+    // Date: 15.12.2026
+    // Select Design View for Synthesis, then emit make syn.
+    //-----
+    void Window::slotWindowDialogSynthesisMakeSyn()
+    {
+        VLNV chipVlnv;
+        QString selectedView;
+        if (!AL_UI2::MetroGenerateTopSdcDialog::ExecForSynthesis(_pMainWindow, &chipVlnv, &selectedView))
+        {
+            return;
+        }
+        emit AwmSignal2::GetInst()->signalProjectDesignSynthesisMakeSyn(chipVlnv, selectedView);
+    }
+
+    //-----
+    // Function: Window::slotWindowDialogSynthesisGenerateVerilogList()
+    // Date: 15.12.2026
+    // Select Design View for Synthesis, then emit Generate Verilog List.
+    //-----
+    void Window::slotWindowDialogSynthesisGenerateVerilogList()
+    {
+        VLNV chipVlnv;
+        QString selectedView;
+        if (!AL_UI2::MetroGenerateTopSdcDialog::ExecForSynthesis(_pMainWindow, &chipVlnv, &selectedView))
+        {
+            return;
+        }
+        emit AwmSignal2::GetInst()->signalProjectDesignSynthesisGenerateVerilogList(chipVlnv, selectedView);
+    }
+
+    //-----
+    // Function: Window::slotWindowDialogSynthesisMakeAll()
+    // Date: 15.12.2026
+    // Select Design View for Synthesis, then emit make all.
+    //-----
+    void Window::slotWindowDialogSynthesisMakeAll()
+    {
+        VLNV chipVlnv;
+        QString selectedView;
+        if (!AL_UI2::MetroGenerateTopSdcDialog::ExecForSynthesis(_pMainWindow, &chipVlnv, &selectedView))
+        {
+            return;
+        }
+        emit AwmSignal2::GetInst()->signalProjectDesignSynthesisMakeAll(chipVlnv, selectedView);
+    }
+
+    //-----
+    // Function: Window::slotWindowDialogSynthesisMakeVcSdc()
+    // Date: 15.12.2026
+    // Select Design View for Synthesis, then emit make vc_sdc.
+    //-----
+    void Window::slotWindowDialogSynthesisMakeVcSdc()
+    {
+        VLNV chipVlnv;
+        QString selectedView;
+        if (!AL_UI2::MetroGenerateTopSdcDialog::ExecForSynthesis(_pMainWindow, &chipVlnv, &selectedView))
+        {
+            return;
+        }
+        emit AwmSignal2::GetInst()->signalProjectDesignSynthesisMakeVcSdc(chipVlnv, selectedView);
+    }
+
+    //-----
+    // Function: Window::slotWindowDialogSynthesisMakeSta()
+    // Date: 15.12.2026
+    // Select Design View for Synthesis, then emit make sta.
+    //-----
+    void Window::slotWindowDialogSynthesisMakeSta()
+    {
+        VLNV chipVlnv;
+        QString selectedView;
+        if (!AL_UI2::MetroGenerateTopSdcDialog::ExecForSynthesis(_pMainWindow, &chipVlnv, &selectedView))
+        {
+            return;
+        }
+        emit AwmSignal2::GetInst()->signalProjectDesignSynthesisMakeSta(chipVlnv, selectedView);
+    }
+
+    //-----
+    // Function: Window::slotWindowDialogSynthesisMakeVcStatic()
+    // Date: 15.12.2026
+    // Select Design View for Synthesis, then emit make vc_static.
+    //-----
+    void Window::slotWindowDialogSynthesisMakeVcStatic()
+    {
+        VLNV chipVlnv;
+        QString selectedView;
+        if (!AL_UI2::MetroGenerateTopSdcDialog::ExecForSynthesis(_pMainWindow, &chipVlnv, &selectedView))
+        {
+            return;
+        }
+        emit AwmSignal2::GetInst()->signalProjectDesignSynthesisMakeVcStatic(chipVlnv, selectedView);
+    }
+
+    //-----
+    // Function: Window::slotWindowDialogSynthesisMakeSdcPrep()
+    // Date: 15.12.2026
+    // Select Design View for SDC, then emit make sdc_prep.
+    //-----
+    void Window::slotWindowDialogSynthesisMakeSdcPrep()
+    {
+        VLNV chipVlnv;
+        QString selectedView;
+        if (!AL_UI2::MetroGenerateTopSdcDialog::ExecForSdc(_pMainWindow, &chipVlnv, &selectedView))
+        {
+            return;
+        }
+        emit AwmSignal2::GetInst()->signalProjectDesignSynthesisMakeSdcPrep(chipVlnv, selectedView);
+    }
+
+    //-----
+    // Function: Window::slotWindowDialogSynthesisMakeSdcAudit()
+    // Date: 15.12.2026
+    // Select Design View for SDC, then emit make sdc_audit.
+    //-----
+    void Window::slotWindowDialogSynthesisMakeSdcAudit()
+    {
+        VLNV chipVlnv;
+        QString selectedView;
+        if (!AL_UI2::MetroGenerateTopSdcDialog::ExecForSdc(_pMainWindow, &chipVlnv, &selectedView))
+        {
+            return;
+        }
+        emit AwmSignal2::GetInst()->signalProjectDesignSynthesisMakeSdcAudit(chipVlnv, selectedView);
+    }
+
+    //-----
+    // Function: Window::slotWindowDialogSynthesisMakeSdcLift()
+    // Date: 15.12.2026
+    // Select Design View for SDC, then emit make sdc_lift.
+    //-----
+    void Window::slotWindowDialogSynthesisMakeSdcLift()
+    {
+        VLNV chipVlnv;
+        QString selectedView;
+        if (!AL_UI2::MetroGenerateTopSdcDialog::ExecForSdc(_pMainWindow, &chipVlnv, &selectedView))
+        {
+            return;
+        }
+        emit AwmSignal2::GetInst()->signalProjectDesignSynthesisMakeSdcLift(chipVlnv, selectedView);
+    }
+
+    //-----
+    // Function: Window::slotWindowDialogSynthesisMakeSdcAll()
+    // Date: 15.12.2026
+    // Select Design View for SDC, then emit make sdc_all.
+    //-----
+    void Window::slotWindowDialogSynthesisMakeSdcAll()
+    {
+        VLNV chipVlnv;
+        QString selectedView;
+        if (!AL_UI2::MetroGenerateTopSdcDialog::ExecForSdc(_pMainWindow, &chipVlnv, &selectedView))
+        {
+            return;
+        }
+        emit AwmSignal2::GetInst()->signalProjectDesignSynthesisMakeSdcAll(chipVlnv, selectedView);
     }
 
     //-----

@@ -22,6 +22,7 @@ namespace AL_Model
             , _ProviderSimulationTestCaseBuild(new Provider::Simulation::TestCaseBuild(_ModelSet, this))
             , _ProviderSimulationMakeTestBench(new Provider::Simulation::MakeTestBench(_ModelSet, this))
             , _ProviderSimulationTestCaseRegression(new Provider::Simulation::TestCaseRegression(_ModelSet, this))
+            // Changed: 14.12.2026 — Also handles Synthesis Sync Files and Force Sync Files.
             // Added: 20.11.2026 — Manual Simulation Sync Files and Force Sync Files.
             , _ProviderSimulationFileSync(new Provider::Simulation::FileSync(_ModelSet, this))
 
@@ -34,8 +35,6 @@ namespace AL_Model
             , _ProviderSynthesis_generate_syn_list_f(new Provider::Synthesis::generate_syn_list_f(_ModelSet, this))
             // Added: 13.09.2026 — Generate SDC menu stub Provider.
             , _ProviderSynthesis_generate_sdc(new Provider::Synthesis::generate_sdc(_ModelSet, this))
-            // Added: 23.11.2026 — Manual Synthesis Sync Files and Force Sync Files.
-            , _ProviderSynthesisFileSync(new Provider::Synthesis::FileSync(_ModelSet, this))
         {
             
                 

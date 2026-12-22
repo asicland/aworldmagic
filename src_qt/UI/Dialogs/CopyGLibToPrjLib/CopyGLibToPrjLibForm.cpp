@@ -1,5 +1,7 @@
 #include <UI/BuildOptions.h>
 #include <AL_Theme/Widgets/MetroLineEdit.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestions.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestionsOfType.h>
 
 #include "CopyGLibToPrjLibForm.h"
 
@@ -20,41 +22,27 @@ namespace
         return field;
     }
 
-    void FillProjectLibrarySuggestions(MetroLineEdit* vendorField,
+    // Changed: 17.12.2026 — Suggestions are every Project Library document, not destType.
+    // Changed: 17.12.2026 — Dest suggestions follow the parent VLNV fields.
+    namespace Local
+    {
+    void FillProjectLibrarySuggestions(QWidget* host,
+        MetroLineEdit* vendorField,
         MetroLineEdit* libraryField,
         MetroLineEdit* nameField,
-        VLNV::IPXactType destType)
+        MetroLineEdit* versionField)
     {
-        QStringList vendorCandidates;
-        QStringList libraryCandidates;
-        QStringList nameCandidates;
+        QList<VLNV> documents;
         AL_KactusAPI::LibraryInterface* handler = AL_AwmApi::ProjectLibraryHandler::getInstance();
         if (handler != nullptr)
         {
-            for (VLNV const& vlnv : handler->getAllVLNVs())
-            {
-                if (vlnv.getType() != destType)
-                {
-                    continue;
-                }
-                vendorCandidates.append(vlnv.getVendor());
-                libraryCandidates.append(vlnv.getLibrary());
-                nameCandidates.append(vlnv.getName());
-            }
-            vendorCandidates.removeDuplicates();
-            libraryCandidates.removeDuplicates();
-            nameCandidates.removeDuplicates();
-            vendorCandidates.sort(Qt::CaseInsensitive);
-            libraryCandidates.sort(Qt::CaseInsensitive);
-            nameCandidates.sort(Qt::CaseInsensitive);
+            documents = handler->getAllVLNVs();
         }
 
-        vendorField->EnableAutocomplete(true);
-        libraryField->EnableAutocomplete(true);
-        nameField->EnableAutocomplete(true);
-        vendorField->SetSuggestionDatabase(vendorCandidates);
-        libraryField->SetSuggestionDatabase(libraryCandidates);
-        nameField->SetSuggestionDatabase(nameCandidates);
+        auto* suggestions = new VlnvFieldSuggestions(host);
+        suggestions->SetDocuments(VlnvFieldDocuments(documents));
+        suggestions->Bind(vendorField, libraryField, nameField, versionField);
+    }
     }
 
     QLabel* CreateColumnHeader(QWidget* parent, QString const& text)
@@ -93,11 +81,11 @@ CopyGLibToPrjLibForm::CopyGLibToPrjLibForm()
 // Changed: 01.09.2026 — Reserve inline-error height; pin editor height so Copy
 // does not clip field text.
 // Changed: 11.09.2026 — Optional "Also copy buses..." checkbox above error label.
+// Changed: 17.12.2026 — Drop destType. Suggestions are not limited to one IP-XACT type.
 //-----
 void CopyGLibToPrjLibForm::AddColumnsTo(QVBoxLayout* rootLayout,
     QWidget* host,
     VLNV const& srcVlnv,
-    VLNV::IPXactType destType,
     bool showCopyInternalBuses)
 {
     _SrcVendor = CreateMetroField(host, QObject::tr("Vendor"));
@@ -125,8 +113,6 @@ void CopyGLibToPrjLibForm::AddColumnsTo(QVBoxLayout* rootLayout,
     _SrcName->LineEdit()->setFocusPolicy(Qt::ClickFocus);
     _SrcVersion->LineEdit()->setFocusPolicy(Qt::ClickFocus);
 
-    FillProjectLibrarySuggestions(_DestVendor, _DestLibrary, _DestName, destType);
-
     _SrcVendor->LineEdit()->setText(srcVlnv.getVendor());
     _SrcLibrary->LineEdit()->setText(srcVlnv.getLibrary());
     _SrcName->LineEdit()->setText(srcVlnv.getName());
@@ -135,6 +121,14 @@ void CopyGLibToPrjLibForm::AddColumnsTo(QVBoxLayout* rootLayout,
     _DestLibrary->LineEdit()->setText(srcVlnv.getLibrary());
     _DestName->LineEdit()->setText(srcVlnv.getName());
     _DestVersion->LineEdit()->setText(srcVlnv.getVersion());
+    // Changed: 17.12.2026 — Bind after the dest text is set so the first refresh
+    // sees the source vendor, library, and name.
+    Local::FillProjectLibrarySuggestions(
+        host,
+        _DestVendor,
+        _DestLibrary,
+        _DestName,
+        _DestVersion);
 
     auto* columns = new QHBoxLayout;
     columns->setSpacing(32);

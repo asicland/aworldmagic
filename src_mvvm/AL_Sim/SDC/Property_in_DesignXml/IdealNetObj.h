@@ -20,11 +20,11 @@ namespace AL_Sim
 				 * Added: 12.12.2026
 				 *
 				 * @param [in] objectType get_pins or get_ports.
-				 * @param [in] objectInstanceHier SDC pin path. Empty until the design XML assigns one.
+				 * @param [in] objectInstanceHier SDC pin path relative to the TOP design. Empty until the design XML assigns one.
 				 * @param [in] componentRef Design instance name, or @top.
 				 * @param [in] busRef Bus interface name.
 				 * @param [in] logicalPort Logical port name.
-				 * @param [in] physicalPort Physical port name.
+				 * @param [in] physicalPort Physical port path relative to the TOP design.
 				 */
 				IdealNetObj(
 					const QString& objectType = QString(),
@@ -67,6 +67,7 @@ namespace AL_Sim
 			private:
 				//! SDC object type. Added: 12.12.2026
 				QString _ObjectType;
+				// Changed: 14.12.2026 — Path is relative to the TOP design root.
 				//! SDC pin path. Added: 12.12.2026
 				QString _ObjectInstanceHier;
 				//! Port-map componentRef. Added: 12.12.2026
@@ -75,6 +76,7 @@ namespace AL_Sim
 				QString _BusRef;
 				//! Port-map logicalPort. Added: 12.12.2026
 				QString _LogicalPort;
+				// Changed: 14.12.2026 — Stored physicalPort is the path relative to the TOP design root.
 				//! Port-map physicalPort. Added: 12.12.2026
 				QString _PhysicalPort;
 			};

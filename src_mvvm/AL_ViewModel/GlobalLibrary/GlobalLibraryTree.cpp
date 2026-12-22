@@ -11,6 +11,42 @@
 #include <UI/Dialogs/NewIPDialog/NewIPDialog.h>
 #include <UI/wizards/ComponentWizard/ComponentWizard.h>
 
+namespace
+{
+	namespace Local
+	{
+		//-----
+		// Function: DragSourceWidget()
+		// Date: 17.12.2026
+		// QDrag must be owned by a QWidget. The library leaf is a QML item, so the
+		// source is the QQuickWidget under the cursor.
+		//-----
+		QWidget* DragSourceWidget()
+		{
+			return QApplication::widgetAt(QCursor::pos());
+		}
+
+		//-----
+		// Function: SetVlnvDragPayload()
+		// Date: 17.12.2026
+		// Keeps the in-window image VLNV and adds a five-field text form.
+		// Type strings such as ipxact:abstractionDefinition contain ':', so '|' separates the fields.
+		//-----
+		void SetVlnvDragPayload(QMimeData* mimeData, VLNV const& vlnv)
+		{
+			mimeData->setImageData(QVariant::fromValue(vlnv));
+
+			QString const payload =
+				vlnv.getVendor() + QLatin1Char('|')
+				+ vlnv.getLibrary() + QLatin1Char('|')
+				+ vlnv.getName() + QLatin1Char('|')
+				+ vlnv.getVersion() + QLatin1Char('|')
+				+ vlnv.getTypestr();
+			mimeData->setData(QStringLiteral("application/x-vlnv"), payload.toUtf8());
+		}
+	}
+}
+
 namespace AL_ViewModel
 {
     GlobalLibraryTree::GlobalLibraryTree(QSharedPointer<AL_Interface::ModelMain> modelMain, QObject *parent)
@@ -401,6 +437,11 @@ namespace AL_ViewModel
 		emit AwmSignal2::GetInst()->signalGlobalLibraryRequestCopyVendorToProjectLibrary(vendor);
 	}
 
+	//-----
+	// Function: GlobalLibraryTree::slotDragStarted()
+	// Changed: 17.12.2026 — Drag from the QQuickWidget under the cursor and also
+	// store vendor|library|name|version|type so a tear-off window can rebuild the VLNV.
+	//-----
 	void GlobalLibraryTree::slotDragStarted(int row, int column, QVariant modelData)
 	{
 		QModelIndex index = modelData.value<QModelIndex>();
@@ -413,10 +454,17 @@ namespace AL_ViewModel
 		if (!vlnv.isValid())
 			return;
 
-		QMimeData* mimeData = new QMimeData();
-		mimeData->setImageData(QVariant::fromValue(vlnv));
+		// Changed: 17.12.2026 — A QQuickItem source does not cross into the tear-off HWND.
+		QWidget* dragSource = Local::DragSourceWidget();
+		if (dragSource == nullptr)
+		{
+			return;
+		}
 
-		QDrag* drag = new QDrag(_QmlObject);
+		QMimeData* mimeData = new QMimeData();
+		Local::SetVlnvDragPayload(mimeData, vlnv);
+
+		QDrag* drag = new QDrag(dragSource);
 		drag->setMimeData(mimeData);
 		drag->exec(Qt::CopyAction | Qt::MoveAction);
 	}

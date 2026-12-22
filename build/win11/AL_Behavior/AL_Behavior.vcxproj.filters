@@ -105,6 +105,9 @@
     <Filter Include="src_mvvm\AL_Behavior\IPXActModels">
       <UniqueIdentifier>{2c74effe-912f-4e52-ad7a-d0152efc968a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\CurDesign">
+      <UniqueIdentifier>{a8c3e1d4-5b27-4f90-8c16-2d9e7a4b6f31}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src_mvvm\AL_Behavior\Client\AwmSocket">
       <UniqueIdentifier>{a1479a60-296f-4cca-a2ef-c32f640c588e}</UniqueIdentifier>
     </Filter>
@@ -121,6 +124,12 @@
     </ClInclude>
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\CreateProject.h">
       <Filter>src_mvvm\AL_Behavior\Python</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\CurDesign\Base.h">
+      <Filter>src_mvvm\AL_Behavior\CurDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\CurDesign\TopIO.h">
+      <Filter>src_mvvm\AL_Behavior\CurDesign</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Factory.h">
       <Filter>src_mvvm\AL_Behavior\_Factory</Filter>
@@ -347,6 +356,27 @@
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Design.h">
       <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignBase.h">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignChip.h">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignCommon.h">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignPlatform.h">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignSubPlat0.h">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignSubPlat1.h">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignSystem.h">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Sdc.h">
       <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
     </ClInclude>
@@ -416,6 +446,15 @@
       <Filter>src_mvvm\AL_Behavior\IPXact</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_IPXact.cpp">
+      <Filter>src_mvvm\AL_Behavior\_Factory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\CurDesign\Base_curdesign.cpp">
+      <Filter>src_mvvm\AL_Behavior\CurDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\CurDesign\TopIO.cpp">
+      <Filter>src_mvvm\AL_Behavior\CurDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_CurDesign.cpp">
       <Filter>src_mvvm\AL_Behavior\_Factory</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_IPXActModels.cpp">
@@ -638,6 +677,27 @@
       <Filter>src_mvvm\AL_Behavior\Client\Make\sim</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Design.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignBase.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignChip.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignCommon.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignPlatform.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignSubPlat0.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignSubPlat1.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\DesignSystem.cpp">
       <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Sdc.cpp">

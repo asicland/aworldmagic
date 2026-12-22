@@ -1,7 +1,7 @@
 #include <UI/BuildOptions.h>
 #include <AL_Sim/Header.h>
 #include <AL_Theme/Widgets/Dialogs/MetroWidgetDialog.h>
-#include <IPXACTmodels/Design/ComponentInstance.h>
+#include <IPXACTModels/Design/ComponentInstance.h>
 
 #include "MetroSdcPortMapDialog.h"
 
@@ -444,14 +444,8 @@ QSharedPointer<AL_Sim::SDC::Property_in_DesignXml::FacadeOnePhysicalPin> MetroSd
         objectType = _CmuOutSrcObjectType->currentText();
     }
 
-    QString pinId;
-    if (!_Current.isNull() && !_Current->GetClockPin().isNull())
-    {
-        pinId = _Current->GetClockPin()->GetId();
-    }
-
     QSharedPointer<AL_Sim::SDC::Property_in_DesignXml::ClockPin> const clockPin =
-        AL_Sim::Factory::CreateSdcPropertyClockPin(pinId, _ClockName->text().trimmed(), objectType, QString());
+        AL_Sim::Factory::CreateSdcPropertyClockPin(_ClockName->text().trimmed(), objectType, QString());
 
     QSharedPointer<AL_Sim::SDC::Property_in_DesignXml::ClkInInfo> clkInInfo;
     if (_ClkInEnable->isChecked())

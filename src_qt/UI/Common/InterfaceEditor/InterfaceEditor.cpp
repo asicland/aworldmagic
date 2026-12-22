@@ -47,6 +47,9 @@
 
 #include <UI/Views/EditableTableView/EditableTableView.h>
 
+#include <AL_Comm/Utils/String/Filter.h>
+#include <AL_Theme/Widgets/MetroFilterBar.h>
+
 
 
 namespace AL_UI
@@ -59,6 +62,101 @@ namespace AL_UI
             API,
             NO_TYPE
         };
+
+        // Port-map proxy that sorts and hides rows by the name filter bar.
+        // Added: 17.12.2026
+        class InterfacePortMapNameFilter : public QSortFilterProxyModel
+        {
+        public:
+            explicit InterfacePortMapNameFilter(QObject* parent = nullptr);
+
+            /*!
+             * Store the group and wildcard, then refresh visible port-map rows.
+             * Changed: 17.12.2026 — filterGroup selects Logical Port or Physical Port.
+             * Added: 17.12.2026
+             *
+             * Empty text and "*" show every row. Logical Port matches the logical
+             * name. Physical Port matches the physical name.
+             *
+             * @param [in] filterGroup  Selected combo text.
+             * @param [in] filterString Text sent from the Port maps filter bar.
+             */
+            void SetNameFilter(QString const& filterGroup, QString const& filterString);
+
+        protected:
+            bool filterAcceptsRow(int sourceRow, QModelIndex const& sourceParent) const override;
+
+        private:
+            //! Selected group. "Physical Port" uses the physical name. Added: 17.12.2026
+            QString _FilterGroup;
+            //! Wildcard from the Port maps filter bar. Empty shows every row. Added: 17.12.2026
+            QString _NameFilter;
+        };
+
+        //-----
+        // Function: InterfacePortMapNameFilter::InterfacePortMapNameFilter()
+        // Date: 17.12.2026
+        // Sort proxy used by the Interface Editor port-map table.
+        //-----
+        InterfacePortMapNameFilter::InterfacePortMapNameFilter(QObject* parent)
+            : QSortFilterProxyModel(parent)
+        {
+        }
+
+        //-----
+        // Function: InterfacePortMapNameFilter::SetNameFilter()
+        // Changed: 17.12.2026 — Remember the selected group and rebuild visible rows.
+        //-----
+        //-----
+        // Function: InterfacePortMapNameFilter::SetNameFilter()
+        // Date: 17.12.2026
+        // Keep the sent wildcard and rebuild the visible port-map rows.
+        //-----
+        void InterfacePortMapNameFilter::SetNameFilter(QString const& filterGroup, QString const& filterString)
+        {
+            _FilterGroup = filterGroup;
+            _NameFilter = filterString;
+            invalidateFilter();
+        }
+
+        //-----
+        // Function: InterfacePortMapNameFilter::filterAcceptsRow()
+        // Changed: 17.12.2026 — Match only the column named by the selected group.
+        //-----
+        //-----
+        // Function: InterfacePortMapNameFilter::filterAcceptsRow()
+        // Date: 17.12.2026
+        // Accept a row when the logical name or the physical name matches.
+        //-----
+        bool InterfacePortMapNameFilter::filterAcceptsRow(int sourceRow, QModelIndex const& sourceParent) const
+        {
+            if (_NameFilter.isEmpty())
+            {
+                return true;
+            }
+
+            QAbstractItemModel* model = sourceModel();
+            if (model == nullptr)
+            {
+                return true;
+            }
+
+            // Logical and physical names are the two port-map name columns. Added: 17.12.2026
+            QString const logicalName = model->index(
+                sourceRow, InterfacePortMapColumns::INTERFACE_LOGICAL_NAME, sourceParent).data(Qt::DisplayRole).toString();
+            QString const physicalName = model->index(
+                sourceRow, InterfacePortMapColumns::INTERFACE_PHYSICAL_NAME, sourceParent).data(Qt::DisplayRole).toString();
+
+            // Changed: 17.12.2026 — Physical Port matches the physical name. Any other group matches the logical name.
+            if (_FilterGroup == QStringLiteral("Physical Port"))
+            {
+                return AL_Comm::Utils::String::Filter::IsAvail(_NameFilter, physicalName);
+            }
+            else
+            {
+                return AL_Comm::Utils::String::Filter::IsAvail(_NameFilter, logicalName);
+            }
+        }
     }
 
     //-----------------------------------------------------------------------------
@@ -594,7 +692,8 @@ namespace AL_UI
 
         portMapsView_.setItemDelegate(new InterfacePortMapDelegate(this));
 
-        QSortFilterProxyModel* sortProxy = new QSortFilterProxyModel(this);
+        // Changed: 17.12.2026 — Name filter proxy so the Port maps bar can hide rows.
+        InterfacePortMapNameFilter* sortProxy = new InterfacePortMapNameFilter(this);
         sortProxy->setSourceModel(portMapsModel_);
         portMapsView_.setModel(sortProxy);
 
@@ -619,14 +718,27 @@ namespace AL_UI
         portMapGroup->setFlat(true);
 
         QVBoxLayout* portMapLayout = new QVBoxLayout(portMapGroup);
-        portMapLayout->addWidget(&portMapsView_);
+        portMapLayout->addWidget(&portMapsView_, 1);
+
+        // Changed: 17.12.2026 — Group combo chooses Logical Port or Physical Port.
+        QStringList filterGroups;
+        filterGroups << QStringLiteral("Logical Port") << QStringLiteral("Physical Port");
+        MetroFilterBar* nameFilterBar = new MetroFilterBar(filterGroups, portMapGroup);
+        portMapLayout->addWidget(nameFilterBar, 0);
+        connect(nameFilterBar, &MetroFilterBar::signalFilterStringSent,
+            sortProxy, [sortProxy](QString const& filterGroup, QString const& filterText)
+            {
+                sortProxy->SetNameFilter(filterGroup, filterText);
+            });
 
         QWidget* busTypeEditor(new QWidget(this));
         QVBoxLayout* busLayout(new QVBoxLayout(busTypeEditor));
         busLayout->addWidget(&busType_);
         busLayout->addWidget(&absType_);
         busLayout->addWidget(nameAndModeGroup);
-        busLayout->addWidget(portMapGroup, 1, Qt::AlignTop);
+        // Changed: 17.12.2026 — Drop AlignTop so the Port maps group uses the
+        // leftover dock height. AlignTop kept the group at its size hint.
+        busLayout->addWidget(portMapGroup, 1);
 
         insertWidget(BUS, busTypeEditor);
     }

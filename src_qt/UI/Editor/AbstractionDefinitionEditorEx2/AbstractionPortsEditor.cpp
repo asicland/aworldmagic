@@ -21,11 +21,13 @@
 #include "LogicalPortColumns.h"
 
 #include <UI_View/Editor/AbstractionDefinition/AbsDefWirePortsTableSupport.h>
+#include <AL_Theme/Widgets/Dialogs/MetroMessageDialog.h>
 
 
 namespace AL_UI_ABSDEF_EDITOR
 {
 
+    // Changed: 17.12.2026 — Inherit wire tab connects Change All Presence To illegal.
     // Changed: 30.10.2026 — wirePortScope filters wire rows; inherited tabs cannot add or remove rows.
     //-----------------------------------------------------------------------------
     // Function: AbstractionPortsEditor::AbstractionPortsEditor()
@@ -85,6 +87,15 @@ namespace AL_UI_ABSDEF_EDITOR
         if (!structuralEdits)
         {
             portView_.SetStructuralEditsEnabled(false);
+        }
+
+        // Changed: 17.12.2026 — Only Wire ports (inherit) offers the bulk illegal action.
+        if (type == LogicalPortColumns::AbstractionType::WIRE &&
+            wirePortScope == AbstractionWirePortsSortFilter::WirePortScope::Inherit)
+        {
+            portView_.SetShowChangeAllPresenceToIllegal(true);
+            connect(&portView_, &AbstractionPortsView::signalChangeAllPresenceToIllegal,
+                this, &AbstractionPortsEditor::slotChangeAllPresenceToIllegal, Qt::UniqueConnection);
         }
 
         if (type == LogicalPortColumns::AbstractionType::WIRE)
@@ -177,6 +188,33 @@ namespace AL_UI_ABSDEF_EDITOR
     {
         QModelIndexList selection = getSelectedIndexes();
         portModel_->addAllSystems(selection);
+    }
+
+    // Changed: 17.12.2026 — Warning body is English: inherited logical ports disappear.
+    //-----
+    // Function: AbstractionPortsEditor::slotChangeAllPresenceToIllegal()
+    // Date: 17.12.2026
+    // Confirm, then mark every inherited non-illegal wire presence illegal.
+    //-----
+    void AbstractionPortsEditor::slotChangeAllPresenceToIllegal()
+    {
+        if (portModel_ == nullptr || !portModel_->HasInheritedWirePresenceToMakeIllegal())
+        {
+            return;
+        }
+
+        QWidget* const owner = window() != nullptr ? window() : this;
+        // Changed: 17.12.2026 — Ask in English whether to continue after inherited logical ports disappear.
+        if (MetroMessageDialog::ShowYesNo(
+            owner,
+            QStringLiteral("Change All Presence To illegal"),
+            QStringLiteral("All inherited logical ports will disappear. Do you want to continue?"))
+            != EMessageDialogResult::Affirmative)
+        {
+            return;
+        }
+
+        portModel_->SetAllInheritedWirePresenceIllegal();
     }
 
     //-----------------------------------------------------------------------------

@@ -1,5 +1,7 @@
 #include <UI/BuildOptions.h>
 #include <AL_Theme/Widgets/MetroLineEdit.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestions.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestionsOfType.h>
 #include <AL_Theme/Widgets/Dialogs/MetroWidgetDialog.h>
 
 #include "MetroCopyPrjDesignDialog.h"
@@ -65,6 +67,7 @@ MetroCopyPrjDesignDialog::MetroCopyPrjDesignDialog(
 // Function: MetroCopyPrjDesignDialog::Exec()
 // Date: 15.09.2026
 // Changed: 15.09.2026 — Mirror MetroCopyGLibToGLibDialog::Exec (suggestions + destExists).
+// Changed: 17.12.2026 — Dest candidates are every Project Design document, cascaded by parent field.
 //-----
 bool MetroCopyPrjDesignDialog::Exec(QWidget* owner, VLNV const& srcVlnv, VLNV* destVlnv)
 {
@@ -74,29 +77,13 @@ bool MetroCopyPrjDesignDialog::Exec(QWidget* owner, VLNV const& srcVlnv, VLNV* d
     srcFields.name = srcVlnv.getName();
     srcFields.version = srcVlnv.getVersion();
 
-    QStringList vendorSuggestions;
-    QStringList librarySuggestions;
-    QStringList nameSuggestions;
+    QList<VLNV> documents;
     AL_KactusAPI::LibraryInterface* handler = AL_KactusAPI::ProjectDesignHandler::getInstance();
     if (handler != nullptr)
     {
-        for (VLNV const& vlnv : handler->getAllVLNVs())
-        {
-            if (vlnv.getType() != VLNV::COMPONENT)
-            {
-                continue;
-            }
-            vendorSuggestions.append(vlnv.getVendor());
-            librarySuggestions.append(vlnv.getLibrary());
-            nameSuggestions.append(vlnv.getName());
-        }
-        vendorSuggestions.removeDuplicates();
-        librarySuggestions.removeDuplicates();
-        nameSuggestions.removeDuplicates();
-        vendorSuggestions.sort(Qt::CaseInsensitive);
-        librarySuggestions.sort(Qt::CaseInsensitive);
-        nameSuggestions.sort(Qt::CaseInsensitive);
+        documents = handler->getAllVLNVs();
     }
+    QList<VlnvFieldDocument> const fieldDocuments = VlnvFieldDocuments(documents);
 
     auto destExists = [](
         QString const& vendor, QString const& library, QString const& name, QString const& version) {
@@ -122,7 +109,7 @@ bool MetroCopyPrjDesignDialog::Exec(QWidget* owner, VLNV const& srcVlnv, VLNV* d
         settings,
         srcFields,
         destExists);
-    dialog->SetSuggestionLists(vendorSuggestions, librarySuggestions, nameSuggestions);
+    dialog->SetDocuments(fieldDocuments);
 
     auto* window = new MetroWidgetDialog(owner);
     window->SetShrinkToHintOnCenter(false);
@@ -142,25 +129,19 @@ bool MetroCopyPrjDesignDialog::Exec(QWidget* owner, VLNV const& srcVlnv, VLNV* d
 }
 
 //-----
-// Function: MetroCopyPrjDesignDialog::SetSuggestionLists()
+// Function: MetroCopyPrjDesignDialog::SetDocuments()
 // Date: 15.09.2026
-// Dest Vendor/Library/Name autocomplete from Project Design Component VLNVs.
+// Changed: 17.12.2026 — Cascading dest suggestions replace three flat lists.
 //-----
-void MetroCopyPrjDesignDialog::SetSuggestionLists(
-    QStringList const& vendorSuggestions,
-    QStringList const& librarySuggestions,
-    QStringList const& nameSuggestions)
+void MetroCopyPrjDesignDialog::SetDocuments(QList<VlnvFieldDocument> const& documents)
 {
     if (_DestVendor == nullptr || _DestLibrary == nullptr || _DestName == nullptr)
     {
         return;
     }
-    _DestVendor->EnableAutocomplete(true);
-    _DestLibrary->EnableAutocomplete(true);
-    _DestName->EnableAutocomplete(true);
-    _DestVendor->SetSuggestionDatabase(vendorSuggestions);
-    _DestLibrary->SetSuggestionDatabase(librarySuggestions);
-    _DestName->SetSuggestionDatabase(nameSuggestions);
+    auto* suggestions = new VlnvFieldSuggestions(this);
+    suggestions->SetDocuments(documents);
+    suggestions->Bind(_DestVendor, _DestLibrary, _DestName, _DestVersion);
 }
 
 void MetroCopyPrjDesignDialog::showEvent(QShowEvent* event)

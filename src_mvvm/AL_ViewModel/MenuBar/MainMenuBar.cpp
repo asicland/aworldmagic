@@ -196,8 +196,42 @@ namespace AL_ViewModel
 			case EMainMenu::Synthesis_SDC_Generate_Top:
 				QObject::connect(action, &QAction::triggered, this, &MainMenuBar::slotSynthesis_GenerateTopSdc);
 				break;
+			case EMainMenu::Synthesis_Make_All:
+				QObject::connect(action, &QAction::triggered, this, &MainMenuBar::slotSynthesisMakeAll);
+				break;
+			case EMainMenu::Synthesis_Make_Sdc_Prep:
+				QObject::connect(action, &QAction::triggered, this, &MainMenuBar::slotSynthesisMakeSdcPrep);
+				break;
+			case EMainMenu::Synthesis_Make_Sdc_Audit:
+				QObject::connect(action, &QAction::triggered, this, &MainMenuBar::slotSynthesisMakeSdcAudit);
+				break;
+			case EMainMenu::Synthesis_Make_Sdc_Lift:
+				QObject::connect(action, &QAction::triggered, this, &MainMenuBar::slotSynthesisMakeSdcLift);
+				break;
+			case EMainMenu::Synthesis_Make_Sdc_All:
+				QObject::connect(action, &QAction::triggered, this, &MainMenuBar::slotSynthesisMakeSdcAll);
+				break;
+			case EMainMenu::Synthesis_Make_Vc_Sdc:
+				QObject::connect(action, &QAction::triggered, this, &MainMenuBar::slotSynthesisMakeVcSdc);
+				break;
+			case EMainMenu::Synthesis_Make_Sta:
+				QObject::connect(action, &QAction::triggered, this, &MainMenuBar::slotSynthesisMakeSta);
+				break;
+			case EMainMenu::Synthesis_Make_Vc_Static:
+				QObject::connect(action, &QAction::triggered, this, &MainMenuBar::slotSynthesisMakeVcStatic);
+				break;
 			case EMainMenu::Synthesis_FileSync_Impl:
 			case EMainMenu::Synthesis_FileSyncForce_Impl:
+			case EMainMenu::Synthesis_FileSync_Flow:
+			case EMainMenu::Synthesis_FileSyncForce_Flow:
+			case EMainMenu::Synthesis_FileSync_All:
+			case EMainMenu::Synthesis_FileSync_Awm:
+			case EMainMenu::Synthesis_FileSync_Design:
+			case EMainMenu::Synthesis_FileSync_Tool:
+			case EMainMenu::Synthesis_FileSyncForce_All:
+			case EMainMenu::Synthesis_FileSyncForce_Awm:
+			case EMainMenu::Synthesis_FileSyncForce_Design:
+			case EMainMenu::Synthesis_FileSyncForce_Tool:
 				QObject::connect(action, &QAction::triggered, this, &MainMenuBar::slotSynthesisFileSyncMenu);
 				break;
 			case EMainMenu::Synthesis_FileSync:
@@ -611,12 +645,14 @@ namespace AL_ViewModel
 
 	void MainMenuBar::slotSynthesis_make_syn()
 	{
-		emit AwmSignal2::GetInst()->signalProjectDesignSynthesis_make_syn();
+		// Changed: 15.12.2026 — Open Select Design View for Synthesis before make syn.
+		emit AwmSignal2::GetInst()->signalWindowDialogSynthesisMakeSyn();
 	}
 
 	void MainMenuBar::slotSynthesis_generate_syn_list_f()
 	{
-		emit AwmSignal2::GetInst()->signalProjectDesignSynthesis_generate_syn_list_f();
+		// Changed: 15.12.2026 — Open Select Design View for Synthesis before Generate Verilog List.
+		emit AwmSignal2::GetInst()->signalWindowDialogSynthesisGenerateVerilogList();
 	}
 
 	//-----
@@ -640,7 +676,99 @@ namespace AL_ViewModel
 	}
 
 	//-----
+	// Function: MainMenuBar::slotSynthesisMakeAll()
+	// Date: 15.12.2026
+	// Emit Synthesis / make all.
+	//-----
+	void MainMenuBar::slotSynthesisMakeAll()
+	{
+		// Changed: 15.12.2026 — Open Select Design View for Synthesis before make all.
+		emit AwmSignal2::GetInst()->signalWindowDialogSynthesisMakeAll();
+	}
+
+	//-----
+	// Function: MainMenuBar::slotSynthesisMakeSdcPrep()
+	// Changed: 15.12.2026 — Open Select Design View for SDC before make sdc_prep.
+	// Date: 15.12.2026
+	// Emit Synthesis / make only / make sdc_prep.
+	//-----
+	void MainMenuBar::slotSynthesisMakeSdcPrep()
+	{
+		emit AwmSignal2::GetInst()->signalWindowDialogSynthesisMakeSdcPrep();
+	}
+
+	//-----
+	// Function: MainMenuBar::slotSynthesisMakeSdcAudit()
+	// Changed: 15.12.2026 — Open Select Design View for SDC before make sdc_audit.
+	// Date: 15.12.2026
+	// Emit Synthesis / make only / make sdc_audit.
+	//-----
+	void MainMenuBar::slotSynthesisMakeSdcAudit()
+	{
+		emit AwmSignal2::GetInst()->signalWindowDialogSynthesisMakeSdcAudit();
+	}
+
+	//-----
+	// Function: MainMenuBar::slotSynthesisMakeSdcLift()
+	// Changed: 15.12.2026 — Open Select Design View for SDC before make sdc_lift.
+	// Date: 15.12.2026
+	// Emit Synthesis / make only / make sdc_lift.
+	//-----
+	void MainMenuBar::slotSynthesisMakeSdcLift()
+	{
+		emit AwmSignal2::GetInst()->signalWindowDialogSynthesisMakeSdcLift();
+	}
+
+	//-----
+	// Function: MainMenuBar::slotSynthesisMakeSdcAll()
+	// Changed: 15.12.2026 — Open Select Design View for SDC before make sdc_all.
+	// Date: 15.12.2026
+	// Emit Synthesis / make only / make sdc_all.
+	//-----
+	void MainMenuBar::slotSynthesisMakeSdcAll()
+	{
+		emit AwmSignal2::GetInst()->signalWindowDialogSynthesisMakeSdcAll();
+	}
+
+	//-----
+	// Function: MainMenuBar::slotSynthesisMakeVcSdc()
+	// Changed: 15.12.2026 — Open Select Design View for Synthesis before make vc_sdc.
+	// Date: 15.12.2026
+	// Emit Synthesis / make only / make vc_sdc.
+	//-----
+	void MainMenuBar::slotSynthesisMakeVcSdc()
+	{
+		emit AwmSignal2::GetInst()->signalWindowDialogSynthesisMakeVcSdc();
+	}
+
+	//-----
+	// Function: MainMenuBar::slotSynthesisMakeSta()
+	// Changed: 15.12.2026 — Open Select Design View for Synthesis before make sta.
+	// Date: 15.12.2026
+	// Emit Synthesis / make only / make sta.
+	//-----
+	void MainMenuBar::slotSynthesisMakeSta()
+	{
+		emit AwmSignal2::GetInst()->signalWindowDialogSynthesisMakeSta();
+	}
+
+	//-----
+	// Function: MainMenuBar::slotSynthesisMakeVcStatic()
+	// Changed: 15.12.2026 — Open Select Design View for Synthesis before make vc_static.
+	// Date: 15.12.2026
+	// Emit Synthesis / make only / make vc_static.
+	//-----
+	void MainMenuBar::slotSynthesisMakeVcStatic()
+	{
+		emit AwmSignal2::GetInst()->signalWindowDialogSynthesisMakeVcStatic();
+	}
+
+	//-----
 	// Function: MainMenuBar::slotSynthesisFileSyncMenu()
+	// Changed: 14.12.2026 — All repositories, AWM files, Design files, and Tool files
+	// emit the same Simulation file-sync signals.
+	// Changed: 14.12.2026 — Flow Files emits signalSynthesisFileSyncFlow or
+	// signalSynthesisFileSyncForceFlow. Synthesis files still emit the impl signals.
 	// Date: 23.11.2026
 	// Maps Synthesis files under Sync Files or Force Sync Files onto the matching signal.
 	//-----
@@ -662,6 +790,48 @@ namespace AL_ViewModel
 		else if (menuId == EMainMenu::Synthesis_FileSyncForce_Impl)
 		{
 			emit AwmSignal2::GetInst()->signalSynthesisFileSyncForce();
+		}
+		// Changed: 14.12.2026 — Flow Files uses its own signals so impl files stay untouched.
+		else if (menuId == EMainMenu::Synthesis_FileSync_Flow)
+		{
+			emit AwmSignal2::GetInst()->signalSynthesisFileSyncFlow();
+		}
+		else if (menuId == EMainMenu::Synthesis_FileSyncForce_Flow)
+		{
+			emit AwmSignal2::GetInst()->signalSynthesisFileSyncForceFlow();
+		}
+		// Changed: 14.12.2026 — Shared repository items use the Simulation signals.
+		else if (menuId == EMainMenu::Synthesis_FileSync_All)
+		{
+			emit AwmSignal2::GetInst()->signalSimulationFileSync(ESimulationFileSyncRepo::All);
+		}
+		else if (menuId == EMainMenu::Synthesis_FileSync_Awm)
+		{
+			emit AwmSignal2::GetInst()->signalSimulationFileSync(ESimulationFileSyncRepo::Awm);
+		}
+		else if (menuId == EMainMenu::Synthesis_FileSync_Design)
+		{
+			emit AwmSignal2::GetInst()->signalSimulationFileSync(ESimulationFileSyncRepo::Design);
+		}
+		else if (menuId == EMainMenu::Synthesis_FileSync_Tool)
+		{
+			emit AwmSignal2::GetInst()->signalSimulationFileSync(ESimulationFileSyncRepo::Tool);
+		}
+		else if (menuId == EMainMenu::Synthesis_FileSyncForce_All)
+		{
+			emit AwmSignal2::GetInst()->signalSimulationFileSyncForce(ESimulationFileSyncRepo::All);
+		}
+		else if (menuId == EMainMenu::Synthesis_FileSyncForce_Awm)
+		{
+			emit AwmSignal2::GetInst()->signalSimulationFileSyncForce(ESimulationFileSyncRepo::Awm);
+		}
+		else if (menuId == EMainMenu::Synthesis_FileSyncForce_Design)
+		{
+			emit AwmSignal2::GetInst()->signalSimulationFileSyncForce(ESimulationFileSyncRepo::Design);
+		}
+		else if (menuId == EMainMenu::Synthesis_FileSyncForce_Tool)
+		{
+			emit AwmSignal2::GetInst()->signalSimulationFileSyncForce(ESimulationFileSyncRepo::Tool);
 		}
 	}
 

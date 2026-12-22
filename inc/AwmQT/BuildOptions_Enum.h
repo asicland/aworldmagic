@@ -83,6 +83,36 @@ enum class EMainMenu
 	Synthesis_Generate_SDC,
 	// Added: 10.12.2026 — Synthesis / SDC / Generate TOP SDC. Appended to keep prior IDs.
 	Synthesis_SDC_Generate_Top,
+	// Added: 14.12.2026 — Synthesis / Sync Files / Flow Files. Appended so earlier menu IDs stay stable.
+	Synthesis_FileSync_Flow,
+	// Added: 14.12.2026 — Synthesis / Force Sync Files / Flow Files. Appended so earlier menu IDs stay stable.
+	Synthesis_FileSyncForce_Flow,
+	// Added: 14.12.2026 — Synthesis / Sync Files / All repositories. Appended so earlier menu IDs stay stable.
+	Synthesis_FileSync_All,
+	// Added: 14.12.2026 — Synthesis / Sync Files / AWM files. Appended so earlier menu IDs stay stable.
+	Synthesis_FileSync_Awm,
+	// Added: 14.12.2026 — Synthesis / Sync Files / Design files. Appended so earlier menu IDs stay stable.
+	Synthesis_FileSync_Design,
+	// Added: 14.12.2026 — Synthesis / Sync Files / Tool files. Appended so earlier menu IDs stay stable.
+	Synthesis_FileSync_Tool,
+	// Added: 14.12.2026 — Synthesis / Force Sync Files / All repositories. Appended so earlier menu IDs stay stable.
+	Synthesis_FileSyncForce_All,
+	// Added: 14.12.2026 — Synthesis / Force Sync Files / AWM files. Appended so earlier menu IDs stay stable.
+	Synthesis_FileSyncForce_Awm,
+	// Added: 14.12.2026 — Synthesis / Force Sync Files / Design files. Appended so earlier menu IDs stay stable.
+	Synthesis_FileSyncForce_Design,
+	// Added: 14.12.2026 — Synthesis / Force Sync Files / Tool files. Appended so earlier menu IDs stay stable.
+	Synthesis_FileSyncForce_Tool,
+	// Added: 15.12.2026 — Synthesis / make all. Appended so earlier menu IDs stay stable.
+	Synthesis_Make_All,
+	// Added: 15.12.2026 — Synthesis / make only children. Appended so earlier menu IDs stay stable.
+	Synthesis_Make_Sdc_Prep,
+	Synthesis_Make_Sdc_Audit,
+	Synthesis_Make_Sdc_Lift,
+	Synthesis_Make_Sdc_All,
+	Synthesis_Make_Vc_Sdc,
+	Synthesis_Make_Sta,
+	Synthesis_Make_Vc_Static,
 
 	Synthesis_MenuEnd,
 		

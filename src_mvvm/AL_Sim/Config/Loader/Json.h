@@ -25,6 +25,9 @@ namespace AL_Sim
 				// Changed: 23.11.2026 — Read remote-server["os.windows"] on Windows and
 				// remote-server["os.linux"] on Linux. A missing or non-bool disabled stays
 				// false on Windows and true on Linux. disabled-note is ignored.
+				// Changed: 14.12.2026 — Read synthesis.awm_gen_file_path, awm_gen_file_sdc_list, and
+				// awm_gen_file_verilog_list. #{...} in the list paths is expanded before the repo prefix.
+				// Context strings stay raw.
 				// Changed: 18.11.2026 — Read regression.sh_path_file and awm_log_path_file.
 				// Context strings stay raw. A missing key leaves only that field empty.
 				// Changed: 18.11.2026 — Read test_bench.sh_path_file, awm_log_path_file, tb_path,
@@ -55,8 +58,11 @@ namespace AL_Sim
 				 * test_bench.awm_log_path_file, test_bench.tb_path, test_bench.tb_name,
 				 * test_bench.sim_rtl_flist_path, test_bench.sim_rtl_flist_name,
 				 * regression.sh_path_file, regression.awm_log_path_file,
-				 * synthesis.sh_path_file, and synthesis.awm_log_path_file are
-				 * resolved independently. #{dotted.key} in sim_rtl_flist_path is replaced
+				 * synthesis.sh_path_file, synthesis.awm_log_path_file,
+				 * synthesis.awm_gen_file_path, synthesis.awm_gen_file_sdc_list, and
+				 * synthesis.awm_gen_file_verilog_list are
+				 * resolved independently. #{dotted.key} in sim_rtl_flist_path and in the
+				 * synthesis list paths is replaced
 				 * with that raw JSON string. The context strings stay raw. ${AWM_TEST_BENCH},
 				 * ${AWM_DATE_*}, and ${AWM_TIME_*} stay in the stored strings. GetTBName()
 				 * replaces ${AWM_DATE_MMDD} and ${AWM_TIME_HHmm}.
@@ -114,9 +120,14 @@ namespace AL_Sim
 				 */
 				const Item::Regression& GetRegression() const override;
 
+				// Changed: 14.12.2026 — Also holds awm_gen_file_path, awm_gen_file_sdc_list, and
+				// awm_gen_file_verilog_list. List contexts keep #{...}.
 				/*!
-				 * Synthesis script and log paths loaded from synthesis in awm.sim_cfg.json.
+				 * Synthesis script, log, and generated-list paths loaded from synthesis in awm.sim_cfg.json.
 				 * Added: 24.11.2026
+				 *
+				 * awm_gen_file_sdc_list and awm_gen_file_verilog_list expand #{...} before the
+				 * repo prefix is resolved. Those context strings stay raw.
 				 *
 				 * @return Stored synthesis item. Paths are empty when the config cannot be read.
 				 */
@@ -151,7 +162,8 @@ namespace AL_Sim
 				//! Regression script and log paths from regression. Empty when the config cannot be read. Added: 18.11.2026
 				Item::Regression _Regression;
 
-				//! Synthesis script and log paths from synthesis. Empty when the config cannot be read. Added: 24.11.2026
+				// Changed: 14.12.2026 — Also holds awm_gen_file_path, awm_gen_file_sdc_list, and awm_gen_file_verilog_list.
+				//! Synthesis script, log, and generated-list paths from synthesis. Empty when the config cannot be read. Added: 24.11.2026
 				Item::Synthesis _Synthesis;
 
 				// Changed: 23.11.2026 — Renamed from _RemoteServer. Holds tool-server.remote. Default is true.

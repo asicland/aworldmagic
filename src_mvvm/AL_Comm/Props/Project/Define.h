@@ -74,6 +74,8 @@
 #define PROJECT_V1_SUBDIR_IMPL "impl"
 
 #define PROJECT_V1_SUBDIR_TOOL "tool"
+//! Ver1 flow folder under the project root. Added: 14.12.2026
+#define PROJECT_V1_SUBDIR_FLOW "flow"
 // V1 top-level testcase folder suffix ({socName}_testcase). Added: 25.08.2026
 #define PROJECT_V1_SUBDIR_TESTCASE "testcase"
 

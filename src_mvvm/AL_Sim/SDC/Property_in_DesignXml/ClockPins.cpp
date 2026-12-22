@@ -24,20 +24,20 @@ namespace AL_Sim
 			}
 
 			//-----
-			// Function: ClockPins::FindById()
-			// Date: 11.12.2026
-			// Returns the pin whose id matches. An empty id matches nothing.
+			// Function: ClockPins::FindByClockName()
+			// Date: 14.12.2026
+			// Returns the pin whose clockName matches. An empty name matches nothing.
 			//-----
-			QSharedPointer<ClockPin> ClockPins::FindById(const QString& id) const
+			QSharedPointer<ClockPin> ClockPins::FindByClockName(const QString& clockName) const
 			{
-				if (id.isEmpty())
+				if (clockName.isEmpty())
 				{
 					return QSharedPointer<ClockPin>();
 				}
 
 				for (QSharedPointer<ClockPin> const& clockPin : _Pins)
 				{
-					if (!clockPin.isNull() && clockPin->GetId() == id)
+					if (!clockPin.isNull() && clockPin->GetClockName() == clockName)
 					{
 						return clockPin;
 					}

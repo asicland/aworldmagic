@@ -22,7 +22,8 @@ class AL_UI2_EXPORT MetroGenerateTopSdcDialog : public MetroBaseDialog
 
 public:
     /*!
-     * Modal chip design-view card.
+     * Modal chip design-view card for Generate TOP SDC.
+     * Changed: 15.12.2026 — Forwards to Exec with the Generate TOP SDC title.
      * Added: 10.12.2026
      *
      * Shows an error card when no project directory is open.
@@ -33,6 +34,32 @@ public:
      * @return True when Select closed the card.
      */
     static bool Exec(QWidget* owner, VLNV* componentVlnv, QString* viewName);
+
+    /*!
+     * Modal chip design-view card with a caller title.
+     * Added: 15.12.2026
+     *
+     * Shared by Generate TOP SDC, Synthesis make SDC, and Synthesis make.
+     *
+     * @param [in] owner Parent window.
+     * @param [in] title Window and error-dialog title.
+     * @param [out] componentVlnv Selected component. Cleared on Cancel.
+     * @param [out] viewName Selected view name. Cleared on Cancel.
+     * @return True when Select closed the card.
+     */
+    static bool Exec(QWidget* owner, QString const& title, VLNV* componentVlnv, QString* viewName);
+
+    /*!
+     * Chip design-view card titled "Select Design View for SDC".
+     * Added: 15.12.2026
+     */
+    static bool ExecForSdc(QWidget* owner, VLNV* componentVlnv, QString* viewName);
+
+    /*!
+     * Chip design-view card titled "Select Design View for Synthesis".
+     * Added: 15.12.2026
+     */
+    static bool ExecForSynthesis(QWidget* owner, VLNV* componentVlnv, QString* viewName);
 
     /*!
      * True when Select closed the card.
@@ -59,12 +86,14 @@ protected:
 private:
     /*!
      * Build the chip component list and the view list.
+     * Changed: 15.12.2026 — Title comes from the caller.
      * Added: 10.12.2026
      *
      * @param [in] parent Owner widget. Exec() parents the card on the Metro host.
      * @param [in] settings Affirmative and negative button captions.
+     * @param [in] title Card title.
      */
-    MetroGenerateTopSdcDialog(QWidget* parent, MetroDialogSettings const& settings);
+    MetroGenerateTopSdcDialog(QWidget* parent, MetroDialogSettings const& settings, QString const& title);
 
     /*!
      * Fill the component list with chip-library COMPONENT documents.

@@ -102,6 +102,7 @@ namespace AL_Behavior
 			// Changed: 30.11.2026 — Take the tool server stored at project load.
 			static QSharedPointer<AL_Interface::BehaviorClient> SynthesisCompile(const QString& srvAddr, int srvPortNum, QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServer);
 
+			// Changed: 15.12.2026 — Pass synthesisCommand for AWM_SYNTHESIS_COMMAND export.
 			// Changed: 24.11.2026 — Take the caller's clock as dt. The factory does not sample currentDateTime().
 			// Changed: 24.11.2026 — Pass the loaded synthesis and tool-server items into make_syn.
 			static QSharedPointer<AL_Interface::BehaviorClient> impl_make_syn(
@@ -110,7 +111,8 @@ namespace AL_Behavior
 				const VLNV& synVlnv,
 				QSharedPointer<AL_Sim::Config::Item::Synthesis> synthesis,
 				QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServer,
-				const QDateTime& dt);
+				const QDateTime& dt,
+				const QString& synthesisCommand);
 		};
 	}
 
@@ -229,11 +231,13 @@ namespace AL_Behavior
 
 	namespace IPXActModels
 	{
+		class DesignBase;
 		class Sdc;
 
 		class AL_BEHAVIOR_EXPORT Factory
 		{
 		public:
+			// Changed: 15.12.2026 — Renamed from Sdc; GCC rejects a static member with the same name as class Sdc.
 			/*!
 			 * Create the in-memory SDC port-map writer.
 			 * Added: 10.12.2026
@@ -243,7 +247,7 @@ namespace AL_Behavior
 			 * @param [in] projectDesignHandler Handler that owns the open design models.
 			 * @return SDC behavior. The caller owns it.
 			 */
-			static QSharedPointer<Sdc> Sdc(
+			static QSharedPointer<Sdc> CreateSdc(
 				QSharedPointer<AL_KactusAPI::ProjectDesignHandler> projectDesignHandler);
 
 			static QSharedPointer<AL_Interface::BehaviorIPXactModels_Design> Design(
@@ -254,6 +258,99 @@ namespace AL_Behavior
 				QSharedPointer<AL_AwmApi::ProjectLibraryHandler> projectLibraryHandler,
 				QSharedPointer<AL_KactusAPI::ProjectDesignHandler> projectDesignHandler,
 				const VLNV& designVlnv);
+
+			/*!
+			 * Create a design behavior that is not tied to one hierarchy kind.
+			 * Added: 16.12.2026
+			 *
+			 * @param [in] projectDesignHandler Handler that owns the open design models.
+			 * @param [in] projectLibraryHandler Handler that owns the project library.
+			 * @return DesignCommon as DesignBase. The caller owns it.
+			 */
+			static QSharedPointer<DesignBase> CreateDesignCommon(
+				QSharedPointer<AL_KactusAPI::ProjectDesignHandler> projectDesignHandler,
+				QSharedPointer<AL_AwmApi::ProjectLibraryHandler> projectLibraryHandler);
+
+			/*!
+			 * Create a system design behavior.
+			 * Added: 16.12.2026
+			 *
+			 * @param [in] projectDesignHandler Handler that owns the open design models.
+			 * @param [in] projectLibraryHandler Handler that owns the project library.
+			 * @return DesignSystem as DesignBase. The caller owns it.
+			 */
+			static QSharedPointer<DesignBase> CreateDesignSystem(
+				QSharedPointer<AL_KactusAPI::ProjectDesignHandler> projectDesignHandler,
+				QSharedPointer<AL_AwmApi::ProjectLibraryHandler> projectLibraryHandler);
+
+			/*!
+			 * Create a chip design behavior.
+			 * Added: 16.12.2026
+			 *
+			 * @param [in] projectDesignHandler Handler that owns the open design models.
+			 * @param [in] projectLibraryHandler Handler that owns the project library.
+			 * @return DesignChip as DesignBase. The caller owns it.
+			 */
+			static QSharedPointer<DesignBase> CreateDesignChip(
+				QSharedPointer<AL_KactusAPI::ProjectDesignHandler> projectDesignHandler,
+				QSharedPointer<AL_AwmApi::ProjectLibraryHandler> projectLibraryHandler);
+
+			/*!
+			 * Create a platform design behavior.
+			 * Added: 16.12.2026
+			 *
+			 * @param [in] projectDesignHandler Handler that owns the open design models.
+			 * @param [in] projectLibraryHandler Handler that owns the project library.
+			 * @return DesignPlatform as DesignBase. The caller owns it.
+			 */
+			static QSharedPointer<DesignBase> CreateDesignPlatform(
+				QSharedPointer<AL_KactusAPI::ProjectDesignHandler> projectDesignHandler,
+				QSharedPointer<AL_AwmApi::ProjectLibraryHandler> projectLibraryHandler);
+
+			/*!
+			 * Create a subplat0 design behavior.
+			 * Added: 16.12.2026
+			 *
+			 * @param [in] projectDesignHandler Handler that owns the open design models.
+			 * @param [in] projectLibraryHandler Handler that owns the project library.
+			 * @return DesignSubPlat0 as DesignBase. The caller owns it.
+			 */
+			static QSharedPointer<DesignBase> CreateDesignSubPlat0(
+				QSharedPointer<AL_KactusAPI::ProjectDesignHandler> projectDesignHandler,
+				QSharedPointer<AL_AwmApi::ProjectLibraryHandler> projectLibraryHandler);
+
+			/*!
+			 * Create a subplat1 design behavior.
+			 * Added: 16.12.2026
+			 *
+			 * @param [in] projectDesignHandler Handler that owns the open design models.
+			 * @param [in] projectLibraryHandler Handler that owns the project library.
+			 * @return DesignSubPlat1 as DesignBase. The caller owns it.
+			 */
+			static QSharedPointer<DesignBase> CreateDesignSubPlat1(
+				QSharedPointer<AL_KactusAPI::ProjectDesignHandler> projectDesignHandler,
+				QSharedPointer<AL_AwmApi::ProjectLibraryHandler> projectLibraryHandler);
+		};
+	}
+
+	namespace CurDesign
+	{
+		class TopIO;
+
+		class AL_BEHAVIOR_EXPORT Factory
+		{
+		public:
+			/*!
+			 * Create the boundary-bus query for the focused design.
+			 * Added: 17.12.2026
+			 *
+			 * @param [in] projectDesignHandler Handler that owns the open design models.
+			 * @param [in] projectLibraryHandler Handler that owns the project library.
+			 * @return TopIO behavior. The caller owns it.
+			 */
+			static QSharedPointer<TopIO> CreateTopIO(
+				QSharedPointer<AL_KactusAPI::ProjectDesignHandler> projectDesignHandler,
+				QSharedPointer<AL_AwmApi::ProjectLibraryHandler> projectLibraryHandler);
 		};
 	}
 

@@ -37,7 +37,25 @@ namespace AL_Model
 				// Changed: 20.11.2026 — Returns the number of tool files queued for upload.
 				int Sync_ToolFiles();
 				// Changed: 20.11.2026 — Returns the number of design files queued for upload.
-				int Sync_DesignFiles(); 
+				int Sync_DesignFiles();
+
+				// Changed: 14.12.2026 — Moved from Synthesis::Base so Simulation FileSync can queue impl files.
+				// Changed: 23.11.2026 — Returns the number of implementation files queued for upload.
+				/*!
+				 * Save dirty impl editors and queue implementation files that need sync.
+				 * Added: 14.12.2026
+				 *
+				 * @return Number of implementation files queued for upload.
+				 */
+				int Sync_ImplFiles();
+
+				/*!
+				 * Save dirty flow editors and queue flow files that need sync.
+				 * Added: 14.12.2026
+				 *
+				 * @return Number of flow files queued for upload.
+				 */
+				int Sync_FlowFiles();
 
 				QSharedPointer<Project::ModelSet> GetModelSet();
 			};

@@ -93,6 +93,9 @@
     <Filter Include="src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc">
       <UniqueIdentifier>{d5e2a8c1-4b67-4f19-8a30-6c1d9e2b7f45}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign">
+      <UniqueIdentifier>{b7c4e2a1-8d30-4f61-9b22-1a6e5c8d0f17}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System">
       <UniqueIdentifier>{f81fd95f-1968-41f3-b351-23631512c6a1}</UniqueIdentifier>
     </Filter>
@@ -290,6 +293,12 @@
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\FileList.h">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\SearchCmuOutInfo.h">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\SearchRstSyncFfObj.h">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\System.h">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System</Filter>
     </ClInclude>
@@ -299,8 +308,23 @@
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActFList.h">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign.h">
-      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct</Filter>
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\AdHocConnection.h">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\Base.h">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\BusConnection.h">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\Context.h">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\TopIo.h">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\Vlnv.h">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXAct.h">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct</Filter>
@@ -337,15 +361,6 @@
     </ClInclude>
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectDesignNew.h">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_adhoc_connection.h">
-      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_bus_connection.h">
-      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesignContext.h">
-      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\ComponentEditor.h">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor</Filter>
@@ -583,6 +598,12 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\FileList_designcmd_sdc.cpp">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\SearchCmuOutInfo_designcmd_sdc.cpp">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\SearchRstSyncFfObj_designcmd_sdc.cpp">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\System.cpp">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System</Filter>
     </ClCompile>
@@ -598,8 +619,23 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActFList.cpp">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign.cpp">
-      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct</Filter>
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\AdHocConnection_designcmd_curdesign.cpp">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\Base_designcmd_curdesign.cpp">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\BusConnection_designcmd_curdesign.cpp">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\Context_designcmd_curdesign.cpp">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\TopIo_designcmd_curdesign.cpp">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\Vlnv_designcmd_curdesign.cpp">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\Project\File.cpp">
       <Filter>src_mvvm\AL_ViewModel\Project\_File</Filter>
@@ -639,15 +675,6 @@
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project\ProjectDesignNew.cpp">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Project</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_adhoc_connection.cpp">
-      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_bus_connection.cpp">
-      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesignContext.cpp">
-      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor\ComponentEditor.cpp">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\ComponentEditor</Filter>
@@ -746,8 +773,8 @@
     </QtMoc>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct\IPXActCurDesign_adhoc_connection.md">
-      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\IPXAct</Filter>
+    <None Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign\AdHocConnection.md">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\CurDesign</Filter>
     </None>
     <None Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\DesignerCommand.md">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand</Filter>

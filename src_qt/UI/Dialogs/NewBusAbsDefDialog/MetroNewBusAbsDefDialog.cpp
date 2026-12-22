@@ -1,6 +1,8 @@
 #include <UI/BuildOptions.h>
 #include <AL_Signal2/AwmSignal2.h>
 #include <AL_Theme/Widgets/MetroLineEdit.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestions.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestionsOfType.h>
 #include <AL_Theme/Widgets/Dialogs/MetroWidgetDialog.h>
 #include <AWorldMagicAPI/ProjectLibraryHandler.h>
 
@@ -189,52 +191,33 @@ void MetroNewBusAbsDefDialog::SetupMetroFields()
     _AbsVersionField = CreateMetroField(host, tr("Version"));
     _AbsVersionField->LineEdit()->setText(QStringLiteral("1.0"));
 
-    // Added: 18.10.2026 — Bus candidates are existing Bus VLNVs; AbsDef candidates are existing AbsDefs.
-    FillCandidates(_BusVendorField, _BusLibraryField, _BusNameField, VLNV::BUSDEFINITION);
-    FillCandidates(_AbsVendorField, _AbsLibraryField, _AbsNameField, VLNV::ABSTRACTIONDEFINITION);
+    // Changed: 17.12.2026 — Bus and Abstraction columns share every Project Library document.
+    FillCandidates(_BusVendorField, _BusLibraryField, _BusNameField, _BusVersionField);
+    FillCandidates(_AbsVendorField, _AbsLibraryField, _AbsNameField, _AbsVersionField);
 }
 
 //-----
 // Function: MetroNewBusAbsDefDialog::FillCandidates()
 // Date: 18.10.2026
-// Vendor/Library/Name autocomplete from Project Library documents of documentType.
+// Changed: 17.12.2026 — Drop documentType. Every Project Library document is a candidate.
+// Changed: 17.12.2026 — One document type, cascaded through VlnvFieldSuggestions.
 //-----
 void MetroNewBusAbsDefDialog::FillCandidates(
     MetroLineEdit* vendorField,
     MetroLineEdit* libraryField,
     MetroLineEdit* nameField,
-    VLNV::IPXactType documentType)
+    MetroLineEdit* versionField)
 {
-    QStringList vendorCandidates;
-    QStringList libraryCandidates;
-    QStringList nameCandidates;
+    QList<VLNV> documents;
     AL_AwmApi::ProjectLibraryHandler* handler = AL_AwmApi::ProjectLibraryHandler::getInstance();
     if (handler != nullptr)
     {
-        for (VLNV const& vlnv : handler->getAllVLNVs())
-        {
-            if (vlnv.getType() != documentType)
-            {
-                continue;
-            }
-            vendorCandidates.append(vlnv.getVendor());
-            libraryCandidates.append(vlnv.getLibrary());
-            nameCandidates.append(vlnv.getName());
-        }
-        vendorCandidates.removeDuplicates();
-        libraryCandidates.removeDuplicates();
-        nameCandidates.removeDuplicates();
-        vendorCandidates.sort(Qt::CaseInsensitive);
-        libraryCandidates.sort(Qt::CaseInsensitive);
-        nameCandidates.sort(Qt::CaseInsensitive);
+        documents = handler->getAllVLNVs();
     }
 
-    vendorField->EnableAutocomplete(true);
-    libraryField->EnableAutocomplete(true);
-    nameField->EnableAutocomplete(true);
-    vendorField->SetSuggestionDatabase(vendorCandidates);
-    libraryField->SetSuggestionDatabase(libraryCandidates);
-    nameField->SetSuggestionDatabase(nameCandidates);
+    auto* suggestions = new VlnvFieldSuggestions(this);
+    suggestions->SetDocuments(VlnvFieldDocuments(documents));
+    suggestions->Bind(vendorField, libraryField, nameField, versionField);
 }
 
 //-----

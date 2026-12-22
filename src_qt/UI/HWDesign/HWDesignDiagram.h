@@ -884,6 +884,7 @@ namespace AL_UI
          */
         virtual bool addAutoConnectorActionToContextMenu() const;
 
+        // Changed: 17.12.2026 — Blank-canvas Drawing starts with Refresh, then Enable/Disable All Off-Page.
         // Changed: 27.11.2026 — The blank-canvas Drawing actions also reshape every ad-hoc port wire.
         // Changed: 04.11.2026 — On a blank click, append a Drawing submenu that enables or
         // disables Off-Page on every component-instance bus interconnection in the diagram.
@@ -897,7 +898,7 @@ namespace AL_UI
          * New Design Wrapper emits signalWindowDialogProjectNewDesignWrapper with the
          * instance component VLNV. Drawing contains Rearrange Buses, Enable All Bus Off-Page,
          * and Disable All Bus Off-Page. A blank click appends a separate Drawing submenu with
-         * Enable All Off-Page and Disable All Off-Page. System Design does not use this override.
+         * Refresh, Enable All Off-Page, and Disable All Off-Page. System Design does not use this override.
          *
          * @param [in] pos Scene position of the context menu.
          * @return The menu, or null when the base menu is not shown.
@@ -971,6 +972,9 @@ namespace AL_UI
         //! Drawing submenu for a blank-canvas right-click. Added: 04.11.2026
         QMenu _BlankDrawingMenu;
 
+        //! Reloads the open HW Schematic from the library model. Added: 17.12.2026
+        QAction _RefreshAction;
+
         // Changed: 27.11.2026 — Also turns Off-Page on for every ad-hoc port wire in the diagram.
         //! Turns Off-Page on for every component-instance bus interconnection and every ad-hoc port wire. Added: 04.11.2026
         QAction _EnableAllOffPageAction;
@@ -1036,6 +1040,15 @@ namespace AL_UI
          * Wires that are already normally routed are left unchanged.
          */
         void slotDisableAllOffPage();
+
+        /*!
+         * Ask, then reload the open HW Schematic and redraw the whole diagram.
+         * Added: 17.12.2026
+         *
+         * No and Esc leave the diagram unchanged. Yes calls DesignWidget::refresh(),
+         * which reads the library model again and rebuilds the view.
+         */
+        void slotRefreshSchematic();
     };
 
 }; // end of 'namespace AL_UI'

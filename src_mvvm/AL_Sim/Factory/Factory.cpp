@@ -60,17 +60,16 @@ namespace AL_Sim
 
 	//-----
 	// Function: Factory::CreateSdcPropertyClockPin()
+	// Changed: 14.12.2026 — Drop id. clockName is the unique pin name.
 	// Date: 11.12.2026
 	// Returns one awm:clockPin. The caller owns the pointer.
 	//-----
 	QSharedPointer<SDC::Property_in_DesignXml::ClockPin> Factory::CreateSdcPropertyClockPin(
-		const QString& id,
 		const QString& clockName,
 		const QString& objectType,
 		const QString& objectInstanceHier)
 	{
 		return QSharedPointer<SDC::Property_in_DesignXml::ClockPin>(new SDC::Property_in_DesignXml::ClockPin(
-			id,
 			clockName,
 			objectType,
 			objectInstanceHier));
@@ -150,6 +149,7 @@ namespace AL_Sim
 
 	//-----
 	// Function: Factory::CreateSdcPropertyCmuOutInfo()
+	// Changed: 16.12.2026 — Pass ipClkKey through to the CMU_OUT_INFO row.
 	// Changed: 11.12.2026 — Pass the shared ClockPin instead of name and path strings.
 	// Changed: 10.12.2026 — Renamed from CreateCmuOutInfo.
 	// Date: 10.12.2026
@@ -161,7 +161,8 @@ namespace AL_Sim
 		const QString& componentRef,
 		const QString& busRef,
 		const QString& logicalPort,
-		const QString& physicalPort)
+		const QString& physicalPort,
+		const QString& ipClkKey)
 	{
 		return QSharedPointer<SDC::Property_in_DesignXml::CmuOutInfo>(new SDC::Property_in_DesignXml::CmuOutInfo(
 			clockPin,
@@ -169,7 +170,8 @@ namespace AL_Sim
 			componentRef,
 			busRef,
 			logicalPort,
-			physicalPort));
+			physicalPort,
+			ipClkKey));
 	}
 
 	//-----

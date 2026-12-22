@@ -121,6 +121,8 @@
     <QtMoc Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroTitleBar.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroWindowResizeFilter.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroLineEdit.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Theme\Widgets\VlnvFieldSuggestions.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Theme\Widgets\VlnvFieldSuggestionsOfType.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroFilterBar.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroComboBox.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Theme\Widgets\CheckableListBox.h" />
@@ -147,6 +149,7 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroTitleBar.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroWindowResizeFilter.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroLineEdit.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Theme\Widgets\VlnvFieldSuggestions.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroFilterBar.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Theme\Widgets\MetroComboBox.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Theme\Widgets\CheckableListBox.cpp" />

@@ -6,6 +6,7 @@
 #include <AL_Comm/Props/Project/Default_impl.h>
 #include <AL_Comm/Props/Project/Default_sim.h>
 #include <AL_Comm/Props/Project/Default_tool.h>
+#include <AL_Comm/Props/Project/Default_flow.h>
 
 namespace AL_Sim
 {
@@ -262,6 +263,19 @@ namespace AL_Sim
 				 */
 				QSharedPointer<AL_Comm::Props::Project::Default_tool const> Project_Default_tool() const;
 
+				/*!
+				 * Flow root selected by tool_server.type.
+				 * Added: 14.12.2026
+				 *
+				 * Remote returns AwmProperties::RemoteProject_Default_flow().
+				 * WSL returns that local root with a drive path rewritten as /mnt/<drive>/...
+				 * An empty local directory stays the local object.
+				 * Local_Win and Local_Linux return AwmProperties::Project_Default_flow().
+				 *
+				 * @return Selected flow root. Empty when AwmProperties is not created.
+				 */
+				QSharedPointer<AL_Comm::Props::Project::Default_flow const> Project_Default_flow() const;
+
 				// Changed: 28.11.2026 — WSL returns the local doc root rewritten as /mnt/<drive>/...
 				// Changed: 27.11.2026 — Remote type returns the remote doc root. Every other type returns the local root.
 				/*!
@@ -331,6 +345,9 @@ namespace AL_Sim
 
 				//! WSL tool root built from _WslProject_Default. Added: 28.11.2026
 				mutable QSharedPointer<AL_Comm::Props::Project::Default_tool const> _WslProject_Default_tool;
+
+				//! WSL flow root built from _WslProject_Default. Added: 14.12.2026
+				mutable QSharedPointer<AL_Comm::Props::Project::Default_flow const> _WslProject_Default_flow;
 
 				//! WSL doc root built from _WslProject_Default. Added: 28.11.2026
 				mutable QSharedPointer<AL_Comm::Props::Project::Default_doc const> _WslProject_Default_doc;

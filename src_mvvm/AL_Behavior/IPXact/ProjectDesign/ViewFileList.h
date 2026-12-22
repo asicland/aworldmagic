@@ -146,6 +146,9 @@ namespace AL_Behavior
 				 */
 				ViewFileListResult AllFileList() const;
 
+				// Changed: 16.12.2026 — A resolved path under REPO_AWM is written as ${REPO_AWM}/remainder.
+				// Changed: 16.12.2026 — keepStoredRepoMacro writes a stored $(REPO_*)/${REPO_*}
+				// path without resolving it, and rewrites $(REPO_*) to ${REPO_*}.
 				// Changed: 28.11.2026 — Path roots come from the caller's ToolServer.
 				/*!
 				 * Verilog flist lines for the root view and every child view under it.
@@ -157,10 +160,14 @@ namespace AL_Behavior
 				 * root and the $(REPO_*) directories.
 				 *
 				 * @param [in] toolServer Loaded tool server. A null pointer keeps the local project directories.
+				 * @param [in] keepStoredRepoMacro When true, a path that already starts with
+				 *        $(REPO_*) or ${REPO_*} is not resolved. $(REPO_*) is written as ${REPO_*}.
+				 *        A resolved path under REPO_AWM is written as ${REPO_AWM}/remainder.
 				 * @return Ok and the lines. A root failure returns no lines.
 				 */
 				ViewVerilogPathListResult AllVerilogPathFileList(
-					QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer) const;
+					QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer,
+					bool keepStoredRepoMacro = false) const;
 
 				/*!
 				 * Project Design components under the root view that own a design.
@@ -184,6 +191,8 @@ namespace AL_Behavior
 				 */
 				QSharedPointer<AL_IPXACTModels::Component const> LoadRoot(QString* error) const;
 
+				// Changed: 16.12.2026 — Forward keepStoredRepoMacro so synthesis flist lines
+				// keep a stored REPO_* macro and write $(REPO_*) as ${REPO_*}.
 				// Changed: 28.11.2026 — Forward the caller's ToolServer instead of isRemote.
 				// Changed: 13.10.2026 — Optional verilogLines collects flist paths during the same descent.
 				/*!
@@ -196,6 +205,7 @@ namespace AL_Behavior
 				 * @param [in,out] result Files and the first error.
 				 * @param [in,out] verilogLines Optional flist lines. Null keeps file-only collection.
 				 * @param [in] toolServer Loaded tool server used when verilogLines is set. Null keeps local directories.
+				 * @param [in] keepStoredRepoMacro When true, a stored $(REPO_*)/${REPO_*} path is not resolved.
 				 */
 				// Changed: 08.12.2026 — designComponents records design-cache components
 				// whose view resolves a design configuration.
@@ -206,8 +216,10 @@ namespace AL_Behavior
 					ViewFileListResult& result,
 					QStringList* verilogLines = nullptr,
 					QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer = {},
-					QList<ViewDesignComponent>* designComponents = nullptr) const;
+					QList<ViewDesignComponent>* designComponents = nullptr,
+					bool keepStoredRepoMacro = false) const;
 
+				// Changed: 16.12.2026 — Forward keepStoredRepoMacro into each referenced file set.
 				// Changed: 28.11.2026 — Forward the caller's ToolServer instead of isRemote.
 				// Changed: 13.10.2026 — Optional verilogLines collects flist paths from referenced file sets.
 				/*!
@@ -219,14 +231,18 @@ namespace AL_Behavior
 				 * @param [in,out] result Files and the first error.
 				 * @param [in,out] verilogLines Optional flist lines. Null keeps file-only collection.
 				 * @param [in] toolServer Loaded tool server used when verilogLines is set. Null keeps local directories.
+				 * @param [in] keepStoredRepoMacro When true, a stored $(REPO_*)/${REPO_*} path is not resolved.
 				 */
 				void AppendViewFiles(
 					QSharedPointer<AL_IPXACTModels::Component const> const& component,
 					QString const& viewName,
 					ViewFileListResult& result,
 					QStringList* verilogLines = nullptr,
-					QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer = {}) const;
+					QSharedPointer<AL_Sim::Config::Item::ToolServer> const& toolServer = {},
+					bool keepStoredRepoMacro = false) const;
 
+				// Changed: 16.12.2026 — keepStoredRepoMacro leaves a stored REPO_* path unresolved
+				// and rewrites a leading $(REPO_*) prefix to ${REPO_*}.
 				// Changed: 28.11.2026 — repoAwmDir resolves $(REPO_AWM) on file and +incdir+ lines.
 				// Changed: 05.11.2026 — result receives FailWalk when a source path cannot be resolved.
 				/*!
@@ -242,6 +258,7 @@ namespace AL_Behavior
 				 * @param [in] repoAwmDir $(REPO_AWM) root. Empty leaves that macro unexpanded.
 				 * @param [in,out] result Set failed when a Verilog path cannot be resolved.
 				 * @param [in,out] verilogLines Flist lines for this walk.
+				 * @param [in] keepStoredRepoMacro When true, a stored $(REPO_*)/${REPO_*} path is not resolved.
 				 */
 				void AppendFileSetVerilogLines(
 					QSharedPointer<AL_IPXACTModels::FileSet> const& fileSet,
@@ -252,7 +269,8 @@ namespace AL_Behavior
 					QString const& repoToolDir,
 					QString const& repoAwmDir,
 					ViewFileListResult& result,
-					QStringList* verilogLines) const;
+					QStringList* verilogLines,
+					bool keepStoredRepoMacro) const;
 
 				// Changed: 28.11.2026 — Also writes repoAwmDir from the tool server or the local awm root.
 				// Changed: 28.11.2026 — Roots come from toolServer. A null tool server keeps the local directories.

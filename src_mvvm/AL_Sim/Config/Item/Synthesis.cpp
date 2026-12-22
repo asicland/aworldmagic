@@ -32,6 +32,8 @@ namespace AL_Sim
 		{
 			//-----
 			// Function: Synthesis::Synthesis()
+			// Changed: 14.12.2026 — Also store awm_gen_file_path, awm_gen_file_sdc_list,
+			// and awm_gen_file_verilog_list. List local and remote paths are after #{...}.
 			// Date: 24.11.2026
 			// Stores the raw context plus local and remote paths for
 			// synthesis.sh_path_file and synthesis.awm_log_path_file.
@@ -42,13 +44,31 @@ namespace AL_Sim
 				const QString& shRemotePathFileName,
 				const QString& awmLogContext,
 				const QString& awmLogLocalPathFileName,
-				const QString& awmLogRemotePathFileName)
+				const QString& awmLogRemotePathFileName,
+				const QString& awmGenFilePathContext,
+				const QString& awmGenFilePathLocal,
+				const QString& awmGenFilePathRemote,
+				const QString& awmGenFileSdcListContext,
+				const QString& awmGenFileSdcListLocal,
+				const QString& awmGenFileSdcListRemote,
+				const QString& awmGenFileVerilogListContext,
+				const QString& awmGenFileVerilogListLocal,
+				const QString& awmGenFileVerilogListRemote)
 				: _ShContext(shContext)
 				, _ShLocalPathFileName(shLocalPathFileName)
 				, _ShRemotePathFileName(shRemotePathFileName)
 				, _AwmLogContext(awmLogContext)
 				, _AwmLogLocalPathFileName(awmLogLocalPathFileName)
 				, _AwmLogRemotePathFileName(awmLogRemotePathFileName)
+				, _AwmGenFilePathContext(awmGenFilePathContext)
+				, _AwmGenFilePathLocal(awmGenFilePathLocal)
+				, _AwmGenFilePathRemote(awmGenFilePathRemote)
+				, _AwmGenFileSdcListContext(awmGenFileSdcListContext)
+				, _AwmGenFileSdcListLocalPathFileName(awmGenFileSdcListLocal)
+				, _AwmGenFileSdcListRemotePathFileName(awmGenFileSdcListRemote)
+				, _AwmGenFileVerilogListContext(awmGenFileVerilogListContext)
+				, _AwmGenFileVerilogListLocalPathFileName(awmGenFileVerilogListLocal)
+				, _AwmGenFileVerilogListRemotePathFileName(awmGenFileVerilogListRemote)
 			{
 			}
 
@@ -120,6 +140,96 @@ namespace AL_Sim
 			QString Synthesis::GetAwmLogRemotePathFileName() const
 			{
 				return Local::RemoteOrLocal(_AwmLogLocalPathFileName, _AwmLogRemotePathFileName);
+			}
+
+			//-----
+			// Function: Synthesis::GetAwmGenFilePathContext()
+			// Date: 14.12.2026
+			// Returns the raw synthesis.awm_gen_file_path value. ${REPO_*} stays.
+			//-----
+			QString Synthesis::GetAwmGenFilePathContext() const
+			{
+				return _AwmGenFilePathContext;
+			}
+
+			//-----
+			// Function: Synthesis::GetAwmGenFilePathLocal()
+			// Date: 14.12.2026
+			// Returns the local generated-file directory.
+			//-----
+			QString Synthesis::GetAwmGenFilePathLocal() const
+			{
+				return _AwmGenFilePathLocal;
+			}
+
+			//-----
+			// Function: Synthesis::GetAwmGenFilePathRemote()
+			// Date: 14.12.2026
+			// Returns the remote generated-file directory. Linux returns the local directory.
+			//-----
+			QString Synthesis::GetAwmGenFilePathRemote() const
+			{
+				return Local::RemoteOrLocal(_AwmGenFilePathLocal, _AwmGenFilePathRemote);
+			}
+
+			//-----
+			// Function: Synthesis::GetAwmGenFileSdcListContext()
+			// Date: 14.12.2026
+			// Returns the raw synthesis.awm_gen_file_sdc_list value. #{...} stays.
+			//-----
+			QString Synthesis::GetAwmGenFileSdcListContext() const
+			{
+				return _AwmGenFileSdcListContext;
+			}
+
+			//-----
+			// Function: Synthesis::GetAwmGenFileSdcListLocalPathFileName()
+			// Date: 14.12.2026
+			// Returns the local SDC file-list path after #{...} expansion.
+			//-----
+			QString Synthesis::GetAwmGenFileSdcListLocalPathFileName() const
+			{
+				return _AwmGenFileSdcListLocalPathFileName;
+			}
+
+			//-----
+			// Function: Synthesis::GetAwmGenFileSdcListRemotePathFileName()
+			// Date: 14.12.2026
+			// Returns the remote SDC file-list path. Linux returns the local path.
+			//-----
+			QString Synthesis::GetAwmGenFileSdcListRemotePathFileName() const
+			{
+				return Local::RemoteOrLocal(_AwmGenFileSdcListLocalPathFileName, _AwmGenFileSdcListRemotePathFileName);
+			}
+
+			//-----
+			// Function: Synthesis::GetAwmGenFileVerilogListContext()
+			// Date: 14.12.2026
+			// Returns the raw synthesis.awm_gen_file_verilog_list value. #{...} stays.
+			//-----
+			QString Synthesis::GetAwmGenFileVerilogListContext() const
+			{
+				return _AwmGenFileVerilogListContext;
+			}
+
+			//-----
+			// Function: Synthesis::GetAwmGenFileVerilogListLocalPathFileName()
+			// Date: 14.12.2026
+			// Returns the local Verilog file-list path after #{...} expansion.
+			//-----
+			QString Synthesis::GetAwmGenFileVerilogListLocalPathFileName() const
+			{
+				return _AwmGenFileVerilogListLocalPathFileName;
+			}
+
+			//-----
+			// Function: Synthesis::GetAwmGenFileVerilogListRemotePathFileName()
+			// Date: 14.12.2026
+			// Returns the remote Verilog file-list path. Linux returns the local path.
+			//-----
+			QString Synthesis::GetAwmGenFileVerilogListRemotePathFileName() const
+			{
+				return Local::RemoteOrLocal(_AwmGenFileVerilogListLocalPathFileName, _AwmGenFileVerilogListRemotePathFileName);
 			}
 
 		}; // end of 'namespace Item'

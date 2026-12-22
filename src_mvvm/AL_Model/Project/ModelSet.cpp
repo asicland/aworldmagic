@@ -28,6 +28,8 @@ namespace AL_Model
 			, _ImplFiles(new Model::ProjectV1::ImplFiles(_RemoteFileSyncModel, parent))
 			, _ToolFiles(new Model::ProjectV1::ToolFiles(_RemoteFileSyncModel, parent))
 			, _DesignFiles(new Model::ProjectV1::DesignFiles(_RemoteFileSyncModel, parent))
+			// Added: 14.12.2026 — Inventory of files under the project flow directory.
+			, _FlowFiles(new Model::ProjectV1::FlowFiles(_RemoteFileSyncModel, parent))
 		{
 			// Changed: 27.11.2026 — File upload reads the tool-server address after both models exist.
 			_RemoteFileSyncModel->SetToolServerModel(_SimulationToolServerModel);
@@ -240,6 +242,17 @@ namespace AL_Model
 		{
 			Q_ASSERT(_DesignFiles);
 			return _DesignFiles;
+		}
+
+		//-----
+		// Function: ModelSet::FlowFilesModel()
+		// Date: 14.12.2026
+		// Returns the flow file inventory created in the constructor.
+		//-----
+		QSharedPointer<Model::ProjectV1::FlowFiles> ModelSet::FlowFilesModel()
+		{
+			Q_ASSERT(_FlowFiles);
+			return _FlowFiles;
 		}
 
 	} //end of 'namespace Project'

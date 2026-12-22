@@ -1,6 +1,6 @@
 #include <AL_ViewModel/BuildOptions.h>
 
-#include <AL_ViewModel/TextArea/DesignerCommand/SubClass/IPXAct/IPXActCurDesignContext.h>
+#include <AL_ViewModel/TextArea/DesignerCommand/SubClass/CurDesign/Context.h>
 #include <UI/DrawingBoard/DrawingBoard.h>
 #include <UI/Common/DesignWidget.h>
 #include <UI/Editor/ComponentEditorEx/ComponentEditorByProjectDesign.h>
@@ -12,16 +12,17 @@ namespace AL_ViewModel
     {
         namespace DesignerCommand
         {
-            namespace IPXActCommand
+            namespace CurDesign
             {
                 namespace
                 {
+                    // Changed: 17.12.2026 — Log prefix is CurDesign after the command moved off ipxact.
                     QWidget* ResolveFocusedDesignTabWidget(
                         const QSharedPointer<AL_Interface::ModelMain>& modelMain,
                         QString& errorText)
                     {
                         if (!modelMain || modelMain->ModelWindow().isNull()) {
-                            errorText = QString("[ ERROR ] | IPXAct | curdesign | Model error.\n"
+                            errorText = QString("[ ERROR ] | CurDesign | Model error.\n"
                                 "    : ModelWindow is not available.\n"
                                 "    : Register the main window before using curdesign commands.");
                             return nullptr;
@@ -29,13 +30,13 @@ namespace AL_ViewModel
 
                         AL_UI::DrawingBoard* designTab = modelMain->ModelWindow()->ActiveDesignTab();
                         if (!designTab) {
-                            errorText = QString("[ ERROR ] | IPXAct | curdesign | DesignTab error.\n"
+                            errorText = QString("[ ERROR ] | CurDesign | DesignTab error.\n"
                                 "    : DesignTab is not available.");
                             return nullptr;
                         }
 
                         if (designTab->count() <= 0 || designTab->currentIndex() < 0) {
-                            errorText = QString("[ ERROR ] | IPXAct | curdesign | Tab error.\n"
+                            errorText = QString("[ ERROR ] | CurDesign | Tab error.\n"
                                 "    : No focused tab in DesignTab.");
                             return nullptr;
                         }
@@ -46,7 +47,7 @@ namespace AL_ViewModel
                         }
 
                         if (!focused) {
-                            errorText = QString("[ ERROR ] | IPXAct | curdesign | Tab error.\n"
+                            errorText = QString("[ ERROR ] | CurDesign | Tab error.\n"
                                 "    : No focused tab in DesignTab.");
                         }
 
@@ -88,6 +89,10 @@ namespace AL_ViewModel
                     }
                 }
 
+                //-----
+                // Function: ResolveCurDesignVlnvs()
+                // Changed: 17.12.2026 — Called by the top-level curdesign command. Log prefix is CurDesign.
+                //-----
                 bool ResolveCurDesignVlnvs(
                     const QSharedPointer<AL_Interface::ModelMain>& modelMain,
                     CurDesignVlnvPair& out,
@@ -110,7 +115,7 @@ namespace AL_ViewModel
                         out.ComponentVlnv = editor->getDocumentVLNV();
 
                         if (!modelMain->ModelProject()) {
-                            errorText = QString("[ ERROR ] | IPXAct | curdesign | Model error.\n"
+                            errorText = QString("[ ERROR ] | CurDesign | Model error.\n"
                                 "    : ModelProject is not available.");
                             return false;
                         }
@@ -118,7 +123,7 @@ namespace AL_ViewModel
                         const QSharedPointer<AL_KactusAPI::ProjectDesignHandler> projectDesignHandler =
                             modelMain->ModelProject()->GetProjectDesignHandler();
                         if (!ResolveDesignVlnvFromComponentEditor(editor, projectDesignHandler, out.DesignVlnv)) {
-                            errorText = QString("[ ERROR ] | IPXAct | curdesign | Design configuration error.\n"
+                            errorText = QString("[ ERROR ] | CurDesign | Design configuration error.\n"
                                 "    : The focused ComponentEditor has no view with a resolvable design configuration.");
                             return false;
                         }
@@ -126,7 +131,7 @@ namespace AL_ViewModel
                         return true;
                     }
 
-                    errorText = QString("[ ERROR ] | IPXAct | curdesign | Tab type error.\n"
+                    errorText = QString("[ ERROR ] | CurDesign | Tab type error.\n"
                         "    : The focused tab must be a DesignWidget (design diagram) or ComponentEditor (component editor).\n"
                         "    : ComponentEditorEx, text editors, and other tab types are not supported.");
                     return false;

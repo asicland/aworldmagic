@@ -145,11 +145,13 @@ namespace AL_UI2
     private slots:
         /*!
          * Apply the filter sent by MetroFilterBar.
+         * Changed: 17.12.2026 — filterGroup is the selected combo text. This list still matches names.
          * Added: 16.11.2026
          *
-         * @param [in] filterText Typed text. Empty shows every row.
+         * @param [in] filterGroup Selected combo text. This dialog's only group is Name.
+         * @param [in] filterText  Typed text. Empty shows every row.
          */
-        void slotFilterStringSent(QString const& filterText);
+        void slotFilterStringSent(QString const& filterGroup, QString const& filterText);
     };
 
 }

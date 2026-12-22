@@ -5,7 +5,6 @@
 #include <AL_ViewModel/TextArea/DesignerCommand/SubClass/IPXAct/IPXAct.h>
 
 #include <AL_ViewModel/TextArea/DesignerCommand/SubClass/IPXAct/IPXActFList.h>
-#include <AL_ViewModel/TextArea/DesignerCommand/SubClass/IPXAct/IPXActCurDesign.h>
 
 namespace AL_ViewModel
 {
@@ -20,6 +19,10 @@ namespace AL_ViewModel
                 _ModelMain = modelMain;
             }
 
+            //-----
+            // Function: IPXAct::Help()
+            // Changed: 17.12.2026 — Drop curdesign. It is the top-level curdesign command.
+            //-----
             QString IPXAct::Help()
             {
                 // Changed: 17.09.2026 — Linux-style Usage help.
@@ -27,12 +30,15 @@ namespace AL_ViewModel
                 return QStringLiteral(
                     "Usage:\n"
                     "  ipxact flist\n"
-                    "  ipxact curdesign ...\n"
                     "\n"
                     "IP-XACT related command set.\n"
                     "Type \"help ipxact SUBCOMMAND\" for details.\n");
             }
 
+            //-----
+            // Function: IPXAct::CmdProc()
+            // Changed: 17.12.2026 — curdesign is no longer dispatched. Tell the caller to use curdesign.
+            //-----
             QSharedPointer<ResponseR> IPXAct::CmdProc(int argc, const char* argv[])
             {
                 QSharedPointer<ResponseR> resR;
@@ -61,35 +67,11 @@ namespace AL_ViewModel
                             }
                             else if (subCommandType == "curdesign")
                             {
-                                QSharedPointer<IPXActCommand::IPXActCurDesign> cmd = QSharedPointer<IPXActCommand::IPXActCurDesign>::create(_TCL_Interp, _ModelMain);
-                                // Changed: 05.10.2026 — "help ipxact curdesign <nested>" reaches the nested help branch.
-                                // Nested topic after curdesign, empty when help stops at curdesign. Added: 05.10.2026
-                                const QString nestedName = (argc >= 4) ? QString::fromUtf8(argv[3]) : QString();
-                                if (nestedName == QStringLiteral("adhoc_connection") || nestedName == QStringLiteral("bus_connection"))
-                                {
-                                    // argv storage for curdesign Execute; pointers stay valid for the call. Added: 05.10.2026
-                                    const QByteArray commandName = QByteArrayLiteral("ipxact");
-                                    const QByteArray curdesignName = QByteArrayLiteral("curdesign");
-                                    const QByteArray helpVerb = QByteArrayLiteral("help");
-                                    QVector<const char*> nestedArgv;
-                                    nestedArgv.reserve(argc);
-                                    nestedArgv.append(commandName.constData());
-                                    nestedArgv.append(curdesignName.constData());
-                                    for (int index = 3; index < argc; ++index)
-                                    {
-                                        nestedArgv.append(argv[index]);
-                                    }
-                                    nestedArgv.append(helpVerb.constData());
-                                    // Changed: 05.10.2026 — data() is const char**; constData() is const char* const* and does not match Execute.
-                                    const QPair<int, QString> nested = cmd->Execute(static_cast<int>(nestedArgv.size()), nestedArgv.data());
-                                    resultValue = nested.first;
-                                    resultText = nested.second;
-                                }
-                                else
-                                {
-                                    resultValue = TCL_OK;
-                                    resultText = cmd->Help();
-                                }
+                                // Changed: 17.12.2026 — curdesign moved to the top-level command.
+                                resultValue = TCL_ERROR;
+                                resultText = QString("[ ERROR ] | IPXAct | Command error.\n"
+                                    "    : curdesign is a top-level command.\n"
+                                    "    : Type \"help curdesign\" or \"? curdesign\" to get command information.");
                             }
                             else
                             {
@@ -114,10 +96,11 @@ namespace AL_ViewModel
                     }
                     else if (commandType == "curdesign")
                     {
-                        QSharedPointer<IPXActCommand::IPXActCurDesign> cmd = QSharedPointer<IPXActCommand::IPXActCurDesign>::create(_TCL_Interp, _ModelMain);
-                        _Result = cmd->Execute(argc, argv);
-                        resultValue = _Result.first;
-                        resultText = _Result.second;
+                        // Changed: 17.12.2026 — curdesign moved to the top-level command.
+                        resultValue = TCL_ERROR;
+                        resultText = QString("[ ERROR ] | IPXAct | Command error.\n"
+                            "    : curdesign is a top-level command.\n"
+                            "    : Type \"curdesign ...\" or \"help curdesign\".");
                     }
                     else
                     {

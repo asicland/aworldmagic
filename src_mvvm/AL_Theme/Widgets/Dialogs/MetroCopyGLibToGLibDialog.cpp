@@ -2,6 +2,7 @@
 #include <AL_Theme/Widgets/Dialogs/MetroCopyGLibToGLibDialog.h>
 #include <AL_Theme/Widgets/Dialogs/MetroWidgetDialog.h>
 #include <AL_Theme/Widgets/MetroLineEdit.h>
+#include <AL_Theme/Widgets/VlnvFieldSuggestions.h>
 
 namespace
 {
@@ -63,15 +64,14 @@ MetroCopyGLibToGLibDialog::MetroCopyGLibToGLibDialog(
 // Date: 13.09.2026
 // Modal MetroWidgetDialog host; copies dest fields before the window is deleted.
 // Changed: 13.09.2026 — Drop copyInternalBuses out-parameter and bus checkbox.
+// Changed: 17.12.2026 — Dest autocomplete documents replace three flat string lists.
 //-----
 bool MetroCopyGLibToGLibDialog::Exec(
     QWidget* owner,
     QString const& title,
     Fields const& src,
     std::function<bool(QString const&, QString const&, QString const&, QString const&)> destExists,
-    QStringList const& vendorSuggestions,
-    QStringList const& librarySuggestions,
-    QStringList const& nameSuggestions,
+    QList<VlnvFieldDocument> const& documents,
     Fields* dest)
 {
     MetroDialogSettings settings;
@@ -83,7 +83,7 @@ bool MetroCopyGLibToGLibDialog::Exec(
 
     auto* dialog = new MetroCopyGLibToGLibDialog(
         nullptr, title, settings, src, destExists);
-    dialog->SetSuggestionLists(vendorSuggestions, librarySuggestions, nameSuggestions);
+    dialog->SetDocuments(documents);
 
     auto* window = new MetroWidgetDialog(owner);
     window->SetShrinkToHintOnCenter(false);
@@ -105,25 +105,19 @@ bool MetroCopyGLibToGLibDialog::Exec(
 }
 
 //-----
-// Function: MetroCopyGLibToGLibDialog::SetSuggestionLists()
+// Function: MetroCopyGLibToGLibDialog::SetDocuments()
 // Date: 13.09.2026
-// Dest Vendor/Library/Name autocomplete from Global Library VLNVs.
+// Changed: 17.12.2026 — Cascading dest suggestions replace three flat lists.
 //-----
-void MetroCopyGLibToGLibDialog::SetSuggestionLists(
-    QStringList const& vendorSuggestions,
-    QStringList const& librarySuggestions,
-    QStringList const& nameSuggestions)
+void MetroCopyGLibToGLibDialog::SetDocuments(QList<VlnvFieldDocument> const& documents)
 {
     if (_DestVendor == nullptr || _DestLibrary == nullptr || _DestName == nullptr)
     {
         return;
     }
-    _DestVendor->EnableAutocomplete(true);
-    _DestLibrary->EnableAutocomplete(true);
-    _DestName->EnableAutocomplete(true);
-    _DestVendor->SetSuggestionDatabase(vendorSuggestions);
-    _DestLibrary->SetSuggestionDatabase(librarySuggestions);
-    _DestName->SetSuggestionDatabase(nameSuggestions);
+    auto* suggestions = new VlnvFieldSuggestions(this);
+    suggestions->SetDocuments(documents);
+    suggestions->Bind(_DestVendor, _DestLibrary, _DestName, _DestVersion);
 }
 
 void MetroCopyGLibToGLibDialog::showEvent(QShowEvent* event)

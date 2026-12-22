@@ -175,6 +175,7 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_impl.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_sim.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_tool.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_flow.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Props\RepoMacroPathResolve.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Synopsys\Verdi\HierarchyNode.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Comm\Synopsys\Verdi\HierarchyTree.cpp" />
@@ -265,6 +266,7 @@
     <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_impl.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_sim.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_tool.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Default_flow.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\Project\Define.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Props\RepoMacroPathResolve.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Comm\Validation\Project\Create.h" />

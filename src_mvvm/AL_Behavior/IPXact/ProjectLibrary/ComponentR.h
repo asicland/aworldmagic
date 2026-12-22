@@ -23,7 +23,8 @@ namespace AL_Behavior
 
             public:
                 QList<QSharedPointer<AL_IPXACTModels::File const>> GetAllFileList() override final;
-                QStringList GetAllVerilogPathFileList(bool isRemote) override final;
+                // Changed: 14.12.2026 — resolveRepoMacros false keeps file->name() and dependency text.
+                QStringList GetAllVerilogPathFileList(bool isRemote, bool resolveRepoMacros = true) override final;
             };
 
         } // end of 'namespace ProjectLibrary'

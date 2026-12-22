@@ -2,8 +2,8 @@
 #include <AL_ViewModel/TextArea/DesignerCommand/ArgParse.h>
 #include <AL_ViewModel/TextArea/DesignerCommand/BaseTa.h>
 
-#include <AL_ViewModel/TextArea/DesignerCommand/SubClass/IPXAct/IPXActCurDesign_adhoc_connection.h>
-#include <AL_ViewModel/TextArea/DesignerCommand/SubClass/IPXAct/IPXActCurDesignContext.h>
+#include <AL_ViewModel/TextArea/DesignerCommand/SubClass/CurDesign/AdHocConnection.h>
+#include <AL_ViewModel/TextArea/DesignerCommand/SubClass/CurDesign/Context.h>
 
 #include <AL_Behavior/Factory.h>
 
@@ -17,7 +17,7 @@ namespace AL_ViewModel
     {
         namespace DesignerCommand
         {
-            namespace IPXActCommand
+            namespace CurDesign
             {
                 namespace
                 {
@@ -28,7 +28,7 @@ namespace AL_ViewModel
                         if (!modelMain || !modelMain->ModelProject()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection show all | Model error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection show all | Model error.\n"
                                     "    : ModelProject is not available.")
                             };
                         }
@@ -38,7 +38,7 @@ namespace AL_ViewModel
                         if (!projectDesignHandler) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection show all | Model error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection show all | Model error.\n"
                                     "    : Project design handler is not available.")
                             };
                         }
@@ -46,7 +46,7 @@ namespace AL_ViewModel
                         if (!designVlnv.isValid()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection show all | VLNV error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection show all | VLNV error.\n"
                                     "    : Design VLNV is not valid.")
                             };
                         }
@@ -59,12 +59,12 @@ namespace AL_ViewModel
                         if (lines.isEmpty()) {
                             return {
                                 TCL_OK,
-                                QString("[ INFO ] | IPXAct | curdesign adhoc_connection show all\n"
+                                QString("[ INFO ] | CurDesign | adhoc_connection show all\n"
                                     "    (no ad hoc connections)")
                             };
                         }
 
-                        QString resultText = QString("[ INFO ] | IPXAct | curdesign adhoc_connection show all\n");
+                        QString resultText = QString("[ INFO ] | CurDesign | adhoc_connection show all\n");
                         for (const QString& line : lines) {
                             resultText += QStringLiteral("    %1\n").arg(line);
                         }
@@ -122,7 +122,7 @@ namespace AL_ViewModel
                             out.ComponentInstance = token;
                             out.PortRef.clear();
                             if (out.ComponentInstance.isEmpty()) {
-                                errorText = QString("[ ERROR ] | IPXAct | curdesign adhoc_connection show | Argument error.\n"
+                                errorText = QString("[ ERROR ] | CurDesign | adhoc_connection show | Argument error.\n"
                                     "    : Component instance or compInst/port must not be empty.");
                                 return false;
                             }
@@ -132,7 +132,7 @@ namespace AL_ViewModel
                         out.ComponentInstance = token.left(slashIndex);
                         out.PortRef = token.mid(slashIndex + 1);
                         if (out.ComponentInstance.isEmpty() || out.PortRef.isEmpty()) {
-                            errorText = QString("[ ERROR ] | IPXAct | curdesign adhoc_connection show | Argument error.\n"
+                            errorText = QString("[ ERROR ] | CurDesign | adhoc_connection show | Argument error.\n"
                                 "    : Invalid compInst/port format: \"%1\" (expected <compInst> or <compInst>/<port>).")
                                 .arg(token);
                             return false;
@@ -150,7 +150,7 @@ namespace AL_ViewModel
                         if (!modelMain || !modelMain->ModelProject()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection show | Model error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection show | Model error.\n"
                                     "    : ModelProject is not available.")
                             };
                         }
@@ -159,7 +159,7 @@ namespace AL_ViewModel
                         if (!outProjectDesignHandler) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection show | Model error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection show | Model error.\n"
                                     "    : Project design handler is not available.")
                             };
                         }
@@ -167,7 +167,7 @@ namespace AL_ViewModel
                         if (!designVlnv.isValid()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection show | VLNV error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection show | VLNV error.\n"
                                     "    : Design VLNV is not valid.")
                             };
                         }
@@ -178,7 +178,7 @@ namespace AL_ViewModel
                         if (!outDesign) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection show | Design error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection show | Design error.\n"
                                     "    : Could not load design model for %1.")
                                     .arg(designVlnv.toDisplayString())
                             };
@@ -194,7 +194,7 @@ namespace AL_ViewModel
                         if (!design->findComponentInstance(componentInstance)) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection show | Instance error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection show | Instance error.\n"
                                     "    : Component instance not found: \"%1\".")
                                     .arg(componentInstance)
                             };
@@ -211,13 +211,13 @@ namespace AL_ViewModel
                         if (lines.isEmpty()) {
                             return {
                                 TCL_OK,
-                                QString("[ INFO ] | IPXAct | curdesign adhoc_connection show %1\n"
+                                QString("[ INFO ] | CurDesign | adhoc_connection show %1\n"
                                     "    %2")
                                     .arg(commandSummary, emptyMessage)
                             };
                         }
 
-                        QString resultText = QString("[ INFO ] | IPXAct | curdesign adhoc_connection show %1\n")
+                        QString resultText = QString("[ INFO ] | CurDesign | adhoc_connection show %1\n")
                             .arg(commandSummary);
                         for (const QString& line : lines) {
                             resultText += QStringLiteral("    %1\n").arg(line);
@@ -282,7 +282,7 @@ namespace AL_ViewModel
                                     }
                                     else {
                                         QString resultText = QString(
-                                            "[ INFO ] | IPXAct | curdesign adhoc_connection show %1\n"
+                                            "[ INFO ] | CurDesign | adhoc_connection show %1\n"
                                             "    bus interface: %2\n"
                                             "    physical ports (%3): %4\n")
                                             .arg(target0Resolved.DisplayToken)
@@ -330,7 +330,7 @@ namespace AL_ViewModel
                         if (target0Resolved.IsBus() || target1Resolved.IsBus()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection show | Argument error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection show | Argument error.\n"
                                     "    : Two-argument show does not support bus interface suffix.\n"
                                     "    : Use \"show <compInst>/<bus>\" for one bus, or \"show <compInst>/<port0> <compInst>/<port1>\" for two ports.")
                             };
@@ -341,7 +341,7 @@ namespace AL_ViewModel
                         if (target0HasPort != target1HasPort) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection show | Argument error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection show | Argument error.\n"
                                     "    : Both arguments must use the same form (compInst or compInst/port).\n"
                                     "    : Got \"%1\" and \"%2\".")
                                     .arg(target0Resolved.DisplayToken, target1Resolved.DisplayToken)
@@ -365,7 +365,7 @@ namespace AL_ViewModel
                             if (target0Resolved.ComponentInstance == target1Resolved.ComponentInstance) {
                                 return {
                                     TCL_ERROR,
-                                    QString("[ ERROR ] | IPXAct | curdesign adhoc_connection show | Argument error.\n"
+                                    QString("[ ERROR ] | CurDesign | adhoc_connection show | Argument error.\n"
                                         "    : Component instances must be different (got \"%1\" for both).")
                                         .arg(target0Resolved.ComponentInstance)
                                 };
@@ -390,14 +390,14 @@ namespace AL_ViewModel
                         if (deletedNames.isEmpty()) {
                             return {
                                 TCL_OK,
-                                QString("[ INFO ] | IPXAct | curdesign adhoc_connection delete %1\n"
+                                QString("[ INFO ] | CurDesign | adhoc_connection delete %1\n"
                                     "    %2\n"
                                     "    saved design: %3")
                                     .arg(commandSummary, emptyMessage, designVlnv.toDisplayString())
                             };
                         }
 
-                        QString resultText = QString("[ INFO ] | IPXAct | curdesign adhoc_connection delete %1\n"
+                        QString resultText = QString("[ INFO ] | CurDesign | adhoc_connection delete %1\n"
                             "    deleted: %2 ad hoc connection(s)\n")
                             .arg(commandSummary)
                             .arg(deletedNames.size());
@@ -417,7 +417,7 @@ namespace AL_ViewModel
                         if (!target.HasPort()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection delete | Argument error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection delete | Argument error.\n"
                                     "    : Argument must use compInst/port form.\n"
                                     "    : Got \"%1\".")
                                     .arg(target.DisplayToken)
@@ -485,7 +485,7 @@ namespace AL_ViewModel
                                     changedAdHocVisiblePorts)) {
                                 return {
                                     TCL_ERROR,
-                                    QString("[ ERROR ] | IPXAct | curdesign adhoc_connection delete | Save error.\n"
+                                    QString("[ ERROR ] | CurDesign | adhoc_connection delete | Save error.\n"
                                         "    : Failed to update component port adHocVisible flags for bus interface \"%1\".")
                                         .arg(targetResolved.PortRef)
                                 };
@@ -499,7 +499,7 @@ namespace AL_ViewModel
                         if (!projectDesignHandler->writeModelToFile(design)) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection delete | Save error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection delete | Save error.\n"
                                     "    : writeModelToFile failed for design %1.")
                                     .arg(designVlnv.toDisplayString())
                             };
@@ -515,12 +515,12 @@ namespace AL_ViewModel
 
                         QString resultText;
                         if (deletedNames.isEmpty()) {
-                            resultText = QString("[ INFO ] | IPXAct | curdesign adhoc_connection delete %1\n"
+                            resultText = QString("[ INFO ] | CurDesign | adhoc_connection delete %1\n"
                                 "    %2\n")
                                 .arg(targetResolved.DisplayToken, emptyMessage);
                         }
                         else {
-                            resultText = QString("[ INFO ] | IPXAct | curdesign adhoc_connection delete %1\n"
+                            resultText = QString("[ INFO ] | CurDesign | adhoc_connection delete %1\n"
                                 "    deleted: %2 ad hoc connection(s)\n")
                                 .arg(targetResolved.DisplayToken)
                                 .arg(deletedNames.size());
@@ -552,7 +552,7 @@ namespace AL_ViewModel
                         if (!target0.HasPort() || !target1.HasPort()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection delete | Argument error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection delete | Argument error.\n"
                                     "    : Both arguments must use compInst/port form.\n"
                                     "    : Got \"%1\" and \"%2\".")
                                     .arg(target0.DisplayToken, target1.DisplayToken)
@@ -596,7 +596,7 @@ namespace AL_ViewModel
                         if (!projectDesignHandler->writeModelToFile(design)) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection delete | Save error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection delete | Save error.\n"
                                     "    : writeModelToFile failed for design %1.")
                                     .arg(designVlnv.toDisplayString())
                             };
@@ -662,7 +662,7 @@ namespace AL_ViewModel
                         if (hasShort && hasLong
                             && shortToken.compare(longToken, Qt::CaseSensitive) != 0) {
                             errorText = QString(
-                                "[ ERROR ] | IPXAct | curdesign adhoc_connection | Argument error.\n"
+                                "[ ERROR ] | CurDesign | adhoc_connection | Argument error.\n"
                                 "    : Conflicting -%1= and -%2= values.")
                                 .arg(shortKey, longKey);
                             return false;
@@ -681,7 +681,7 @@ namespace AL_ViewModel
                         if (!modelMain || !modelMain->ModelProject()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Model error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Model error.\n"
                                     "    : ModelProject is not available.")
                             };
                         }
@@ -691,7 +691,7 @@ namespace AL_ViewModel
                         if (!projectDesignHandler) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Model error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Model error.\n"
                                     "    : Project design handler is not available.")
                             };
                         }
@@ -699,7 +699,7 @@ namespace AL_ViewModel
                         if (!designVlnv.isValid()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | VLNV error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | VLNV error.\n"
                                     "    : Design VLNV is not valid.")
                             };
                         }
@@ -707,7 +707,7 @@ namespace AL_ViewModel
                         if (connectionName.isEmpty()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Argument error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Argument error.\n"
                                     "    : Connection name (connRef) must not be empty.")
                             };
                         }
@@ -719,7 +719,7 @@ namespace AL_ViewModel
                         if (!design) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Design error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Design error.\n"
                                     "    : Could not load writable design model for %1.")
                                     .arg(designVlnv.toDisplayString())
                             };
@@ -734,7 +734,7 @@ namespace AL_ViewModel
                         if (!designBehavior->SetAdHocConnectionRouteOffPage(connectionName, offPage)) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Connection error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Connection error.\n"
                                     "    : No ad hoc connection named \"%1\" in the focused design.")
                                     .arg(connectionName)
                             };
@@ -743,14 +743,14 @@ namespace AL_ViewModel
                         if (!projectDesignHandler->writeModelToFile(design)) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Save error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Save error.\n"
                                     "    : writeModelToFile failed for design %1.")
                                     .arg(designVlnv.toDisplayString())
                             };
                         }
 
                         const QString offPageText = offPage ? QStringLiteral("true") : QStringLiteral("false");
-                        const QString resultText = QString("[ INFO ] | IPXAct | curdesign adhoc_connection route offpage %1 %2\n"
+                        const QString resultText = QString("[ INFO ] | CurDesign | adhoc_connection route offpage %1 %2\n"
                             "    connRef: %2\n"
                             "    offPage: %1\n"
                             "    saved design: %3")
@@ -767,7 +767,7 @@ namespace AL_ViewModel
                         if (!modelMain || !modelMain->ModelProject()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Model error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Model error.\n"
                                     "    : ModelProject is not available.")
                             };
                         }
@@ -777,7 +777,7 @@ namespace AL_ViewModel
                         if (!projectDesignHandler) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Model error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Model error.\n"
                                     "    : Project design handler is not available.")
                             };
                         }
@@ -785,7 +785,7 @@ namespace AL_ViewModel
                         if (!designVlnv.isValid()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | VLNV error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | VLNV error.\n"
                                     "    : Design VLNV is not valid.")
                             };
                         }
@@ -797,7 +797,7 @@ namespace AL_ViewModel
                         if (!design) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Design error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Design error.\n"
                                     "    : Could not load writable design model for %1.")
                                     .arg(designVlnv.toDisplayString())
                             };
@@ -814,7 +814,7 @@ namespace AL_ViewModel
                         if (!projectDesignHandler->writeModelToFile(design)) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Save error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Save error.\n"
                                     "    : writeModelToFile failed for design %1.")
                                     .arg(designVlnv.toDisplayString())
                             };
@@ -824,7 +824,7 @@ namespace AL_ViewModel
                         if (processedCount == 0) {
                             return {
                                 TCL_OK,
-                                QString("[ INFO ] | IPXAct | curdesign adhoc_connection route offpage %1 all\n"
+                                QString("[ INFO ] | CurDesign | adhoc_connection route offpage %1 all\n"
                                     "    (no ad hoc connections)\n"
                                     "    offPage: %1\n"
                                     "    saved design: %2")
@@ -832,7 +832,7 @@ namespace AL_ViewModel
                             };
                         }
 
-                        const QString resultText = QString("[ INFO ] | IPXAct | curdesign adhoc_connection route offpage %1 all\n"
+                        const QString resultText = QString("[ INFO ] | CurDesign | adhoc_connection route offpage %1 all\n"
                             "    processed: %2 ad hoc connection(s)\n"
                             "    offPage: %1\n"
                             "    saved design: %3")
@@ -851,7 +851,7 @@ namespace AL_ViewModel
                         if (!modelMain || !modelMain->ModelProject()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Model error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Model error.\n"
                                     "    : ModelProject is not available.")
                             };
                         }
@@ -861,7 +861,7 @@ namespace AL_ViewModel
                         if (!projectDesignHandler) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Model error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Model error.\n"
                                     "    : Project design handler is not available.")
                             };
                         }
@@ -869,7 +869,7 @@ namespace AL_ViewModel
                         if (!designVlnv.isValid()) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | VLNV error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | VLNV error.\n"
                                     "    : Design VLNV is not valid.")
                             };
                         }
@@ -881,7 +881,7 @@ namespace AL_ViewModel
                         if (!design) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Design error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Design error.\n"
                                     "    : Could not load writable design model for %1.")
                                     .arg(designVlnv.toDisplayString())
                             };
@@ -900,7 +900,7 @@ namespace AL_ViewModel
                         if (processedCount < 0) {
                             return {
                                 TCL_ERROR,
-                                QString("[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Save error.\n"
+                                QString("[ ERROR ] | CurDesign | adhoc_connection route offpage | Save error.\n"
                                     "    : Recursive offPage update or writeModelToFile failed.\n"
                                     "    : Some designs may already have been saved.")
                             };
@@ -910,7 +910,7 @@ namespace AL_ViewModel
                         if (processedCount == 0) {
                             return {
                                 TCL_OK,
-                                QString("[ INFO ] | IPXAct | curdesign adhoc_connection route offpage %1 all -recurse\n"
+                                QString("[ INFO ] | CurDesign | adhoc_connection route offpage %1 all -recurse\n"
                                     "    (no ad hoc connections)\n"
                                     "    designs processed: %2\n"
                                     "    offPage: %1\n"
@@ -921,7 +921,7 @@ namespace AL_ViewModel
                             };
                         }
 
-                        const QString resultText = QString("[ INFO ] | IPXAct | curdesign adhoc_connection route offpage %1 all -recurse\n"
+                        const QString resultText = QString("[ INFO ] | CurDesign | adhoc_connection route offpage %1 all -recurse\n"
                             "    designs processed: %2\n"
                             "    ad hoc connections processed: %3\n"
                             "    offPage: %1\n"
@@ -935,11 +935,21 @@ namespace AL_ViewModel
                     }
                 }
 
-                IPXActCurDesign_adhoc_connection::IPXActCurDesign_adhoc_connection()
+                //-----
+                // Function: AdHocConnection::AdHocConnection()
+                // Date: 17.12.2026
+                // Leaves the model empty. The other constructor attaches it.
+                //-----
+                AdHocConnection::AdHocConnection()
                 {
                 }
 
-                IPXActCurDesign_adhoc_connection::IPXActCurDesign_adhoc_connection(
+                //-----
+                // Function: AdHocConnection::AdHocConnection()
+                // Date: 17.12.2026
+                // Stores the application model. The interpreter is unused.
+                //-----
+                AdHocConnection::AdHocConnection(
                     Tcl_Interp* tcl_Interp,
                     QSharedPointer<AL_Interface::ModelMain> modelMain) :
                     _ModelMain(modelMain)
@@ -947,92 +957,98 @@ namespace AL_ViewModel
                     Q_UNUSED(tcl_Interp)
                 }
 
-                QString IPXActCurDesign_adhoc_connection::Help()
+                //-----
+                // Function: AdHocConnection::Help()
+                // Changed: 17.12.2026 — Usage names the top-level curdesign command.
+                //-----
+                QString AdHocConnection::Help()
                 {
+                // Changed: 17.12.2026 — Usage names the top-level curdesign command.
                 // Changed: 05.10.2026 — Usage points at "help ipxact curdesign adhoc_connection" instead of "[help/?]".
                 // Changed: 17.09.2026 — Linux-style Usage help.
 
                     return QStringLiteral(
                         "Usage:\n"
-                        "  help ipxact curdesign adhoc_connection\n"
-                        "  ipxact curdesign adhoc_connection show all\n"
-                        "  ipxact curdesign adhoc_connection show <compInst>\n"
-                        "  ipxact curdesign adhoc_connection show <compInst0> <compInst1>\n"
-                        "  ipxact curdesign adhoc_connection show <compInst>/<port>\n"
-                        "  ipxact curdesign adhoc_connection show <compInst>/<bus>\n"
-                        "  ipxact curdesign adhoc_connection show <compInst0>/<port0> <compInst1>/<port1>\n"
-                        "  ipxact curdesign adhoc_connection delete <compInst>/<port>\n"
-                        "  ipxact curdesign adhoc_connection delete <compInst>/<bus>\n"
-                        "  ipxact curdesign adhoc_connection delete <compInst0>/<port0> <compInst1>/<port1>\n"
-                        "  ipxact curdesign adhoc_connection route offpage <true|false> <connectionName>\n"
-                        "  ipxact curdesign adhoc_connection route offpage <true|false> all\n"
-                        "  ipxact curdesign adhoc_connection route offpage <true|false> all -recurse\n"
+                        "  help curdesign adhoc_connection\n"
+                        "  curdesign adhoc_connection show all\n"
+                        "  curdesign adhoc_connection show <compInst>\n"
+                        "  curdesign adhoc_connection show <compInst0> <compInst1>\n"
+                        "  curdesign adhoc_connection show <compInst>/<port>\n"
+                        "  curdesign adhoc_connection show <compInst>/<bus>\n"
+                        "  curdesign adhoc_connection show <compInst0>/<port0> <compInst1>/<port1>\n"
+                        "  curdesign adhoc_connection delete <compInst>/<port>\n"
+                        "  curdesign adhoc_connection delete <compInst>/<bus>\n"
+                        "  curdesign adhoc_connection delete <compInst0>/<port0> <compInst1>/<port1>\n"
+                        "  curdesign adhoc_connection route offpage <true|false> <connectionName>\n"
+                        "  curdesign adhoc_connection route offpage <true|false> all\n"
+                        "  curdesign adhoc_connection route offpage <true|false> all -recurse\n"
                         "\n"
                         "List ad hoc connections in the current design.\n"
                         "\n"
                         "Commands:\n"
-                        "  - ipxact curdesign adhoc_connection show all\n"
+                        "  - curdesign adhoc_connection show all\n"
                         "  : Print all ipxact:adHocConnections in the focused design.\n"
                         "  : External: [name], external, componentRef/portRef, ...\n"
                         "  : Internal: [name], componentRef/portRef, ...\n"
-                        "  - ipxact curdesign adhoc_connection show <compInst>\n"
+                        "  - curdesign adhoc_connection show <compInst>\n"
                         "  : Print ad hoc connections that reference the component instance.\n"
-                        "  - ipxact curdesign adhoc_connection show <compInst0> <compInst1>\n"
+                        "  - curdesign adhoc_connection show <compInst0> <compInst1>\n"
                         "  : Print connections whose internal references include both instances.\n"
-                        "  : Example: ipxact curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3 u_bus\n"
-                        "  - ipxact curdesign adhoc_connection show <compInst>/<port>\n"
+                        "  : Example: curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3 u_bus\n"
+                        "  - curdesign adhoc_connection show <compInst>/<port>\n"
                         "  : Print connections that reference the physical port.\n"
-                        "  : Example: ipxact curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3/HADDRD\n"
-                        "  - ipxact curdesign adhoc_connection show <compInst>/<bus>\n"
+                        "  : Example: curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3/HADDRD\n"
+                        "  - curdesign adhoc_connection show <compInst>/<bus>\n"
                         "  : If the suffix is a bus interface name, expand portMaps to physical ports and print all related connections.\n"
                         "  : Bus interface name takes precedence over a physical port with the same name.\n"
-                        "  - ipxact curdesign adhoc_connection show <compInst0>/<port0> <compInst1>/<port1>\n"
+                        "  - curdesign adhoc_connection show <compInst0>/<port0> <compInst1>/<port1>\n"
                         "  : Print connections that reference both ports.\n"
-                        "  : Example: ipxact curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3/HADDRD u_bus/HADDR_m_cm3_data\n"
-                        "  - ipxact curdesign adhoc_connection delete <compInst>/<port>\n"
+                        "  : Example: curdesign adhoc_connection show u_CORTEXM3INTEGRATION_cm3/HADDRD u_bus/HADDR_m_cm3_data\n"
+                        "  - curdesign adhoc_connection delete <compInst>/<port>\n"
                         "  : Delete all ad hoc connections that reference the port; saves the design file.\n"
-                        "  : Example: ipxact curdesign adhoc_connection delete u_CORTEXM3INTEGRATION_cm3/HADDRD\n"
-                        "  - ipxact curdesign adhoc_connection delete <compInst>/<bus>\n"
+                        "  : Example: curdesign adhoc_connection delete u_CORTEXM3INTEGRATION_cm3/HADDRD\n"
+                        "  - curdesign adhoc_connection delete <compInst>/<bus>\n"
                         "  : If suffix is a bus interface name, expand portMaps to physical ports and delete all related ad hoc connections; saves the design file.\n"
                         "  : For all physical ports in the bus, force adHocVisible true -> false in component and save component model.\n"
                         "  : Bus interface name takes precedence over a physical port with the same name.\n"
-                        "  - ipxact curdesign adhoc_connection delete <compInst0>/<port0> <compInst1>/<port1>\n"
+                        "  - curdesign adhoc_connection delete <compInst0>/<port0> <compInst1>/<port1>\n"
                         "  : Delete ad hoc connections that reference both ports; saves the design file.\n"
-                        "  : Example: ipxact curdesign adhoc_connection delete u_CORTEXM3INTEGRATION_cm3/HADDRD u_bus/HADDR_m_cm3_data\n"
-                        "  - ipxact curdesign adhoc_connection route offpage <true|false> <connectionName>\n"
+                        "  : Example: curdesign adhoc_connection delete u_CORTEXM3INTEGRATION_cm3/HADDRD u_bus/HADDR_m_cm3_data\n"
+                        "  - curdesign adhoc_connection route offpage <true|false> <connectionName>\n"
                         "  : Set kactus2:route kactus2:offPage for one connRef (ipxact:name / wire name).\n"
-                        "  : Example: ipxact curdesign adhoc_connection route offpage true SWCLK_cm3\n"
-                        "  - ipxact curdesign adhoc_connection route offpage <true|false> all\n"
+                        "  : Example: curdesign adhoc_connection route offpage true SWCLK_cm3\n"
+                        "  - curdesign adhoc_connection route offpage <true|false> all\n"
                         "  : Set offPage for every ad hoc connection in the focused design; saves the file.\n"
-                        "  : Example: ipxact curdesign adhoc_connection route offpage true all\n"
-                        "  - ipxact curdesign adhoc_connection route offpage <true|false> all -recurse\n"
+                        "  : Example: curdesign adhoc_connection route offpage true all\n"
+                        "  - curdesign adhoc_connection route offpage <true|false> all -recurse\n"
                         "  : Same as all, plus nested hierarchical child designs (component with design view).\n"
-                        "  : Example: ipxact curdesign adhoc_connection route offpage true all -recurse\n"
+                        "  : Example: curdesign adhoc_connection route offpage true all -recurse\n"
                         "\n"
                         "Notes:\n"
                         "  - true/false must be specified explicitly.\n"
                         "  - \"all\" is reserved; use a connection name to target one connRef only.\n"
                         "  - -recurse applies only with \"all\".\n"
-                        "  - Requires a focused DesignWidget or ComponentEditor tab (see \"help ipxact curdesign\").\n");
+                        "  - Requires a focused DesignWidget or ComponentEditor tab (see \"help curdesign\").\n");
                 }
 
                 //-----
-                // Function: IPXActCurDesign_adhoc_connection::Execute()
+                // Function: AdHocConnection::Execute()
+                // Changed: 17.12.2026 — Top-level curdesign. Verb is argv[2]. Dash parse starts one index earlier.
                 // Changed: 17.09.2026 — Data args via ArgParse -key=value; verbs stay positional
                 // (show/delete/route offpage). Targets use -t0/-t1 (aliases -target0/-target1);
                 // route uses -offpage= / -conn= or -all= with optional -recurse=.
                 //-----
-                QPair<int, QString> IPXActCurDesign_adhoc_connection::Execute(int argc, const char* argv[])
+                QPair<int, QString> AdHocConnection::Execute(int argc, const char* argv[])
                 {
-                    if (argc >= 4) {
-                        const QString adhocSubCommand = QString::fromUtf8(argv[3]);
+                    if (argc >= 3) {
+                        const QString adhocSubCommand = QString::fromUtf8(argv[2]);
                         if (adhocSubCommand == QStringLiteral("help") || adhocSubCommand == QStringLiteral("?")) {
                             return { TCL_OK, Help() };
                         }
                     }
 
                     // Changed: 17.09.2026 — show: -all= or -t0=[-t1=] (target0/target1 aliases).
-                    if (argc >= 4 && QString::fromUtf8(argv[3]) == QStringLiteral("show")) {
+                    if (argc >= 3 && QString::fromUtf8(argv[2]) == QStringLiteral("show")) {
                         static QSet<QString> const allowedKeys = {
                             QStringLiteral("all"),
                             QStringLiteral("t0"),
@@ -1041,11 +1057,11 @@ namespace AL_ViewModel
                             QStringLiteral("target1"),
                         };
                         DashParseResult const dash =
-                            ArgParse::ParseDashKeyValues(argc, argv, 4, allowedKeys);
+                            ArgParse::ParseDashKeyValues(argc, argv, 3, allowedKeys);
                         if (!dash.Ok) {
                             return {
                                 TCL_ERROR,
-                                QStringLiteral("IPXAct | curdesign adhoc_connection show: %1")
+                                QStringLiteral("CurDesign | adhoc_connection show: %1")
                                     .arg(dash.Error)
                             };
                         }
@@ -1056,7 +1072,7 @@ namespace AL_ViewModel
                                 return {
                                     TCL_ERROR,
                                     QString(
-                                        "[ ERROR ] | IPXAct | curdesign adhoc_connection show | Argument error.\n"
+                                        "[ ERROR ] | CurDesign | adhoc_connection show | Argument error.\n"
                                         "    : -all= must be empty, true/1, or false/0 (got \"%1\").")
                                         .arg(dash.Values.value(QStringLiteral("all")))
                                 };
@@ -1088,7 +1104,7 @@ namespace AL_ViewModel
                                 return {
                                     TCL_ERROR,
                                     QString(
-                                        "[ ERROR ] | IPXAct | curdesign adhoc_connection show | Argument error.\n"
+                                        "[ ERROR ] | CurDesign | adhoc_connection show | Argument error.\n"
                                         "    : \"show -all\" accepts no target arguments.")
                                 };
                             }
@@ -1106,9 +1122,9 @@ namespace AL_ViewModel
                             return {
                                 TCL_ERROR,
                                 QString(
-                                    "[ ERROR ] | IPXAct | curdesign adhoc_connection show | Argument error.\n"
+                                    "[ ERROR ] | CurDesign | adhoc_connection show | Argument error.\n"
                                     "    : -all= or -t0= (alias -target0=) is required.\n"
-                                    "    : Type \"help ipxact curdesign adhoc_connection\" to get command information.")
+                                    "    : Type \"help curdesign adhoc_connection\" to get command information.")
                             };
                         }
 
@@ -1118,7 +1134,7 @@ namespace AL_ViewModel
                             return {
                                 TCL_ERROR,
                                 QString(
-                                    "[ ERROR ] | IPXAct | curdesign adhoc_connection show | Argument error.\n"
+                                    "[ ERROR ] | CurDesign | adhoc_connection show | Argument error.\n"
                                     "    : -t1= / -target1= value must not be empty.")
                             };
                         }
@@ -1150,7 +1166,7 @@ namespace AL_ViewModel
                     }
 
                     // Changed: 17.09.2026 — delete: -t0= required; optional -t1= (target aliases).
-                    if (argc >= 4 && QString::fromUtf8(argv[3]) == QStringLiteral("delete")) {
+                    if (argc >= 3 && QString::fromUtf8(argv[2]) == QStringLiteral("delete")) {
                         static QSet<QString> const allowedKeys = {
                             QStringLiteral("t0"),
                             QStringLiteral("t1"),
@@ -1158,11 +1174,11 @@ namespace AL_ViewModel
                             QStringLiteral("target1"),
                         };
                         DashParseResult const dash =
-                            ArgParse::ParseDashKeyValues(argc, argv, 4, allowedKeys);
+                            ArgParse::ParseDashKeyValues(argc, argv, 3, allowedKeys);
                         if (!dash.Ok) {
                             return {
                                 TCL_ERROR,
-                                QStringLiteral("IPXAct | curdesign adhoc_connection delete: %1")
+                                QStringLiteral("CurDesign | adhoc_connection delete: %1")
                                     .arg(dash.Error)
                             };
                         }
@@ -1191,9 +1207,9 @@ namespace AL_ViewModel
                             return {
                                 TCL_ERROR,
                                 QString(
-                                    "[ ERROR ] | IPXAct | curdesign adhoc_connection delete | Argument error.\n"
+                                    "[ ERROR ] | CurDesign | adhoc_connection delete | Argument error.\n"
                                     "    : -t0= (alias -target0=) is required.\n"
-                                    "    : Type \"help ipxact curdesign adhoc_connection\" to get command information.")
+                                    "    : Type \"help curdesign adhoc_connection\" to get command information.")
                             };
                         }
 
@@ -1203,7 +1219,7 @@ namespace AL_ViewModel
                             return {
                                 TCL_ERROR,
                                 QString(
-                                    "[ ERROR ] | IPXAct | curdesign adhoc_connection delete | Argument error.\n"
+                                    "[ ERROR ] | CurDesign | adhoc_connection delete | Argument error.\n"
                                     "    : -t1= / -target1= value must not be empty.")
                             };
                         }
@@ -1235,9 +1251,9 @@ namespace AL_ViewModel
                     }
 
                     // Changed: 17.09.2026 — route offpage: -offpage= + (-conn= | -all=) [-recurse=].
-                    if (argc >= 5
-                        && QString::fromUtf8(argv[3]) == QStringLiteral("route")
-                        && QString::fromUtf8(argv[4]) == QStringLiteral("offpage")) {
+                    if (argc >= 4
+                        && QString::fromUtf8(argv[2]) == QStringLiteral("route")
+                        && QString::fromUtf8(argv[3]) == QStringLiteral("offpage")) {
                         static QSet<QString> const allowedKeys = {
                             QStringLiteral("offpage"),
                             QStringLiteral("conn"),
@@ -1245,12 +1261,12 @@ namespace AL_ViewModel
                             QStringLiteral("recurse"),
                         };
                         DashParseResult const dash =
-                            ArgParse::ParseDashKeyValues(argc, argv, 5, allowedKeys);
+                            ArgParse::ParseDashKeyValues(argc, argv, 4, allowedKeys);
                         if (!dash.Ok) {
                             return {
                                 TCL_ERROR,
                                 QStringLiteral(
-                                    "IPXAct | curdesign adhoc_connection route offpage: %1")
+                                    "CurDesign | adhoc_connection route offpage: %1")
                                     .arg(dash.Error)
                             };
                         }
@@ -1261,7 +1277,7 @@ namespace AL_ViewModel
                             return {
                                 TCL_ERROR,
                                 QString(
-                                    "[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Argument error.\n"
+                                    "[ ERROR ] | CurDesign | adhoc_connection route offpage | Argument error.\n"
                                     "    : -offpage=true|false is required.")
                             };
                         }
@@ -1271,7 +1287,7 @@ namespace AL_ViewModel
                             return {
                                 TCL_ERROR,
                                 QString(
-                                    "[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Argument error.\n"
+                                    "[ ERROR ] | CurDesign | adhoc_connection route offpage | Argument error.\n"
                                     "    : offPage must be \"true\" or \"false\" (got \"%1\").")
                                     .arg(offPageToken)
                             };
@@ -1283,7 +1299,7 @@ namespace AL_ViewModel
                                 return {
                                     TCL_ERROR,
                                     QString(
-                                        "[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Argument error.\n"
+                                        "[ ERROR ] | CurDesign | adhoc_connection route offpage | Argument error.\n"
                                         "    : -all= must be empty, true/1, or false/0 (got \"%1\").")
                                         .arg(dash.Values.value(QStringLiteral("all")))
                                 };
@@ -1297,7 +1313,7 @@ namespace AL_ViewModel
                                 return {
                                     TCL_ERROR,
                                     QString(
-                                        "[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Argument error.\n"
+                                        "[ ERROR ] | CurDesign | adhoc_connection route offpage | Argument error.\n"
                                         "    : -recurse= must be empty, true/1, or false/0 (got \"%1\").")
                                         .arg(dash.Values.value(QStringLiteral("recurse")))
                                 };
@@ -1312,7 +1328,7 @@ namespace AL_ViewModel
                             return {
                                 TCL_ERROR,
                                 QString(
-                                    "[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Argument error.\n"
+                                    "[ ERROR ] | CurDesign | adhoc_connection route offpage | Argument error.\n"
                                     "    : Use either -all= or -conn=, not both.")
                             };
                         }
@@ -1321,7 +1337,7 @@ namespace AL_ViewModel
                             return {
                                 TCL_ERROR,
                                 QString(
-                                    "[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Argument error.\n"
+                                    "[ ERROR ] | CurDesign | adhoc_connection route offpage | Argument error.\n"
                                     "    : -conn=name or -all= is required.")
                             };
                         }
@@ -1330,7 +1346,7 @@ namespace AL_ViewModel
                             return {
                                 TCL_ERROR,
                                 QString(
-                                    "[ ERROR ] | IPXAct | curdesign adhoc_connection route offpage | Argument error.\n"
+                                    "[ ERROR ] | CurDesign | adhoc_connection route offpage | Argument error.\n"
                                     "    : -recurse is only valid with -all.")
                             };
                         }
@@ -1357,9 +1373,9 @@ namespace AL_ViewModel
 
                     return {
                         TCL_ERROR,
-                        QString("[ ERROR ] | IPXAct | curdesign adhoc_connection | Argument error.\n"
+                        QString("[ ERROR ] | CurDesign | adhoc_connection | Argument error.\n"
                             "    : Too few or many argument.\n"
-                            "    : Type \"help ipxact curdesign adhoc_connection\" to get command information.")
+                            "    : Type \"help curdesign adhoc_connection\" to get command information.")
                     };
                 }
             }

@@ -320,6 +320,7 @@ namespace AL_Behavior
 
 		//-----
 		// Function: Factory::impl_make_syn()
+		// Changed: 15.12.2026 — Forward synthesisCommand for AWM_SYNTHESIS_COMMAND export.
 		// Changed: 24.11.2026 — Forward the caller's dt into make_syn. Do not sample currentDateTime().
 		// Changed: 24.11.2026 — Forward the loaded synthesis and tool-server items.
 		//-----
@@ -329,13 +330,14 @@ namespace AL_Behavior
 			const VLNV& synVlnv,
 			QSharedPointer<AL_Sim::Config::Item::Synthesis> synthesis,
 			QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServer,
-			const QDateTime& dt)
+			const QDateTime& dt,
+			const QString& synthesisCommand)
 		{
 			QMutexLocker locker(&_SimpleCommandClientListMutex);
 			SimpleCommandClientList_ClearFinishObject_QT6();
 
 			QSharedPointer<AL_Interface::BehaviorClient> obj(new AL_Behavior::Client::Make::impl::make_syn(
-				srvAddr, srvPortNum, synVlnv, synthesis, toolServer, dt));
+				srvAddr, srvPortNum, synVlnv, synthesis, toolServer, dt, synthesisCommand));
 
 			MassMgr::GetInst()->Add(obj);
 

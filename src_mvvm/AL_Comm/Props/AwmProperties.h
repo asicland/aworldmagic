@@ -9,6 +9,7 @@
 #include <AL_Comm/Props/Project/Default_impl.h>
 #include <AL_Comm/Props/Project/Default_sim.h>
 #include <AL_Comm/Props/Project/Default_tool.h>
+#include <AL_Comm/Props/Project/Default_flow.h>
 
 class AL_COMM_EXPORT AwmProperties : public QObject {
 
@@ -38,6 +39,8 @@ private:
 	QSharedPointer<AL_Comm::Props::Project::Default_impl const> _Project_Default_impl;
 	QSharedPointer<AL_Comm::Props::Project::Default_sim const> _Project_Default_sim;
 	QSharedPointer<AL_Comm::Props::Project::Default_tool const> _Project_Default_tool;
+	//! Local flow root. Added: 14.12.2026
+	QSharedPointer<AL_Comm::Props::Project::Default_flow const> _Project_Default_flow;
 	QSharedPointer<AL_Comm::Props::Project::Default_doc const> _Project_Default_doc;
 
 
@@ -47,6 +50,8 @@ private:
 	QSharedPointer<AL_Comm::Props::Project::Default_impl const> _RemoteProject_Default_impl;
 	QSharedPointer<AL_Comm::Props::Project::Default_sim const> _RemoteProject_Default_sim;
 	QSharedPointer<AL_Comm::Props::Project::Default_tool const> _RemoteProject_Default_tool;
+	//! Remote flow root. Added: 14.12.2026
+	QSharedPointer<AL_Comm::Props::Project::Default_flow const> _RemoteProject_Default_flow;
 	QSharedPointer<AL_Comm::Props::Project::Default_doc const> _RemoteProject_Default_doc;
 
 	void RebuildProjectDefaultSubtrees();
@@ -65,6 +70,13 @@ public:
 	QSharedPointer<AL_Comm::Props::Project::Default_impl const> Project_Default_impl();
 	QSharedPointer<AL_Comm::Props::Project::Default_sim const> Project_Default_sim();
 	QSharedPointer<AL_Comm::Props::Project::Default_tool const> Project_Default_tool();
+	/*!
+	 * Local flow root.
+	 * Added: 14.12.2026
+	 *
+	 * @return Local Default_flow. Rebuilt when the project path changes.
+	 */
+	QSharedPointer<AL_Comm::Props::Project::Default_flow const> Project_Default_flow();
 	QSharedPointer<AL_Comm::Props::Project::Default_doc const> Project_Default_doc();
 
 	QSharedPointer<AL_Comm::Props::Project::Default const> RemoteProject_Default();
@@ -73,6 +85,13 @@ public:
 	QSharedPointer<AL_Comm::Props::Project::Default_impl const> RemoteProject_Default_impl();
 	QSharedPointer<AL_Comm::Props::Project::Default_sim const> RemoteProject_Default_sim();
 	QSharedPointer<AL_Comm::Props::Project::Default_tool const> RemoteProject_Default_tool();
+	/*!
+	 * Remote flow root.
+	 * Added: 14.12.2026
+	 *
+	 * @return Remote Default_flow.
+	 */
+	QSharedPointer<AL_Comm::Props::Project::Default_flow const> RemoteProject_Default_flow();
 	QSharedPointer<AL_Comm::Props::Project::Default_doc const> RemoteProject_Default_doc();
 
 	/*!

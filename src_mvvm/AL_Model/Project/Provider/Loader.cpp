@@ -181,6 +181,8 @@ namespace AL_Model
                     _ModelSet->ImplFilesModel()->UpdateData();
                     _ModelSet->ToolFilesModel()->UpdateData();
                     _ModelSet->DesignFilesModel()->UpdateData();
+                    // Added: 14.12.2026 — Inventory files under the project flow directory.
+                    _ModelSet->FlowFilesModel()->UpdateData();
 
                 }
 

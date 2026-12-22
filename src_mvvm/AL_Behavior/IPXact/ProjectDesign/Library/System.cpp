@@ -106,6 +106,8 @@ namespace AL_Behavior
 
                 //-----
                 // Function: System::SimulationGenerateVerilogListFromView()
+                // Changed: 16.12.2026 — Keep a stored ${REPO_*} path. $(REPO_*) is written as ${REPO_*}.
+                // A resolved path under REPO_AWM is written as ${REPO_AWM}/remainder.
                 // Changed: 28.11.2026 — Forward the caller's ToolServer into the view walk.
                 // Changed: 18.11.2026 — Write rtlListPathFileName. Drop the
                 // simulation_testbench__system_rtl_f() lookup.
@@ -124,7 +126,8 @@ namespace AL_Behavior
                         _ProjectLibraryHandler,
                         componentVlnv,
                         viewName);
-                    ViewVerilogPathListResult const pathList = fileList.AllVerilogPathFileList(toolServer);
+                    // Changed: 16.12.2026 — Same keepStoredRepoMacro walk as the synthesis Verilog list.
+                    ViewVerilogPathListResult const pathList = fileList.AllVerilogPathFileList(toolServer, true);
                     if (!pathList.Ok)
                     {
                         if (error != nullptr)
@@ -151,12 +154,18 @@ namespace AL_Behavior
                     return true;
                 }
 
+                //-----
+                // Function: System::SynthesisGenerateVerilogList()
+                // Changed: 14.12.2026 — Accept resolveRepoMacros. This override still does not write a list.
+                //-----
                 void System::SynthesisGenerateVerilogList(
                     const QString& rtllistPathFileName,
-                    bool isRemote) const
+                    bool isRemote,
+                    bool resolveRepoMacros) const
                 {
                     Q_UNUSED(rtllistPathFileName);
                     Q_UNUSED(isRemote);
+                    Q_UNUSED(resolveRepoMacros);
                 }
             }
 

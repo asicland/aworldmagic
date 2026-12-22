@@ -164,11 +164,11 @@
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ImplFiles.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ToolFiles.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\DesignFiles.h" />
+    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\FlowFiles.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Base_syn.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\make_syn.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_syn_list_f.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_sdc.h" />
-    <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\FileSync_syn.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\Base_simul.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Base_provider.h" />
     <QtMoc Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\SimFiles.h" />
@@ -199,6 +199,7 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ImplFiles.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\SimFiles.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ToolFiles.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\FlowFiles.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\RemoteFileSync.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\Regression.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\Synthesis.cpp" />
@@ -229,7 +230,6 @@
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_syn_list_f.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\generate_sdc.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\FileSync_prj_provider_syn.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\make_syn.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\TextArea\Log.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\TextArea\LogData.cpp" />

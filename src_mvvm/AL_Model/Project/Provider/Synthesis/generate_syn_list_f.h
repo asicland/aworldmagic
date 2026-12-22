@@ -11,10 +11,11 @@ namespace AL_Model
 			namespace Synthesis
 			{
 				/*!
-				 * Demo Generate Verilog List: write synthesis/f_list/system_rtl.f only.
+				 * Generate Verilog List for synthesis from a chip view.
+				 * Changed: 15.12.2026 — Writes awm_gen verilog list via ViewFileList FromView.
 				 * Added: 13.09.2026
 				 *
-				 * Must not feed Run Synthesis (analyze/system_rtl.f is separate).
+				 * Chip VLNV and view come from Select Design View for Synthesis.
 				 */
 				class generate_syn_list_f : public Base
 				{
@@ -36,7 +37,11 @@ namespace AL_Model
 						QObject* parent);
 
 				private slots:
-					void slot_generate_syn_list_f();
+					/*!
+					 * Write the synthesis Verilog list for the selected chip view.
+					 * Changed: 15.12.2026 — Takes chip VLNV and view; calls FromView.
+					 */
+					void slot_generate_syn_list_f(const VLNV& chipVlnv, const QString& selectedView);
 					void slot_GenerateFinished();
 				};
 			}

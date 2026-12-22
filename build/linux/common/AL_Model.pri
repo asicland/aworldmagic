@@ -41,7 +41,6 @@ SOURCES += \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/Base_syn.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/generate_syn_list_f.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/generate_sdc.cpp \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/FileSync_prj_provider_syn.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/make_syn.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/TextArea/Log.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/TextArea/LogData.cpp \
@@ -88,7 +87,6 @@ HEADERS += \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/Base_syn.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/generate_syn_list_f.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/generate_sdc.h \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/FileSync_syn.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/make_syn.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/TextArea/Log.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/TextArea/LogData.h \

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copy to Clipboard — Project Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; GUI &rsaquo; Left Trees &rsaquo; Project Library Tree &rsaquo; Copy to Clipboard</nav>
+    <article>
+      <h1>Project Library Tree — Copy to Clipboard</h1>
+
+      <p>
+        Project Library 버전 리프의 VLNV, 이름, 경로를 클립보드에 복사합니다.
+        문서 자체를 다른 VLNV로 복제하려면 <a href="copy-vlnv.html">Copy this VLNV</a>를 쓰십시오.
+        이 페이지의 예는 <code>aignacio:ip:ahb3lite_interconnect:1.0</code>입니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#menu">1. 메뉴</a>
+        <a href="#items">2. 하위 항목</a>
+      </p>
+
+      <h2 id="menu"><span class="section-num">1.</span> 메뉴</h2>
+      <p>
+        Component, AbsDef, Bus 버전 리프를 우클릭하면 <strong>Copy to Clipboard</strong>가 있습니다.
+        Component 리프에서는 <a href="delete-vlnv.html">Delete this VLNV</a> 다음,
+        <a href="new-design-wrapper.html">New Design Wrapper</a> 위에 있습니다.
+        Bus 리프에서는 메뉴 맨 아래입니다.
+        폴더 메뉴에는 이 항목이 없습니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-component-clipboard.png" alt="Prj-Lib Copy to Clipboard 하위 메뉴">
+        <figcaption>
+          Copy to Clipboard 하위 메뉴. VLNV, Name, XML Path, Folder Path, Project Path.
+        </figcaption>
+      </figure>
+
+      <h2 id="items"><span class="section-num">2.</span> 하위 항목</h2>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>복사되는 값</th><th>이 예의 값</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>VLNV</strong></td>
+            <td><code>vendor:library:name:version</code></td>
+            <td><code>aignacio:ip:ahb3lite_interconnect:1.0</code></td>
+          </tr>
+          <tr>
+            <td><strong>Name</strong></td>
+            <td>문서 이름</td>
+            <td><code>ahb3lite_interconnect</code></td>
+          </tr>
+          <tr>
+            <td><strong>XML Path</strong></td>
+            <td>그 VLNV XML 경로</td>
+            <td><code>.../library/aignacio/ip/ahb3lite_interconnect/1.0/ahb3lite_interconnect.1.0.xml</code></td>
+          </tr>
+          <tr>
+            <td><strong>Folder Path</strong></td>
+            <td>그 XML이 있는 폴더</td>
+            <td><code>.../library/aignacio/ip/ahb3lite_interconnect/1.0</code></td>
+          </tr>
+          <tr>
+            <td><strong>Project Path</strong></td>
+            <td>열린 프로젝트 폴더</td>
+            <td><code>D:/Asicland/github/awm-prj/awm_prj_riscv_verilator_model</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        항목을 고르면 해당 문자열이 클립보드에 들어갑니다. 대화상자는 뜨지 않습니다.
+        Global Library에는 Project Path가 없습니다. <a href="../global-library/copy-to-clipboard.html">G-Lib — Copy to Clipboard</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
+</body>
+</html>

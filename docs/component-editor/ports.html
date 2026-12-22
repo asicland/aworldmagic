@@ -5,46 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ports — Component Editor — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="ports.html">
-  <link rel="alternate" hreflang="en" href="ports.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; Component Editor &rsaquo; Ports</nav>
+    <nav class="breadcrumb"><a href="../index.html">홈</a> &rsaquo; GUI &rsaquo; Component Editor &rsaquo; Ports</nav>
     <article>
       <h1>Component Editor — Ports</h1>
 
       <p>
         <strong>Ports</strong> 패널에서는 IP-XACT component의 물리 포트(<code>model/ports</code>)를 편집합니다.
-        RTL wire port와 TLM 같은 transactional port를 탭으로 나누어 관리하며,
-        port 이름·방향·비트 폭·ad-hoc 표시 등이 component XML에 기록됩니다.
-        Component Editor 왼쪽 트리에서 <strong>Ports</strong>를 선택하면 오른쪽에
-        <strong>Ports</strong> 제목과 탭 두 개가 나타납니다.
+        RTL wire port와 TLM 같은 transactional port를 탭으로 나누어 관리합니다.
+        이 편집기의 왼쪽 트리 라벨은 <strong>Physical Ports</strong>입니다.
+      </p>
+      <p>
+        예: <code>aignacio:platform:ri5cy_ahb_wrapper:1.0</code>.
+        Wire ports는 52개, Transactional ports는 0개입니다.
+        대표 포트는 <code>core_clk</code>, <code>core_rstn</code>, <code>instr_haddr_o</code>입니다.
       </p>
 
       <p class="error-toc">
-        <a href="#overview">1. Ports panel overview</a> ·
-        <a href="#wire">2. Wire ports</a>
-        (<a href="#wire-columns">2.1 Columns</a>,
-        <a href="#wire-direction">2.2 Direction</a>) ·
-        <a href="#transactional">3. Transactional ports</a> ·
-        <a href="#menu">4. Context menu and bus interface</a>
+        <a href="#example">1. 사용 예</a>
+        <a href="#overview">2. Ports panel overview</a>
+        <a href="#wire">3. Wire ports</a>
+        <a href="#wire-columns">3.1 Columns</a>
+        <a href="#wire-direction">3.2 Direction</a>
+        <a href="#transactional">4. Transactional ports</a>
+        <a href="#menu">5. Context menu and bus interface</a>
+        <a href="#save">6. 저장</a>
       </p>
 
+      <h2 id="example"><span class="section-num">1.</span> 사용 예</h2>
+      <ol>
+        <li><code>ri5cy_ahb_wrapper</code>를 연 뒤 왼쪽 트리에서 <strong>Physical Ports</strong>를 선택합니다.</li>
+        <li><strong>Wire ports (52)</strong> 탭에서 <code>core_clk</code>(in, Width 1), <code>instr_haddr_o</code>(out, Width 32)를 확인합니다.</li>
+        <li>데이터 행을 우클릭하면 Add row, Import from RTL, New bus interface 메뉴가 열립니다.</li>
+        <li><strong>Transactional ports (0)</strong> 탭을 선택하면 빈 표가 보입니다.</li>
+        <li>Direction이나 bound를 고친 뒤 <strong>Save</strong>합니다.</li>
+      </ol>
+
       <figure class="manual-figure">
-        <img src="../picture/component-editor-ports-screenshot.jpg" alt="Component Editor Ports — CORTEXM3INTEGRATION (roa) 예시">
+        <img src="../picture/ComponentEditor/15-ports.png" alt="ri5cy_ahb_wrapper Wire ports">
         <figcaption>
-          Component Editor — Ports. 예: Project Library <code>arm.com:cpu:CORTEXM3INTEGRATION:roa</code>.
-          <strong>Wire ports (105)</strong> 탭 — <code>ISOLATEn</code>, <code>HCLK</code>, <code>INTISR</code> 등.
+          Physical Ports — Wire ports (52).
+          <code>core_clk</code>, <code>core_rstn</code>, <code>instr_haddr_o</code>(Left 31, Width 32) 등이 보입니다.
         </figcaption>
       </figure>
 
-      <h2 id="overview"><span class="section-num">1.</span> Ports panel overview</h2>
-      <p>
-        맨 위 <strong>Ports</strong> 제목 아래의 <strong>탭</strong> 두 개로 port 종류를 구분하며,
-        탭 이름 뒤 괄호 안의 숫자는 그 종류의 port 개수입니다.
-      </p>
+      <figure class="manual-figure">
+        <img src="../picture/ComponentEditor/16-ports-menu.png" alt="Ports 우클릭 메뉴">
+        <figcaption>
+          Wire ports 표에서 <code>core_clk</code> 행을 우클릭한 메뉴.
+          Add row, Import from RTL, New bus interface, Create ports from, CSV/Excel을 쓸 수 있습니다.
+        </figcaption>
+      </figure>
+
+      <figure class="manual-figure">
+        <img src="../picture/ComponentEditor/17-ports-transactional.png" alt="Transactional ports 빈 표">
+        <figcaption>
+          Transactional ports (0). 이 component에는 transactional port가 없습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="overview"><span class="section-num">2.</span> Ports panel overview</h2>
       <table>
         <thead>
           <tr><th>탭</th><th>역할</th></tr>
@@ -52,174 +75,117 @@
         <tbody>
           <tr>
             <td><strong>Wire ports (N)</strong></td>
-            <td>
-              RTL에서 쓰는 binary wire port로, VHDL entity·Verilog module의 port에 대응합니다.
-              스크린샷 예: wire port 105개.
-            </td>
+            <td>RTL에서 쓰는 binary wire port. 이 예: 52개.</td>
           </tr>
           <tr>
             <td><strong>Transactional ports (N)</strong></td>
-            <td>
-              TLM socket 등 transactional port. 스크린샷 예: 0개(빈 표).
-            </td>
+            <td>TLM socket 등 transactional port. 이 예: 0개.</td>
           </tr>
         </tbody>
       </table>
       <ul>
-        <li>port <strong>Name</strong>은 component 안에서 고유해야 하며, 보통 구현 언어(HDL)의 port 이름과 같게 둡니다.</li>
-        <li>port 종류(wire / transactional)는 port를 만들 때 정해지며, 탭 사이로 옮겨서 바꿀 수는 없습니다.</li>
+        <li>port Name은 component 안에서 고유해야 합니다.</li>
+        <li>port 종류(wire / transactional)는 만들 때 정해지며, 탭 사이로 옮길 수 없습니다.</li>
         <li>CSV import/export 기본 경로는 component 디렉터리 아래의 <code>portListing.csv</code>입니다.</li>
-        <li>열 제목에 <strong>f(x)</strong>가 붙어 있으면 parameter 참조 같은 SystemVerilog expression을 입력할 수 있다는 뜻입니다.</li>
+        <li>열 제목에 <strong>f(x)</strong>가 붙어 있으면 SystemVerilog expression을 입력할 수 있습니다.</li>
       </ul>
 
-      <h2 id="wire"><span class="section-num">2.</span> Wire ports</h2>
+      <h2 id="wire"><span class="section-num">3.</span> Wire ports</h2>
       <p>
-        <strong>Wire ports</strong> 탭의 표에는 component의 wire port 목록이 나옵니다.
-        왼쪽 <strong>#</strong> 열에는 행 번호가, 그 다음 <strong>Name</strong> 열과 행 헤더에는 port 이름이 표시됩니다.
-        Direction처럼 편집할 수 있는 셀은 노란색 배경으로 강조될 수 있습니다.
+        Wire ports 탭의 표에는 component의 wire port 목록이 나옵니다.
+        왼쪽 <strong>#</strong> 열에는 행 번호가 있습니다.
       </p>
 
-      <h3 id="wire-columns"><span class="section-num">2.1</span> Wire ports — columns</h3>
+      <h3 id="wire-columns"><span class="section-num">3.1</span> Wire ports — columns</h3>
       <table>
         <thead>
           <tr><th>열</th><th>역할</th></tr>
         </thead>
         <tbody>
-          <tr>
-            <td><strong>#</strong></td>
-            <td>행 순번(읽기 전용).</td>
-          </tr>
-          <tr>
-            <td><strong>Name</strong></td>
-            <td>port 식별자(필수). 예: <code>ISOLATEn</code>, <code>HCLK</code>, <code>INTISR</code>.</td>
-          </tr>
-          <tr>
-            <td><strong>Direction</strong></td>
-            <td>신호 방향. <code>in</code>, <code>out</code>, <code>inout</code>, <code>phantom</code> 중 하나입니다(2.2절). 스크린샷에서는 대부분 <code>in</code>입니다.</td>
-          </tr>
-          <tr>
-            <td><strong>Left (higher) bound f(x)</strong></td>
-            <td>벡터 port의 상위(왼쪽) 인덱스. scalar는 보통 <code>0</code>.</td>
-          </tr>
-          <tr>
-            <td><strong>Right (lower) bound f(x)</strong></td>
-            <td>벡터 port의 하위(오른쪽) 인덱스. scalar는 보통 <code>0</code>.</td>
-          </tr>
-          <tr>
-            <td><strong>Width</strong></td>
-            <td>
-              bit 폭. bounds에서 자동으로 계산(<code>left − right + 1</code>)되거나 직접 지정합니다.
-              예: bounds가 <code>25</code>~<code>0</code>이면 Width는 <code>26</code>, scalar이면 Width는 <code>1</code>입니다.
-              bound가 expression이면 Width를 직접 편집하는 데 제한이 있을 수 있습니다.
-            </td>
-          </tr>
-          <tr>
-            <td><strong>Type</strong></td>
-            <td>
-              HDL 타입(선택). 예: VHDL <code>std_logic</code>, <code>std_logic_vector</code>.
-              view마다 다르게 지정할 수 있습니다.
-            </td>
-          </tr>
-          <tr>
-            <td><strong>Default value f(x)</strong></td>
-            <td>
-              연결되지 않은 input port에 줄 기본값(선택). structural top 생성 등에 쓰입니다.
-            </td>
-          </tr>
-          <tr>
-            <td><strong>Array left f(x)</strong> / <strong>Array right f(x)</strong></td>
-            <td>array port 차원(선택). 둘 중 하나만 있어도 array로 취급하며, expression은 10진수로 계산(resolve)됩니다.</td>
-          </tr>
-          <tr>
-            <td><strong>Port tags</strong></td>
-            <td>
-              port를 묶는 태그(Kactus extension). bus interface를 만들거나 port map을 할 때 port를 묶어 지정하는 데 씁니다.
-            </td>
-          </tr>
-          <tr>
-            <td><strong>Ad hoc</strong></td>
-            <td>
-              design에 instance로 넣었을 때 schematic에 <strong>ad-hoc port</strong>로 표시할지 여부(Kactus extension).
-              체크하면 bus interface에 속하지 않은 port를 design canvas에 노출합니다. 스크린샷에서는 모든 행이 체크되어 있습니다.
-            </td>
-          </tr>
-          <tr>
-            <td><strong>Description</strong></td>
-            <td>port 설명(선택).</td>
-          </tr>
+          <tr><td><strong>#</strong></td><td>행 순번(읽기 전용).</td></tr>
+          <tr><td><strong>Name</strong></td><td>port 식별자. 예: <code>core_clk</code>, <code>instr_haddr_o</code>.</td></tr>
+          <tr><td><strong>Direction</strong></td><td><code>in</code>, <code>out</code>, <code>inout</code>, <code>phantom</code>.</td></tr>
+          <tr><td><strong>Left (higher) bound f(x)</strong></td><td>벡터 port의 상위 인덱스. <code>instr_haddr_o</code>는 <code>31</code>.</td></tr>
+          <tr><td><strong>Right (lower) bound f(x)</strong></td><td>벡터 port의 하위 인덱스. scalar는 보통 <code>0</code>.</td></tr>
+          <tr><td><strong>Width</strong></td><td>bit 폭. bounds가 <code>31</code>~<code>0</code>이면 Width는 <code>32</code>.</td></tr>
+          <tr><td><strong>Type</strong></td><td>HDL 타입(선택).</td></tr>
+          <tr><td><strong>Default value f(x)</strong></td><td>연결되지 않은 input port에 줄 기본값.</td></tr>
+          <tr><td><strong>Array left/right f(x)</strong></td><td>array port 차원.</td></tr>
+          <tr><td><strong>Port tags</strong></td><td>port를 묶는 태그.</td></tr>
+          <tr><td><strong>Ad-hoc</strong></td><td>design schematic에 ad-hoc port로 표시할지 여부.</td></tr>
+          <tr><td><strong>Description</strong></td><td>port 설명.</td></tr>
         </tbody>
       </table>
 
-      <h3 id="wire-direction"><span class="section-num">2.2</span> Direction values</h3>
+      <h3 id="wire-direction"><span class="section-num">3.2</span> Direction values</h3>
       <table>
         <thead>
           <tr><th>값</th><th>의미</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>in</strong></td><td>입력 port.</td></tr>
-          <tr><td><strong>out</strong></td><td>출력 port.</td></tr>
+          <tr><td><strong>in</strong></td><td>입력 port. 예: <code>core_clk</code>, <code>instr_hrdata_i</code>.</td></tr>
+          <tr><td><strong>out</strong></td><td>출력 port. 예: <code>instr_haddr_o</code>, <code>instr_htrans_o</code>.</td></tr>
           <tr><td><strong>inout</strong></td><td>양방향·tri-state port.</td></tr>
           <tr><td><strong>phantom</strong></td><td>IP-XACT에는 있지만 HDL 구현에는 없는 port.</td></tr>
         </tbody>
       </table>
 
-      <h2 id="transactional"><span class="section-num">3.</span> Transactional ports</h2>
-      <p>
-        <strong>Transactional ports</strong> 탭에서는 TLM·SystemC 같은 non-wire port를 다룹니다.
-        표 형태는 wire port와 비슷하며, 주요 열은 다음과 같습니다.
-      </p>
+      <h2 id="transactional"><span class="section-num">4.</span> Transactional ports</h2>
+      <p>Transactional ports 탭에서는 TLM·SystemC 같은 non-wire port를 다룹니다. 이 예는 빈 표입니다.</p>
       <table>
         <thead>
           <tr><th>열</th><th>역할</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Name</strong></td><td>port 식별자(필수).</td></tr>
-          <tr><td><strong>Width</strong></td><td>데이터 폭(bit). expression을 쓸 수 있습니다.</td></tr>
-          <tr>
-            <td><strong>Initiative</strong></td>
-            <td><code>requires</code>, <code>provides</code>, <code>both</code>, <code>phantom</code>.</td>
-          </tr>
-          <tr>
-            <td><strong>Kind</strong></td>
-            <td><code>tlm_port</code>, <code>tlm_socket</code>, <code>simple_socket</code>, <code>multi_socket</code> 등.</td>
-          </tr>
-          <tr><td><strong>Protocol</strong></td><td>전송 프로토콜(현재 Kactus2에서 제한적 지원).</td></tr>
-          <tr><td><strong>Type</strong></td><td>언어별 타입(선택).</td></tr>
+          <tr><td><strong>Name</strong></td><td>port 식별자.</td></tr>
+          <tr><td><strong>Width f(x)</strong></td><td>데이터 폭(bit).</td></tr>
+          <tr><td><strong>Initiative</strong></td><td><code>requires</code>, <code>provides</code>, <code>both</code>, <code>phantom</code>.</td></tr>
+          <tr><td><strong>Kind</strong></td><td><code>tlm_port</code>, <code>tlm_socket</code> 등.</td></tr>
+          <tr><td><strong>Protocol</strong></td><td>전송 프로토콜.</td></tr>
+          <tr><td><strong>Type</strong></td><td>언어별 타입.</td></tr>
           <tr><td><strong>Array left/right f(x)</strong></td><td>array port 차원.</td></tr>
           <tr><td><strong>Port tags</strong></td><td>port 그룹 태그.</td></tr>
           <tr><td><strong>Max / Min connections</strong></td><td>허용 연결 수 범위.</td></tr>
-          <tr><td><strong>Ad hoc</strong></td><td>design schematic에 ad-hoc으로 표시할지 여부.</td></tr>
+          <tr><td><strong>Ad-hoc</strong></td><td>design schematic에 ad-hoc으로 표시할지 여부.</td></tr>
           <tr><td><strong>Description</strong></td><td>설명.</td></tr>
         </tbody>
       </table>
 
-      <h2 id="menu"><span class="section-num">4.</span> Context menu and bus interface</h2>
+      <h2 id="menu"><span class="section-num">5.</span> Context menu and bus interface</h2>
       <p>Wire / Transactional port 표에서 우클릭하면 다음 작업을 할 수 있습니다.</p>
       <ul>
-        <li><strong>Add row</strong> / <strong>Add wire</strong> / <strong>Add transactional</strong> — port 추가</li>
-        <li><strong>Remove row</strong> — 선택한 port 삭제</li>
-        <li>선택한 셀 Clear, Copy, Paste</li>
-        <li>CSV <strong>Import</strong> / <strong>Export</strong></li>
-        <li><strong>New Bus Interface</strong> — 선택한 port로 bus interface와 abstraction definition을 만드는 wizard 실행</li>
-        <li><strong>Create Interface</strong> — 기존 bus definition에 매핑하는 wizard</li>
+        <li><strong>Add row</strong> — port 추가</li>
+        <li><strong>Remove row</strong> / <strong>Remove all rows</strong></li>
+        <li>선택한 셀 Clear, Cut, Copy, Paste</li>
+        <li><strong>Import from RTL</strong> — RTL에서 포트를 가져옵니다</li>
+        <li><strong>New bus interface</strong> — 선택한 port로 bus interface를 만드는 wizard</li>
+        <li><strong>Create ports from...</strong></li>
+        <li>CSV / Excel Import / Export</li>
       </ul>
       <p>
-        Port tags와 Ad hoc 설정은 <a href="../app-guide/validator/portmap-projectlib.html">PortMap validator</a> 및
-        Bus interfaces 패널과 연동됩니다. Bus interfaces 매뉴얼은 별도 페이지로 추가할 예정입니다.
+        포트 맵은 <a href="bus-interfaces.html">Bus interfaces</a>에서 편집합니다.
+        PortMap 검증은 <a href="../app-guide/validator/portmap-projectlib.html">PortMap validator</a>를 참고하십시오.
       </p>
 
-      <h2><span class="section-num">5.</span> 관련 항목</h2>
+      <h2 id="save"><span class="section-num">6.</span> 저장</h2>
+      <ol>
+        <li>포트 이름이나 bound를 고치면 탭에 <code>*</code>가 붙습니다.</li>
+        <li><strong>Save</strong>를 누릅니다.</li>
+        <li>검증 오류가 있으면 Yes로 저장합니다.</li>
+      </ol>
+
+      <h2><span class="section-num">7.</span> 관련 항목</h2>
       <p>
-        <a href="general.html">General</a> ·
-        <a href="file-sets.html">File sets</a> ·
-        <a href="parameters.html">Parameters</a> ·
-        <a href="views.html">Views</a>.
-        Bus interfaces 패널은 별도 페이지로 추가할 예정입니다.
+        <a href="general.html">General</a> —
+        <a href="file-sets.html">File sets</a> —
+        <a href="parameters.html">Parameters</a> —
+        <a href="views.html">Views</a> —
+        <a href="bus-interfaces.html">Bus interfaces</a>.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

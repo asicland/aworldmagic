@@ -5,32 +5,122 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Transactional ports — AbstractionDefinition Editor — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="transactional-ports.html">
-  <link rel="alternate" hreflang="en" href="transactional-ports.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; AbstractionDefinition Editor &rsaquo; Transactional ports</nav>
+    <nav class="breadcrumb"><a href="../index.html">홈</a> &rsaquo; GUI &rsaquo; AbstractionDefinition Editor &rsaquo; Transactional ports</nav>
     <article>
       <h1>AbstractionDefinition Editor — Transactional ports</h1>
+
       <p>
         <strong>Transactional ports</strong>는 wire가 아닌 transactional 논리 포트입니다.
         문서에 transactional 포트가 있으면 편집기를 열 때 이 탭이 선택됩니다.
         없으면 <a href="wire-ports-local.html">Wire ports (local)</a>이 선택됩니다.
         행을 추가하거나 삭제할 수 있습니다.
+        이 매뉴얼의 예는 <code>asicland:if_apb:apb4_absdef:1.0</code>입니다.
+        이 문서에는 transactional 포트가 없습니다.
+        여는 방법은 <a href="overview.html#open">Overview — Abstraction definition 열기</a>를 따릅니다.
       </p>
-      <p>열은 다음과 같습니다.</p>
-      <ul>
-        <li><strong>Name</strong>, <strong>Mode</strong>, <strong>Presence</strong></li>
-        <li><strong>Initiative</strong>, <strong>Kind</strong>, <strong>Bus width</strong></li>
-        <li><strong>Qualifier</strong>, <strong>System group</strong></li>
-        <li><strong>Protocol type</strong>, <strong>Payload name</strong>, <strong>Payload type</strong>, <strong>Payload extension</strong></li>
-        <li><strong>Description</strong></li>
-      </ul>
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-16</footer>
+
+      <p class="error-toc">
+        <a href="#view">1. 빈 탭 확인</a>
+        <a href="#columns">2. 열</a>
+        <a href="#menu">3. 컨텍스트 메뉴</a>
+        <a href="#add">4. 행 추가</a>
+      </p>
+
+      <h2 id="view"><span class="section-num">1.</span> 빈 탭 확인</h2>
+      <ol>
+        <li>Prj-Lib에서 <code>apb4_absdef / 1.0</code>을 열고 AbstractionDefinition Editor를 표시합니다.</li>
+        <li>아래쪽 <strong>Transactional ports</strong> 탭을 선택합니다.</li>
+        <li>표가 비어 있는지 확인합니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/07-transactional-empty.png" alt="apb4_absdef 1.0의 빈 Transactional ports 탭">
+        <figcaption>
+          Transactional ports. APB4 abstraction에는 transactional 포트가 없어 표가 비어 있습니다.
+          열은 Name, Mode, Presence, Initiative, Kind, Bus width, Qualifier, System group,
+          Protocol type, Payload name, Payload type, Payload extension, Description입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="columns"><span class="section-num">2.</span> 열</h2>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>transactional 논리 포트 이름.</td></tr>
+          <tr><td><strong>Mode</strong></td><td>이 행이 적용되는 인터페이스 모드. master, slave, system, mirrored master 등.</td></tr>
+          <tr><td><strong>Presence</strong></td><td>해당 모드에서 포트가 필수인지, 선택인지, 금지인지.</td></tr>
+          <tr><td><strong>Initiative</strong></td><td>트랜잭션을 누가 시작하는지. requires, provides, both, phantom.</td></tr>
+          <tr><td><strong>Kind</strong></td><td>트랜잭션 종류. tlm_port, tlm_socket 등.</td></tr>
+          <tr><td><strong>Bus width</strong></td><td>transactional bus 폭.</td></tr>
+          <tr><td><strong>Qualifier</strong></td><td>한정자.</td></tr>
+          <tr><td><strong>System group</strong></td><td>system 모드에서 쓸 그룹 이름.</td></tr>
+          <tr><td><strong>Protocol type</strong></td><td>프로토콜 종류.</td></tr>
+          <tr><td><strong>Payload name</strong></td><td>페이로드 이름.</td></tr>
+          <tr><td><strong>Payload type</strong></td><td>페이로드 타입.</td></tr>
+          <tr><td><strong>Payload extension</strong></td><td>페이로드 확장.</td></tr>
+          <tr><td><strong>Description</strong></td><td>이 논리 포트 행에 대한 설명.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="menu"><span class="section-num">3.</span> 컨텍스트 메뉴</h2>
+      <ol>
+        <li>빈 표를 우클릭합니다.</li>
+        <li>메뉴에서 필요한 명령을 고릅니다.</li>
+      </ol>
+      <table>
+        <thead>
+          <tr><th>명령</th><th>동작</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Reset extend ports</strong></td><td>extend로 받은 포트 값을 부모 기준으로 되돌립니다.</td></tr>
+          <tr><td><strong>Add row</strong> (Shift+Enter)</td><td>빈 transactional 행을 추가합니다.</td></tr>
+          <tr><td><strong>Paste</strong> (Ctrl+V)</td><td>복사한 값을 붙여 넣습니다.</td></tr>
+          <tr><td><strong>Import from CSV</strong> / <strong>Export to CSV</strong></td><td>표를 CSV로 가져오거나 내보냅니다.</td></tr>
+          <tr><td><strong>Import from Excel</strong> / <strong>Export to Excel</strong></td><td>표를 Excel로 가져오거나 내보냅니다.</td></tr>
+        </tbody>
+      </table>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/08-transactional-menu.png" alt="빈 Transactional ports 표의 우클릭 메뉴">
+        <figcaption>
+          빈 Transactional ports 표를 우클릭한 메뉴.
+          Reset extend ports, Add row, Paste, Import/Export CSV·Excel이 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="add"><span class="section-num">4.</span> 행 추가</h2>
+      <ol>
+        <li>표를 우클릭하고 <strong>Add row</strong>를 선택합니다. 단축키는 Shift+Enter입니다.</li>
+        <li>표에 새 행이 생기는지 확인합니다.</li>
+        <li>새 행의 Name은 <code>port_0</code>이고 Mode는 <code>undefined</code>입니다. 이름과 나머지 칸을 고칩니다.</li>
+        <li>필요 없는 행은 선택한 뒤 삭제합니다.</li>
+        <li>도구 모음의 <strong>Save</strong>를 누릅니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/09-transactional-add-row.png" alt="Transactional ports에 Add row로 port_0 행을 추가한 화면">
+        <figcaption>
+          Add row 이후. Name <code>port_0</code>, Mode <code>undefined</code>인 행이 있고,
+          탭 제목에 수정 표시 <code>*</code>가 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2><span class="section-num">5.</span> 관련 항목</h2>
+      <p>
+        <a href="overview.html">Overview</a> —
+        <a href="wire-ports-local.html">Wire ports (local)</a> —
+        <a href="vlnv.html">VLNV, Extend, and Bus</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

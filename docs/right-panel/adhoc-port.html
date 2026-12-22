@@ -27,12 +27,85 @@
       </p>
 
       <p class="error-toc">
-        <a href="#list">1. 포트 목록</a> ·
-        <a href="#check">2. Ad-hoc 체크</a> ·
-        <a href="#info">3. Port information</a> ·
-        <a href="#tie">4. Tied value</a>
+        <a href="#open">1. 여는 방법</a>
+        <a href="#list">2. 포트 목록</a>
+        <a href="#check">3. Ad-hoc 체크</a>
+        <a href="#info">4. Port information</a>
+        <a href="#tie">5. Tied value</a>
       </p>
 
+      <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
+      <p>
+        아래 예는 샘플 프로젝트의 Design
+        <code>aignacio:chip:riscv_soc:1.0</code>에서
+        인스턴스 <code>ahb_to_apb</code>의 몸통을 고른 뒤
+        <strong>Ad-hoc port editor</strong>를 여는 순서입니다.
+      </p>
+      <p>
+        <strong>Prj-Design</strong>에서 <code>aignacio</code>, <code>chip</code>,
+        <code>riscv_soc</code>를 펼치면 버전 <code>1.0</code>이 보입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/AdHocPortEditor/01-prj-design-riscv-soc-tree.png"
+             alt="Prj-Design 트리 — aignacio, chip, riscv_soc, 1.0">
+        <figcaption>
+          Prj-Design 트리. <code>aignacio:chip:riscv_soc:1.0</code>까지 펼친 상태입니다.
+        </figcaption>
+      </figure>
+      <p>
+        버전 <code>1.0</code>을 우클릭하고 <strong>Open HW Design</strong>을 고릅니다.
+        더블클릭이나 Enter는 Component Editor를 엽니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/AdHocPortEditor/02-open-hw-design-focus.png"
+             alt="riscv_soc 1.0 우클릭 메뉴에서 Open HW Design에 포커스">
+        <figcaption>
+          <code>1.0</code>을 우클릭한 뒤 <strong>Open HW Design</strong>에 포커스를 둔 상태입니다.
+        </figcaption>
+      </figure>
+      <p>
+        <strong>Open HW Design</strong>을 누르면
+        <code>riscv_soc.design (1.0) [HW Design]</code> 탭이 열립니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/AdHocPortEditor/03-hw-design-open.png"
+             alt="riscv_soc HW Design 탭이 열린 화면">
+        <figcaption>
+          <strong>Open HW Design</strong>으로 연
+          <code>riscv_soc.design (1.0) [HW Design]</code> 탭입니다.
+        </figcaption>
+      </figure>
+      <p>
+        Tool Select에서 인스턴스 <code>ahb_to_apb</code>의 몸통을 누릅니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/AdHocPortEditor/04-instance-selected.png"
+             alt="ahb_to_apb 인스턴스 몸통을 선택한 HW Design">
+        <figcaption>
+          인스턴스 <code>ahb_to_apb</code>의 몸통을 선택한 상태입니다.
+        </figcaption>
+      </figure>
+      <p>
+        인스턴스 몸통을 선택해도 이 독은 자동으로 열리지 않습니다.
+        오른쪽 툴바의 <strong>Ad-hoc port editor</strong> 아이콘을 눌러야 독이 열립니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/AdHocPortEditor/05-click-adhoc-icon.png"
+             alt="오른쪽 Ad-hoc port editor 아이콘을 누르기 직전">
+        <figcaption>
+          오른쪽 툴바의 <strong>Ad-hoc port editor</strong> 아이콘입니다.
+          이 아이콘을 눌러야 Ad-hoc Port Editor 독이 열립니다.
+        </figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/AdHocPortEditor/06-adhoc-editor-open.png"
+             alt="Ad-hoc Port Editor가 열린 전체 화면 — 인스턴스 ahb_to_apb">
+        <figcaption>
+          Ad-hoc Port Editor가 열린 화면. 예: 인스턴스 <code>ahb_to_apb</code>의 포트 목록입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="list"><span class="section-num">2.</span> 포트 목록</h2>
       <figure class="manual-figure">
         <img src="../picture/RightToolbar/AdHocPortEditor/RightToolBar-AdHocPortEditor.jpg"
              alt="Ad-Hoc Port Editor — component u_cpuss, ad-hoc checkboxes, port clk_HCLK_cm3">
@@ -43,8 +116,6 @@
           아래쪽에는 캔버스에서 고른 ad-hoc 포트 <code>clk_HCLK_cm3</code>의 정보가 나와 있습니다.
         </figcaption>
       </figure>
-
-      <h2 id="list"><span class="section-num">1.</span> 포트 목록</h2>
       <p>
         맨 위 <strong>Component</strong>에는 선택한 인스턴스 이름이 표시됩니다. 예: <code>u_cpuss</code>.
         그 아래 표에는 이 컴포넌트의 포트가 이름순으로 나옵니다.
@@ -71,7 +142,7 @@
         </tbody>
       </table>
 
-      <h2 id="check"><span class="section-num">2.</span> Ad-hoc 체크</h2>
+      <h2 id="check"><span class="section-num">3.</span> Ad-hoc 체크</h2>
       <p>
         아래와 같은 포트는 글자가 흐리게 표시되며 Ad-hoc 체크를 끌 수 없습니다.
         행에 마우스를 올리면 그 이유가 툴팁으로 나옵니다.
@@ -96,7 +167,7 @@
         </tbody>
       </table>
 
-      <h2 id="info"><span class="section-num">3.</span> Port information</h2>
+      <h2 id="info"><span class="section-num">4.</span> Port information</h2>
       <p>
         캔버스에서 고른 ad-hoc 포트의 정의가 표시됩니다. 표에서 다른 행에 마우스를 올려도 이 내용은 바뀌지 않으며,
         네 칸 모두 보기 전용입니다.
@@ -113,7 +184,7 @@
         </tbody>
       </table>
 
-      <h2 id="tie"><span class="section-num">4.</span> Tied value</h2>
+      <h2 id="tie"><span class="section-num">5.</span> Tied value</h2>
       <p>
         연결선을 긋지 않고 포트에 상수나 식을 묶어 둘 때 사용합니다. 입력을 마치면 design에 바로 반영되며,
         값에는 design 파라미터도 쓸 수 있습니다.
@@ -147,9 +218,9 @@
         반대로 다이어그램 경계의 ad-hoc 포트는 방향이 <code>out</code> 또는 <code>inout</code>일 때 고칠 수 있습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

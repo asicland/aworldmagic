@@ -5,32 +5,95 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Overview — AbstractionDefinition Editor — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="overview.html">
-  <link rel="alternate" hreflang="en" href="overview.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; AbstractionDefinition Editor &rsaquo; Overview</nav>
+    <nav class="breadcrumb"><a href="../index.html">홈</a> &rsaquo; GUI &rsaquo; AbstractionDefinition Editor &rsaquo; Overview</nav>
     <article>
       <h1>AbstractionDefinition Editor — Overview</h1>
+
       <p>
-        <strong>AbstractionDefinition Editor</strong>는 IP-XACT abstraction definition의 논리 포트를 편집하는 한 화면입니다.
-        Bus definition과 함께 저장되며, XML은 <a href="../trees/project-library/open-xml.html">Open XML</a>로 엽니다.
+        <strong>AbstractionDefinition Editor</strong>는 IP-XACT <code>abstractionDefinition</code> 문서의 논리 포트를 편집하는 한 화면입니다.
+        Project Library 또는 Global Library에서 abstraction VLNV를 열면 메인 창에 <code>[Abstraction Definition]</code> 탭이 생깁니다.
+        새 IO를 만들 때도 bus definition과 abstraction definition이 함께 저장됩니다
+        (<a href="../trees/project-library/new-io.html">Project Library — New IO</a>,
+        <a href="../trees/global-library/new-io.html">Global Library — New IO</a>).
+        이미 있는 XML은 <a href="../trees/project-library/open-xml.html">Open XML</a>로 엽니다.
         Bus 종류와 연결 제약은 <a href="../bus-definition-editor/overview.html">BusDefinition Editor</a>에서 편집합니다.
       </p>
-      <p>같은 화면에 아래 항목이 있습니다.</p>
+      <p>
+        이 매뉴얼의 예는 프로젝트 <code>awm_prj_riscv_verilator_model</code>의
+        <code>asicland:if_apb:apb4_absdef:1.0</code>과
+        extend 문서 <code>asicland:if_apb:apb4_absdef:1</code>입니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#open">1. Abstraction definition 열기</a>
+        <a href="#layout">2. 화면 구성</a>
+        <a href="#save">3. 저장</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> Abstraction definition 열기</h2>
+      <ol>
+        <li>왼쪽 <strong>Prj-Lib</strong>에서 <code>asicland / if_apb / apb4_absdef / 1.0</code>을 찾습니다.</li>
+        <li>버전 노드를 우클릭하고 <strong>Open Component</strong>를 선택합니다.</li>
+        <li>탭 제목이 <code>[Project] apb4_absdef (1.0) [Abstraction Definition]</code>인지 확인합니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/01-open-absdef-menu.png" alt="Prj-Lib에서 apb4_absdef 1.0을 우클릭해 Open Component를 고르는 화면">
+        <figcaption>
+          Prj-Lib에서 <code>asicland / if_apb / apb4_absdef / 1.0</code>을 우클릭한 메뉴.
+          <strong>Open Component</strong>를 선택하면 AbstractionDefinition Editor가 열립니다.
+        </figcaption>
+      </figure>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/02-overview.png" alt="apb4_absdef 1.0 AbstractionDefinition Editor 전체 화면">
+        <figcaption>
+          AbstractionDefinition Editor — Overview.
+          VLNV는 <code>asicland:if_apb:apb4_absdef:1.0</code>이고,
+          Extended abstraction definition은 비어 있습니다.
+          Bus Type은 <code>asicland:if_apb:apb4:1.0</code>입니다.
+          Wire ports (local)은 20행이고, inherit과 illegal은 0행입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="layout"><span class="section-num">2.</span> 화면 구성</h2>
+      <p>같은 화면에 아래 항목이 있습니다. 각 페이지에서 필드와 사용 예를 설명합니다.</p>
       <ul>
         <li><a href="vlnv.html">VLNV, Extend, and Bus</a> — abstraction VLNV, 부모 abstraction, 참조 bus, Description</li>
         <li><a href="wire-ports-local.html">Wire ports (local)</a> — 이 문서에서 정의한 wire 논리 포트</li>
         <li><a href="wire-ports-inherit.html">Wire ports (inherit)</a> — 부모에서 물려받고 presence가 illegal이 아닌 포트</li>
         <li><a href="wire-ports-illegal.html">Wire ports (illegal)</a> — 부모에서 물려받고 presence가 illegal인 포트</li>
-        <li><a href="transactional-ports.html">Transactional ports</a></li>
+        <li><a href="transactional-ports.html">Transactional ports</a> — wire가 아닌 transactional 논리 포트</li>
       </ul>
       <p>Wire 탭 제목의 괄호 안 숫자는 이름 필터를 적용한 뒤 보이는 행 수입니다.</p>
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-16</footer>
+
+      <h2 id="save"><span class="section-num">3.</span> 저장</h2>
+      <ol>
+        <li>Description이나 포트 표를 고치면 탭 제목 끝에 <code>*</code>가 붙습니다.</li>
+        <li>도구 모음의 <strong>Save</strong>를 누릅니다.</li>
+        <li>저장이 끝나면 탭의 <code>*</code>가 사라집니다.</li>
+      </ol>
+      <p>
+        Description을 고친 뒤 Save한 예는 <a href="vlnv.html#save">VLNV, Extend, and Bus — 저장</a>에 있습니다.
+      </p>
+
+      <h2><span class="section-num">4.</span> 관련 항목</h2>
+      <p>
+        <a href="vlnv.html">VLNV, Extend, and Bus</a> —
+        <a href="wire-ports-local.html">Wire ports (local)</a> —
+        <a href="wire-ports-inherit.html">Wire ports (inherit)</a> —
+        <a href="wire-ports-illegal.html">Wire ports (illegal)</a> —
+        <a href="transactional-ports.html">Transactional ports</a> —
+        <a href="../bus-definition-editor/overview.html">BusDefinition Editor</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

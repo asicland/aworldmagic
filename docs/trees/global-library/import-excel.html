@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Import All Data from Excel — Global Library Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="import-excel.html">
-  <link rel="alternate" hreflang="en" href="import-excel.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -19,12 +17,13 @@
         Excel 파일의 내용으로 Global Library Component의 Parameters, Physical Ports, Bus interfaces, Port maps를 바꿉니다.
         기존 값은 지워지며 되돌릴 수 없습니다.
         가져올 Excel 파일은 <a href="excel.html">Export All Data to Excel</a>로 만들 수 있습니다.
+        이 페이지의 예는 <code>asicland:chip:ROA_TOP:roa</code>입니다.
       </p>
 
       <p class="error-toc">
-        <a href="#open">1. 여는 방법</a> ·
-        <a href="#warning">2. 경고</a> ·
-        <a href="#file">3. 파일 선택</a> ·
+        <a href="#open">1. 여는 방법</a>
+        <a href="#warning">2. 경고</a>
+        <a href="#file">3. 파일 선택</a>
         <a href="#after">4. 가져온 뒤</a>
       </p>
 
@@ -35,12 +34,27 @@
         Bus 리프와 폴더에는 이 항목이 없습니다.
       </p>
 
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/glib-component-menu.png" alt="G-Lib Component 메뉴의 Import All Data from Excel">
+        <figcaption>
+          Component 리프 메뉴. <strong>Import All Data from Excel</strong>.
+        </figcaption>
+      </figure>
+
       <h2 id="warning"><span class="section-num">2.</span> 경고</h2>
       <p>
         경고 창의 제목은 <strong>Warning : Import All Data from Excel</strong>입니다.
         본문에서는 앞으로 고를 Excel 파일로 Parameters, Physical Ports, Bus interfaces, Port maps를 바꾼다고 알리며, <code>This cannot be undone.</code>은 강조되어 표시됩니다.
         그 아래에 Component VLNV와 <code>Do you want to continue?</code>가 나옵니다.
       </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/glib-import-excel-dialog-crop.png" alt="G-Lib Import All Data from Excel 경고">
+        <figcaption>
+          Warning : Import All Data from Excel. Component <code>asicland:chip:ROA_TOP:roa</code>. Yes / No.
+        </figcaption>
+      </figure>
+
       <table>
         <thead>
           <tr><th>버튼</th><th>결과</th></tr>
@@ -92,9 +106,9 @@
         Project Design에서 같은 메뉴를 쓰는 방법은 <a href="../project-design/import-excel.html">Prj-Design — Import All Data from Excel</a>을 참고하십시오.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

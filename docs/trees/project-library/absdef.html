@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AbsDef — Project Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; GUI &rsaquo; Left Trees &rsaquo; Project Library Tree &rsaquo; AbsDef</nav>
+    <article>
+      <h1>Project Library Tree — AbsDef</h1>
+
+      <p>
+        <strong>Prj-Lib</strong>의 Abstraction Definition 버전 리프 메뉴입니다.
+        Bus Definition만 Bus 메뉴를 쓰고, Abstraction Definition은 Component와 비슷한 메뉴를 씁니다.
+        첫 항목은 <strong>Open Component</strong>입니다.
+        이 페이지의 예는 <code>asicland / if_ahb / absdef_ip / 0</code>입니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#menu">1. 우클릭 메뉴</a>
+        <a href="#diff">2. Component와의 차이</a>
+      </p>
+
+      <h2 id="menu"><span class="section-num">1.</span> 우클릭 메뉴</h2>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-absdef-menu.png" alt="Prj-Lib AbsDef 리프 우클릭 메뉴">
+        <figcaption>
+          AbsDef 리프 메뉴. 첫 항목이 <strong>Open Component</strong>입니다.
+          Excel과 New Design Wrapper 자리에는 빈 칸이 남습니다.
+        </figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr><th>메뉴</th><th>결과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Open Component</strong></td>
+            <td>첫 항목. 이름은 Component와 같지만 대상은 Abstraction Definition입니다</td>
+          </tr>
+          <tr>
+            <td><strong>Open XML</strong> / <strong>Open XML Externally</strong></td>
+            <td>그 AbsDef XML. <a href="open-xml.html">Open XML</a></td>
+          </tr>
+          <tr>
+            <td><strong>Open Containing Folder</strong></td>
+            <td><a href="open-folder.html">그 VLNV 폴더</a></td>
+          </tr>
+          <tr>
+            <td><strong>Component Wizard</strong></td>
+            <td>메뉴에 표시됩니다. <a href="component-wizard.html">Component Wizard</a></td>
+          </tr>
+          <tr>
+            <td><strong>Copy this VLNV</strong></td>
+            <td><a href="copy-vlnv.html">Copy this VLNV</a></td>
+          </tr>
+          <tr>
+            <td><strong>Rename this VLNV</strong></td>
+            <td><a href="rename-vlnv.html">Rename this VLNV</a></td>
+          </tr>
+          <tr>
+            <td><strong>Delete this VLNV</strong></td>
+            <td><a href="delete-vlnv.html">Delete this VLNV</a></td>
+          </tr>
+          <tr>
+            <td><strong>Copy to Clipboard</strong></td>
+            <td><a href="copy-to-clipboard.html">Copy to Clipboard</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="diff"><span class="section-num">2.</span> Component와의 차이</h2>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>Component</th><th>AbsDef</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>첫 메뉴</td>
+            <td>Open Component</td>
+            <td>Open Component</td>
+          </tr>
+          <tr>
+            <td>Export / Import Excel</td>
+            <td>있음</td>
+            <td>없음. 메뉴에 빈 칸</td>
+          </tr>
+          <tr>
+            <td>New Design Wrapper</td>
+            <td>있음</td>
+            <td>없음</td>
+          </tr>
+          <tr>
+            <td>Open XML</td>
+            <td>단일 항목 두 개</td>
+            <td>단일 항목 두 개. Bus처럼 하위 메뉴가 아님</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Bus Definition 리프의 메뉴는 <a href="open-bus.html">Open Bus Interface</a>에서 설명합니다.
+        Global Library의 AbsDef는 첫 항목이 <strong>Open Abstraction Definition</strong>입니다.
+        <a href="../global-library/open-component.html">G-Lib — Open Component</a>를 참고하십시오.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
+</body>
+</html>

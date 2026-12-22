@@ -93,22 +93,9 @@
           "title": { "ko": "Simulation", "en": "Simulation" },
           "children": [
             { "title": { "ko": "Make TestBench", "en": "Make TestBench" }, "href": "simulation/make-testbench.html" },
-            {
-              "title": { "ko": "Build TestCase", "en": "Build TestCase" },
-              "children": [
-                { "title": { "ko": "All", "en": "All" }, "href": "simulation/build-all.html" },
-                { "title": { "ko": "Select", "en": "Select" }, "href": "simulation/build-select.html" },
-                { "title": { "ko": "Current", "en": "Current" }, "href": "simulation/build-current.html" }
-              ]
-            },
-            {
-              "title": { "ko": "Regression TestCase", "en": "Regression TestCase" },
-              "children": [
-                { "title": { "ko": "All", "en": "All" }, "href": "simulation/regression-all.html" },
-                { "title": { "ko": "Select", "en": "Select" }, "href": "simulation/regression-select.html" },
-                { "title": { "ko": "Current", "en": "Current" }, "href": "simulation/regression-current.html" }
-              ]
-            },
+            { "title": { "ko": "Make Tb Option", "en": "Make Tb Option" }, "href": "simulation/make-tb-option.html" },
+            { "title": { "ko": "Select/Build TestCase", "en": "Select/Build TestCase" }, "href": "simulation/build-select.html" },
+            { "title": { "ko": "Regression Select TestCase", "en": "Regression Select TestCase" }, "href": "simulation/regression-select.html" },
             { "title": { "ko": "Verilog List", "en": "Verilog List" }, "href": "simulation/generate-verilog-list.html" },
             { "title": { "ko": "Break All", "en": "Break All" }, "href": "simulation/break-all.html" }
           ]
@@ -147,18 +134,19 @@
         {
           "title": { "ko": "Project Design Tree", "en": "Project Design Tree" },
           "children": [
-            { "title": { "ko": "개요", "en": "Overview" }, "href": "trees/project-design/overview.html" },
+            { "title": { "ko": "개요", "en": "개요" }, "href": "trees/project-design/overview.html" },
             {
-              "title": { "ko": "열기", "en": "Open" },
+              "title": { "ko": "열기", "en": "열기" },
               "children": [
                 { "title": { "ko": "Open Component", "en": "Open Component" }, "href": "trees/project-design/open-component.html" },
                 { "title": { "ko": "Open HW Design", "en": "Open HW Design" }, "href": "trees/project-design/open-hw-design.html" },
+                { "title": { "ko": "Open Schematic Editor (TEST)", "en": "Open Schematic Editor (TEST)" }, "href": "trees/project-design/open-schematic.html" },
                 { "title": { "ko": "Open XML", "en": "Open XML" }, "href": "trees/project-design/open-xml.html" },
                 { "title": { "ko": "Open Containing Folder", "en": "Open Containing Folder" }, "href": "trees/project-design/open-folder.html" }
               ]
             },
             {
-              "title": { "ko": "편집", "en": "Edit" },
+              "title": { "ko": "편집", "en": "편집" },
               "children": [
                 { "title": { "ko": "New Design", "en": "New Design" }, "href": "trees/project-design/new-design.html" },
                 { "title": { "ko": "Copy to Design", "en": "Copy to Design" }, "href": "trees/project-design/copy-to-design.html" },
@@ -172,15 +160,16 @@
                 { "title": { "ko": "Export All Data to Excel", "en": "Export All Data to Excel" }, "href": "trees/project-design/export-excel.html" },
                 { "title": { "ko": "Import All Data from Excel", "en": "Import All Data from Excel" }, "href": "trees/project-design/import-excel.html" }
               ]
-            }
+            },
+            { "title": { "ko": "Copy to Clipboard", "en": "Copy to Clipboard" }, "href": "trees/project-design/copy-to-clipboard.html" }
           ]
         },
         {
           "title": { "ko": "Project Library Tree", "en": "Project Library Tree" },
           "children": [
-            { "title": { "ko": "개요", "en": "Overview" }, "href": "trees/project-library/overview.html" },
+            { "title": { "ko": "개요", "en": "개요" }, "href": "trees/project-library/overview.html" },
             {
-              "title": { "ko": "열기", "en": "Open" },
+              "title": { "ko": "열기", "en": "열기" },
               "children": [
                 { "title": { "ko": "Open XML", "en": "Open XML" }, "href": "trees/project-library/open-xml.html" },
                 { "title": { "ko": "Open Containing Folder", "en": "Open Containing Folder" }, "href": "trees/project-library/open-folder.html" }
@@ -196,12 +185,22 @@
                 { "title": { "ko": "Delete this VLNV", "en": "Delete this VLNV" }, "href": "trees/project-library/delete-vlnv.html" }
               ]
             },
+            { "title": { "ko": "AbsDef", "en": "AbsDef" }, "href": "trees/project-library/absdef.html" },
             {
               "title": { "ko": "Bus", "en": "Bus" },
               "children": [
                 { "title": { "ko": "Open Bus Interface", "en": "Open Bus Interface" }, "href": "trees/project-library/open-bus.html" }
               ]
             },
+            {
+              "title": { "ko": "Excel", "en": "Excel" },
+              "children": [
+                { "title": { "ko": "Export All Data to Excel", "en": "Export All Data to Excel" }, "href": "trees/project-library/export-excel.html" },
+                { "title": { "ko": "Import All Data from Excel", "en": "Import All Data from Excel" }, "href": "trees/project-library/import-excel.html" }
+              ]
+            },
+            { "title": { "ko": "New Design Wrapper", "en": "New Design Wrapper" }, "href": "trees/project-library/new-design-wrapper.html" },
+            { "title": { "ko": "Copy to Clipboard", "en": "Copy to Clipboard" }, "href": "trees/project-library/copy-to-clipboard.html" },
             {
               "title": { "ko": "New", "en": "New" },
               "children": [
@@ -214,18 +213,20 @@
         {
           "title": { "ko": "Project File Tree", "en": "Project File Tree" },
           "children": [
-            { "title": { "ko": "개요", "en": "Overview" }, "href": "trees/project-file/overview.html" },
+            { "title": { "ko": "개요", "en": "개요" }, "href": "trees/project-file/overview.html" },
             { "title": { "ko": "Open", "en": "Open" }, "href": "trees/project-file/open.html" },
-            { "title": { "ko": "Open Containing Folder", "en": "Open Containing Folder" }, "href": "trees/project-file/open-folder.html" }
+            { "title": { "ko": "Open Containing Folder", "en": "Open Containing Folder" }, "href": "trees/project-file/open-folder.html" },
+            { "title": { "ko": "Copy to Clipboard", "en": "Copy to Clipboard" }, "href": "trees/project-file/copy-to-clipboard.html" }
           ]
         },
         {
           "title": { "ko": "Global Library Tree", "en": "Global Library Tree" },
           "children": [
-            { "title": { "ko": "개요", "en": "Overview" }, "href": "trees/global-library/overview.html" },
+            { "title": { "ko": "개요", "en": "개요" }, "href": "trees/global-library/overview.html" },
             {
-              "title": { "ko": "열기", "en": "Open" },
+              "title": { "ko": "열기", "en": "열기" },
               "children": [
+                { "title": { "ko": "Open Component", "en": "Open Component" }, "href": "trees/global-library/open-component.html" },
                 { "title": { "ko": "Open XML", "en": "Open XML" }, "href": "trees/global-library/open-xml.html" },
                 { "title": { "ko": "Open Containing Folder", "en": "Open Containing Folder" }, "href": "trees/global-library/open-folder.html" }
               ]
@@ -233,7 +234,6 @@
             {
               "title": { "ko": "Component", "en": "Component" },
               "children": [
-                { "title": { "ko": "Import Port From Rtl", "en": "Import Port From Rtl" }, "href": "trees/global-library/import-port-rtl.html" },
                 { "title": { "ko": "Component Wizard", "en": "Component Wizard" }, "href": "trees/global-library/component-wizard.html" },
                 { "title": { "ko": "Copy to Project Library", "en": "Copy to Project Library" }, "href": "trees/global-library/copy-to-project.html" },
                 { "title": { "ko": "Copy to Global Library", "en": "Copy to Global Library" }, "href": "trees/global-library/copy-to-global.html" },
@@ -244,6 +244,7 @@
               ]
             },
             { "title": { "ko": "Bus", "en": "Bus" }, "href": "trees/global-library/bus.html" },
+            { "title": { "ko": "Copy to Clipboard", "en": "Copy to Clipboard" }, "href": "trees/global-library/copy-to-clipboard.html" },
             {
               "title": { "ko": "New", "en": "New" },
               "children": [
@@ -287,12 +288,12 @@
       "id": "component-editor",
       "title": { "ko": "Component Editor", "en": "Component Editor" },
       "children": [
-        { "title": { "ko": "General", "en": "General" }, "href": "component-editor/general.html", "status": "draft" },
-        { "title": { "ko": "File sets", "en": "File sets" }, "href": "component-editor/file-sets.html", "status": "draft" },
-        { "title": { "ko": "Parameters", "en": "Parameters" }, "href": "component-editor/parameters.html", "status": "draft" },
+        { "title": { "ko": "General", "en": "General" }, "href": "component-editor/general.html" },
+        { "title": { "ko": "File sets", "en": "File sets" }, "href": "component-editor/file-sets.html" },
+        { "title": { "ko": "Parameters", "en": "Parameters" }, "href": "component-editor/parameters.html" },
         { "title": { "ko": "Instantiations", "en": "Instantiations" }, "href": "component-editor/instantiations.html" },
-        { "title": { "ko": "Views", "en": "Views" }, "href": "component-editor/views.html", "status": "draft" },
-        { "title": { "ko": "Ports", "en": "Ports" }, "href": "component-editor/ports.html", "status": "draft" },
+        { "title": { "ko": "Views", "en": "Views" }, "href": "component-editor/views.html" },
+        { "title": { "ko": "Ports", "en": "Ports" }, "href": "component-editor/ports.html" },
         { "title": { "ko": "Bus interfaces", "en": "Bus interfaces" }, "href": "component-editor/bus-interfaces.html" }
       ]
     },
@@ -300,23 +301,23 @@
       "id": "bus-definition-editor",
       "title": { "ko": "BusDefinition Editor", "en": "BusDefinition Editor" },
       "children": [
-        { "title": { "ko": "Overview", "en": "Overview" }, "href": "bus-definition-editor/overview.html", "status": "draft" },
-        { "title": { "ko": "VLNV and Extend", "en": "VLNV and Extend" }, "href": "bus-definition-editor/vlnv.html", "status": "draft" },
-        { "title": { "ko": "Description", "en": "Description" }, "href": "bus-definition-editor/description.html", "status": "draft" },
-        { "title": { "ko": "System group names", "en": "System group names" }, "href": "bus-definition-editor/system-groups.html", "status": "draft" },
-        { "title": { "ko": "Constraints", "en": "Constraints" }, "href": "bus-definition-editor/constraints.html", "status": "draft" }
+        { "title": { "ko": "Overview", "en": "Overview" }, "href": "bus-definition-editor/overview.html" },
+        { "title": { "ko": "VLNV and Extend", "en": "VLNV and Extend" }, "href": "bus-definition-editor/vlnv.html" },
+        { "title": { "ko": "Description", "en": "Description" }, "href": "bus-definition-editor/description.html" },
+        { "title": { "ko": "System group names", "en": "System group names" }, "href": "bus-definition-editor/system-groups.html" },
+        { "title": { "ko": "Constraints", "en": "Constraints" }, "href": "bus-definition-editor/constraints.html" }
       ]
     },
     {
       "id": "abstraction-definition-editor",
       "title": { "ko": "AbstractionDefinition Editor", "en": "AbstractionDefinition Editor" },
       "children": [
-        { "title": { "ko": "Overview", "en": "Overview" }, "href": "abstraction-definition-editor/overview.html", "status": "draft" },
-        { "title": { "ko": "VLNV, Extend, and Bus", "en": "VLNV, Extend, and Bus" }, "href": "abstraction-definition-editor/vlnv.html", "status": "draft" },
-        { "title": { "ko": "Wire ports (local)", "en": "Wire ports (local)" }, "href": "abstraction-definition-editor/wire-ports-local.html", "status": "draft" },
-        { "title": { "ko": "Wire ports (inherit)", "en": "Wire ports (inherit)" }, "href": "abstraction-definition-editor/wire-ports-inherit.html", "status": "draft" },
-        { "title": { "ko": "Wire ports (illegal)", "en": "Wire ports (illegal)" }, "href": "abstraction-definition-editor/wire-ports-illegal.html", "status": "draft" },
-        { "title": { "ko": "Transactional ports", "en": "Transactional ports" }, "href": "abstraction-definition-editor/transactional-ports.html", "status": "draft" }
+        { "title": { "ko": "Overview", "en": "Overview" }, "href": "abstraction-definition-editor/overview.html" },
+        { "title": { "ko": "VLNV, Extend, and Bus", "en": "VLNV, Extend, and Bus" }, "href": "abstraction-definition-editor/vlnv.html" },
+        { "title": { "ko": "Wire ports (local)", "en": "Wire ports (local)" }, "href": "abstraction-definition-editor/wire-ports-local.html" },
+        { "title": { "ko": "Wire ports (inherit)", "en": "Wire ports (inherit)" }, "href": "abstraction-definition-editor/wire-ports-inherit.html" },
+        { "title": { "ko": "Wire ports (illegal)", "en": "Wire ports (illegal)" }, "href": "abstraction-definition-editor/wire-ports-illegal.html" },
+        { "title": { "ko": "Transactional ports", "en": "Transactional ports" }, "href": "abstraction-definition-editor/transactional-ports.html" }
       ]
     },
     {

@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Copy to Project Library — Global Library Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="copy-to-project.html">
-  <link rel="alternate" hreflang="en" href="copy-to-project.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -18,13 +16,14 @@
       <p>
         Global Library의 Component, Bus, vendor 폴더를 현재 열려 있는 프로젝트의 Project Library로 복사합니다.
         프로젝트가 열려 있지 않으면 오류가 나고 복사는 시작되지 않습니다.
+        이 페이지의 예는 <code>asicland:chip:ROA_TOP:roa</code>입니다.
       </p>
 
       <p class="error-toc">
-        <a href="#where">1. 메뉴가 있는 항목</a> ·
-        <a href="#component">2. Component</a> ·
-        <a href="#bus">3. Bus</a> ·
-        <a href="#vendor">4. Vendor 폴더</a> ·
+        <a href="#where">1. 메뉴가 있는 항목</a>
+        <a href="#component">2. Component</a>
+        <a href="#bus">3. Bus</a>
+        <a href="#vendor">4. Vendor 폴더</a>
         <a href="#noproject">5. 프로젝트가 없을 때</a>
       </p>
 
@@ -53,6 +52,13 @@
         </tbody>
       </table>
 
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/glib-component-menu.png" alt="G-Lib Component 메뉴의 Copy to Project Library">
+        <figcaption>
+          Component 리프 메뉴. <strong>Copy to Project Library</strong>.
+        </figcaption>
+      </figure>
+
       <h2 id="component"><span class="section-num">2.</span> Component</h2>
       <p>
         대화상자 제목은 <strong>Copy Component to Project Library</strong>입니다.
@@ -60,6 +66,16 @@
         오른쪽 열은 머리글이 <strong>Project Library</strong>이며, Vendor, Library, Name, Version을 고칠 수 있습니다.
         처음에는 원본과 같은 값이 들어 있습니다.
       </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/glib-copy-to-project-dialog-crop.png" alt="Copy Component to Project Library 대화상자">
+        <figcaption>
+          왼쪽 Global Library <code>asicland / chip / ROA_TOP / roa</code>.
+          오른쪽 Project Library도 같은 값입니다.
+          체크박스 <code>Also copy buses used by this component (including extended parents)</code>가 켜져 있습니다.
+        </figcaption>
+      </figure>
+
       <p>
         체크 상자 <code>Also copy buses used by this component (including extended parents)</code>는 기본으로 켜져 있습니다.
         대상 VLNV가 Project Library에 이미 있으면 <code>The Project Library already contains this VLNV.</code>가 빨간 글씨로 표시되고, 대화상자는 닫히지 않습니다.
@@ -83,6 +99,13 @@
         복사가 끝나면 로그에 복사한 개수, 건너뛴 개수, 실패한 개수가 남습니다.
       </p>
 
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/glib-vendor-menu.png" alt="G-Lib vendor 폴더의 Copy to Project Library">
+        <figcaption>
+          vendor <code>asicland</code> 메뉴. <strong>Copy to Project Library</strong>.
+        </figcaption>
+      </figure>
+
       <h2 id="noproject"><span class="section-num">5.</span> 프로젝트가 없을 때</h2>
       <p>
         리프 복사와 vendor 복사 모두 제목이 <strong>Error</strong>인 메시지가 나오며, 본문은 아래 두 줄입니다.
@@ -92,9 +115,9 @@
         <code>Open or create a project before copying from Global Library to the Project Library.</code>
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

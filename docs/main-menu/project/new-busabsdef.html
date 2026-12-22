@@ -19,7 +19,11 @@
       <p>프로젝트가 열려 있지 않으면 제목이 <strong>New BusAbsDef</strong>이고 <strong>No project is open.</strong>이라는 오류가 표시되며, 대화상자는 열리지 않습니다.</p>
       <p><a href="new-io.html">New IO</a>는 새 Bus와, 그 Bus에 딸린 Abstraction Definition을 Bus 폴더에 함께 만듭니다. 반면 BusAbsDef는 Bus를 새로 만들지 않고, 선택한 Bus를 가리키는 Abstraction Definition만 만듭니다. 이때 파일은 그 Bus XML 옆이 아니라 새 VLNV 폴더에 저장됩니다.</p>
 
-      <p class="error-toc"><a href="#fields">1. 칸</a> · <a href="#errors">2. 오류</a> · <a href="#after">3. 만든 뒤</a></p>
+      <p class="error-toc">
+        <a href="#fields">1. 칸</a>
+        <a href="#errors">2. 오류</a>
+        <a href="#after">3. 만든 뒤</a>
+      </p>
 
       <h2 id="fields"><span class="section-num">1.</span> 칸</h2>
       <p>대화상자에는 Project Library에 있는 Bus를 위한 Bus Abstraction Definition을 만든다는 설명이 표시됩니다. 왼쪽 열은 <strong>Bus</strong>, 오른쪽 열은 <strong>BusAbsDef</strong>이며, 각 열에 Vendor, Library, Name, Version 칸이 있습니다. 열 아래에는 <code>VLNV: vendor:library:name:version</code> 형식의 미리보기가 표시되고, 비어 있는 칸은 대시(—)로 나타납니다.</p>
@@ -62,9 +66,31 @@
       <p>XML 파일은 프로젝트 라이브러리 아래의 <code>vendor/library/name/version</code> 폴더에 저장됩니다. 예를 들어 Vendor가 <code>a</code>, Library가 <code>b</code>, Name이 <code>c</code>, Version이 <code>d</code>이면 폴더는 <code>a/b/c/d</code>가 됩니다. 이 폴더는 Bus가 있는 폴더와 달라도 상관없습니다.</p>
       <p>만들고 나면 새 VLNV의 편집기가 열리고, <a href="../../bottom-panel/output.html">Log Window</a>에는 Abstraction Definition XML을 만들었다는 로그가 VLNV, Bus, 경로와 함께 남습니다.</p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <h2 id="menu-popup">메뉴 팝업</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/MainMenu/MainMenu-Project-New-Menu.png" alt="Project New 메뉴">
+        <figcaption>Project &gt; New &gt; BusAbsDef 메뉴입니다.</figcaption>
+      </figure>
+
+      <h2 id="run-progress">실행 진행</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/MainMenu/MainMenu-Project-NewBusAbsDef-Progress.png" alt="BusAbsDef 진행">
+        <figcaption>BusAbsDef를 만드는 대화상자입니다.</figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../../picture/MainMenu/MainMenu-Project-NewBusAbsDef-Dialog.png" alt="New BusAbsDef 대화상자">
+        <figcaption>New BusAbsDef 대화상자입니다.</figcaption>
+      </figure>
+
+      <h2 id="run-result">실행 결과</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/MainMenu/MainMenu-Project-NewBusAbsDef-Result.png" alt="BusAbsDef 결과">
+        <figcaption>BusAbsDef를 만든 뒤의 화면입니다.</figcaption>
+      </figure>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

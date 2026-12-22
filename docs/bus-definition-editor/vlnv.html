@@ -5,23 +5,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VLNV and Extend — BusDefinition Editor — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="vlnv.html">
-  <link rel="alternate" hreflang="en" href="vlnv.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; BusDefinition Editor &rsaquo; VLNV and Extend</nav>
+    <nav class="breadcrumb"><a href="../index.html">홈</a> &rsaquo; GUI &rsaquo; BusDefinition Editor &rsaquo; VLNV and Extend</nav>
     <article>
       <h1>BusDefinition Editor — VLNV and Extend</h1>
-      <p>BusDefinition Editor 위쪽에는 이 bus definition이 누구인지, 어떤 bus를 이어받는지를 보여 줍니다.</p>
-      <ul>
-        <li><strong>Bus definition</strong> — vendor, library, name, version을 한 줄로 보여 줍니다. 이 VLNV는 여기서 고치지 않습니다. XML 파일 경로도 함께 나옵니다.</li>
-        <li><strong>Extended bus definition</strong> — 부모 bus definition VLNV입니다. 비워 둘 수 있습니다. 부모를 지정하면 <a href="constraints.html">Constraints</a> 체크박스는 부모 값을 보여 주고 잠깁니다.</li>
-      </ul>
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-16</footer>
+
+      <p>
+        BusDefinition Editor 위쪽에는 이 bus definition이 누구인지, 어떤 bus를 이어받는지를 보여 줍니다.
+        이 매뉴얼의 예는 <code>asicland:if_apb:apb4:1.0</code>입니다.
+        여는 방법은 <a href="overview.html#open">Overview — Bus definition 열기</a>를 따릅니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#bus-def">1. Bus definition</a>
+        <a href="#extend">2. Extended bus definition</a>
+        <a href="#usage">3. 사용 예</a>
+      </p>
+
+      <h2 id="bus-def"><span class="section-num">1.</span> Bus definition</h2>
+      <p>
+        왼쪽 <strong>Bus definition</strong>은 이 문서의 VLNV와 XML 경로입니다.
+        VLNV는 여기서 고치지 않습니다. 값을 복사하려면 VLNV 줄을 선택하고 Ctrl+C를 누릅니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>필드</th><th>역할</th><th>이 예의 값</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Vendor</strong></td><td>bus 공급자 식별자.</td><td><code>asicland</code></td></tr>
+          <tr><td><strong>Library</strong></td><td>벤더 내 라이브러리 분류.</td><td><code>if_apb</code></td></tr>
+          <tr><td><strong>Name</strong></td><td>bus definition 이름.</td><td><code>apb4</code></td></tr>
+          <tr><td><strong>Version</strong></td><td>문서 버전.</td><td><code>1.0</code></td></tr>
+          <tr><td><strong>VLNV</strong></td><td>vendor:library:name:version을 한 줄로 표시.</td><td><code>asicland:if_apb:apb4:1.0</code></td></tr>
+          <tr><td><strong>Path</strong></td><td>이 bus definition XML 파일 경로.</td><td><code>.../library/asicland/if_apb/apb4/1.0/apb4.1.0.xml</code></td></tr>
+        </tbody>
+      </table>
+
+      <figure class="manual-figure">
+        <img src="../picture/BusDefinitionEditor/03-vlnv-extend.png" alt="apb4 Bus definition VLNV와 빈 Extended bus definition">
+        <figcaption>
+          Bus definition과 Extended bus definition.
+          왼쪽 VLNV는 <code>asicland:if_apb:apb4:1.0</code>이고,
+          오른쪽 Extended bus definition의 Vendor, Library, Name, Version은 비어 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="extend"><span class="section-num">2.</span> Extended bus definition</h2>
+      <p>
+        오른쪽 <strong>Extended bus definition</strong>은 부모 bus definition VLNV입니다.
+        비워 둘 수 있습니다. 부모를 지정하면
+        <a href="constraints.html">Constraints</a>의 세 체크박스는 부모 값을 보여 주고 잠깁니다.
+        부모 bus의 Description은 이 문서의 Description이 비어 있을 때 자리 표시로 보입니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>필드</th><th>역할</th><th>이 예의 값</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Vendor</strong></td><td>부모 bus의 vendor.</td><td>비어 있음</td></tr>
+          <tr><td><strong>Library</strong></td><td>부모 bus의 library.</td><td>비어 있음</td></tr>
+          <tr><td><strong>Name</strong></td><td>부모 bus의 name.</td><td>비어 있음</td></tr>
+          <tr><td><strong>Version</strong></td><td>부모 bus의 version.</td><td>비어 있음</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="usage"><span class="section-num">3.</span> 사용 예</h2>
+      <ol>
+        <li>Prj-Lib에서 <code>apb4 / 1.0</code>을 우클릭하고 <strong>Open Bus Interface</strong>를 선택합니다.</li>
+        <li>왼쪽 Bus definition에서 VLNV와 Path를 확인합니다.</li>
+        <li>오른쪽 Extended bus definition이 비어 있으면 이 bus는 다른 bus를 extend하지 않습니다.</li>
+        <li>부모 bus를 지정하려면 Vendor, Library, Name, Version에 부모 VLNV를 입력합니다.</li>
+        <li>extend를 지우려면 네 칸을 비웁니다. 그러면 Constraints 체크박스를 다시 고칠 수 있습니다.</li>
+      </ol>
+
+      <h2><span class="section-num">4.</span> 관련 항목</h2>
+      <p>
+        <a href="overview.html">Overview</a> —
+        <a href="description.html">Description</a> —
+        <a href="constraints.html">Constraints</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

@@ -5,29 +5,139 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wire ports (local) — AbstractionDefinition Editor — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="wire-ports-local.html">
-  <link rel="alternate" hreflang="en" href="wire-ports-local.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; AbstractionDefinition Editor &rsaquo; Wire ports (local)</nav>
+    <nav class="breadcrumb"><a href="../index.html">홈</a> &rsaquo; GUI &rsaquo; AbstractionDefinition Editor &rsaquo; Wire ports (local)</nav>
     <article>
       <h1>AbstractionDefinition Editor — Wire ports (local)</h1>
+
       <p>
         <strong>Wire ports (local)</strong>은 부모 abstraction에 없는 wire 논리 포트입니다.
         행을 추가하거나 삭제할 수 있고, 표를 가져오거나 내보낼 수 있습니다.
         위쪽 이름 필터는 이 탭의 논리 포트 이름만 거릅니다. 비우거나 <code>*</code>이면 모든 행이 보입니다.
+        이 매뉴얼의 예는 <code>asicland:if_apb:apb4_absdef:1.0</code>입니다.
+        여는 방법은 <a href="overview.html#open">Overview — Abstraction definition 열기</a>를 따릅니다.
       </p>
-      <p>열은 다음과 같습니다.</p>
-      <ul>
-        <li><strong>Name</strong>, <strong>Mode</strong>, <strong>Presence</strong>, <strong>Direction</strong></li>
-        <li><strong>Width</strong>, <strong>Default value</strong>, <strong>Driver</strong></li>
-        <li><strong>Qualifier</strong>, <strong>System group</strong>, <strong>Description</strong></li>
-      </ul>
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-16</footer>
+
+      <p class="error-toc">
+        <a href="#view">1. 표 확인</a>
+        <a href="#columns">2. 열</a>
+        <a href="#menu">3. 컨텍스트 메뉴</a>
+        <a href="#add">4. 행 추가</a>
+        <a href="#filter">5. 이름 필터</a>
+      </p>
+
+      <h2 id="view"><span class="section-num">1.</span> 표 확인</h2>
+      <ol>
+        <li>Prj-Lib에서 <code>apb4_absdef / 1.0</code>을 열고 AbstractionDefinition Editor를 표시합니다.</li>
+        <li>아래쪽 <strong>Wire ports (local) (20)</strong> 탭을 선택합니다.</li>
+        <li><code>PADDR</code>, <code>PENABLE</code>, <code>PSEL</code>처럼 APB4 논리 포트가 master와 slave 행으로 나뉘어 있는지 확인합니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/04-wire-ports-local.png" alt="apb4_absdef 1.0 Wire ports (local) 표">
+        <figcaption>
+          Wire ports (local). 탭 제목은 <code>Wire ports (local) (20)</code>입니다.
+          <code>PADDR</code> master는 Presence <code>illegal</code>, Direction <code>out</code>, Width <code>32</code>이고,
+          Description은 <code>PADDR. Width 32. Presence illegal.</code>입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="columns"><span class="section-num">2.</span> 열</h2>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th><th>이 예의 값</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>논리 포트 이름.</td><td><code>PADDR</code>, <code>PENABLE</code>, <code>PSEL</code></td></tr>
+          <tr><td><strong>Mode</strong></td><td>이 행이 적용되는 인터페이스 모드.</td><td><code>master</code> 또는 <code>slave</code></td></tr>
+          <tr><td><strong>Presence</strong></td><td>해당 모드에서 포트가 필수인지, 선택인지, 금지인지.</td><td><code>illegal</code></td></tr>
+          <tr><td><strong>Direction</strong></td><td>해당 모드에서의 방향.</td><td>master <code>PADDR</code>는 <code>out</code>, slave <code>PADDR</code>는 <code>in</code></td></tr>
+          <tr><td><strong>Width</strong></td><td>논리 포트 폭.</td><td><code>PADDR</code>는 <code>32</code>, <code>PENABLE</code>는 <code>1</code>, <code>PPROT</code>는 <code>3</code></td></tr>
+          <tr><td><strong>Default value</strong></td><td>연결되지 않았을 때 쓸 기본값.</td><td>비어 있음</td></tr>
+          <tr><td><strong>Driver</strong></td><td>기본 드라이버 값.</td><td>비어 있음</td></tr>
+          <tr><td><strong>Qualifier</strong></td><td>clock, reset, address 같은 한정자.</td><td>비어 있음</td></tr>
+          <tr><td><strong>System group</strong></td><td>system 모드에서 쓸 그룹 이름.</td><td>비어 있음</td></tr>
+          <tr><td><strong>Description</strong></td><td>이 논리 포트 행에 대한 설명.</td><td><code>PADDR. Width 32. Presence illegal.</code></td></tr>
+        </tbody>
+      </table>
+      <p>
+        칸을 고치려면 해당 칸을 클릭하거나 더블클릭합니다.
+        Presence, Direction, Mode처럼 목록이 있는 칸은 목록에서 값을 고릅니다.
+      </p>
+
+      <h2 id="menu"><span class="section-num">3.</span> 컨텍스트 메뉴</h2>
+      <ol>
+        <li>표의 행을 우클릭합니다.</li>
+        <li>메뉴에서 필요한 명령을 고릅니다.</li>
+      </ol>
+      <table>
+        <thead>
+          <tr><th>명령</th><th>동작</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Add master signal</strong></td><td>master 모드 wire 행을 추가합니다.</td></tr>
+          <tr><td><strong>Add slave signal</strong></td><td>slave 모드 wire 행을 추가합니다.</td></tr>
+          <tr><td><strong>Add system signal</strong></td><td>system 모드 wire 행을 추가합니다.</td></tr>
+          <tr><td><strong>Add all unconnected system signals</strong></td><td>아직 없는 system 신호를 한꺼번에 추가합니다.</td></tr>
+          <tr><td><strong>Reset extend ports</strong></td><td>extend로 받은 포트 값을 부모 기준으로 되돌립니다.</td></tr>
+          <tr><td><strong>Add row</strong> (Shift+Enter)</td><td>빈 wire 행을 추가합니다.</td></tr>
+          <tr><td><strong>Remove row</strong> (Shift+Del)</td><td>선택한 행을 삭제합니다.</td></tr>
+          <tr><td><strong>Remove all rows</strong></td><td>이 탭의 행을 모두 삭제합니다.</td></tr>
+          <tr><td><strong>Clear</strong> (Del)</td><td>선택한 칸의 값을 지웁니다.</td></tr>
+          <tr><td><strong>Copy</strong> (Ctrl+C)</td><td>선택한 칸을 복사합니다.</td></tr>
+          <tr><td><strong>Paste</strong> (Ctrl+V)</td><td>복사한 값을 붙여 넣습니다.</td></tr>
+          <tr><td><strong>Import from CSV</strong> / <strong>Export to CSV</strong></td><td>표를 CSV로 가져오거나 내보냅니다.</td></tr>
+          <tr><td><strong>Import from Excel</strong> / <strong>Export to Excel</strong></td><td>표를 Excel로 가져오거나 내보냅니다.</td></tr>
+        </tbody>
+      </table>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/05-wire-ports-local-menu.png" alt="Wire ports (local) 우클릭 메뉴">
+        <figcaption>
+          Wire ports (local)에서 <code>PADDR</code> master 행을 우클릭한 메뉴.
+          Add master/slave/system signal, Add row, Remove row, Import/Export CSV·Excel이 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="add"><span class="section-num">4.</span> 행 추가</h2>
+      <ol>
+        <li>표를 우클릭하고 <strong>Add row</strong>를 선택합니다. 단축키는 Shift+Enter입니다.</li>
+        <li>표 아래에 새 행이 생기는지 확인합니다.</li>
+        <li>새 행의 Name은 <code>port</code>이고 Mode는 <code>undefined</code>입니다. 이름과 나머지 칸을 고칩니다.</li>
+        <li>필요 없는 행은 우클릭한 뒤 <strong>Remove row</strong>로 지웁니다.</li>
+        <li>도구 모음의 <strong>Save</strong>를 누릅니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/06-wire-ports-local-add-row.png" alt="Wire ports (local)에 Add row로 port 행을 추가한 화면">
+        <figcaption>
+          Add row 이후. 표 맨 아래에 Name <code>port</code>, Mode <code>undefined</code>인 행이 있고,
+          탭 제목에 수정 표시 <code>*</code>가 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="filter"><span class="section-num">5.</span> 이름 필터</h2>
+      <ol>
+        <li>표 아래 <strong>Filter</strong> 칸에 찾을 이름 일부를 입력합니다.</li>
+        <li><strong>Send</strong>를 누릅니다.</li>
+        <li>Current Filter가 입력한 값으로 바뀌고, 탭 제목의 괄호 숫자가 보이는 행 수로 바뀝니다.</li>
+        <li>모든 행을 다시 보려면 Filter를 비우거나 <code>*</code>를 넣고 Send를 누릅니다.</li>
+      </ol>
+
+      <h2><span class="section-num">6.</span> 관련 항목</h2>
+      <p>
+        <a href="overview.html">Overview</a> —
+        <a href="wire-ports-inherit.html">Wire ports (inherit)</a> —
+        <a href="wire-ports-illegal.html">Wire ports (illegal)</a> —
+        <a href="transactional-ports.html">Transactional ports</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

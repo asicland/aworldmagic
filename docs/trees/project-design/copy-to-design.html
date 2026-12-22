@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Copy to Design — Project Design Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="copy-to-design.html">
-  <link rel="alternate" hreflang="en" href="copy-to-design.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -18,26 +16,45 @@
       <p>
         Project Design의 Design을 다른 VLNV로 복사합니다.
         원본은 그대로 남고, 대상 VLNV로 Component, Design, Design Configuration이 새로 만들어집니다.
+        이 페이지의 예는 <code>aignacio:chip:riscv_soc:1.0</code>입니다.
       </p>
 
       <p class="error-toc">
-        <a href="#open">1. 여는 방법</a> ·
-        <a href="#dialog">2. 두 열 대화상자</a> ·
-        <a href="#errors">3. 오류</a> ·
+        <a href="#open">1. 여는 방법</a>
+        <a href="#dialog">2. 두 열 대화상자</a>
+        <a href="#errors">3. 오류</a>
         <a href="#after">4. 복사 뒤</a>
       </p>
 
       <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
       <p>
         버전 리프를 우클릭하고 <strong>Copy to Design</strong>을 고르면 됩니다.
+        메뉴에서는 <a href="open-folder.html">Open Containing Folder</a> 다음,
+        <a href="delete-design.html">Delete this Design</a> 위에 있습니다.
         폴더 항목에는 이 메뉴가 없습니다.
       </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-design-leaf-menu.png" alt="Prj-Design 리프 메뉴의 Copy to Design">
+        <figcaption>
+          <code>riscv_soc / 1.0</code> 우클릭. <strong>Copy to Design</strong>.
+        </figcaption>
+      </figure>
 
       <h2 id="dialog"><span class="section-num">2.</span> 두 열 대화상자</h2>
       <p>
         대화상자 제목은 <strong>Copy Component to Design</strong>이고,
         왼쪽과 오른쪽 열의 머리글은 둘 다 <strong>Project Design</strong>입니다.
       </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-design-copy-to-design-dialog-crop.png" alt="Copy Component to Design 대화상자">
+        <figcaption>
+          왼쪽 원본은 <code>aignacio / chip / riscv_soc / 1.0</code>이고 읽기 전용입니다.
+          오른쪽 대상의 Vendor는 <code>asicland</code>로 채워져 있고, Version 기본값은 <code>1.0_0</code>입니다.
+        </figcaption>
+      </figure>
+
       <table>
         <thead>
           <tr><th>열</th><th>칸</th><th>편집</th></tr>
@@ -103,9 +120,9 @@
         다른 복사, Excel, New Design, 삭제 작업이 진행 중일 때는 이 명령이 시작되지 않습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

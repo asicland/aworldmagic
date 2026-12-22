@@ -21,13 +21,76 @@
       </p>
 
       <p class="error-toc">
-        <a href="#select">1. Select configuration</a> ·
-        <a href="#add">2. Add...</a> ·
-        <a href="#vlnv">3. Design Configuration VLNV</a> ·
-        <a href="#views">4. View Configuration</a> ·
-        <a href="#save">5. 저장</a>
+        <a href="#open">1. 여는 방법</a>
+        <a href="#select">2. Select configuration</a>
+        <a href="#add">3. Add...</a>
+        <a href="#vlnv">4. Design Configuration VLNV</a>
+        <a href="#views">5. View Configuration</a>
+        <a href="#save">6. 저장</a>
       </p>
 
+      <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
+      <p>
+        아래 예는 샘플 프로젝트의 Design
+        <code>aignacio:chip:riscv_soc:1.0</code>을 연 뒤
+        <strong>Design Configuration Details</strong>를 여는 순서입니다.
+      </p>
+      <p>
+        <strong>Prj-Design</strong>에서 <code>aignacio</code>, <code>chip</code>,
+        <code>riscv_soc</code>를 펼치면 버전 <code>1.0</code>이 보입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/DesignConfigurationDetails/01-prj-design-riscv-soc-tree.png"
+             alt="Prj-Design 트리 — aignacio, chip, riscv_soc, 1.0">
+        <figcaption>
+          Prj-Design 트리. <code>aignacio:chip:riscv_soc:1.0</code>까지 펼친 상태입니다.
+        </figcaption>
+      </figure>
+      <p>
+        버전 <code>1.0</code>을 우클릭하고 <strong>Open HW Design</strong>을 고릅니다.
+        더블클릭이나 Enter는 Component Editor를 엽니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/DesignConfigurationDetails/02-open-hw-design-focus.png"
+             alt="riscv_soc 1.0 우클릭 메뉴에서 Open HW Design에 포커스">
+        <figcaption>
+          <code>1.0</code>을 우클릭한 뒤 <strong>Open HW Design</strong>에 포커스를 둔 상태입니다.
+        </figcaption>
+      </figure>
+      <p>
+        <strong>Open HW Design</strong>을 누르면
+        <code>riscv_soc.design (1.0) [HW Design]</code> 탭이 열립니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/DesignConfigurationDetails/03-hw-design-open.png"
+             alt="riscv_soc HW Design 탭이 열린 화면">
+        <figcaption>
+          <code>riscv_soc.design (1.0) [HW Design]</code> 탭이 열린 화면입니다.
+        </figcaption>
+      </figure>
+      <p>
+        HW Design 탭이 활성화되어 있으면 캔버스에서 무언가를 선택할 필요는 없습니다.
+        오른쪽 툴바의 <strong>Design Configuration Detail</strong> 아이콘을 누르면
+        <strong>Design Configuration Details</strong> 독이 열립니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/DesignConfigurationDetails/04-click-config-icon.png"
+             alt="오른쪽 Design Configuration Detail 아이콘을 누르기 직전">
+        <figcaption>
+          오른쪽 툴바의 <strong>Design Configuration Detail</strong> 아이콘입니다.
+          이 아이콘을 눌러야 Design Configuration Details 독이 열립니다.
+        </figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/DesignConfigurationDetails/05-config-detail-open.png"
+             alt="Design Configuration Details가 열린 전체 화면">
+        <figcaption>
+          Design Configuration Details가 열린 화면.
+          예: <code>aignacio:chip:riscv_soc:1.0</code>.
+        </figcaption>
+      </figure>
+
+      <h2 id="select"><span class="section-num">2.</span> Select configuration</h2>
       <figure class="manual-figure">
         <img src="../picture/RightToolbar/DesignConfigurationDetails/RightToolBar-DesignConfigurationDetail.jpg"
              alt="Design Configuration Details — Select configuration, Design Configuration VLNV, View Configuration">
@@ -36,8 +99,6 @@
           Instance name은 읽기 전용이며, Active view가 지정된 행에만 그 view 이름이 표시됩니다.
         </figcaption>
       </figure>
-
-      <h2 id="select"><span class="section-num">1.</span> Select configuration</h2>
       <p>
         <strong>Select configuration</strong> 콤보에는 지금 열려 있는 design을 가리키는 hierarchical view 이름만 나오며,
         현재 열려 있는 view가 선택된 상태로 표시됩니다.
@@ -46,7 +107,7 @@
         다른 항목을 고르면 그 view로 design을 다시 엽니다. 이때 design에 저장하지 않은 수정 사항이 있으면 먼저 저장할지 묻습니다.
       </p>
 
-      <h2 id="add"><span class="section-num">2.</span> Add...</h2>
+      <h2 id="add"><span class="section-num">3.</span> Add...</h2>
       <p>
         <strong>Add...</strong>를 누르면 <strong>Create New Configuration</strong> 대화 상자가 열립니다.
         design이 잠겨 있으면 이 버튼은 비활성화됩니다.
@@ -80,14 +141,14 @@
       </table>
       <p>확인을 누르면 최상위 component에 입력한 이름의 view가 생기고, 독에는 새 configuration이 표시됩니다.</p>
 
-      <h2 id="vlnv"><span class="section-num">3.</span> Design Configuration VLNV</h2>
+      <h2 id="vlnv"><span class="section-num">4.</span> Design Configuration VLNV</h2>
       <p>
         design configuration이 있으면 그 VLNV가 표시됩니다.
         예: <code>asicland:chip:ROA_TOP.designcfg:roa</code>.
         design configuration이 없는 design에서는 이 영역이 보이지 않습니다.
       </p>
 
-      <h2 id="views"><span class="section-num">4.</span> View Configuration</h2>
+      <h2 id="views"><span class="section-num">5.</span> View Configuration</h2>
       <p>design 안의 컴포넌트 인스턴스 하나가 표의 한 행에 해당합니다.</p>
       <table>
         <thead>
@@ -113,15 +174,15 @@
         인스턴스를 추가·삭제하거나 이름을 바꾸면 표의 행도 그에 맞춰 바뀝니다.
       </p>
 
-      <h2 id="save"><span class="section-num">5.</span> 저장</h2>
+      <h2 id="save"><span class="section-num">6.</span> 저장</h2>
       <p>
         Active view를 바꾸거나 configuration을 추가하면 design이 수정된 상태로 표시되고,
         design을 저장하면 그 내용이 design configuration에 기록됩니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

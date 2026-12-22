@@ -5,26 +5,95 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>System group names — BusDefinition Editor — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="system-groups.html">
-  <link rel="alternate" hreflang="en" href="system-groups.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; BusDefinition Editor &rsaquo; System group names</nav>
+    <nav class="breadcrumb"><a href="../index.html">홈</a> &rsaquo; GUI &rsaquo; BusDefinition Editor &rsaquo; System group names</nav>
     <article>
       <h1>BusDefinition Editor — System group names</h1>
+
       <p>
         <strong>System group names</strong>는 이 bus에서 system 모드 인터페이스가 쓸 그룹 이름 목록입니다.
-        이름을 추가하거나 빼면 bus definition에 저장됩니다.
+        화면 오른쪽 가운데 목록입니다. 이름을 추가하거나 빼면 bus definition에 저장됩니다.
+        이 매뉴얼의 예는 <code>asicland:if_apb:apb4:1.0</code>입니다. 이 bus는 처음에 그룹 이름이 없습니다.
       </p>
       <p>
         부모 bus를 extend한 경우, 부모에 이미 있는 그룹 이름은 이 목록에서 다시 넣지 않습니다.
+        부모에서 온 이름은 목록에 보이지만 고칠 수 없습니다.
         Abstraction definition의 system 포트는 여기 있는 그룹 이름을 고릅니다.
       </p>
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-16</footer>
+
+      <p class="error-toc">
+        <a href="#view">1. 목록 확인</a>
+        <a href="#add">2. 그룹 이름 추가</a>
+        <a href="#rename">3. 이름 바꾸기</a>
+        <a href="#remove">4. 그룹 이름 삭제</a>
+      </p>
+
+      <h2 id="view"><span class="section-num">1.</span> 목록 확인</h2>
+      <ol>
+        <li>Prj-Lib에서 <code>apb4 / 1.0</code>을 열고 BusDefinition Editor를 표시합니다.</li>
+        <li>오른쪽 <strong>System group names</strong> 목록을 봅니다. 이 예는 비어 있습니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/BusDefinitionEditor/04-description-system.png" alt="빈 System group names 목록">
+        <figcaption>
+          Description 옆의 System group names. <code>apb4</code> 1.0에는 그룹 이름이 없습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="add"><span class="section-num">2.</span> 그룹 이름 추가</h2>
+      <ol>
+        <li>System group names 목록의 빈 곳을 우클릭합니다.</li>
+        <li><strong>Add system group</strong>을 선택합니다. 목록의 빈 곳을 더블클릭해도 같은 동작입니다.</li>
+        <li>목록에 <code>new item</code>이 생기고, 탭 제목에 <code>*</code>가 붙습니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/BusDefinitionEditor/09-system-group-menu.png" alt="System group names 우클릭 메뉴 Add system group">
+        <figcaption>
+          System group names를 우클릭한 메뉴. <strong>Add system group</strong>을 선택하면 행이 추가됩니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="rename"><span class="section-num">3.</span> 이름 바꾸기</h2>
+      <ol>
+        <li>추가된 행을 선택합니다.</li>
+        <li>행을 더블클릭하거나 F2를 눌러 이름을 고칩니다.</li>
+        <li>이 예에서는 <code>apb_system</code>으로 바꿨습니다. Enter를 누르면 이름이 확정됩니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/BusDefinitionEditor/10-system-group-added.png" alt="System group names에 apb_system을 추가한 화면">
+        <figcaption>
+          System group names에 <code>apb_system</code>이 추가된 화면.
+          탭 제목에 수정 표시 <code>*</code>가 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="remove"><span class="section-num">4.</span> 그룹 이름 삭제</h2>
+      <ol>
+        <li>삭제할 행을 선택합니다.</li>
+        <li>우클릭하고 <strong>Remove system group</strong>을 선택합니다.</li>
+        <li>도구 모음의 <strong>Save</strong>를 눌러 저장합니다.</li>
+      </ol>
+      <p>
+        이 매뉴얼 캡처에서는 <code>apb_system</code>을 추가한 뒤 Save했습니다.
+        저장 후 화면은 <a href="constraints.html#save">Constraints — 저장</a>에 있습니다.
+      </p>
+
+      <h2><span class="section-num">5.</span> 관련 항목</h2>
+      <p>
+        <a href="overview.html">Overview</a> —
+        <a href="description.html">Description</a> —
+        <a href="../abstraction-definition-editor/wire-ports-local.html">AbstractionDefinition Editor — Wire ports (local)</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

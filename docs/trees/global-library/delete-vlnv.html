@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Delete this VLNV — Global Library Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="delete-vlnv.html">
-  <link rel="alternate" hreflang="en" href="delete-vlnv.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -16,44 +14,35 @@
       <h1>Global Library Tree — Delete this VLNV</h1>
 
       <p>
-        <strong>G-Lib</strong>에서 Component 버전 리프를 골라 Global Library에서 지웁니다.
+        <strong>G-Lib</strong>에서 버전 리프를 골라 Global Library에서 지웁니다.
         한 번 지운 VLNV는 복구할 수 없습니다.
+        이 페이지의 예는 <code>asicland / chip / ROA_TOP / roa</code>입니다.
       </p>
 
       <p class="error-toc">
-        <a href="#before">1. 삭제 전</a> ·
-        <a href="#menu">2. 리프에서 우클릭</a> ·
-        <a href="#warning">3. 경고 대화상자</a> ·
+        <a href="#before">1. 삭제 전</a>
+        <a href="#menu">2. 리프에서 우클릭</a>
+        <a href="#warning">3. 경고 대화상자</a>
         <a href="#after">4. 삭제 후</a>
       </p>
 
       <h2 id="before"><span class="section-num">1.</span> 삭제 전</h2>
       <p>
-        먼저 <strong>G-Lib</strong>에서 지울 Component의 버전 리프를 고릅니다.
-        예: <code>asicland / sample_ip / uart_test / 1.0</code>.
-        아래 화면에서 지울 대상은 <code>uart_test</code>의 <code>1.0</code>이며, 같은 library에 있는 <code>uart</code>는 별개의 VLNV입니다.
+        먼저 <strong>G-Lib</strong>에서 지울 문서의 버전 리프를 고릅니다.
+        Component뿐 아니라 Bus, AbsDef, Design, Design Configuration 리프에도 이 메뉴가 있습니다.
       </p>
-
-      <figure class="manual-figure">
-        <img src="../../picture/GlobalLibrary/GlobalLibrary-Tree-RightClick-DeleteVLNV-Before.jpg" alt="삭제 전 G-Lib uart_test 1.0">
-        <figcaption>
-          삭제 전. <code>asicland / sample_ip / uart_test / 1.0</code>이 선택되어 있습니다.
-        </figcaption>
-      </figure>
 
       <h2 id="menu"><span class="section-num">2.</span> 리프에서 우클릭</h2>
       <p>
-        Component 버전 리프를 우클릭하면 메뉴 맨 아래, <strong>Export to ZIP</strong> 다음 구분선 아래에 <strong>Delete this VLNV</strong>가 있습니다.
-      </p>
-      <p>
-        Bus 버전 리프에도 같은 항목이 맨 아래에 있습니다.
-        아래 화면은 Component 리프를 우클릭한 모습입니다.
+        Component 버전 리프를 우클릭하면 <strong>Export to ZIP</strong> 다음,
+        <a href="copy-to-clipboard.html">Copy to Clipboard</a> 위에 <strong>Delete this VLNV</strong>가 있습니다.
+        Bus와 다른 문서 리프에도 같은 항목이 있습니다.
       </p>
 
       <figure class="manual-figure">
-        <img src="../../picture/GlobalLibrary/GlobalLibrary-Tree-RightClick-DeleteVLNV-PopUpMenu.jpg" alt="G-Lib 리프 우클릭 Delete this VLNV">
+        <img src="../../picture/LeftTrees/glib-component-menu.png" alt="G-Lib 리프 우클릭 Delete this VLNV">
         <figcaption>
-          G-Lib 리프 우클릭. <strong>Delete this VLNV</strong>.
+          G-Lib Component 리프 우클릭. <strong>Delete this VLNV</strong>.
         </figcaption>
       </figure>
 
@@ -63,12 +52,12 @@
         본문에는 이 VLNV의 내용을 모두 지우며 복구할 수 없다는 안내가 있고, 그 아래에 지울 VLNV가 한 줄로 표시됩니다.
       </p>
       <p>
-        예: <code>Vendor=asicland Library=sample_ip Name=uart_test Version=1.0 Type=component</code>.
+        예: <code>Vendor=asicland Library=chip Name=ROA_TOP Version=roa Type=component</code>.
         마지막 줄은 <code>Do you want to continue?</code>입니다.
       </p>
 
       <figure class="manual-figure">
-        <img src="../../picture/GlobalLibrary/GlobalLibrary-Tree-RightClick-DeleteVLNV-YesNoBox.jpg" alt="Delete this VLNV 경고 대화상자">
+        <img src="../../picture/LeftTrees/glib-delete-vlnv-dialog-crop.png" alt="Delete this VLNV 경고 대화상자">
         <figcaption>
           Warning : Delete this VLNV. <strong>Continue</strong>는 삭제, <strong>Cancel</strong>은 경고만 닫습니다.
         </figcaption>
@@ -103,20 +92,13 @@
 
       <h2 id="after"><span class="section-num">4.</span> 삭제 후</h2>
       <p>
-        트리에서 <code>uart_test</code> / <code>1.0</code>이 사라졌고,
-        같은 library의 <code>uart</code> / <code>0.1</code>은 그대로 남아 있습니다.
+        Continue를 누르면 트리에서 그 버전 리프가 사라집니다.
+        Cancel을 누르면 트리는 그대로입니다.
       </p>
 
-      <figure class="manual-figure">
-        <img src="../../picture/GlobalLibrary/GlobalLibrary-Tree-RightClick-DeleteVLNV-After.jpg" alt="삭제 후 G-Lib에서 uart_test가 없음">
-        <figcaption>
-          삭제 후. <code>uart_test</code> 1.0이 없고, <code>uart</code> 0.1은 남아 있습니다.
-        </figcaption>
-      </figure>
-
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>개요 — Project File Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="overview.html">
-  <link rel="alternate" hreflang="en" href="overview.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -18,11 +16,19 @@
       <p>
         <strong>Prj-File</strong>은 VLNV 트리가 아니라, 열린 프로젝트 폴더의 파일과 폴더를 그대로 보여 주는 트리입니다.
         위쪽 제목 줄에는 그 프로젝트의 경로가 표시됩니다.
+        이 페이지의 예는 <code>D:/Asicland/github/awm-prj/awm_prj_riscv_verilator_model</code>입니다.
       </p>
 
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-file-overview.png" alt="Prj-File 트리">
+        <figcaption>
+          Prj-File. 프로젝트 경로와 폴더 <code>rvm_awm</code>, <code>rvm_tool</code>, 파일 <code>_edit_wrapper_design.py</code>가 보입니다.
+        </figcaption>
+      </figure>
+
       <p class="error-toc">
-        <a href="#rows">1. 파일과 폴더</a> ·
-        <a href="#open">2. 열기</a>
+        <a href="#rows">1. 파일과 폴더</a>
+        <a href="#open">2. 열기와 우클릭</a>
       </p>
 
       <h2 id="rows"><span class="section-num">1.</span> 파일과 폴더</h2>
@@ -32,7 +38,15 @@
         폴더 옆의 삼각형을 누르면 폴더를 접거나 펼칠 수 있습니다.
       </p>
 
-      <h2 id="open"><span class="section-num">2.</span> 열기</h2>
+      <h2 id="open"><span class="section-num">2.</span> 열기와 우클릭</h2>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-file-leaf-menu.png" alt="Prj-File 파일 우클릭 메뉴">
+        <figcaption>
+          파일 <code>_edit_wrapper_design.py</code> 우클릭. Open, Open Containing Folder, Copy to Clipboard.
+        </figcaption>
+      </figure>
+
       <table>
         <thead>
           <tr><th>항목</th><th>동작</th></tr>
@@ -44,7 +58,7 @@
           </tr>
           <tr>
             <td>파일 우클릭</td>
-            <td><strong>Open</strong>, <strong>Open Containing Folder</strong></td>
+            <td><strong>Open</strong>, <strong>Open Containing Folder</strong>, <strong>Copy to Clipboard</strong></td>
           </tr>
           <tr>
             <td>폴더 우클릭</td>
@@ -53,12 +67,15 @@
         </tbody>
       </table>
       <p>
+        우클릭 <strong>Open</strong>은 텍스트 편집기를 열지 않습니다. 파일을 열려면 더블클릭하거나 Enter를 누릅니다.
+        Copy to Clipboard는 Full Path, File Name, Relative Path, Folder Path를 복사합니다.
+        자세한 내용은 <a href="copy-to-clipboard.html">Copy to Clipboard</a>를 보십시오.
         열린 프로젝트가 없으면 트리는 비어 있습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

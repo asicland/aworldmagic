@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Select — Build TestCase — AWorldMagic</title>
+  <title>Select/Build TestCase — Simulation — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
   <link rel="alternate" hreflang="ko" href="build-select.html">
   <link rel="alternate" hreflang="en" href="build-select.en.html">
@@ -11,7 +11,7 @@
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; Main Menu &rsaquo; Simulation &rsaquo; Build TestCase &rsaquo; Select</nav>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; Main Menu &rsaquo; Simulation &rsaquo; Select/Build TestCase</nav>
     <article>
       <h1>Select/Build TestCase</h1>
 
@@ -23,7 +23,6 @@
       <p>
         Simulation 메뉴에서 <strong>Select/Build TestCase</strong> (Shift+F7)를 누르면
         <strong>TestCase Select</strong> 대화상자가 열리고, 여기서 고른 테스트케이스만 빌드합니다.
-        All과 Current는 이 대화상자를 열지 않습니다.
       </p>
       <p>
         목록의 각 줄에는 굵은 글씨의 테스트케이스 이름이 있고, 그 아래에 인자, 다시 그 아래에 절대 경로가 표시됩니다.
@@ -45,16 +44,43 @@
         이 대화상자는 Metro 카드 형태이며, 이 문구는 OK 위에 한 줄로 표시됩니다.
       </p>
       <p>
-        빌드 로그 문구는 <a href="build-all.html">Build All TestCase</a>와 같습니다.
+        빌드를 시작하면 로그에 <strong>Starting Build now: N test case(s).</strong> 가 나오고,
+        테스트케이스마다 <strong>[이름] Build succeeded.</strong> 또는 <strong>[이름] Build failed: N error(s).</strong> 로 결과가 끝납니다.
+        시뮬레이션 편집기에 저장하지 않은 내용이 있으면 빌드 전에 먼저 디스크에 반영합니다.
+        Windows에서는 이때 <strong>Waiting for file sync</strong> 가 표시될 수 있습니다.
+        앱이 다른 작업을 하고 있으면 <strong>Applicaton is busy now.</strong> 가 반복해서 나옵니다.
+        진행 중인 빌드는 <a href="break-all.html">Break All</a> (F10)로 멈출 수 있습니다.
         오른쪽 툴바의 <strong>Build TestCase</strong>는 이 대화상자를 열지 않고,
         오른쪽 독 <strong>Simulation TestCase Build</strong>를 열거나 닫습니다.
         독에서는 <strong>TestCase</strong> 콤보로 이미 빌드된 로그를 골라 볼 수 있습니다.
         오류 위치로 인식된 줄을 더블클릭하거나 Enter를 누르면 그 소스 파일이 편집기에서 열립니다. 오류 위치가 아닌 줄에서는 열리지 않습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <h2 id="menu-popup">메뉴 팝업</h2>
+      <figure class="manual-figure">
+        <img src="../picture/MainMenu/MainMenu-Simulation-Menu.png" alt="Simulation 메뉴 팝업">
+        <figcaption>Simulation 메뉴를 열면 Select/Build TestCase가 보입니다.</figcaption>
+      </figure>
+
+      <h2 id="run-progress">실행 진행</h2>
+      <figure class="manual-figure">
+        <img src="../picture/MainMenu/MainMenu-Simulation-BuildSelect-Progress.png" alt="Build Select 진행">
+        <figcaption>고른 테스트케이스 빌드 시작 로그입니다.</figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/MainMenu/MainMenu-Simulation-TestCaseSelect-Dialog.png" alt="TestCase Select 대화상자">
+        <figcaption>Select/Build TestCase 대화상자입니다.</figcaption>
+      </figure>
+
+      <h2 id="run-result">실행 결과</h2>
+      <figure class="manual-figure">
+        <img src="../picture/MainMenu/MainMenu-Simulation-BuildSelect-Result.png" alt="Build Select 결과">
+        <figcaption>고른 테스트케이스 빌드가 끝난 로그입니다.</figcaption>
+      </figure>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

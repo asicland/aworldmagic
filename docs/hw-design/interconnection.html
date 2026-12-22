@@ -18,33 +18,108 @@
       <p>
         <strong>Interconnection Tool</strong>은 버스 끝점 사이에 연결선을 그립니다.
         이 도구를 쓰는 동안 커서는 십자 모양이며, 잠긴 문서에서는 버튼이 꺼집니다.
+        한 번에 도구는 하나만 켜집니다.
       </p>
 
       <p class="error-toc">
-        <a href="#draw">1. 연결 그리기</a> ·
-        <a href="#offpage">2. Shift로 오프페이지</a>
+        <a href="#choose">1. 도구 고르기</a>
+        <a href="#draw">2. 연결 그리기</a>
+        <a href="#cancel">3. 임시 선 취소</a>
+        <a href="#offpage">4. Shift로 오프페이지</a>
+        <a href="#back">5. Tool Select로 돌아가기</a>
       </p>
 
-      <h2 id="draw"><span class="section-num">1.</span> 연결 그리기</h2>
+      <h2 id="choose"><span class="section-num">1.</span> 도구 고르기</h2>
+      <p>
+        디자인 툴바에서 Tool Select 오른쪽의 연결선 아이콘을 누릅니다.
+        아이콘에 마우스를 올리면 툴팁 <strong>Interconnection Tool</strong>이 나옵니다.
+        고른 뒤에는 아이콘이 눌린 상태로 보이고, 캔버스 커서가 십자로 바뀝니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/interconnection/01-tooltip.png"
+             alt="Interconnection Tool 툴팁">
+        <figcaption>
+          Interconnection Tool 아이콘에 마우스를 올린 상태입니다.
+        </figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/interconnection/02-selected.png"
+             alt="Interconnection Tool이 선택된 화면">
+        <figcaption>
+          도구를 고른 직후입니다. 아이콘이 켜져 있고 커서는 십자입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="draw"><span class="section-num">2.</span> 연결 그리기</h2>
       <p>
         화면에 보이는 끝점을 한 번 클릭하면 그 점에서 선이 시작되고, 연결할 수 있는 다른 끝점들이 강조 표시됩니다.
         이어서 연결 가능한 끝점을 클릭하면 선이 확정됩니다.
-        빈 곳이나 연결할 수 없는 점을 클릭하면 그리던 임시 선은 사라집니다.
       </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/interconnection/03-first-endpoint.png"
+             alt="첫 끝점을 클릭한 뒤 연결 가능한 끝점이 강조된 화면">
+        <figcaption>
+          <code>ahb_to_apb</code>의 <code>apb</code>를 클릭한 뒤입니다. 연결할 수 있는 끝점이 강조됩니다.
+        </figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/interconnection/04-connected.png"
+             alt="두 번째 끝점을 클릭해 연결선이 확정된 화면">
+        <figcaption>
+          두 번째 끝점을 클릭하면 연결선이 확정됩니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="cancel"><span class="section-num">3.</span> 임시 선 취소</h2>
       <p>
+        빈 곳이나 연결할 수 없는 점을 클릭하면 그리던 임시 선은 사라집니다.
         오프페이지로 선을 그리던 도중에 Shift를 떼면 그 임시 선도 취소됩니다.
       </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/interconnection/05-cancelled.png"
+             alt="빈 곳을 클릭해 임시 선이 사라진 화면">
+        <figcaption>
+          빈 곳을 클릭하면 임시 선과 끝점 강조가 사라집니다. 이미 확정된 선은 그대로입니다.
+        </figcaption>
+      </figure>
 
-      <h2 id="offpage"><span class="section-num">2.</span> Shift로 오프페이지</h2>
+      <h2 id="offpage"><span class="section-num">4.</span> Shift로 오프페이지</h2>
       <p>
         Shift를 누른 채 첫 점을 클릭하면 오프페이지 연결로 그리기 시작하며, 이때 일반 끝점은 오프페이지 커넥터로 바뀌어 보입니다.
         연결 하나를 마치면 같은 시작점에서 다음 오프페이지 선을 바로 이어 그릴 수 있습니다.
         이미 그려진 선의 표시를 바꾸려면 <a href="off-page.html">Toggle Off-Page Tool</a>을 사용합니다.
       </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/interconnection/06-shift-offpage-start.png"
+             alt="Shift를 누른 채 첫 점을 찍어 오프페이지 그리기를 시작한 화면">
+        <figcaption>
+          Shift를 누른 채 첫 끝점을 클릭하면 오프페이지로 그리기 시작합니다.
+        </figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/interconnection/07-shift-offpage-done.png"
+             alt="오프페이지 연결이 확정된 화면">
+        <figcaption>
+          두 번째 끝점을 클릭하면 오프페이지 연결이 확정됩니다. 끝점 옆에는 검은 사각형 커넥터가 보입니다.
+        </figcaption>
+      </figure>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <h2 id="back"><span class="section-num">5.</span> Tool Select로 돌아가기</h2>
+      <p>
+        마우스 오른쪽 버튼을 누르거나 Interconnection Tool을 한 번 더 누르면
+        <a href="tool-select.html">Tool Select</a>로 돌아갑니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/interconnection/08-right-click-select.png"
+             alt="오른쪽 클릭 후 Tool Select로 돌아온 화면">
+        <figcaption>
+          오른쪽 클릭 뒤 Tool Select로 돌아온 상태입니다.
+        </figcaption>
+      </figure>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

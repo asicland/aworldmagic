@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>New IP — Global Library Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="new-ip.html">
-  <link rel="alternate" hreflang="en" href="new-ip.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -22,9 +20,9 @@
       </p>
 
       <p class="error-toc">
-        <a href="#empty-space">1. 빈 공간에서 우클릭</a> ·
-        <a href="#dialog">2. New IP 대화상자</a> ·
-        <a href="#created">3. 만든 뒤</a> ·
+        <a href="#empty-space">1. 빈 공간에서 우클릭</a>
+        <a href="#dialog">2. New IP 대화상자</a>
+        <a href="#created">3. 만든 뒤</a>
         <a href="#menu">4. 메뉴로 열기</a>
       </p>
 
@@ -40,7 +38,7 @@
       </p>
 
       <figure class="manual-figure">
-        <img src="../../picture/GlobalLibrary-RightClick-NewIP.jpg" alt="G-Lib 빈 공간 우클릭 New IP">
+        <img src="../../picture/LeftTrees/glib-empty-menu.png" alt="G-Lib 빈 공간 우클릭 New IP">
         <figcaption>
           G-Lib — 빈 공간 우클릭. <strong>New IP</strong>, <strong>New IO</strong>, <strong>Import from ZIP</strong>.
         </figcaption>
@@ -68,16 +66,16 @@
 
       <h2 id="dialog"><span class="section-num">2.</span> New IP 대화상자</h2>
       <p>
-        대화상자 제목은 <strong>New IP</strong>이고, 설명 문구는 Global Library에 Component (VLNV)를 만든다는 내용입니다.
+        대화상자 제목은 <strong>New IP</strong>이고, 설명 문구는 <code>Create a new Component (VLNV) in the Global Library.</code>입니다.
         입력 칸은 Vendor, Library, Name, Version 네 개입니다. Version 기본값은 <code>1.0</code>이고, 처음 열면 포커스가 Vendor에 있습니다.
         Vendor, Library, Name은 Global Library에 이미 있는 component의 값으로 자동 완성됩니다.
         입력하는 대로 칸 아래의 <code>VLNV: vendor:library:name:version</code> 미리보기가 바로 바뀌며, 비어 있는 칸은 대시(—)로 표시됩니다.
       </p>
 
       <figure class="manual-figure">
-        <img src="../../picture/GlobalLibrary-NewIP-Dialog.jpg" alt="New IP 대화상자">
+        <img src="../../picture/LeftTrees/glib-new-ip-dialog-crop.png" alt="New IP 대화상자">
         <figcaption>
-          New IP. 예: <code>asicland:sample_ip:uart_test:1.0</code>.
+          New IP. Vendor, Library, Name은 비어 있고 Version은 <code>1.0</code>, VLNV는 <code>---:---:---:1.0</code>.
         </figcaption>
       </figure>
 
@@ -120,13 +118,6 @@
         <a href="../../bottom-panel/output.html">Log Window</a>에는 component XML을 만들었다는 로그가 VLNV, 경로와 함께 남습니다.
       </p>
 
-      <figure class="manual-figure">
-        <img src="../../picture/GlobalLibrary-NewIP-Created.jpg" alt="새 IP가 G-Lib과 Component Editor에 보임">
-        <figcaption>
-          생성 후. 트리 <code>asicland / sample_ip / uart_test / 1.0</code>, 탭 <code>[sample_ip] uart_test (1.0) [HW Component]</code>.
-        </figcaption>
-      </figure>
-
       <h2 id="menu"><span class="section-num">4.</span> 메뉴로 열기</h2>
       <p>
         <strong>Global Library &gt; New &gt; IP</strong> 메뉴나 <strong>Ctrl+Alt+I</strong>로도 같은 대화상자를 열 수 있으며, 프로젝트가 열려 있지 않아도 됩니다.
@@ -134,16 +125,9 @@
         메뉴 항목 설명은 <a href="../../main-menu/global-library/new-ip.html">메인 메뉴 — Global Library — New IP</a>에 있습니다.
       </p>
 
-      <figure class="manual-figure">
-        <img src="../../picture/GlobalLibrary-Menu-NewIP.jpg" alt="Global Library 메뉴 New IP">
-        <figcaption>
-          Global Library &gt; New &gt; IP. 단축키 Ctrl+Alt+I. IO는 Ctrl+Alt+O.
-        </figcaption>
-      </figure>
-
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

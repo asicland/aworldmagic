@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export All Data to Excel — Project Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; GUI &rsaquo; Left Trees &rsaquo; Project Library Tree &rsaquo; Excel &rsaquo; Export All Data to Excel</nav>
+    <article>
+      <h1>Project Library Tree — Export All Data to Excel</h1>
+
+      <p>
+        Project Library Component의 파라미터, 포트, 버스, 포트 맵을 <code>Export.xlsx</code>로 내보냅니다.
+        저장 위치를 묻는 대화상자 없이, 파일은 그 Component 폴더에 바로 만들어집니다.
+        이 페이지의 예는 <code>aignacio:ip:ahb3lite_interconnect:1.0</code>입니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#open">1. 여는 방법</a>
+        <a href="#progress">2. 완료</a>
+        <a href="#file">3. 파일</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
+      <p>
+        Component 버전 리프를 우클릭하고 <strong>Export All Data to Excel</strong>을 고르면 됩니다.
+        이 메뉴는 <a href="rename-vlnv.html">Rename this VLNV</a> 다음,
+        <a href="import-excel.html">Import All Data from Excel</a> 위에 있습니다.
+        AbsDef 리프, Bus 리프, 폴더에는 이 메뉴가 없습니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-component-menu.png" alt="Prj-Lib Component 메뉴의 Export All Data to Excel">
+        <figcaption>
+          Component 리프 메뉴. <strong>Export All Data to Excel</strong>.
+        </figcaption>
+      </figure>
+
+      <h2 id="progress"><span class="section-num">2.</span> 완료</h2>
+      <p>
+        완료되면 제목이 <strong>Export to Excel</strong>이고 버튼이 <strong>OK</strong>인 대화상자가 나옵니다.
+        본문에는 <code>Export completed successfully.</code>, VLNV, <code>Export.xlsx</code> 절대 경로, 기록한 시트 이름이 표시됩니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-export-excel-crop.png" alt="Prj-Lib Export to Excel 완료">
+        <figcaption>
+          Export to Excel.
+          <code>aignacio:ip:ahb3lite_interconnect:1.0</code>,
+          <code>.../rvm_awm/library/aignacio/ip/ahb3lite_interconnect/1.0/Export.xlsx</code>,
+          <code>Parameters,Physical_Ports_Wire,Physical_Ports_Transactional,Bus_interfaces,Port maps: 11</code>.
+        </figcaption>
+      </figure>
+
+      <h2 id="file"><span class="section-num">3.</span> 파일</h2>
+      <p>
+        파일 이름은 <code>Export.xlsx</code>이고, 그 Component XML과 같은 폴더에 만들어집니다.
+        이 파일을 다시 가져오는 방법은 <a href="import-excel.html">Import All Data from Excel</a>에서 설명합니다.
+        Project Design의 같은 명령은 <a href="../project-design/export-excel.html">Prj-Design — Export All Data to Excel</a>을 참고하십시오.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
+</body>
+</html>

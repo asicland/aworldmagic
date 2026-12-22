@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rename this VLNV — Project Library Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="rename-vlnv.html">
-  <link rel="alternate" hreflang="en" href="rename-vlnv.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -19,12 +17,13 @@
         Project Library에 있는 Component, Bus Definition, Abstraction Definition의 VLNV를 바꿉니다.
         원본을 남긴 채 복사하려면 <a href="copy-vlnv.html">Copy this VLNV</a>를 쓰십시오.
         같은 작업을 Designer Shell의 <a href="../../designer-shell/prjlib.html"><code>prjlib rename</code></a>으로도 할 수 있습니다.
+        이 페이지의 예는 <code>aignacio:ip:ahb3lite_interconnect:1.0</code>입니다.
       </p>
 
       <p class="error-toc">
-        <a href="#open">1. 여는 방법</a> ·
-        <a href="#dialog">2. 대화상자</a> ·
-        <a href="#checks">3. Design 갱신</a> ·
+        <a href="#open">1. 여는 방법</a>
+        <a href="#dialog">2. 대화상자</a>
+        <a href="#checks">3. Design 갱신</a>
         <a href="#errors">4. 오류</a>
       </p>
 
@@ -33,6 +32,13 @@
         Component, Bus Definition, Abstraction Definition의 버전 리프를 우클릭하고 <strong>Rename this VLNV</strong>를 고르면 됩니다.
         폴더에는 이 메뉴가 없습니다.
       </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-component-menu.png" alt="Prj-Lib Component 메뉴의 Rename this VLNV">
+        <figcaption>
+          Component 리프 메뉴. <strong>Rename this VLNV</strong>.
+        </figcaption>
+      </figure>
 
       <h2 id="dialog"><span class="section-num">2.</span> 대화상자</h2>
       <table>
@@ -54,6 +60,15 @@
           </tr>
         </tbody>
       </table>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-rename-vlnv-dialog-crop.png" alt="Rename Component in Project Library 대화상자">
+        <figcaption>
+          Rename Component in Project Library. Current VLNV는 <code>aignacio / ip / ahb3lite_interconnect / 1.0</code>.
+          체크박스 <code>Also update all Designs in Project Design that use this Component</code>가 켜져 있습니다.
+        </figcaption>
+      </figure>
+
       <p>
         왼쪽 <strong>Current VLNV</strong>는 읽기 전용이고, 오른쪽 <strong>New VLNV</strong>의 Vendor, Library, Name, Version을 고치면 됩니다.
         Vendor, Library, Name은 Project Library에 있는 같은 IP-XACT 타입의 값으로 자동 완성됩니다.
@@ -117,9 +132,9 @@
         </tbody>
       </table>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

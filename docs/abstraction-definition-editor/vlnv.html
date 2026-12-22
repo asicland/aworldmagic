@@ -5,25 +5,154 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VLNV, Extend, and Bus — AbstractionDefinition Editor — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="vlnv.html">
-  <link rel="alternate" hreflang="en" href="vlnv.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; AbstractionDefinition Editor &rsaquo; VLNV, Extend, and Bus</nav>
+    <nav class="breadcrumb"><a href="../index.html">홈</a> &rsaquo; GUI &rsaquo; AbstractionDefinition Editor &rsaquo; VLNV, Extend, and Bus</nav>
     <article>
       <h1>AbstractionDefinition Editor — VLNV, Extend, and Bus</h1>
-      <p>AbstractionDefinition Editor 위쪽은 이 abstraction이 누구이고 어느 bus에 붙는지를 보여 줍니다.</p>
-      <ul>
-        <li><strong>Abstraction definition</strong> — vendor, library, name, version을 한 줄로 보여 줍니다. 이 VLNV는 여기서 고치지 않습니다. XML 파일 경로도 함께 나옵니다.</li>
-        <li><strong>Extended abstraction definition</strong> — 부모 abstraction definition VLNV입니다. 비워 둘 수 있습니다. 부모의 논리 포트는 <a href="wire-ports-inherit.html">Wire ports (inherit)</a>와 <a href="wire-ports-illegal.html">Wire ports (illegal)</a>에 나뉩니다.</li>
-        <li><strong>Bus Type</strong> — 이 abstraction이 참조하는 bus definition VLNV와 XML 경로입니다. Bus의 연결 제약은 <a href="../bus-definition-editor/constraints.html">BusDefinition Editor — Constraints</a>에서 고칩니다.</li>
-        <li><strong>Description</strong> — 이 abstraction definition에 대한 설명입니다.</li>
-      </ul>
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-16</footer>
+
+      <p>
+        AbstractionDefinition Editor 위쪽은 이 abstraction이 누구이고, 어떤 부모를 이어받으며, 어느 bus에 붙는지를 보여 줍니다.
+        여는 방법은 <a href="overview.html#open">Overview — Abstraction definition 열기</a>를 따릅니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#absdef">1. Abstraction definition</a>
+        <a href="#extend">2. Extended abstraction definition</a>
+        <a href="#bus">3. Bus Type</a>
+        <a href="#description">4. Description</a>
+        <a href="#save">5. 저장</a>
+      </p>
+
+      <h2 id="absdef"><span class="section-num">1.</span> Abstraction definition</h2>
+      <p>
+        왼쪽 <strong>Abstraction definition</strong>은 이 문서의 VLNV와 XML 경로입니다.
+        VLNV는 여기서 고치지 않습니다. 값을 복사하려면 VLNV 줄을 선택하고 Ctrl+C를 누릅니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>필드</th><th>역할</th><th>1.0 예의 값</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Vendor</strong></td><td>abstraction 공급자 식별자.</td><td><code>asicland</code></td></tr>
+          <tr><td><strong>Library</strong></td><td>벤더 내 라이브러리 분류.</td><td><code>if_apb</code></td></tr>
+          <tr><td><strong>Name</strong></td><td>abstraction definition 이름.</td><td><code>apb4_absdef</code></td></tr>
+          <tr><td><strong>Version</strong></td><td>문서 버전.</td><td><code>1.0</code></td></tr>
+          <tr><td><strong>VLNV</strong></td><td>vendor:library:name:version을 한 줄로 표시.</td><td><code>asicland:if_apb:apb4_absdef:1.0</code></td></tr>
+          <tr><td><strong>Path</strong></td><td>이 abstraction definition XML 파일 경로.</td><td><code>.../library/asicland/if_apb/apb4_absdef/1.0/apb4_absdef.absDef.1.0.xml</code></td></tr>
+        </tbody>
+      </table>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/03-vlnv-extend-bus.png" alt="apb4_absdef 1.0 VLNV, 빈 Extended abstraction definition, Bus Type">
+        <figcaption>
+          <code>apb4_absdef:1.0</code>의 VLNV, Extend, Bus Type, Description.
+          Extended abstraction definition은 비어 있고,
+          Bus Type VLNV는 <code>asicland:if_apb:apb4:1.0</code>입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="extend"><span class="section-num">2.</span> Extended abstraction definition</h2>
+      <p>
+        오른쪽 위 <strong>Extended abstraction definition</strong>은 부모 abstraction definition VLNV입니다.
+        비워 둘 수 있습니다. 부모의 논리 포트는
+        <a href="wire-ports-inherit.html">Wire ports (inherit)</a>와
+        <a href="wire-ports-illegal.html">Wire ports (illegal)</a>에 나뉩니다.
+      </p>
+      <p>
+        <code>apb4_absdef:1.0</code>은 부모를 지정하지 않습니다.
+        extend 문서 <code>apb4_absdef:1</code>은 부모로 <code>asicland:if_apb:apb4_absdef:0</code>을 가리킵니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>필드</th><th>1.0 예의 값</th><th>버전 1 예의 값</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Vendor</strong></td><td>비어 있음</td><td><code>asicland</code></td></tr>
+          <tr><td><strong>Library</strong></td><td>비어 있음</td><td><code>if_apb</code></td></tr>
+          <tr><td><strong>Name</strong></td><td>비어 있음</td><td><code>apb4_absdef</code></td></tr>
+          <tr><td><strong>Version</strong></td><td>비어 있음</td><td><code>0</code></td></tr>
+        </tbody>
+      </table>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/16-vlnv-extend-bus.png" alt="apb4_absdef 버전 1의 VLNV와 부모 abstraction 0">
+        <figcaption>
+          <code>apb4_absdef:1</code>의 VLNV, Extend, Bus Type.
+          Extended abstraction definition은 <code>asicland / if_apb / apb4_absdef / 0</code>입니다.
+          Description은 <code>APB4 numbered abstraction 1. Extends apb4_absdef:0. Adds the _1 logicals. Presence is illegal.</code>입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="bus"><span class="section-num">3.</span> Bus Type</h2>
+      <p>
+        오른쪽 아래 <strong>Bus Type</strong>은 이 abstraction이 참조하는 bus definition VLNV와 XML 경로입니다.
+        Bus의 연결 제약은 <a href="../bus-definition-editor/constraints.html">BusDefinition Editor — Constraints</a>에서 고칩니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>필드</th><th>역할</th><th>이 예의 값</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Vendor</strong></td><td>참조 bus의 vendor.</td><td><code>asicland</code></td></tr>
+          <tr><td><strong>Library</strong></td><td>참조 bus의 library.</td><td><code>if_apb</code></td></tr>
+          <tr><td><strong>Name</strong></td><td>참조 bus의 name.</td><td><code>apb4</code></td></tr>
+          <tr><td><strong>Version</strong></td><td>참조 bus의 version.</td><td><code>1.0</code></td></tr>
+          <tr><td><strong>VLNV</strong></td><td>참조 bus VLNV.</td><td><code>asicland:if_apb:apb4:1.0</code></td></tr>
+          <tr><td><strong>Path</strong></td><td>참조 bus XML 경로.</td><td><code>.../library/asicland/if_apb/apb4/1.0/apb4.1.0.xml</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="description"><span class="section-num">4.</span> Description</h2>
+      <p>
+        왼쪽 아래 <strong>Description</strong>은 이 abstraction definition에 대한 설명입니다.
+        <code>1.0</code>의 원래 글은
+        <code>APB4 parent abstraction. All logical presence is illegal. Components extend apb4_rtl.</code>입니다.
+      </p>
+      <ol>
+        <li>Description 칸을 클릭합니다.</li>
+        <li>글을 고칩니다. 이 예에서는 끝에 <code> Edited for manual example.</code>를 붙였습니다.</li>
+        <li>탭 제목 끝에 <code>*</code>가 붙는지 확인합니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/10-description-edit.png" alt="apb4_absdef 1.0 Description을 편집한 화면">
+        <figcaption>
+          Description을 고친 뒤의 AbstractionDefinition Editor.
+          설명 끝에 <code>Edited for manual example.</code>가 붙었고,
+          탭 제목 <code>[Project] apb4_absdef (1.0) [Abstraction Definition]*</code>에 수정 표시가 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="save"><span class="section-num">5.</span> 저장</h2>
+      <ol>
+        <li>도구 모음의 <strong>Save</strong>를 누릅니다.</li>
+        <li>저장이 끝나면 탭의 <code>*</code>가 사라집니다.</li>
+        <li>Description 칸의 글이 그대로인지 확인합니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/11-after-save.png" alt="apb4_absdef 1.0 Description 저장 후 화면">
+        <figcaption>
+          Save 이후. 탭 제목에서 <code>*</code>가 사라졌고,
+          Description은
+          <code>APB4 parent abstraction. All logical presence is illegal. Components extend apb4_rtl. Edited for manual example.</code>입니다.
+        </figcaption>
+      </figure>
+
+      <h2><span class="section-num">6.</span> 관련 항목</h2>
+      <p>
+        <a href="overview.html">Overview</a> —
+        <a href="wire-ports-local.html">Wire ports (local)</a> —
+        <a href="wire-ports-inherit.html">Wire ports (inherit)</a> —
+        <a href="wire-ports-illegal.html">Wire ports (illegal)</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

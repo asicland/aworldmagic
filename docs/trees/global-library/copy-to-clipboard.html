@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copy to Clipboard — Global Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; GUI &rsaquo; Left Trees &rsaquo; Global Library Tree &rsaquo; Copy to Clipboard</nav>
+    <article>
+      <h1>Global Library Tree — Copy to Clipboard</h1>
+
+      <p>
+        Global Library 버전 리프의 VLNV, 이름, 경로를 클립보드에 복사합니다.
+        문서 자체를 복제하려면 <a href="copy-to-project.html">Copy to Project Library</a> 또는
+        <a href="copy-to-global.html">Copy to Global Library</a>를 쓰십시오.
+        이 페이지의 예는 <code>asicland:chip:ROA_TOP:roa</code>입니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#menu">1. 메뉴</a>
+        <a href="#items">2. 하위 항목</a>
+      </p>
+
+      <h2 id="menu"><span class="section-num">1.</span> 메뉴</h2>
+      <p>
+        Component, Bus, AbsDef, Design, Design Configuration 버전 리프를 우클릭하면 메뉴 맨 아래에 <strong>Copy to Clipboard</strong>가 있습니다.
+        폴더 메뉴에는 이 항목이 없습니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/glib-component-clipboard.png" alt="G-Lib Copy to Clipboard 하위 메뉴">
+        <figcaption>
+          Copy to Clipboard 하위 메뉴. VLNV, Name, XML Path, Folder Path. Project Path는 없습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="items"><span class="section-num">2.</span> 하위 항목</h2>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>복사되는 값</th><th>이 예의 값</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>VLNV</strong></td>
+            <td><code>vendor:library:name:version</code></td>
+            <td><code>asicland:chip:ROA_TOP:roa</code></td>
+          </tr>
+          <tr>
+            <td><strong>Name</strong></td>
+            <td>문서 이름</td>
+            <td><code>ROA_TOP</code></td>
+          </tr>
+          <tr>
+            <td><strong>XML Path</strong></td>
+            <td>그 VLNV XML 경로</td>
+            <td>Global Library의 그 문서 XML</td>
+          </tr>
+          <tr>
+            <td><strong>Folder Path</strong></td>
+            <td>그 XML이 있는 폴더</td>
+            <td>그 VLNV 폴더</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Project Design과 Project Library의 Copy to Clipboard에는 <strong>Project Path</strong>가 더 있습니다.
+        Global Library 메뉴에는 Project Path가 없습니다.
+        항목을 고르면 해당 문자열이 클립보드에 들어갑니다. 대화상자는 뜨지 않습니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
+</body>
+</html>

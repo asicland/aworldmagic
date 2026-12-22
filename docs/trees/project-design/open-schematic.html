@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Schematic Editor (TEST) — Project Design Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; GUI &rsaquo; Left Trees &rsaquo; Project Design Tree &rsaquo; 열기 &rsaquo; Open Schematic Editor (TEST)</nav>
+    <article>
+      <h1>Project Design Tree — Open Schematic Editor (TEST)</h1>
+
+      <p>
+        <strong>Prj-Design</strong>의 Design 버전 리프 우클릭 메뉴에 <strong>Open Schematic Editor (TEST)</strong>가 있습니다.
+        이 항목은 <a href="open-hw-design.html">Open HW Design</a> 바로 아래,
+        <a href="open-xml.html">Open XML</a> 위에 있습니다.
+        이 페이지의 예는 <code>aignacio / chip / riscv_soc / 1.0</code>입니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#menu">1. 메뉴 위치</a>
+        <a href="#result">2. 고른 뒤</a>
+        <a href="#hw">3. HW 회로도</a>
+      </p>
+
+      <h2 id="menu"><span class="section-num">1.</span> 메뉴 위치</h2>
+      <p>
+        버전 리프를 우클릭하면 세 번째 항목으로 <strong>Open Schematic Editor (TEST)</strong>가 보입니다.
+        vendor, library, name 폴더와 빈 공간 메뉴에는 이 항목이 없습니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-design-leaf-menu.png" alt="Prj-Design 리프 메뉴의 Open Schematic Editor (TEST)">
+        <figcaption>
+          <code>riscv_soc / 1.0</code> 우클릭. Open HW Design 다음에 <strong>Open Schematic Editor (TEST)</strong>가 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="result"><span class="section-num">2.</span> 고른 뒤</h2>
+      <p>
+        현재 실행 중인 앱에서 이 항목을 고르면 메뉴만 닫히고, 회로도 탭이나 편집기 창은 열리지 않습니다.
+        완료 대화상자나 오류 메시지도 나오지 않습니다.
+        이름에 <code>(TEST)</code>가 붙어 있는 시험용 항목입니다.
+      </p>
+      <table>
+        <thead>
+          <tr><th>동작</th><th>결과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>우클릭 &gt; <strong>Open Schematic Editor (TEST)</strong></td>
+            <td>메뉴가 닫힘. 새 탭은 생기지 않음</td>
+          </tr>
+          <tr>
+            <td>더블클릭 또는 Enter</td>
+            <td>이 명령이 아니라 <a href="open-component.html">Open Component</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="hw"><span class="section-num">3.</span> HW 회로도</h2>
+      <p>
+        Design의 HW 회로도를 열려면 같은 메뉴의 <a href="open-hw-design.html">Open HW Design</a>을 고르면 됩니다.
+        그 명령은 탭 <code>riscv_soc.design (1.0) [HW Design]</code>을 엽니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
+</body>
+</html>

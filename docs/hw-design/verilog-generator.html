@@ -16,56 +16,67 @@
       <h1>Verilog Generator</h1>
 
       <p>
-        디자인 툴바에서 이 아이콘의 툴팁은 <strong>Verlilg Generator</strong>로 표시됩니다(화면에 실제로 이 철자로 나옵니다).
-        이 버튼을 누르면 현재 HW 회로도에서 Verilog를 생성합니다.
-        버튼은 HW 회로도 탭이 열려 있고 문서가 잠겨 있지 않을 때 켜집니다.
+        현재 디자인 툴바에는 Verilog Generator 버튼이 없습니다.
+        툴바의 첫 디자인 아이콘은 <a href="tool-select.html">Tool Select</a>입니다.
+        HW Design의 Verilog는 Project Design 트리에서 만듭니다.
+        트리 메뉴의 자세한 설명은 <a href="../trees/project-design/generate-verilog.html">Project Design Tree — Verilog</a>에도 있습니다.
       </p>
 
       <p class="error-toc">
-        <a href="#save">1. 저장 확인</a> ·
-        <a href="#dialog">2. 생성 대화상자</a> ·
-        <a href="#result">3. 결과 메시지</a>
+        <a href="#toolbar">1. 디자인 툴바</a>
+        <a href="#menu">2. 트리에서 Generate</a>
+        <a href="#result">3. 생성 결과</a>
       </p>
 
-      <h2 id="save"><span class="section-num">1.</span> 저장 확인</h2>
+      <h2 id="toolbar"><span class="section-num">1.</span> 디자인 툴바</h2>
       <p>
-        회로도에 저장하지 않은 변경 사항이 있으면 먼저 다음과 같이 묻습니다.
+        HW 회로도 탭이 열려 있어도 디자인 툴바에는 Verilog 생성 아이콘이 보이지 않습니다.
+        잠긴 문서에서 꺼지는 항목은 그리기 도구와 Add Column입니다.
       </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/canvas/02-toolbar-tool-select-tooltip.png"
+             alt="Verilog Generator 버튼이 없는 디자인 툴바">
+        <figcaption>
+          디자인 툴바의 첫 아이콘은 Tool Select입니다. Verilog Generator 버튼은 없습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="menu"><span class="section-num">2.</span> 트리에서 Generate</h2>
       <p>
-        <strong>The document … has unsaved changes and needs to be saved before generators can be run. Save and continue?</strong>
+        <strong>Prj-Design</strong>에서 Design 버전 리프를 우클릭합니다.
+        예에서는 <code>aignacio</code> → <code>chip</code> → <code>riscv_soc</code> → <code>1.0</code>입니다.
+        메뉴에서 <strong>Verilog</strong>를 펼치면 <strong>Generate</strong>, <strong>Open in AWM</strong>, <strong>Open Externally</strong>가 나옵니다.
       </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/verilog-generator/01-tree-context-menu.png"
+             alt="riscv_soc 1.0 우클릭 메뉴">
+        <figcaption>
+          버전 <code>1.0</code>을 우클릭한 메뉴입니다. <strong>Verilog</strong> 항목이 있습니다.
+        </figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/verilog-generator/02-verilog-submenu.png"
+             alt="Verilog 하위 메뉴의 Generate">
+        <figcaption>
+          <strong>Verilog</strong>를 펼친 상태입니다. <strong>Generate</strong>로 그 Design의 Verilog를 만듭니다.
+        </figcaption>
+      </figure>
       <p>
-        Yes를 눌러 저장에 성공하면 이어서 생성이 진행됩니다. No를 누르거나 저장에 실패하면 생성은 시작되지 않습니다.
+        이 경로의 Generate는 미리보기 대화상자를 열지 않고, Design 폴더에 모듈 이름 뒤 <code>.v</code>를 붙인 파일을 씁니다.
+        예에서는 <code>riscv_soc.v</code>입니다.
+        만든 파일은 <strong>Open in AWM</strong> 또는 <strong>Open Externally</strong>로 엽니다.
       </p>
 
-      <h2 id="dialog"><span class="section-num">2.</span> 생성 대화상자</h2>
+      <h2 id="result"><span class="section-num">3.</span> 생성 결과</h2>
       <p>
-        대화상자 제목은 <strong>File generation for Verilog</strong>입니다.
-        왼쪽 <strong>Settings</strong>에서 뷰와 출력 파일을 고르고, 오른쪽에서 생성될 텍스트를 미리 볼 수 있습니다.
-      </p>
-      <table>
-        <thead>
-          <tr><th>버튼</th><th>결과</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Write files</strong></td><td>파일을 쓰고 대화상자를 닫습니다.</td></tr>
-          <tr><td><strong>Cancel</strong></td><td>파일을 쓰지 않고 닫습니다.</td></tr>
-        </tbody>
-      </table>
-      <p>
-        생성이 끝나면 회로도 탭의 내용을 다시 불러옵니다.
+        생성이 끝나면 로그에 완료 메시지가 남습니다.
+        파일이 없으면 Open in AWM과 Open Externally는 오류를 표시합니다.
+        파일을 먼저 Generate로 만든 뒤 엽니다.
       </p>
 
-      <h2 id="result"><span class="section-num">3.</span> 결과 메시지</h2>
-      <p>
-        로그에는 먼저 <strong>Running Verilog Generator …</strong> 가 찍히고,
-        Write files를 누르면 <strong>Generation complete.</strong>,
-        Cancel을 누르면 <strong>Generation aborted.</strong> 가 이어서 나옵니다.
-      </p>
-
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

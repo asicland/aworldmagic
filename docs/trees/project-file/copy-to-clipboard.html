@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copy to Clipboard — Project File Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; GUI &rsaquo; Left Trees &rsaquo; Project File Tree &rsaquo; Copy to Clipboard</nav>
+    <article>
+      <h1>Project File Tree — Copy to Clipboard</h1>
+
+      <p>
+        <strong>Prj-File</strong>에서 고른 파일의 경로와 이름을 클립보드에 복사합니다.
+        이 페이지의 예는 <code>_edit_wrapper_design.py</code>입니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#menu">1. 메뉴</a>
+        <a href="#items">2. 하위 항목</a>
+      </p>
+
+      <h2 id="menu"><span class="section-num">1.</span> 메뉴</h2>
+      <p>
+        파일을 우클릭하면 <a href="open.html">Open</a>, <a href="open-folder.html">Open Containing Folder</a> 다음에 <strong>Copy to Clipboard</strong>가 있습니다.
+        폴더 메뉴에는 Open Containing Folder만 있고, 이 항목은 없습니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-file-clipboard.png" alt="Prj-File Copy to Clipboard 하위 메뉴">
+        <figcaption>
+          파일 <code>_edit_wrapper_design.py</code>의 Copy to Clipboard. Full Path, File Name, Relative Path, Folder Path.
+        </figcaption>
+      </figure>
+
+      <h2 id="items"><span class="section-num">2.</span> 하위 항목</h2>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>복사되는 값</th><th>이 예의 값</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Full Path</strong></td>
+            <td>파일의 절대 경로</td>
+            <td><code>D:/Asicland/github/awm-prj/awm_prj_riscv_verilator_model/_edit_wrapper_design.py</code></td>
+          </tr>
+          <tr>
+            <td><strong>File Name</strong></td>
+            <td>파일 이름</td>
+            <td><code>_edit_wrapper_design.py</code></td>
+          </tr>
+          <tr>
+            <td><strong>Relative Path</strong></td>
+            <td>프로젝트 폴더 기준 상대 경로</td>
+            <td><code>_edit_wrapper_design.py</code></td>
+          </tr>
+          <tr>
+            <td><strong>Folder Path</strong></td>
+            <td>그 파일이 있는 폴더</td>
+            <td><code>D:/Asicland/github/awm-prj/awm_prj_riscv_verilator_model</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        항목을 고르면 해당 문자열이 클립보드에 들어갑니다. 대화상자는 뜨지 않습니다.
+        VLNV 트리의 Copy to Clipboard는 VLNV, Name, XML Path를 복사합니다.
+        <a href="../project-design/copy-to-clipboard.html">Prj-Design</a>,
+        <a href="../project-library/copy-to-clipboard.html">Prj-Lib</a>,
+        <a href="../global-library/copy-to-clipboard.html">G-Lib</a>를 참고하십시오.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
+</body>
+</html>

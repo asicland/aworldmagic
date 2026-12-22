@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Select — Regression TestCase — AWorldMagic</title>
+  <title>Regression Select TestCase — Simulation — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
   <link rel="alternate" hreflang="ko" href="regression-select.html">
   <link rel="alternate" hreflang="en" href="regression-select.en.html">
@@ -11,7 +11,7 @@
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; Main Menu &rsaquo; Simulation &rsaquo; Regression TestCase &rsaquo; Select</nav>
+    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; Main Menu &rsaquo; Simulation &rsaquo; Regression Select TestCase</nav>
     <article>
       <h1>Regression Select TestCase</h1>
 
@@ -22,17 +22,20 @@
 
       <p>
         Simulation 메뉴에서 <strong>Regression Select TestCase</strong> (Shift+F9)를 누르면
-        <strong>TestCase Select</strong> 대화상자가 열리고,
+        제목이 <strong>Simulation Regression</strong>인 대화상자가 열리고,
         여기서 고른 테스트케이스만 회귀 실행합니다.
       </p>
       <p>
-        대화상자의 목록 줄과 체크, OK, Cancel 동작,
-        그리고 아무것도 고르지 않았을 때 나오는 <strong>Please select at least one test case.</strong> 문구는
-        <a href="build-select.html">Select/Build TestCase</a>와 같습니다.
-        이 대화상자는 Metro 카드 형태이며, 이 문구는 OK 위에 한 줄로 표시됩니다.
-        목록 아래의 Filter, Send, Current Filter도 Physical Ports와 같은 방식입니다.
-        * 는 테스트케이스 이름에 쓸 수 있고, Send를 누르거나 Enter를 치면 적용됩니다.
-        OK를 누른 뒤 나오는 로그는 <a href="regression-all.html">Regression All TestCase</a>와 같습니다.
+        대화상자에는 TestBench 목록과 TestCase 체크가 있습니다.
+        테스트케이스를 고른 뒤 OK를 누르면 회귀가 시작되고, Cancel을 누르면 실행하지 않습니다.
+        실행을 시작하면 로그에 <strong>Starting Regression now: N test case(s).</strong> 가 나오고,
+        모두 끝날 때까지 <strong>wait regression.. (끝난수/전체)</strong> 와
+        <strong>To Break, press F10</strong> 가 반복해서 나옵니다.
+        중간에 멈추려면 <a href="break-all.html">Break All</a> (F10)을 누르면 됩니다.
+        Windows에서는 파일 동기화를 기다리는 동안
+        <strong>Waiting for file sync [awm]</strong>,
+        <strong>[design]</strong>, <strong>[sim]</strong>, <strong>[tool]</strong> 가 표시될 수 있습니다.
+        앱이 다른 작업을 하고 있으면 <strong>Applicaton is busy now.</strong> 가 반복해서 나옵니다.
       </p>
       <p>
         오른쪽 툴바의 <strong>Regression TestCase</strong>는 이 대화상자를 열지 않고,
@@ -40,9 +43,31 @@
         독에서는 <strong>TestCase</strong> 콤보로 이미 끝난 회귀 로그를 골라 볼 수 있습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <h2 id="menu-popup">메뉴 팝업</h2>
+      <figure class="manual-figure">
+        <img src="../picture/MainMenu/MainMenu-Simulation-Menu.png" alt="Simulation 메뉴 팝업">
+        <figcaption>Simulation 메뉴를 열면 Regression Select TestCase가 보입니다.</figcaption>
+      </figure>
+
+      <h2 id="run-progress">실행 진행</h2>
+      <figure class="manual-figure">
+        <img src="../picture/MainMenu/MainMenu-Simulation-RegressionSelect-Progress.png" alt="Regression Select 진행">
+        <figcaption>고른 테스트케이스 회귀 시작 로그입니다.</figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/MainMenu/MainMenu-Simulation-RegressionSelect-Dialog.png" alt="Simulation Regression 대화상자">
+        <figcaption>Regression Select TestCase를 누르면 Simulation Regression 대화상자가 열립니다.</figcaption>
+      </figure>
+
+      <h2 id="run-result">실행 결과</h2>
+      <figure class="manual-figure">
+        <img src="../picture/MainMenu/MainMenu-Simulation-RegressionSelect-Result.png" alt="Regression Select 결과">
+        <figcaption>회귀가 끝난 로그입니다.</figcaption>
+      </figure>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

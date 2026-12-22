@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>개요 — Project Library Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="overview.html">
-  <link rel="alternate" hreflang="en" href="overview.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -16,20 +14,39 @@
       <h1>Project Library Tree — 개요</h1>
 
       <p>
-        <strong>Prj-Lib</strong>은 열려 있는 프로젝트의 Component와 Bus를 vendor, library, name, version 단계로 나누어 보여 줍니다.
+        <strong>Prj-Lib</strong>은 열려 있는 프로젝트의 Component, Bus, Abstraction Definition을 vendor, library, name, version 단계로 나누어 보여 줍니다.
         맨 아래의 버전 리프 하나가 VLNV 하나에 해당합니다. 프로젝트가 열려 있지 않으면 빈 공간 메뉴도 나오지 않습니다.
+        이 페이지의 예는 프로젝트 <code>awm_prj_riscv_verilator_model</code>입니다.
       </p>
 
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-overview.png" alt="Prj-Lib 트리">
+        <figcaption>
+          Prj-Lib. <code>aignacio / ip / ahb3lite_interconnect / 1.0</code>이 펼쳐져 있습니다.
+        </figcaption>
+      </figure>
+
       <p class="error-toc">
-        <a href="#component">1. Component 리프</a> ·
-        <a href="#bus">2. Bus 리프</a> ·
-        <a href="#folder">3. 폴더와 빈 공간</a>
+        <a href="#component">1. Component 리프</a>
+        <a href="#absdef">2. Abstraction Definition 리프</a>
+        <a href="#bus">3. Bus 리프</a>
+        <a href="#folder">4. 폴더와 빈 공간</a>
       </p>
 
       <h2 id="component"><span class="section-num">1.</span> Component 리프</h2>
       <p>
-        리프를 더블클릭하거나 Enter를 누르면 <a href="open-component.html">Open Component</a>를 고른 것과 같습니다.
+        Component Editor를 열려면 리프를 우클릭하고 <a href="open-component.html">Open Component</a>를 고릅니다.
+        더블클릭하면 아래 미리보기 패널에 그 Component가 표시됩니다.
+        예: <code>aignacio / ip / ahb3lite_interconnect / 1.0</code>.
       </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-component-menu.png" alt="Prj-Lib Component 리프 우클릭 메뉴">
+        <figcaption>
+          Component 리프 메뉴. Excel, Copy to Clipboard, New Design Wrapper가 있습니다.
+        </figcaption>
+      </figure>
+
       <table>
         <thead>
           <tr><th>메뉴</th><th>결과</th></tr>
@@ -60,21 +77,58 @@
             <td><a href="rename-vlnv.html">VLNV 변경</a></td>
           </tr>
           <tr>
+            <td><strong>Export All Data to Excel</strong></td>
+            <td><a href="export-excel.html">Export.xlsx</a></td>
+          </tr>
+          <tr>
+            <td><strong>Import All Data from Excel</strong></td>
+            <td><a href="import-excel.html">Excel로 덮어쓰기</a></td>
+          </tr>
+          <tr>
             <td><strong>Delete this VLNV</strong></td>
             <td><a href="delete-vlnv.html">삭제. 되돌릴 수 없음</a></td>
           </tr>
           <tr>
             <td><strong>Copy to Clipboard</strong></td>
-            <td>VLNV, Name, XML Path, Folder Path, Project Path 중 하나를 클립보드에 복사합니다. Project Path는 열려 있는 프로젝트 폴더입니다. 문서 자체를 복제하려면 <a href="copy-vlnv.html">Copy this VLNV</a>를 쓰십시오.</td>
+            <td>VLNV, Name, XML Path, Folder Path, Project Path. <a href="copy-to-clipboard.html">Copy to Clipboard</a></td>
+          </tr>
+          <tr>
+            <td><strong>New Design Wrapper</strong></td>
+            <td><a href="new-design-wrapper.html">이 Component를 감싸는 Design</a></td>
           </tr>
         </tbody>
       </table>
 
-      <h2 id="bus"><span class="section-num">2.</span> Bus 리프</h2>
+      <h2 id="absdef"><span class="section-num">2.</span> Abstraction Definition 리프</h2>
+      <p>
+        Abstraction Definition 리프의 첫 항목도 <strong>Open Component</strong>입니다.
+        Component Wizard, Copy/Rename/Delete this VLNV, Copy to Clipboard는 있고,
+        Excel과 New Design Wrapper는 메뉴에 없습니다. 숨겨진 항목 자리에는 빈 칸이 남습니다.
+        자세한 내용은 <a href="absdef.html">AbsDef</a> 페이지를 보십시오.
+        예: <code>asicland / if_ahb / absdef_ip / 0</code>.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-absdef-menu.png" alt="Prj-Lib AbsDef 리프 우클릭 메뉴">
+        <figcaption>
+          AbsDef 리프 메뉴. 첫 항목이 <strong>Open Component</strong>이고, Excel과 New Design Wrapper는 없습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="bus"><span class="section-num">3.</span> Bus 리프</h2>
       <p>
         리프를 더블클릭하거나 Enter를 누르면 <a href="open-bus.html">Open Bus Interface</a>를 고른 것과 같습니다.
-        Bus 메뉴에는 Component Wizard가 없습니다.
+        Bus 메뉴에는 Component Wizard, Excel, New Design Wrapper가 없습니다.
+        예: <code>asicland / if_ahb / ahb / 1.0</code>.
       </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-bus-menu.png" alt="Prj-Lib Bus 리프 우클릭 메뉴">
+        <figcaption>
+          Bus 리프 메뉴. 첫 항목이 <strong>Open Bus Interface</strong>이고, Open XML은 하위 메뉴입니다.
+        </figcaption>
+      </figure>
+
       <table>
         <thead>
           <tr><th>메뉴</th><th>결과</th></tr>
@@ -98,15 +152,23 @@
           </tr>
           <tr>
             <td><strong>Copy to Clipboard</strong></td>
-            <td>Component와 같습니다. Copy this VLNV는 문서를 복제하지만, 이 메뉴는 클립보드에 복사합니다.</td>
+            <td>Component와 같습니다. <a href="copy-to-clipboard.html">Copy to Clipboard</a></td>
           </tr>
         </tbody>
       </table>
 
-      <h2 id="folder"><span class="section-num">3.</span> 폴더와 빈 공간</h2>
+      <h2 id="folder"><span class="section-num">4.</span> 폴더와 빈 공간</h2>
       <p>
         vendor, library, name 폴더에는 <a href="open-folder.html">Open Containing Folder</a> 메뉴만 있습니다.
       </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-folder-menu.png" alt="Prj-Lib 폴더 우클릭 메뉴">
+        <figcaption>
+          폴더 <code>ahb3lite_interconnect</code> 우클릭. <strong>Open Containing Folder</strong>만 있습니다.
+        </figcaption>
+      </figure>
+
       <p>
         프로젝트가 열려 있을 때 노드가 없는 빈 공간을 우클릭하면 <strong>New IP</strong>와 <strong>New IO</strong>가 나옵니다.
         <a href="new-ip.html">New IP</a>는 Project Library에 Component를 만들고,
@@ -114,9 +176,16 @@
         프로젝트가 열려 있지 않으면 이 메뉴는 뜨지 않습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-empty-menu.png" alt="Prj-Lib 빈 공간 우클릭 메뉴">
+        <figcaption>
+          빈 공간 메뉴. <strong>New IP</strong>, <strong>New IO</strong>.
+        </figcaption>
+      </figure>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

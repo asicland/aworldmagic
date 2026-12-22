@@ -16,16 +16,41 @@
       <h1>Import Project</h1>
 
       <p><strong>Project &gt; Import Project</strong>를 사용하면 프로젝트 ZIP 파일의 압축을 풀고 그 프로젝트를 엽니다. 가져오기가 이미 진행 중일 때는 새로 시작하지 않습니다.</p>
-      <p class="error-toc"><a href="#zip">1. ZIP 선택</a> · <a href="#open">2. 연 뒤</a></p>
+      <p class="error-toc">
+        <a href="#zip">1. ZIP 선택</a>
+        <a href="#open">2. 연 뒤</a>
+      </p>
       <h2 id="zip"><span class="section-num">1.</span> ZIP 선택</h2>
       <p>파일 선택 대화상자의 제목은 <strong>Select a file for import</strong>이고, 필터는 <strong>ZIP files (*.zip)</strong>입니다. 선택한 파일이 존재하지 않으면 제목이 <strong>Import Project</strong>인 <strong>ZIP file not found</strong> 오류가 표시됩니다. 암호가 걸린 ZIP이면 <strong>Import Project</strong> 암호 입력 창이 뜹니다. 프로젝트 명세가 들어 있지 않은 ZIP은 <strong>Invalid archive: specification JSON is missing.</strong> 오류나, 제목이 <strong>Import Project</strong>인 다른 오류가 표시되면서 가져오기가 거부됩니다.</p>
       <p>ZIP 안의 프로젝트 폴더와 같은 이름의 폴더가 프로젝트 모음 폴더에 이미 있으면, 그 경로에 프로젝트가 있다며 계속할지 묻습니다. 여기서 No를 누르면 가져오기를 중단합니다.</p>
       <h2 id="open"><span class="section-num">2.</span> 연 뒤</h2>
       <p>압축 해제가 끝나면 열려 있는 문서를 닫고, <a href="open.html">Open Project</a>와 마찬가지로 <strong>Loading project...</strong> 대기 창을 거쳐 그 프로젝트를 엽니다. 반대로 프로젝트를 내보낼 때는 <a href="export.html">Export Project</a>를 사용하면 됩니다.</p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <h2 id="menu-popup">메뉴 팝업</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/MainMenu/MainMenu-Project-Menu.png" alt="Project 메뉴 팝업">
+        <figcaption>Project 메뉴를 열면 Import Project가 보입니다.</figcaption>
+      </figure>
+
+      <h2 id="run-progress">실행 진행</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/MainMenu/MainMenu-Project-Import-Progress.png" alt="Import Project 진행">
+        <figcaption>ZIP을 고른 뒤 Log Window에 Import Project start와 Loading Project Library가 남습니다.</figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../../picture/MainMenu/MainMenu-Project-Import-Dialog.png" alt="Import ZIP 선택">
+        <figcaption>Select a file for import 대화상자입니다.</figcaption>
+      </figure>
+
+      <h2 id="run-result">실행 결과</h2>
+      <figure class="manual-figure">
+        <img src="../../picture/MainMenu/MainMenu-Project-Import-Result.png" alt="Import Project 결과">
+        <figcaption>가져온 프로젝트가 열린 화면입니다.</figcaption>
+      </figure>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

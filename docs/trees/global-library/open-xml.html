@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Open XML — Global Library Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="open-xml.html">
-  <link rel="alternate" hreflang="en" href="open-xml.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -17,24 +15,33 @@
 
       <p>
         <strong>G-Lib</strong> 탭에서 버전 리프를 우클릭하면 Global Library의 XML을 열 수 있습니다.
-        메뉴 구성은 Prj-Lib과 같아서, 콤포넌트는 항목이 두 개이고 버스는 <strong>Open XML</strong> 하위 메뉴로 되어 있습니다.
+        Component, AbsDef, Design, Design Configuration은 <strong>Open XML</strong>과 <strong>Open XML Externally</strong> 두 항목이고,
+        Bus는 <strong>Open XML</strong> 하위 메뉴입니다.
         메뉴 이름에 <strong>Externally</strong>가 없으면 앱 안의 텍스트 에디터로, 있으면 OS 기본 앱으로 열립니다.
       </p>
 
       <p class="error-toc">
-        <a href="#component">1. Component</a> ·
+        <a href="#component">1. Component와 다른 문서</a>
         <a href="#bus">2. Bus</a>
       </p>
 
-      <h2 id="component"><span class="section-num">1.</span> Component</h2>
+      <h2 id="component"><span class="section-num">1.</span> Component와 다른 문서</h2>
       <p>
-        콤포넌트 버전 리프에는 하위 메뉴가 없고, <strong>Open XML</strong>과 <strong>Open XML Externally</strong> 모두 그 콤포넌트의 <code>.xml</code>을 엽니다.
+        Component 버전 리프에는 하위 메뉴가 없고, <strong>Open XML</strong>과 <strong>Open XML Externally</strong> 모두 그 Component의 <code>.xml</code>을 엽니다.
+        AbsDef, Design, Design Configuration도 같은 두 항목을 씁니다.
       </p>
 
       <figure class="manual-figure">
-        <img src="../../picture/global-library-rightclick-openxml-component.jpg" alt="G-Lib 콤포넌트 리프 우클릭 Open XML">
+        <img src="../../picture/LeftTrees/glib-component-menu.png" alt="G-Lib Component 리프 우클릭 Open XML">
         <figcaption>
-          G-Lib — component Open XML. 예: <code>AndoKi / ip / axi3to4</code>.
+          G-Lib — Component Open XML. 예: <code>asicland / chip / ROA_TOP / roa</code>.
+        </figcaption>
+      </figure>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/glib-open-xml.png" alt="ROA_TOP.roa.xml 텍스트 편집기">
+        <figcaption>
+          Open XML 결과. 탭 <code>ROA_TOP.roa.xml</code>.
         </figcaption>
       </figure>
 
@@ -45,12 +52,12 @@
         <tbody>
           <tr>
             <td><strong>Open XML</strong></td>
-            <td>component XML</td>
+            <td>그 문서의 XML</td>
             <td>앱 안 텍스트 에디터</td>
           </tr>
           <tr>
             <td><strong>Open XML Externally</strong></td>
-            <td>같은 component XML</td>
+            <td>같은 XML</td>
             <td>OS 기본 앱</td>
           </tr>
         </tbody>
@@ -63,9 +70,9 @@
       </p>
 
       <figure class="manual-figure">
-        <img src="../../picture/global-library-rightclick-openxml-bus.jpg" alt="G-Lib 버스 리프 우클릭 Open XML 하위 메뉴">
+        <img src="../../picture/LeftTrees/glib-bus-open-xml.png" alt="G-Lib 버스 리프 우클릭 Open XML 하위 메뉴">
         <figcaption>
-          G-Lib — bus Open XML. 예: <code>amba.com / AMBA3 / AHBLiteInitiator / r2p0_0</code>.
+          G-Lib — Bus Open XML. 예: <code>asicland / if_ahb / ahb / 1.0</code>.
         </figcaption>
       </figure>
 
@@ -97,9 +104,9 @@
         </tbody>
       </table>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

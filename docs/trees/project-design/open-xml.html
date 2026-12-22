@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Open XML — Project Design Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="open-xml.html">
-  <link rel="alternate" hreflang="en" href="open-xml.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -18,16 +16,18 @@
       <p>
         <strong>Prj-Design</strong> 탭에서 설계 리프(버전 노드)를 우클릭하면 <strong>Open XML</strong> 하위 메뉴가 나옵니다.
         설계 하나에는 component, design, design configuration XML 세 파일이 있고, 이 파일들은 같은 폴더에 들어 있습니다.
+        이 페이지의 예는 <code>aignacio / chip / riscv_soc / 1.0</code>입니다.
       </p>
 
       <p class="error-toc">
-        <a href="#menu">메뉴</a>
+        <a href="#menu">1. 메뉴</a>
+        <a href="#result">2. 열린 파일</a>
       </p>
 
       <figure class="manual-figure">
-        <img src="../../picture/project-desing-tree-rightclick-openxml.jpg" alt="Prj-Design 리프를 우클릭했을 때 나오는 Open XML 하위 메뉴">
+        <img src="../../picture/LeftTrees/prj-design-open-xml.png" alt="Prj-Design 리프를 우클릭했을 때 나오는 Open XML 하위 메뉴">
         <figcaption>
-          Prj-Design — Open XML. 예: <code>roa / chip / chip_for_roa / 1.0</code>.
+          Prj-Design — Open XML. 예: <code>aignacio / chip / riscv_soc / 1.0</code>.
           구분선 위 항목은 앱 안에서 열고, Externally가 붙은 항목은 OS 기본 앱으로 엽니다.
         </figcaption>
       </figure>
@@ -44,7 +44,7 @@
         <tbody>
           <tr>
             <td><strong>Open XML (.xml)</strong></td>
-            <td>component XML</td>
+            <td>component XML. 예: <code>riscv_soc.1.0.xml</code></td>
             <td>앱 안 텍스트 에디터</td>
           </tr>
           <tr>
@@ -76,9 +76,21 @@
       </table>
       <p>세 파일은 모두 component XML과 같은 폴더에 있습니다. design 파일과 designcfg 파일의 이름은 VLNV의 name과 version 사이에 <code>.design.</code> 또는 <code>.designcfg.</code>를 넣은 형태입니다.</p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <h2 id="result"><span class="section-num">2.</span> 열린 파일</h2>
+      <p>
+        <strong>Open XML (.xml)</strong>을 고르면 탭 제목이 <code>riscv_soc.1.0.xml</code>인 텍스트 편집기가 열립니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-design-open-xml-result.png" alt="riscv_soc.1.0.xml 텍스트 편집기">
+        <figcaption>
+          Open XML (.xml) 결과. 탭 <code>riscv_soc.1.0.xml</code>.
+        </figcaption>
+      </figure>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

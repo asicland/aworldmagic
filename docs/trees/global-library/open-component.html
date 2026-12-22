@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Component — Global Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; GUI &rsaquo; Left Trees &rsaquo; Global Library Tree &rsaquo; 열기 &rsaquo; Open Component</nav>
+    <article>
+      <h1>Global Library Tree — Open Component</h1>
+
+      <p>
+        <strong>G-Lib</strong> 버전 리프의 첫 메뉴로 그 문서의 편집기를 엽니다.
+        문서 종류에 따라 첫 항목 이름이 달라집니다.
+        이 페이지의 Component 예는 <code>asicland:chip:ROA_TOP:roa</code>입니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#component">1. Component</a>
+        <a href="#types">2. 문서 종류별 첫 항목</a>
+        <a href="#result">3. 열리는 편집기</a>
+      </p>
+
+      <h2 id="component"><span class="section-num">1.</span> Component</h2>
+      <p>
+        Component 버전 리프의 첫 항목은 <strong>Open Component</strong>입니다.
+        더블클릭하거나 Enter를 눌러도 같은 편집기가 열립니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/glib-component-menu.png" alt="G-Lib Component 리프 메뉴의 Open Component">
+        <figcaption>
+          <code>asicland / chip / ROA_TOP / roa</code> 우클릭. 첫 항목이 <strong>Open Component</strong>입니다.
+        </figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr><th>동작</th><th>결과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Component 버전 리프 더블클릭 또는 Enter</td>
+            <td>Component Editor</td>
+          </tr>
+          <tr>
+            <td>우클릭 &gt; <strong>Open Component</strong></td>
+            <td>더블클릭과 같음</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="types"><span class="section-num">2.</span> 문서 종류별 첫 항목</h2>
+      <table>
+        <thead>
+          <tr><th>문서</th><th>첫 메뉴</th><th>예</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Component</td>
+            <td><strong>Open Component</strong></td>
+            <td><code>asicland / chip / ROA_TOP / roa</code></td>
+          </tr>
+          <tr>
+            <td>Bus Definition</td>
+            <td><strong>Open Bus Interface</strong></td>
+            <td><code>asicland / if_ahb / ahb / 1.0</code>. <a href="bus.html">Bus</a></td>
+          </tr>
+          <tr>
+            <td>Abstraction Definition</td>
+            <td><strong>Open Abstraction Definition</strong></td>
+            <td><code>asicland / if_ahb / absdef_ip / 0</code></td>
+          </tr>
+          <tr>
+            <td>Design</td>
+            <td><strong>Open Design</strong></td>
+            <td><code>asicland / chip / ROA_TOP.design / roa</code></td>
+          </tr>
+          <tr>
+            <td>Design Configuration</td>
+            <td><strong>Open Design Configuration</strong></td>
+            <td><code>asicland / chip / ROA_TOP.designcfg / roa</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/glib-absdef-menu.png" alt="G-Lib AbsDef 메뉴">
+        <figcaption>
+          AbsDef 리프 <code>asicland / if_ahb / absdef_ip / 0</code>. 첫 항목은 <strong>Open Abstraction Definition</strong>입니다.
+        </figcaption>
+      </figure>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/glib-design-menu.png" alt="G-Lib Design 메뉴">
+        <figcaption>
+          Design 리프 <code>asicland / chip / ROA_TOP.design / roa</code>. 첫 항목은 <strong>Open Design</strong>입니다.
+        </figcaption>
+      </figure>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/glib-designcfg-menu.png" alt="G-Lib Design Configuration 메뉴">
+        <figcaption>
+          Design Configuration 리프 <code>asicland / chip / ROA_TOP.designcfg / roa</code>. 첫 항목은 <strong>Open Design Configuration</strong>입니다.
+        </figcaption>
+      </figure>
+
+      <p>
+        AbsDef, Design, Design Configuration 메뉴에는 Component Wizard, Copy, Excel, ZIP이 없고,
+        숨겨진 항목 자리에는 빈 칸이 남습니다.
+        이어서 Open XML, Open XML Externally, Open Containing Folder, Delete this VLNV, Copy to Clipboard가 있습니다.
+      </p>
+
+      <h2 id="result"><span class="section-num">3.</span> 열리는 편집기</h2>
+      <p>
+        Component를 열면 탭 제목이 <code>[Library] ROA_TOP (roa) [HW Component]</code>이고,
+        General에서 Component Summary가 보입니다.
+        같은 VLNV의 탭이 이미 있으면 그 탭이 활성화됩니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/glib-open-component.png" alt="ROA_TOP Component Editor">
+        <figcaption>
+          Open Component 결과. 탭 <code>[Library] ROA_TOP (roa) [HW Component]</code>, VLNV <code>asicland/chip/ROA_TOP/roa</code>.
+        </figcaption>
+      </figure>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
+</body>
+</html>

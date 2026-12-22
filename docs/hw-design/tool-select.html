@@ -18,22 +18,79 @@
       <p>
         <strong>Tool Select</strong>는 HW 회로도의 기본 모드이며, 이 모드에서는 커서가 화살표 모양입니다.
         다른 그리기 도구를 고르면 커서가 십자 모양으로 바뀝니다.
+        한 번에 도구는 하나만 켜집니다. 잠긴 문서에서는 이 도구만 쓸 수 있습니다.
       </p>
+
+      <p class="error-toc">
+        <a href="#choose">1. 도구 고르기</a>
+        <a href="#select">2. 항목 선택</a>
+        <a href="#move">3. 끌어 옮기기</a>
+        <a href="#back">4. 이 모드로 돌아오기</a>
+      </p>
+
+      <h2 id="choose"><span class="section-num">1.</span> 도구 고르기</h2>
       <p>
-        이 모드에서는 인스턴스, 버스 인터페이스, 연결선을 클릭해 선택할 수 있고,
-        항목을 하나만 선택했을 때는 끌어서 옮길 수도 있습니다.
+        디자인 툴바에서 화살표 아이콘을 누릅니다. 아이콘에 마우스를 올리면 툴팁 <strong>Tool Select</strong>가 나옵니다.
+        탭을 연 직후에도 이 모드입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/tool-select/01-tooltip.png"
+             alt="Tool Select가 켜진 디자인 툴바">
+        <figcaption>
+          Tool Select가 켜진 상태입니다. 커서는 화살표입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="select"><span class="section-num">2.</span> 항목 선택</h2>
+      <p>
+        인스턴스, 버스 인터페이스, 연결선을 클릭하면 그 항목이 선택됩니다.
+        선택된 인스턴스는 더 진한 파란색으로 보입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/tool-select/02-instance-selected.png"
+             alt="인스턴스를 선택한 화면">
+        <figcaption>
+          인스턴스를 클릭해 고른 상태입니다.
+        </figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/canvas/04-interface-selected.png"
+             alt="버스 인터페이스를 선택한 화면">
+        <figcaption>
+          버스 인터페이스 <code>ahb_data</code>를 클릭해 고른 상태입니다.
+        </figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/canvas/05-connection-selected.png"
+             alt="연결선을 고를 수 있는 회로도 아래쪽">
+        <figcaption>
+          연결선도 같은 모드에서 클릭해 고릅니다. 아래쪽 인스턴스가 보이는 화면입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="move"><span class="section-num">3.</span> 끌어 옮기기</h2>
+      <p>
+        항목을 하나만 선택했을 때는 끌어서 옮길 수 있습니다.
         Alt를 누른 채 컴포넌트 위에서 끌기 시작해 다른 컴포넌트 위에 놓으면 인스턴스를 바꿀 수 있습니다.
         놓을 수 없는 곳에서는 커서가 금지 표시로 바뀝니다.
       </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/tool-select/03-instance-moved.png"
+             alt="인스턴스를 끌어 옮긴 결과">
+        <figcaption>
+          선택한 인스턴스를 끌어 옮긴 결과입니다. 연결된 선도 함께 따라갑니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="back"><span class="section-num">4.</span> 이 모드로 돌아오기</h2>
       <p>
         마우스 오른쪽 버튼을 누르거나 켜져 있는 그리기 도구를 한 번 더 누르면 이 모드로 돌아옵니다.
         탭을 바꿀 때도 모드가 Tool Select로 돌아갑니다.
-        잠긴 문서에서는 이 도구만 쓸 수 있습니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

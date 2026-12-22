@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Design Wrapper — Project Library Tree — AWorldMagic</title>
+  <link rel="stylesheet" href="../../assets/css/manual.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main>
+    <nav class="breadcrumb"><a href="../../index.html">Home</a> &rsaquo; GUI &rsaquo; Left Trees &rsaquo; Project Library Tree &rsaquo; New Design Wrapper</nav>
+    <article>
+      <h1>Project Library Tree — New Design Wrapper</h1>
+
+      <p>
+        Project Library에 있는 Component를 감싸는 Project Design을 만듭니다.
+        메인 메뉴의 같은 명령은 <a href="../../main-menu/project/new-design-wrapper.html">Project &gt; New &gt; Design Wrapper</a>입니다.
+        이 페이지의 예는 <code>aignacio:ip:ahb3lite_interconnect:1.0</code>입니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#open">1. 여는 방법</a>
+        <a href="#dialog">2. 대화상자</a>
+        <a href="#errors">3. 오류</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
+      <p>
+        Component 버전 리프를 우클릭하면 메뉴 맨 아래, <a href="copy-to-clipboard.html">Copy to Clipboard</a> 다음에 <strong>New Design Wrapper</strong>가 있습니다.
+        AbsDef 리프, Bus 리프, 폴더에는 이 메뉴가 없습니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-component-menu.png" alt="Prj-Lib Component 메뉴의 New Design Wrapper">
+        <figcaption>
+          Component 리프 메뉴. 맨 아래 항목이 <strong>New Design Wrapper</strong>입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="dialog"><span class="section-num">2.</span> 대화상자</h2>
+      <p>
+        대화상자 제목은 <strong>Design Wrapper</strong>이고, 버튼은 <strong>Create</strong>와 <strong>Cancel</strong>입니다.
+        트리에서 열면 왼쪽 Project Library 칸에 고른 Component의 VLNV가 미리 채워집니다.
+        메인 메뉴에서 열면 왼쪽 칸이 비어 있습니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-new-design-wrapper-dialog-crop.png" alt="Design Wrapper 대화상자">
+        <figcaption>
+          Design Wrapper. 왼쪽은 <code>aignacio / ip / ahb3lite_interconnect / 1.0</code>이고 읽기 전용입니다.
+          오른쪽 Project Design의 Library 기본값은 <code>subplat0</code>입니다.
+        </figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr><th>열</th><th>칸</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="4"><strong>Project Library</strong></td><td>Vendor</td><td>감쌀 Component의 벤더</td></tr>
+          <tr><td>Library</td><td>Component 라이브러리</td></tr>
+          <tr><td>Name</td><td>Component 이름</td></tr>
+          <tr><td>Version</td><td>Component 버전</td></tr>
+          <tr><td rowspan="4"><strong>Project Design</strong></td><td>Vendor</td><td>새 Design의 벤더</td></tr>
+          <tr><td>Library</td><td><code>subplat0</code> 또는 <code>subplat1</code></td></tr>
+          <tr><td>Name</td><td>새 Design 이름</td></tr>
+          <tr><td>Version</td><td>새 Design 버전</td></tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Create</strong>를 누르면 Design이 만들어지고, <strong>Cancel</strong>을 누르면 아무것도 만들지 않고 닫힙니다.
+      </p>
+
+      <h2 id="errors"><span class="section-num">3.</span> 오류</h2>
+      <p>
+        왼쪽에 입력한 VLNV가 Project Library에 없으면 <strong>The Project Library does not contain this Component VLNV.</strong>라는 오류가 표시됩니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
+    </article>
+  </main>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
+</body>
+</html>

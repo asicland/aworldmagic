@@ -17,21 +17,72 @@
 
       <p>
         <strong>Toggle Off-Page Tool</strong>은 이미 그려진 연결선의 오프페이지 표시를 켜고 끕니다.
-        잠긴 문서에서는 버튼이 꺼집니다.
-      </p>
-      <p>
-        연결선 위를 클릭하면 그 선 하나만 일반 표시와 오프페이지 표시 사이에서 전환됩니다.
-        화면에 보이는 끝점을 클릭했을 때 그 끝점에 연결이 있으면, 그 끝점에 연결된 선마다 표시가 전환되고
-        화면의 다른 오프페이지 연결은 잠시 숨겨집니다.
-        끝점도 연결선도 아닌 곳을 클릭하면 아무 선도 바뀌지 않습니다.
-      </p>
-      <p>
-        오프페이지 선을 새로 그리려면 <a href="interconnection.html">Interconnection Tool</a>에서 Shift를 누른 채 클릭하면 됩니다.
+        잠긴 문서에서는 버튼이 꺼집니다. 한 번에 도구는 하나만 켜집니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <p class="error-toc">
+        <a href="#choose">1. 도구 고르기</a>
+        <a href="#line">2. 연결선 클릭</a>
+        <a href="#endpoint">3. 끝점 클릭</a>
+        <a href="#back">4. Tool Select로 돌아가기</a>
+      </p>
+
+      <h2 id="choose"><span class="section-num">1.</span> 도구 고르기</h2>
+      <p>
+        디자인 툴바에서 Toggle Off-Page Tool 아이콘을 누릅니다.
+        아이콘에 마우스를 올리면 툴팁 <strong>Toggle Off-Page Tool</strong>이 나옵니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/off-page/01-tooltip.png"
+             alt="Toggle Off-Page Tool 툴팁">
+        <figcaption>
+          Toggle Off-Page Tool 아이콘에 마우스를 올린 상태입니다.
+        </figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/off-page/02-selected.png"
+             alt="Toggle Off-Page Tool이 선택된 화면">
+        <figcaption>
+          도구를 고른 직후입니다. 아이콘이 켜져 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="line"><span class="section-num">2.</span> 연결선 클릭</h2>
+      <p>
+        연결선 위를 클릭하면 그 선 하나만 일반 표시와 오프페이지 표시 사이에서 전환됩니다.
+        끝점도 연결선도 아닌 곳을 클릭하면 아무 선도 바뀌지 않습니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/off-page/03-line-toggled.png"
+             alt="연결선을 클릭해 오프페이지 표시로 바뀐 화면">
+        <figcaption>
+          연결선을 클릭하면 그 선이 오프페이지 표시로 바뀝니다. 끝점 옆에 검은 사각형이 보입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="endpoint"><span class="section-num">3.</span> 끝점 클릭</h2>
+      <p>
+        화면에 보이는 끝점을 클릭했을 때 그 끝점에 연결이 있으면, 그 끝점에 연결된 선마다 표시가 전환되고
+        화면의 다른 오프페이지 연결은 잠시 숨겨집니다.
+        오프페이지 선을 새로 그리려면 <a href="interconnection.html">Interconnection Tool</a>에서 Shift를 누른 채 클릭하면 됩니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/toolbar/off-page/04-endpoint-toggled.png"
+             alt="끝점을 클릭해 그 끝점의 연결 표시가 바뀐 화면">
+        <figcaption>
+          <code>data_ram</code>의 <code>ahb</code> 끝점을 클릭하면 그 끝점에 연결된 선이 오프페이지 표시로 바뀝니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="back"><span class="section-num">4.</span> Tool Select로 돌아가기</h2>
+      <p>
+        마우스 오른쪽 버튼을 누르거나 Toggle Off-Page Tool을 한 번 더 누르면
+        <a href="tool-select.html">Tool Select</a>로 돌아갑니다.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

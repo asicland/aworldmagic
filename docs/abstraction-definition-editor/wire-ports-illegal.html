@@ -5,26 +5,113 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wire ports (illegal) — AbstractionDefinition Editor — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="wire-ports-illegal.html">
-  <link rel="alternate" hreflang="en" href="wire-ports-illegal.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; AbstractionDefinition Editor &rsaquo; Wire ports (illegal)</nav>
+    <nav class="breadcrumb"><a href="../index.html">홈</a> &rsaquo; GUI &rsaquo; AbstractionDefinition Editor &rsaquo; Wire ports (illegal)</nav>
     <article>
       <h1>AbstractionDefinition Editor — Wire ports (illegal)</h1>
+
       <p>
         <strong>Wire ports (illegal)</strong>은 부모 abstraction에 정의되어 있고 presence가 <code>illegal</code>인 wire 논리 포트입니다.
         이 포트는 이 abstraction에서 연결에 쓰지 않습니다.
         칸의 값은 고칠 수 있습니다. 행을 추가하거나 삭제하거나, 표를 가져오거나 내보내지는 못합니다.
-      </p>
-      <p>
         이름 필터와 열은 <a href="wire-ports-local.html">Wire ports (local)</a>와 같습니다.
       </p>
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-16</footer>
+      <p>
+        이 매뉴얼의 예는 extend 문서 <code>asicland:if_apb:apb4_absdef:1</code>입니다.
+        부모 <code>asicland:if_apb:apb4_absdef:0</code>의 포트는 presence가 모두 <code>illegal</code>이므로
+        이 탭에 20행이 있고, <a href="wire-ports-inherit.html">Wire ports (inherit)</a>는 비어 있습니다.
+        여는 방법은 <a href="wire-ports-inherit.html#open">Wire ports (inherit) — extend 문서 열기</a>를 따릅니다.
+      </p>
+
+      <p class="error-toc">
+        <a href="#view">1. 표 확인</a>
+        <a href="#columns">2. 열과 이 예의 값</a>
+        <a href="#menu">3. 컨텍스트 메뉴</a>
+        <a href="#edit">4. 값 편집</a>
+      </p>
+
+      <h2 id="view"><span class="section-num">1.</span> 표 확인</h2>
+      <ol>
+        <li>Prj-Lib에서 <code>apb4_absdef / 1</code>을 열고 AbstractionDefinition Editor를 표시합니다.</li>
+        <li>아래쪽 <strong>Wire ports (illegal) (20)</strong> 탭을 선택합니다.</li>
+        <li><code>PADDR_0</code>, <code>PENABLE_0</code>, <code>PSEL_0</code>처럼 부모의 <code>_0</code> 논리 포트가 보이는지 확인합니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/15-wire-ports-illegal.png" alt="apb4_absdef 버전 1의 Wire ports (illegal) 표">
+        <figcaption>
+          Wire ports (illegal). 탭 제목은 <code>Wire ports (illegal) (20)</code>입니다.
+          <code>PADDR_0</code> master는 Presence <code>illegal</code>, Direction <code>out</code>, Width <code>32</code>이고,
+          Description은 <code>PADDR_0. Width 32. Presence illegal.</code>입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="columns"><span class="section-num">2.</span> 열과 이 예의 값</h2>
+      <table>
+        <thead>
+          <tr><th>열</th><th>역할</th><th>이 예의 값</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>부모에서 물려받은 논리 포트 이름.</td><td><code>PADDR_0</code>, <code>PENABLE_0</code>, <code>PSEL_0</code></td></tr>
+          <tr><td><strong>Mode</strong></td><td>이 행이 적용되는 인터페이스 모드.</td><td><code>master</code> 또는 <code>slave</code></td></tr>
+          <tr><td><strong>Presence</strong></td><td>해당 모드에서 포트 사용 여부.</td><td>모두 <code>illegal</code></td></tr>
+          <tr><td><strong>Direction</strong></td><td>해당 모드에서의 방향.</td><td>master <code>PADDR_0</code>는 <code>out</code>, slave <code>PADDR_0</code>는 <code>in</code></td></tr>
+          <tr><td><strong>Width</strong></td><td>논리 포트 폭.</td><td><code>PADDR_0</code>는 <code>32</code>, <code>PENABLE_0</code>는 <code>1</code>, <code>PSTRB_0</code>는 <code>4</code></td></tr>
+          <tr><td><strong>Default value</strong></td><td>연결되지 않았을 때 쓸 기본값.</td><td>비어 있음</td></tr>
+          <tr><td><strong>Driver</strong></td><td>기본 드라이버 값.</td><td>비어 있음</td></tr>
+          <tr><td><strong>Qualifier</strong></td><td>clock, reset, address 같은 한정자.</td><td>비어 있음</td></tr>
+          <tr><td><strong>System group</strong></td><td>system 모드에서 쓸 그룹 이름.</td><td>비어 있음</td></tr>
+          <tr><td><strong>Description</strong></td><td>이 논리 포트 행에 대한 설명.</td><td><code>PADDR_0. Width 32. Presence illegal.</code></td></tr>
+        </tbody>
+      </table>
+      <p>
+        이 문서가 새로 정의한 <code>PADDR_1</code> 같은 포트는
+        <a href="wire-ports-local.html">Wire ports (local)</a>에 있습니다.
+      </p>
+
+      <h2 id="menu"><span class="section-num">3.</span> 컨텍스트 메뉴</h2>
+      <ol>
+        <li>표의 행을 우클릭합니다.</li>
+        <li>메뉴에 <strong>Clear</strong>와 <strong>Copy</strong>가 있는지 확인합니다.</li>
+      </ol>
+      <p>
+        illegal 탭에서는 행을 추가하거나 삭제하지 않습니다.
+        선택한 칸을 지우거나 복사할 수 있습니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/17-wire-ports-illegal-menu.png" alt="Wire ports (illegal) 우클릭 메뉴">
+        <figcaption>
+          Wire ports (illegal)에서 <code>PADDR_0</code> slave 행을 우클릭한 메뉴.
+          <strong>Clear</strong> (Del)과 <strong>Copy</strong> (Ctrl+C)가 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="edit"><span class="section-num">4.</span> 값 편집</h2>
+      <ol>
+        <li>고칠 칸을 클릭하거나 더블클릭합니다.</li>
+        <li>Presence를 <code>required</code> 또는 <code>optional</code>로 바꾸면 그 행은 illegal 탭에서 빠지고 inherit 탭으로 옮겨집니다.</li>
+        <li>Description이나 Width처럼 이 문서에서 덮어쓸 값을 입력합니다.</li>
+        <li>도구 모음의 <strong>Save</strong>를 누릅니다.</li>
+      </ol>
+      <p>
+        부모 포트 자체를 추가하거나 지우려면 부모 abstraction 문서를 엽니다.
+      </p>
+
+      <h2><span class="section-num">5.</span> 관련 항목</h2>
+      <p>
+        <a href="overview.html">Overview</a> —
+        <a href="vlnv.html">VLNV, Extend, and Bus</a> —
+        <a href="wire-ports-inherit.html">Wire ports (inherit)</a> —
+        <a href="wire-ports-local.html">Wire ports (local)</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

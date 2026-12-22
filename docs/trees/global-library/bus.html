@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bus — Global Library Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="bus.html">
-  <link rel="alternate" hreflang="en" href="bus.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -17,10 +15,11 @@
 
       <p>
         <strong>G-Lib</strong>의 Bus 버전 리프에서는 버스 정의 편집기를 열 수 있고, 그 VLNV를 프로젝트나 Global Library 안의 다른 VLNV로 복사하거나 지울 수 있습니다.
+        이 페이지의 예는 <code>asicland / if_ahb / ahb / 1.0</code>입니다.
       </p>
 
       <p class="error-toc">
-        <a href="#open">1. 편집기</a> ·
+        <a href="#open">1. 편집기</a>
         <a href="#menu">2. 우클릭 메뉴</a>
       </p>
 
@@ -41,9 +40,16 @@
         </tbody>
       </table>
       <p>
-        Component 리프에서는 첫 항목이 Open Component입니다.
+        Component 리프에서는 첫 항목이 <a href="open-component.html">Open Component</a>입니다.
         새 Bus는 빈 공간 메뉴의 <a href="new-io.html">New IO</a>로 만듭니다.
       </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/glib-bus-menu.png" alt="G-Lib Bus 리프 우클릭 메뉴">
+        <figcaption>
+          Bus 리프 메뉴. 첫 항목이 <strong>Open Bus Interface</strong>입니다.
+        </figcaption>
+      </figure>
 
       <h2 id="menu"><span class="section-num">2.</span> 우클릭 메뉴</h2>
       <table>
@@ -51,6 +57,10 @@
           <tr><th>메뉴</th><th>결과</th></tr>
         </thead>
         <tbody>
+          <tr>
+            <td><strong>Open Bus Interface</strong></td>
+            <td>버스 정의 편집기</td>
+          </tr>
           <tr>
             <td><strong>Open XML</strong></td>
             <td><code>.xml</code>과 <code>.absDef.xml</code>, 각각 내부·외부. <a href="open-xml.html">Open XML</a></td>
@@ -69,7 +79,11 @@
           </tr>
           <tr>
             <td><strong>Delete this VLNV</strong></td>
-            <td>메뉴 맨 아래. <a href="delete-vlnv.html">Delete this VLNV</a></td>
+            <td><a href="delete-vlnv.html">Delete this VLNV</a></td>
+          </tr>
+          <tr>
+            <td><strong>Copy to Clipboard</strong></td>
+            <td>VLNV, Name, XML Path, Folder Path. <a href="copy-to-clipboard.html">Copy to Clipboard</a></td>
           </tr>
         </tbody>
       </table>
@@ -78,9 +92,9 @@
         Project Library에 있는 Bus를 복사하거나 이름을 바꾸거나 지우는 방법은 <a href="../project-library/open-bus.html">Prj-Lib — Open Bus Interface</a>를 참고하십시오.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

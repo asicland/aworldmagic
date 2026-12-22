@@ -5,26 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Description — BusDefinition Editor — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="description.html">
-  <link rel="alternate" hreflang="en" href="description.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; BusDefinition Editor &rsaquo; Description</nav>
+    <nav class="breadcrumb"><a href="../index.html">홈</a> &rsaquo; GUI &rsaquo; BusDefinition Editor &rsaquo; Description</nav>
     <article>
       <h1>BusDefinition Editor — Description</h1>
+
       <p>
         <strong>Description</strong>은 이 bus definition에 대한 설명입니다.
-        문서가 <code>draft</code>이면 여기서 고칩니다.
+        화면 왼쪽 가운데의 여러 줄 입력란입니다.
+        이 매뉴얼의 예는 <code>asicland:if_apb:apb4:1.0</code>입니다.
       </p>
       <p>
         Extended bus definition이 있으면, 이 문서의 설명이 비어 있을 때 부모 bus의 설명이 자리 표시로 보입니다.
         자리 표시는 이 문서에 저장되지 않습니다.
       </p>
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-16</footer>
+
+      <p class="error-toc">
+        <a href="#view">1. Description 확인</a>
+        <a href="#edit">2. Description 편집</a>
+        <a href="#save">3. 저장</a>
+      </p>
+
+      <h2 id="view"><span class="section-num">1.</span> Description 확인</h2>
+      <ol>
+        <li>Prj-Lib에서 <code>apb4 / 1.0</code>을 열고 BusDefinition Editor를 표시합니다.</li>
+        <li>왼쪽 Description 칸의 글을 읽습니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/BusDefinitionEditor/04-description-system.png" alt="apb4 Description과 빈 System group names">
+        <figcaption>
+          Description과 System group names.
+          Description은 <code>APB4 signals from apb4_if.sv. Vendor follows library/ipxact-bus/apb4.md.</code>이고,
+          System group names는 비어 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="edit"><span class="section-num">2.</span> Description 편집</h2>
+      <ol>
+        <li>Description 칸을 클릭합니다.</li>
+        <li>글을 고칩니다. 이 예에서는 끝에 <code> Edited for manual example.</code>를 붙였습니다.</li>
+        <li>탭 제목 끝에 <code>*</code>가 붙는지 확인합니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/BusDefinitionEditor/06-description-edit.png" alt="apb4 Description을 편집한 화면">
+        <figcaption>
+          Description을 고친 뒤의 BusDefinition Editor.
+          설명 끝에 <code>Edited for manual example.</code>가 붙었고,
+          탭 제목 <code>[Project] apb4 (1.0) [Bus Definition]*</code>에 수정 표시가 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="save"><span class="section-num">3.</span> 저장</h2>
+      <ol>
+        <li>도구 모음의 <strong>Save</strong>를 누릅니다.</li>
+        <li>저장이 끝나면 탭의 <code>*</code>가 사라집니다.</li>
+        <li>Description 칸의 글이 그대로인지 확인합니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/BusDefinitionEditor/07-after-save.png" alt="apb4 Description 저장 후 화면">
+        <figcaption>
+          Save 이후. 탭 제목에서 <code>*</code>가 사라졌고,
+          Description은 <code>APB4 signals from apb4_if.sv. Vendor follows library/ipxact-bus/apb4.md. Edited for manual example.</code>입니다.
+        </figcaption>
+      </figure>
+
+      <h2><span class="section-num">4.</span> 관련 항목</h2>
+      <p>
+        <a href="overview.html">Overview</a> —
+        <a href="system-groups.html">System group names</a> —
+        <a href="vlnv.html">VLNV and Extend</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

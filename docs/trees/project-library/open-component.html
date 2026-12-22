@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Open Component — Project Library Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="open-component.html">
-  <link rel="alternate" hreflang="en" href="open-component.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -18,14 +16,24 @@
       <p>
         <strong>Prj-Lib</strong>의 Component 버전 리프에서 Component Editor를 열 수 있습니다.
         Bus 리프에서는 첫 항목이 <a href="open-bus.html">Open Bus Interface</a>입니다.
+        Abstraction Definition 리프의 첫 항목도 <strong>Open Component</strong>입니다. <a href="absdef.html">AbsDef</a>를 참고하십시오.
+        이 페이지의 예는 <code>aignacio:ip:ahb3lite_interconnect:1.0</code>입니다.
       </p>
 
       <p class="error-toc">
-        <a href="#open">1. 여는 방법</a> ·
+        <a href="#open">1. 여는 방법</a>
         <a href="#result">2. 편집기</a>
       </p>
 
       <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-component-menu.png" alt="Prj-Lib Component 리프 우클릭 Open Component">
+        <figcaption>
+          <code>aignacio / ip / ahb3lite_interconnect / 1.0</code> 우클릭. 첫 항목이 <strong>Open Component</strong>입니다.
+        </figcaption>
+      </figure>
+
       <table>
         <thead>
           <tr><th>동작</th><th>결과</th></tr>
@@ -33,15 +41,11 @@
         <tbody>
           <tr>
             <td>Component 버전 리프 더블클릭</td>
-            <td>Component Editor</td>
-          </tr>
-          <tr>
-            <td>그 리프를 고르고 Enter</td>
-            <td>더블클릭과 같음</td>
+            <td>아래 미리보기 패널에 그 Component가 표시됨. Component Editor 탭은 열리지 않음</td>
           </tr>
           <tr>
             <td>우클릭 &gt; <strong>Open Component</strong></td>
-            <td>더블클릭과 같음</td>
+            <td>Component Editor</td>
           </tr>
         </tbody>
       </table>
@@ -53,16 +57,25 @@
       <h2 id="result"><span class="section-num">2.</span> 편집기</h2>
       <p>
         편집기에는 Project Library에 있는 그 Component가 열립니다.
+        탭 제목은 <code>[Project] ahb3lite_interconnect (1.0) [HW Component]</code> 형태입니다.
         같은 VLNV의 탭이 이미 열려 있으면 그 탭이 활성화되고, Project Library에 그 VLNV가 없으면 편집기가 열리지 않습니다.
       </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-open-component.png" alt="ahb3lite_interconnect Component Editor">
+        <figcaption>
+          Open Component 결과. 탭 <code>[Project] ahb3lite_interconnect (1.0) [HW Component]</code>.
+        </figcaption>
+      </figure>
+
       <p>
         <a href="new-ip.html">New IP</a>로 Component를 만든 직후에도 이 편집기가 열립니다.
         이때 Component Wizard는 실행되지 않으며, Wizard를 쓰려면 <a href="component-wizard.html">Component Wizard</a> 메뉴를 고르면 됩니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

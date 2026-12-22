@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>New Design — Project Design Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="new-design.html">
-  <link rel="alternate" hreflang="en" href="new-design.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -18,13 +16,14 @@
       <p>
         Project Design 아래에 같은 VLNV를 쓰는 Component, Design, Design Configuration을 한 번에 만듭니다.
         Library에는 <code>system</code>, <code>chip</code>, <code>platform</code>, <code>subplat0</code>, <code>subplat1</code> 중 하나만 쓸 수 있습니다.
+        이 페이지의 예는 폴더 <code>riscv_soc</code>에서 연 대화상자입니다.
       </p>
 
       <p class="error-toc">
-        <a href="#open">1. 여는 방법</a> ·
-        <a href="#prefill">2. 칸이 채워지는 방식</a> ·
-        <a href="#dialog">3. 대화상자</a> ·
-        <a href="#errors">4. 오류</a> ·
+        <a href="#open">1. 여는 방법</a>
+        <a href="#prefill">2. 칸이 채워지는 방식</a>
+        <a href="#dialog">3. 대화상자</a>
+        <a href="#errors">4. 오류</a>
         <a href="#after">5. 만든 뒤</a>
       </p>
 
@@ -34,6 +33,13 @@
         버전 리프의 우클릭 메뉴에는 이 항목이 없습니다.
         메인 메뉴의 New Design을 눌러도 같은 대화상자가 열리는데, 이때는 칸이 비어 있습니다.
       </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-design-folder-menu.png" alt="Prj-Design 폴더 메뉴의 New Design">
+        <figcaption>
+          폴더 <code>riscv_soc</code> 우클릭. <strong>New Design</strong>.
+        </figcaption>
+      </figure>
 
       <h2 id="prefill"><span class="section-num">2.</span> 칸이 채워지는 방식</h2>
       <p>
@@ -60,7 +66,7 @@
           </tr>
           <tr>
             <td>name 폴더</td>
-            <td>Vendor, Library, Name, Version <code>1.0</code></td>
+            <td>Vendor, Library, Name, Version <code>1.0</code>. 예: <code>aignacio</code>, <code>chip</code>, <code>riscv_soc</code>, <code>1.0</code></td>
           </tr>
           <tr>
             <td>버전 리프에서 연 경우</td>
@@ -70,6 +76,15 @@
       </table>
 
       <h2 id="dialog"><span class="section-num">3.</span> 대화상자</h2>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-design-new-design-dialog-crop.png" alt="New Design 대화상자">
+        <figcaption>
+          New Design. Vendor <code>aignacio</code>, Library <code>chip</code>, Name <code>riscv_soc</code>, Version <code>1.0</code>,
+          VLNV <code>aignacio:chip:riscv_soc:1.0</code>. Create / Cancel.
+        </figcaption>
+      </figure>
+
       <table>
         <thead>
           <tr><th>칸</th><th>의미</th></tr>
@@ -150,9 +165,9 @@
         실패하면 제목이 <strong>New Design</strong>인 대화상자에 <code>New Design failed.</code> 또는 실패 이유가 표시됩니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

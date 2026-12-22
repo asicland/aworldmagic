@@ -25,38 +25,105 @@
       </p>
 
       <p class="error-toc">
-        <a href="#view">1. 화면에서 이동</a> ·
-        <a href="#select">2. 선택</a> ·
-        <a href="#tools">3. 이 탭에서 쓰는 도구</a>
+        <a href="#open">1. 탭 열기</a>
+        <a href="#view">2. 화면에서 이동</a>
+        <a href="#select">3. 선택</a>
+        <a href="#tools">4. 이 탭에서 쓰는 도구</a>
       </p>
 
-      <h2 id="view"><span class="section-num">1.</span> 화면에서 이동</h2>
+      <h2 id="open"><span class="section-num">1.</span> 탭 열기</h2>
+      <p>
+        아래 예는 샘플 프로젝트 <code>awm_prj_riscv_verilator_model</code>에서
+        Design <code>aignacio:chip:riscv_soc:1.0</code>을 여는 순서입니다.
+        <strong>Prj-Design</strong>에서 <code>aignacio</code>, <code>chip</code>,
+        <code>riscv_soc</code>를 펼친 뒤 버전 <code>1.0</code>을 우클릭하고
+        <strong>Open HW Design</strong>을 고릅니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/canvas/00-open-hw-design-menu.png"
+             alt="riscv_soc 1.0 우클릭 메뉴에서 Open HW Design">
+        <figcaption>
+          <code>1.0</code>을 우클릭한 메뉴입니다. <strong>Open HW Design</strong>을 고르면 HW 회로도 탭이 열립니다.
+        </figcaption>
+      </figure>
+      <p>
+        탭 제목은 <code>riscv_soc.design (1.0) [HW Design]</code>입니다.
+        왼쪽 IO 열에는 상위 인터페이스가 있고, 오른쪽 Components 열에는 인스턴스가 있습니다.
+        마지막 열 머리글은 화면에 <strong>Component</strong>로 나옵니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/canvas/01-hw-design-open.png"
+             alt="riscv_soc HW Design 탭이 열린 화면">
+        <figcaption>
+          <code>riscv_soc.design (1.0) [HW Design]</code> 탭이 열린 화면입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="view"><span class="section-num">2.</span> 화면에서 이동</h2>
       <p>
         회로도가 창보다 크면 가로·세로 스크롤바로 이동하며 볼 수 있습니다.
         Ctrl을 누른 채 마우스 휠을 굴리면 배율이 바뀌며, 배율 버튼은 <a href="zoom.html">Zoom</a>에서 설명한 것과 같습니다.
         배율은 30%에서 300%까지이고, 한 단계에 10%씩 바뀝니다.
       </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/canvas/06-scrolled.png"
+             alt="스크롤한 뒤의 HW Design 캔버스">
+        <figcaption>
+          스크롤바로 회로도의 다른 위치를 본 화면입니다.
+        </figcaption>
+      </figure>
 
-      <h2 id="select"><span class="section-num">2.</span> 선택</h2>
+      <h2 id="select"><span class="section-num">3.</span> 선택</h2>
       <p>
         <a href="tool-select.html">Tool Select</a>에서 인스턴스, 버스 인터페이스, 연결선을 클릭하면 그 항목이 선택됩니다.
         항목을 하나만 고른 상태에서 끌면 위치를 옮길 수 있습니다.
         다른 그리기 도구를 쓰던 중이라도 마우스 오른쪽 버튼을 누르면 Tool Select로 돌아옵니다.
       </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/canvas/03-instance-selected.png"
+             alt="ahb_to_apb 인스턴스가 선택된 화면">
+        <figcaption>
+          Tool Select로 <code>ahb_to_apb</code> 인스턴스를 고른 상태입니다. 선택된 인스턴스는 더 진한 파란색으로 보입니다.
+        </figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/canvas/04-interface-selected.png"
+             alt="ahb_data 버스 인터페이스가 선택된 화면">
+        <figcaption>
+          <code>ahb_to_apb</code>의 <code>ahb_data</code> 버스 인터페이스를 고른 상태입니다.
+        </figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/canvas/05-connection-selected.png"
+             alt="회로도 아래쪽을 본 화면">
+        <figcaption>
+          아래쪽으로 스크롤한 화면입니다. Tool Select로 연결선을 클릭하면 그 선이 선택됩니다.
+        </figcaption>
+      </figure>
       <p>
-        문서가 잠겨 있으면 Tool Select만 쓸 수 있고, Verilog Generator와 Add Column도 꺼집니다.
+        문서가 잠겨 있으면 Tool Select만 쓸 수 있고, 그리기 도구와 Add Column도 꺼집니다.
       </p>
 
-      <h2 id="tools"><span class="section-num">3.</span> 이 탭에서 쓰는 도구</h2>
+      <h2 id="tools"><span class="section-num">4.</span> 이 탭에서 쓰는 도구</h2>
       <p>
         디자인 툴바에는 글자 없이 아이콘만 표시되며, 아이콘에 마우스를 올리면 툴팁이 나옵니다.
+        현재 화면의 첫 디자인 아이콘은 <strong>Tool Select</strong>입니다.
+        Verilog 생성 버튼은 이 툴바에 없습니다. 생성은
+        <a href="verilog-generator.html">Verilog Generator</a> 페이지와 같이
+        Project Design 트리의 <strong>Verilog → Generate</strong>로 합니다.
       </p>
+      <figure class="manual-figure">
+        <img src="../picture/HWDesign/canvas/02-toolbar-tool-select-tooltip.png"
+             alt="디자인 툴바에서 Tool Select 툴팁">
+        <figcaption>
+          디자인 툴바. 첫 아이콘에 마우스를 올리면 <strong>Tool Select</strong> 툴팁이 나옵니다.
+        </figcaption>
+      </figure>
       <table>
         <thead>
           <tr><th>툴팁</th><th>하는 일</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Verlilg Generator</strong></td><td><a href="verilog-generator.html">Verilog 생성</a>. 툴팁에 실제로 이 철자로 나옵니다.</td></tr>
           <tr><td><strong>Tool Select</strong></td><td><a href="tool-select.html">선택·이동</a></td></tr>
           <tr><td><strong>Interconnection Tool</strong></td><td><a href="interconnection.html">연결선</a></td></tr>
           <tr><td><strong>Interface Tool</strong></td><td><a href="interface-tool.html">상위 인터페이스</a></td></tr>
@@ -72,9 +139,9 @@
         탭을 떼어 내는 방법은 <a href="tabs.html">Detach / Close</a>에서 설명합니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

@@ -86,20 +86,8 @@
             <li>Simulation
               <ul>
                 <li><a href="simulation/make-testbench.html">Make TestBench</a></li>
-                <li>Build TestCase
-                  <ul>
-                    <li><a href="simulation/build-all.html">All</a></li>
-                    <li><a href="simulation/build-select.html">Select</a></li>
-                    <li><a href="simulation/build-current.html">Current</a></li>
-                  </ul>
-                </li>
-                <li>Regression TestCase
-                  <ul>
-                    <li><a href="simulation/regression-all.html">All</a></li>
-                    <li><a href="simulation/regression-select.html">Select</a></li>
-                    <li><a href="simulation/regression-current.html">Current</a></li>
-                  </ul>
-                </li>
+                <li><a href="simulation/build-select.html">Select/Build TestCase</a></li>
+                <li><a href="simulation/regression-select.html">Regression Select TestCase</a></li>
                 <li><a href="simulation/generate-verilog-list.html">Verilog List</a></li>
                 <li><a href="simulation/break-all.html">Break All</a></li>
               </ul>
@@ -262,6 +250,25 @@
             <li><a href="component-editor/bus-interfaces.html">Bus interfaces</a></li>
           </ul>
         </li>
+        <li>BusDefinition Editor
+          <ul>
+            <li><a href="bus-definition-editor/overview.html">Overview</a></li>
+            <li><a href="bus-definition-editor/vlnv.html">VLNV and Extend</a></li>
+            <li><a href="bus-definition-editor/description.html">Description</a></li>
+            <li><a href="bus-definition-editor/system-groups.html">System group names</a></li>
+            <li><a href="bus-definition-editor/constraints.html">Constraints</a></li>
+          </ul>
+        </li>
+        <li>AbstractionDefinition Editor
+          <ul>
+            <li><a href="abstraction-definition-editor/overview.html">Overview</a></li>
+            <li><a href="abstraction-definition-editor/vlnv.html">VLNV, Extend, and Bus</a></li>
+            <li><a href="abstraction-definition-editor/wire-ports-local.html">Wire ports (local)</a></li>
+            <li><a href="abstraction-definition-editor/wire-ports-inherit.html">Wire ports (inherit)</a></li>
+            <li><a href="abstraction-definition-editor/wire-ports-illegal.html">Wire ports (illegal)</a></li>
+            <li><a href="abstraction-definition-editor/transactional-ports.html">Transactional ports</a></li>
+          </ul>
+        </li>
         <li>Right Panel
           <ul>
             <li><a href="right-panel/component-instance.html">Component Instance Details</a></li>
@@ -302,17 +309,96 @@
       <h2>Asicland Bus Model</h2>
       <ul class="doc-toc">
         <li><a href="asicland-bus-model/overview.html">Overview</a></li>
-        <li><a href="asicland-bus-model/if-pad/overview.html">If_pad</a></li>
-        <li><a href="asicland-bus-model/if_reset_hw/overview.html">If_reset_hw</a></li>
-        <li><a href="asicland-bus-model/if-clock/overview.html">If_clock</a></li>
-        <li><a href="asicland-bus-model/if_irq/overview.html">If_irq</a></li>
-        <li><a href="asicland-bus-model/if-ahb/overview.html">If_ahb</a></li>
-        <li><a href="asicland-bus-model/if-apb/overview.html">If_apb</a></li>
+        <li>If_pad
+          <ul>
+            <li><a href="asicland-bus-model/if-pad/overview.html">Overview</a></li>
+            <li><a href="asicland-bus-model/if-pad/absdef-ip.html">absdef_ip[n]</a></li>
+            <li><a href="asicland-bus-model/if-pad/uart.html">uart</a></li>
+            <li><a href="asicland-bus-model/if-pad/qspi.html">qspi</a></li>
+            <li><a href="asicland-bus-model/if-pad/spi-dual.html">spi_dual</a></li>
+            <li><a href="asicland-bus-model/if-pad/can.html">can</a></li>
+            <li><a href="asicland-bus-model/if-pad/gpio.html">gpio</a></li>
+          </ul>
+        </li>
+        <li>If_reset_hw
+          <ul>
+            <li><a href="asicland-bus-model/if_reset_hw/overview.html">Overview</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/absdef-ip.html">absdef_ip[n]</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/absdef-last.html">absdef_last</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/system.html">system</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/cpu.html">cpu</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/sfr.html">sfr</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/uart.html">uart</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/gpio.html">gpio</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/qspi.html">qspi</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/spi-dual.html">spi_dual</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/timer.html">timer</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/dma.html">dma</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/sram.html">sram</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/wdt.html">wdt</a></li>
+            <li><a href="asicland-bus-model/if_reset_hw/can.html">can</a></li>
+          </ul>
+        </li>
+        <li>If_clock
+          <ul>
+            <li><a href="asicland-bus-model/if-clock/overview.html">Overview</a></li>
+            <li><a href="asicland-bus-model/if-clock/absdef-ip.html">absdef_ip[n]</a></li>
+            <li><a href="asicland-bus-model/if-clock/absdef-last.html">absdef_last</a></li>
+            <li><a href="asicland-bus-model/if-clock/system.html">system</a></li>
+            <li><a href="asicland-bus-model/if-clock/cpu.html">cpu</a></li>
+            <li><a href="asicland-bus-model/if-clock/sfr.html">sfr</a></li>
+            <li><a href="asicland-bus-model/if-clock/uart.html">uart</a></li>
+            <li><a href="asicland-bus-model/if-clock/gpio.html">gpio</a></li>
+            <li><a href="asicland-bus-model/if-clock/qspi.html">qspi</a></li>
+            <li><a href="asicland-bus-model/if-clock/spi-dual.html">spi_dual</a></li>
+            <li><a href="asicland-bus-model/if-clock/timer.html">timer</a></li>
+            <li><a href="asicland-bus-model/if-clock/dma.html">dma</a></li>
+            <li><a href="asicland-bus-model/if-clock/sram.html">sram</a></li>
+            <li><a href="asicland-bus-model/if-clock/wdt.html">wdt</a></li>
+            <li><a href="asicland-bus-model/if-clock/can.html">can</a></li>
+            <li><a href="asicland-bus-model/if-clock/example1.html">Example1</a></li>
+          </ul>
+        </li>
+        <li>If_irq
+          <ul>
+            <li><a href="asicland-bus-model/if_irq/overview.html">Overview</a></li>
+            <li><a href="asicland-bus-model/if_irq/absdef-ip.html">absdef_ip[n]</a></li>
+            <li><a href="asicland-bus-model/if_irq/absdef-last.html">absdef_last</a></li>
+            <li><a href="asicland-bus-model/if_irq/gpio.html">gpio</a></li>
+            <li><a href="asicland-bus-model/if_irq/uart.html">uart</a></li>
+            <li><a href="asicland-bus-model/if_irq/timer.html">timer</a></li>
+            <li><a href="asicland-bus-model/if_irq/dma.html">dma</a></li>
+            <li><a href="asicland-bus-model/if_irq/qspi.html">qspi</a></li>
+            <li><a href="asicland-bus-model/if_irq/spi-dual.html">spi_dual</a></li>
+            <li><a href="asicland-bus-model/if_irq/example1.html">Example1</a></li>
+          </ul>
+        </li>
+        <li>If_ahb
+          <ul>
+            <li><a href="asicland-bus-model/if-ahb/overview.html">Overview</a></li>
+            <li><a href="asicland-bus-model/if-ahb/absdef-ip.html">absdef_ip[n]</a></li>
+            <li><a href="asicland-bus-model/if-ahb/absdef-last.html">absdef_last</a></li>
+            <li><a href="asicland-bus-model/if-ahb/ahb3lite.html">ahb3lite</a></li>
+            <li><a href="asicland-bus-model/if-ahb/ahb5.html">ahb5</a></li>
+            <li><a href="asicland-bus-model/if-ahb/example1.html">Example1</a></li>
+          </ul>
+        </li>
+        <li>If_apb
+          <ul>
+            <li><a href="asicland-bus-model/if-apb/overview.html">Overview</a></li>
+            <li><a href="asicland-bus-model/if-apb/absdef-ip.html">absdef_ip[n]</a></li>
+            <li><a href="asicland-bus-model/if-apb/absdef-last.html">absdef_last</a></li>
+            <li><a href="asicland-bus-model/if-apb/apb3.html">apb3</a></li>
+            <li><a href="asicland-bus-model/if-apb/apb4.html">apb4</a></li>
+            <li><a href="asicland-bus-model/if-apb/apb5.html">apb5</a></li>
+            <li><a href="asicland-bus-model/if-apb/example1.html">Example1</a></li>
+          </ul>
+        </li>
       </ul>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-09</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="assets/js/nav.js?v=2026122104"></script>
+  <script src="assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

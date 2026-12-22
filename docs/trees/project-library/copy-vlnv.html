@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Copy this VLNV — Project Library Tree — AWorldMagic</title>
   <link rel="stylesheet" href="../../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="copy-vlnv.html">
-  <link rel="alternate" hreflang="en" href="copy-vlnv.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
@@ -20,12 +18,13 @@
         원본은 그대로 남고, 기존 Design과 Project Library에 있는 참조도 바뀌지 않습니다.
         같은 작업을 Designer Shell의 <a href="../../designer-shell/prjlib.html"><code>prjlib copy</code></a>로도 할 수 있습니다.
         원본을 지우고 참조까지 새 VLNV로 옮기려면 <a href="rename-vlnv.html">Rename this VLNV</a>를 쓰십시오.
+        이 페이지의 예는 <code>aignacio:ip:ahb3lite_interconnect:1.0</code>입니다.
       </p>
 
       <p class="error-toc">
-        <a href="#open">1. 여는 방법</a> ·
-        <a href="#dialog">2. 대화상자</a> ·
-        <a href="#result">3. 복사되는 문서</a> ·
+        <a href="#open">1. 여는 방법</a>
+        <a href="#dialog">2. 대화상자</a>
+        <a href="#result">3. 복사되는 문서</a>
         <a href="#errors">4. 오류</a>
       </p>
 
@@ -34,6 +33,13 @@
         Component, Bus Definition, Abstraction Definition의 버전 리프를 우클릭하고 <strong>Copy this VLNV</strong>를 고르면 됩니다.
         Bus Definition과 Abstraction Definition에서도 메뉴 이름은 같으며, 폴더에는 이 메뉴가 없습니다.
       </p>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-component-menu.png" alt="Prj-Lib Component 메뉴의 Copy this VLNV">
+        <figcaption>
+          Component 리프 메뉴. <strong>Copy this VLNV</strong>.
+        </figcaption>
+      </figure>
 
       <h2 id="dialog"><span class="section-num">2.</span> 대화상자</h2>
       <table>
@@ -55,6 +61,14 @@
           </tr>
         </tbody>
       </table>
+
+      <figure class="manual-figure">
+        <img src="../../picture/LeftTrees/prj-lib-copy-vlnv-dialog-crop.png" alt="Copy Component in Project Library 대화상자">
+        <figcaption>
+          Copy Component in Project Library. 원본과 New VLNV 모두 <code>aignacio / ip / ahb3lite_interconnect / 1.0</code>. Copy / Cancel.
+        </figcaption>
+      </figure>
+
       <p>
         왼쪽 <strong>Original VLNV</strong>는 읽기 전용이고, 오른쪽 <strong>New VLNV</strong>의 Vendor, Library, Name, Version을 고치면 됩니다.
         네 칸에는 처음에 원본 값이 채워져 있으며, Version에 <code>_0</code>이 붙지는 않습니다.
@@ -114,9 +128,9 @@
         </tbody>
       </table>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../../assets/js/nav.js?v=2026122104"></script>
+  <script src="../../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

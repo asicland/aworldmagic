@@ -26,12 +26,90 @@
       </p>
 
       <p class="error-toc">
-        <a href="#vlnv">1. Component VLNV</a> ·
-        <a href="#name">2. Component instance name</a> ·
-        <a href="#view">3. Configuration</a> ·
-        <a href="#elements">4. Configurable element values</a>
+        <a href="#open">1. 여는 방법</a>
+        <a href="#vlnv">2. Component VLNV</a>
+        <a href="#name">3. Component instance name</a>
+        <a href="#view">4. Configuration</a>
+        <a href="#elements">5. Configurable element values</a>
       </p>
 
+      <h2 id="open"><span class="section-num">1.</span> 여는 방법</h2>
+      <p>
+        아래 예는 샘플 프로젝트의 Design
+        <code>aignacio:chip:riscv_soc:1.0</code>에서
+        인스턴스 <code>ahb_to_apb</code>를 고른 뒤
+        <strong>Component Instance Details</strong>를 여는 순서입니다.
+      </p>
+      <p>
+        <strong>Prj-Design</strong>에서 <code>aignacio</code>, <code>chip</code>,
+        <code>riscv_soc</code>를 펼치면 버전 <code>1.0</code>이 보입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/ComponentInstanceDetails/01-prj-design-riscv-soc-tree.png"
+             alt="Prj-Design 트리 — aignacio, chip, riscv_soc, 1.0">
+        <figcaption>
+          Prj-Design 트리. <code>aignacio:chip:riscv_soc:1.0</code>까지 펼친 상태입니다.
+        </figcaption>
+      </figure>
+      <p>
+        버전 <code>1.0</code>을 우클릭하고 <strong>Open HW Design</strong>을 고릅니다.
+        더블클릭이나 Enter는 Component Editor를 엽니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/ComponentInstanceDetails/02-open-hw-design-focus.png"
+             alt="riscv_soc 1.0 우클릭 메뉴에서 Open HW Design에 포커스">
+        <figcaption>
+          <code>1.0</code>을 우클릭한 뒤 <strong>Open HW Design</strong>에 포커스를 둔 상태입니다.
+        </figcaption>
+      </figure>
+      <p>
+        <strong>Open HW Design</strong>을 누르면
+        <code>riscv_soc.design (1.0) [HW Design]</code> 탭이 열립니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/ComponentInstanceDetails/03-hw-design-open.png"
+             alt="riscv_soc.design (1.0) [HW Design] 탭이 열린 화면">
+        <figcaption>
+          <strong>Open HW Design</strong>으로
+          <code>riscv_soc.design (1.0) [HW Design]</code> 탭이 열린 상태입니다.
+        </figcaption>
+      </figure>
+      <p>
+        Tool Select에서 인스턴스 <code>ahb_to_apb</code>의 몸통을 선택합니다.
+        오른쪽 툴바의 <strong>Component Instance Detail</strong> 아이콘이 켜집니다.
+        <code>ahb</code> 버스 포트를 누르면 Interface Editor가 켜지므로, 인스턴스 몸통을 고릅니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/ComponentInstanceDetails/04-instance-selected-icon-on.png"
+             alt="ahb_to_apb 인스턴스 몸통 선택 후 Component Instance Detail 아이콘 활성">
+        <figcaption>
+          <code>ahb_to_apb</code> 인스턴스 몸통을 선택하면
+          오른쪽 <strong>Component Instance Detail</strong> 아이콘이 켜집니다.
+        </figcaption>
+      </figure>
+      <p>
+        오른쪽 독이 하나도 열려 있지 않으면 <strong>Component Instance Detail</strong> 아이콘만 켜집니다.
+        이때는 오른쪽 툴바의 <strong>Component Instance Detail</strong> 아이콘을 눌러야 독이 열립니다.
+        툴바 이름은 <strong>Component Instance Detail</strong>이고, 독 제목은 <strong>Component Instance Details</strong>입니다.
+      </p>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/ComponentInstanceDetails/05-click-instance-detail-icon.png"
+             alt="오른쪽 Component Instance Detail 아이콘을 누르기 직전">
+        <figcaption>
+          오른쪽 툴바의 <strong>Component Instance Detail</strong> 아이콘입니다.
+          이 아이콘을 눌러야 Component Instance Details 독이 열립니다.
+        </figcaption>
+      </figure>
+      <figure class="manual-figure">
+        <img src="../picture/RightToolbar/ComponentInstanceDetails/06-instance-detail-open.png"
+             alt="Component Instance Details가 열린 전체 화면 — ahb_to_apb">
+        <figcaption>
+          Component Instance Details가 열린 화면. 예: 인스턴스 <code>ahb_to_apb</code>.
+          툴바 이름은 Component Instance Detail이고, 독 제목은 Component Instance Details입니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="vlnv"><span class="section-num">2.</span> Component VLNV</h2>
       <figure class="manual-figure">
         <img src="../picture/RightToolbar/ComponentInstanceDetails/RightToolBar-ComponentInstanceDetails.jpg"
              alt="Component Instance Details — u_cmu_top, asicland platform CMU_TOP roa">
@@ -41,14 +119,12 @@
           Active view와 configurable element가 없으면 그 칸은 비어 있습니다.
         </figcaption>
       </figure>
-
-      <h2 id="vlnv"><span class="section-num">1.</span> Component VLNV</h2>
       <p>
         인스턴스가 가리키는 컴포넌트의 VLNV로, 이 화면에서는 바꿀 수 없습니다.
         예: <code>asicland:platform:CMU_TOP:roa</code>.
       </p>
 
-      <h2 id="name"><span class="section-num">2.</span> Component instance name</h2>
+      <h2 id="name"><span class="section-num">3.</span> Component instance name</h2>
       <table>
         <thead>
           <tr><th>필드</th><th>동작</th></tr>
@@ -70,7 +146,7 @@
       </table>
       <p>design이 잠겨 있으면 Name, Display Name, Description을 고칠 수 없습니다.</p>
 
-      <h2 id="view"><span class="section-num">3.</span> Configuration</h2>
+      <h2 id="view"><span class="section-num">4.</span> Configuration</h2>
       <p>
         <strong>Active view</strong>는 이 인스턴스에 지정된 view 이름을 보여 주기만 하며,
         design configuration이 없거나 그 인스턴스에 view가 지정되지 않았으면 비어 있습니다.
@@ -78,7 +154,7 @@
         <a href="design-configuration-details.html">Design Configuration Details</a>의 View Configuration 표를 사용하면 됩니다.
       </p>
 
-      <h2 id="elements"><span class="section-num">4.</span> Configurable element values</h2>
+      <h2 id="elements"><span class="section-num">5.</span> Configurable element values</h2>
       <p>
         선택한 view의 configurable element가 표로 나오며, 요소가 없으면 표는 비어 있습니다.
       </p>
@@ -102,9 +178,9 @@
         시스템 매핑 인스턴스에서는 configurable element 대신 property value가 나옵니다.
       </p>
 
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-03</footer>
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

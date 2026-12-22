@@ -5,26 +5,112 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wire ports (inherit) — AbstractionDefinition Editor — AWorldMagic</title>
   <link rel="stylesheet" href="../assets/css/manual.css">
-  <link rel="alternate" hreflang="ko" href="wire-ports-inherit.html">
-  <link rel="alternate" hreflang="en" href="wire-ports-inherit.en.html">
 </head>
 <body>
   <aside id="sidebar"></aside>
   <main>
-    <nav class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; GUI &rsaquo; AbstractionDefinition Editor &rsaquo; Wire ports (inherit)</nav>
+    <nav class="breadcrumb"><a href="../index.html">홈</a> &rsaquo; GUI &rsaquo; AbstractionDefinition Editor &rsaquo; Wire ports (inherit)</nav>
     <article>
       <h1>AbstractionDefinition Editor — Wire ports (inherit)</h1>
+
       <p>
         <strong>Wire ports (inherit)</strong>은 부모 abstraction에 정의되어 있고 presence가 <code>illegal</code>이 아닌 wire 논리 포트입니다.
         칸의 값은 고칠 수 있습니다. 행을 추가하거나 삭제하거나, 표를 가져오거나 내보내지는 못합니다.
+        이름 필터와 열은 <a href="wire-ports-local.html">Wire ports (local)</a>와 같습니다.
       </p>
       <p>
-        이름 필터와 열은 <a href="wire-ports-local.html">Wire ports (local)</a>와 같습니다.
-        Name, Mode, Presence, Direction, Width, Default value, Driver, Qualifier, System group, Description입니다.
+        이 매뉴얼의 예는 extend 문서 <code>asicland:if_apb:apb4_absdef:1</code>입니다.
+        부모는 <code>asicland:if_apb:apb4_absdef:0</code>입니다.
+        부모 포트의 presence가 모두 <code>illegal</code>이므로, 이 탭은 비어 있고
+        부모 포트는 <a href="wire-ports-illegal.html">Wire ports (illegal)</a>에 나타납니다.
       </p>
-      <footer class="page-footer">AWorldMagic User Manual · 2026-12-16</footer>
+
+      <p class="error-toc">
+        <a href="#open">1. extend 문서 열기</a>
+        <a href="#view">2. inherit 탭 확인</a>
+        <a href="#menu">3. 컨텍스트 메뉴</a>
+        <a href="#edit">4. 값이 있을 때 편집</a>
+      </p>
+
+      <h2 id="open"><span class="section-num">1.</span> extend 문서 열기</h2>
+      <ol>
+        <li>왼쪽 <strong>Prj-Lib</strong>에서 <code>asicland / if_apb / apb4_absdef / 1</code>을 찾습니다.</li>
+        <li>버전 노드를 우클릭하고 <strong>Open Component</strong>를 선택합니다.</li>
+        <li>탭 제목이 <code>[Project] apb4_absdef (1) [Abstraction Definition]</code>인지 확인합니다.</li>
+        <li>오른쪽 Extended abstraction definition이 <code>asicland / if_apb / apb4_absdef / 0</code>인지 확인합니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/12-extend-overview.png" alt="apb4_absdef 버전 1 AbstractionDefinition Editor 전체 화면">
+        <figcaption>
+          <code>apb4_absdef:1</code>을 연 화면.
+          Extended abstraction definition은 버전 <code>0</code>입니다.
+          Wire ports (local)은 20행, inherit은 0행, illegal은 20행입니다.
+          local 표에는 <code>PADDR_1</code>, <code>PENABLE_1</code>처럼 이 문서가 추가한 <code>_1</code> 논리 포트가 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="view"><span class="section-num">2.</span> inherit 탭 확인</h2>
+      <ol>
+        <li>아래쪽 <strong>Wire ports (inherit) (0)</strong> 탭을 선택합니다.</li>
+        <li>표가 비어 있는지 확인합니다.</li>
+        <li>부모 포트가 필요하면 <strong>Wire ports (illegal) (20)</strong> 탭을 엽니다.</li>
+      </ol>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/13-wire-ports-inherit.png" alt="apb4_absdef 버전 1의 빈 Wire ports (inherit) 탭">
+        <figcaption>
+          Wire ports (inherit). 탭 제목은 <code>Wire ports (inherit) (0)</code>이고 표는 비어 있습니다.
+          부모 <code>apb4_absdef:0</code>의 포트는 presence가 <code>illegal</code>이라 inherit이 아니라 illegal 탭에 있습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="menu"><span class="section-num">3.</span> 컨텍스트 메뉴</h2>
+      <ol>
+        <li>inherit 표를 우클릭합니다.</li>
+        <li>메뉴에 <strong>Change All Presence To illegal</strong>이 있는지 확인합니다.</li>
+      </ol>
+      <p>
+        이 명령은 inherit 탭의 모든 행 presence를 <code>illegal</code>로 바꿉니다.
+        그러면 그 포트는 inherit 탭에서 빠지고 illegal 탭으로 옮겨집니다.
+        이 예는 inherit 행이 없으므로 명령을 실행해도 표가 바뀌지 않습니다.
+      </p>
+
+      <figure class="manual-figure">
+        <img src="../picture/AbstractionDefinitionEditor/14-wire-ports-inherit-menu.png" alt="Wire ports (inherit) 우클릭 메뉴">
+        <figcaption>
+          Wire ports (inherit) 표를 우클릭한 메뉴.
+          <strong>Change All Presence To illegal</strong>만 있습니다.
+          Add row, Remove row, Import/Export는 없습니다.
+        </figcaption>
+      </figure>
+
+      <h2 id="edit"><span class="section-num">4.</span> 값이 있을 때 편집</h2>
+      <p>
+        부모 포트의 presence가 <code>required</code> 또는 <code>optional</code>이면 그 행이 이 탭에 나타납니다.
+      </p>
+      <ol>
+        <li>고칠 칸을 클릭하거나 더블클릭합니다.</li>
+        <li>Presence, Direction, Width, Description처럼 이 문서에서 덮어쓸 값을 입력합니다.</li>
+        <li>모든 inherit 포트를 이 문서에서 쓰지 않으려면 우클릭한 뒤 <strong>Change All Presence To illegal</strong>을 선택합니다.</li>
+        <li>도구 모음의 <strong>Save</strong>를 누릅니다.</li>
+      </ol>
+      <p>
+        행을 새로 만들거나 지우는 작업은 부모 문서 또는
+        <a href="wire-ports-local.html">Wire ports (local)</a>에서 합니다.
+      </p>
+
+      <h2><span class="section-num">5.</span> 관련 항목</h2>
+      <p>
+        <a href="overview.html">Overview</a> —
+        <a href="vlnv.html">VLNV, Extend, and Bus</a> —
+        <a href="wire-ports-illegal.html">Wire ports (illegal)</a> —
+        <a href="wire-ports-local.html">Wire ports (local)</a>.
+      </p>
+
+      <footer class="page-footer">AWorldMagic User Manual · 2026-12-22</footer>
     </article>
   </main>
-  <script src="../assets/js/nav.js?v=2026122104"></script>
+  <script src="../assets/js/nav.js?v=2026122204"></script>
 </body>
 </html>

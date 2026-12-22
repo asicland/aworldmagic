@@ -6,6 +6,9 @@
 #include <AwmQT/BuildOptions_Enum.h>
 #include <AwmQT/BuildOptions_Struct.h>
 
+
+
+
 #define  OPEN_DESIGN_TEST 0
 #define  AWM_PROJECT  1
 #define  CREATE_PROJECT_TEST  1

@@ -31,7 +31,8 @@ namespace AL_View
             Setup_SubMenu_GlobalLibrary(menuBar, wnd);
             Setup_SubMenu_Prject(menuBar, wnd);
             Setup_SubMenu_Simulation(menuBar, wnd);
-            Setup_SubMenu_Synthesis(menuBar, wnd);
+            
+            
             // Changed: 11.09.2026 — Replace System with View (Appearance) + Help.
             Setup_SubMenu_View(menuBar, wnd);
             Setup_SubMenu_Help(menuBar, wnd);

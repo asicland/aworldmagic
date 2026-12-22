@@ -669,6 +669,9 @@ namespace AL_UI
 
     //-----------------------------------------------------------------------------
     // Function: InterfaceEditor::setupBusEditor()
+    // Changed: 22.12.2026 — Put Bus interface name and Port maps in a vertical
+    // splitter so the boundary can be dragged. Description can shrink so the
+    // name group can give height to Port maps.
     //-----------------------------------------------------------------------------
     void InterfaceEditor::setupBusEditor()
     {
@@ -703,6 +706,13 @@ namespace AL_UI
 
         QGroupBox* nameAndModeGroup = new QGroupBox(tr("Bus interface name"), this);
         nameAndModeGroup->setFlat(true);
+        // Added: 22.12.2026 — Let the splitter resize the name group.
+        nameAndModeGroup->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+
+        // Changed: 22.12.2026 — Lower the Description minimum so dragging the
+        // splitter up can shrink this group. Name and Interface mode stay visible.
+        busDescriptionEditor_.setMinimumHeight(24);
+        busDescriptionEditor_.setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
         QFormLayout* nameLayout = new QFormLayout(nameAndModeGroup);
         nameLayout->addRow(tr("Name:"), &busNameEditor_);
@@ -711,6 +721,8 @@ namespace AL_UI
 
         QGroupBox* portMapGroup = new QGroupBox(tr("Port maps"), this);
         portMapGroup->setFlat(true);
+        // Added: 22.12.2026 — Let the splitter give leftover height to Port maps.
+        portMapGroup->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
         QVBoxLayout* portMapLayout = new QVBoxLayout(portMapGroup);
         portMapLayout->addWidget(&portMapsView_, 1);
@@ -730,10 +742,30 @@ namespace AL_UI
         QVBoxLayout* busLayout(new QVBoxLayout(busTypeEditor));
         busLayout->addWidget(&busType_);
         busLayout->addWidget(&absType_);
-        busLayout->addWidget(nameAndModeGroup);
-        // Changed: 17.12.2026 — Drop AlignTop so the Port maps group uses the
-        // leftover dock height. AlignTop kept the group at its size hint.
-        busLayout->addWidget(portMapGroup, 1);
+
+        // Added: 22.12.2026 — Drag the handle between Bus interface name and
+        // Port maps. Up shrinks the name group and grows Port maps.
+        QSplitter* nameAndPortMapSplitter = new QSplitter(Qt::Vertical, busTypeEditor);
+        nameAndPortMapSplitter->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+        nameAndPortMapSplitter->setChildrenCollapsible(false);
+        nameAndPortMapSplitter->addWidget(nameAndModeGroup);
+        nameAndPortMapSplitter->addWidget(portMapGroup);
+        nameAndPortMapSplitter->setStretchFactor(0, 0);
+        nameAndPortMapSplitter->setStretchFactor(1, 1);
+        nameAndPortMapSplitter->setHandleWidth(10);
+
+        QSplitterHandle* splitterHandle = nameAndPortMapSplitter->handle(1);
+        QVBoxLayout* handleLayout = new QVBoxLayout(splitterHandle);
+        handleLayout->setSpacing(0);
+        handleLayout->setContentsMargins(0, 0, 0, 0);
+        QFrame* handleLine = new QFrame(splitterHandle);
+        handleLine->setLineWidth(2);
+        handleLine->setMidLineWidth(2);
+        handleLine->setFrameShape(QFrame::HLine);
+        handleLine->setFrameShadow(QFrame::Sunken);
+        handleLayout->addWidget(handleLine);
+
+        busLayout->addWidget(nameAndPortMapSplitter, 1);
 
         insertWidget(BUS, busTypeEditor);
     }

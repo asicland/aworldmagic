@@ -90,9 +90,9 @@ void NewProjectDialog::SetupLayout()
     // Changed: 31.08.2026 — MetroComboBox type 4 (same as MetroNewProjectDialog).
     _CpuTypeCombo = CreateMetroCombo(this, tr("CPU Type"));
     // Changed: 22.09.2026 — Drop CA53; combo is CM0, CM3, RISC-V, Custom.
-    // Changed: 02.12.2026 — Combo lists Custom only. Index 0 is Custom, not a Ver0 lock.
-    _CpuTypeCombo->ComboBox()->addItems({ QStringLiteral("Custom") });
-    _CpuTypeCombo->ComboBox()->setCurrentIndex(0);
+    _CpuTypeCombo->ComboBox()->addItems({ QStringLiteral("CM0"), QStringLiteral("CM3"),
+        QStringLiteral("RISC-V"), QStringLiteral("Custom") });
+    _CpuTypeCombo->ComboBox()->setCurrentIndex(1);
     rootLayout->addWidget(_CpuTypeCombo);
 
     _ProjectVersionCombo = CreateMetroCombo(this, tr("Project Version"));
@@ -171,8 +171,8 @@ QString NewProjectDialog::TrimString(QString const& text)
 bool NewProjectDialog::IsCpuTypeRequiringVer0() const
 {
     // Changed: 22.09.2026 — After CA53 removal: 0=CM0, 2=RISC-V.
-    // Changed: 02.12.2026 — Custom does not lock Project Version. Index 0 is Custom.
-    return false;
+    int const idx = _CpuTypeCombo->ComboBox()->currentIndex();
+    return idx == 0 || idx == 2;
 }
 
 bool NewProjectDialog::IsCpuTypeRequiringVer1() const

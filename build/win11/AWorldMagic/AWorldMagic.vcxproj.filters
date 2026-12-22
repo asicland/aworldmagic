@@ -87,6 +87,15 @@
     <Filter Include="doc">
       <UniqueIdentifier>{92593dc8-feed-4553-9834-a706fa7340b6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="doc\SDC">
+      <UniqueIdentifier>{3c22be72-1c98-4de8-a589-fa3194e4e180}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="doc\SDC\IP-XACT">
+      <UniqueIdentifier>{813ddde3-4a28-470d-b112-c14874203c28}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="doc\SDC\ROA">
+      <UniqueIdentifier>{656afd8b-96fb-4703-a8a6-7677b7e98f51}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <QtRcc Include="AWorldMagic.qrc">
@@ -210,6 +219,21 @@
     </None>
     <None Include="..\.gitignore">
       <Filter>build\vs2026</Filter>
+    </None>
+    <None Include="..\..\..\doc\SDC\ROA\ROA_TOP_261210.sdc">
+      <Filter>doc\SDC\ROA</Filter>
+    </None>
+    <None Include="..\..\..\doc\SDC\ROA\ROA_TOP_261210.v">
+      <Filter>doc\SDC\ROA</Filter>
+    </None>
+    <None Include="..\..\..\doc\SDC\ROA\IO_top_261210.v">
+      <Filter>doc\SDC\ROA</Filter>
+    </None>
+    <None Include="..\..\..\doc\SDC\ROA\ROA_TOP.sdc">
+      <Filter>doc\SDC\ROA</Filter>
+    </None>
+    <None Include="..\..\..\doc\SDC\ROA\ROA_TOP.sdc.md">
+      <Filter>doc\SDC\ROA</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>

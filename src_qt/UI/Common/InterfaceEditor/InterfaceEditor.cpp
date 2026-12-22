@@ -600,6 +600,13 @@ namespace AL_UI
 
         connect(portMapsModel_, SIGNAL(contentChanged()), this, SIGNAL(contentChanged()), Qt::UniqueConnection);
 
+        // Changed: 10.12.2026 — Keep the Property column wide enough for the sdc button.
+        // Exclude remains the stretched last section.
+        portMapsView_.horizontalHeader()->setSectionResizeMode(
+            InterfacePortMapColumns::INTERFACE_PROPERTY,
+            QHeaderView::Fixed);
+        portMapsView_.setColumnWidth(InterfacePortMapColumns::INTERFACE_PROPERTY, 80);
+
         QGroupBox* nameAndModeGroup = new QGroupBox(tr("Bus interface name"), this);
         nameAndModeGroup->setFlat(true);
 

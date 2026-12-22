@@ -141,7 +141,7 @@ LIBRARY_TARGETS = {
     "UI": {
         "define": "AL_UI_DLL",
         "qt": ["core", "gui", "widgets", "xml", "printsupport", "quickwidgets", "svg", "help", "qml", "quick", "concurrent"],
-        "libs": ["-lAL_Comm", "-lUI_View", "-lIPXACTModels", "-lKactusAPI", "-lAL_Theme", "-lAL_Behavior", "-lQXlsx"],
+        "libs": ["-lAL_Comm", "-lUI_View", "-lIPXACTModels", "-lKactusAPI", "-lAL_Theme", "-lAL_Behavior", "-lAL_Sim", "-lQXlsx"],
         "config_extra": ["precompile_header", "object_parallel_to_source"],
         "precompiled_header": "$$AWM_REPO_ROOT/src_qt/UI/BuildOptions.h",
         # Link libQXlsx.so; do not compile QXlsx sources into UI.

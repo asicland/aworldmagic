@@ -68,12 +68,11 @@ namespace AL_Comm
 			//-----
 			// Function: Create::RequiresVer0()
 			// Date: 17.09.2026
-			// Changed: 02.12.2026 — Always false. CM0 and RISC-V were the only Ver0 locks.
+			// CM0 and RISC_V lock Project Version to Ver0.
 			//-----
 			bool Create::RequiresVer0(ECpuType cpuType)
 			{
-				Q_UNUSED(cpuType);
-				return false;
+				return cpuType == ECpuType::CM0 || cpuType == ECpuType::RISC_V;
 			}
 
 			//-----
@@ -93,7 +92,6 @@ namespace AL_Comm
 			// Date: 17.09.2026
 			// Force 0/1 when Requires*; else return selectedIndex.
 			// Changed: 22.09.2026 — Custom with unset version defaults to Ver0 (like CM3).
-			// Changed: 02.12.2026 — Unset version defaults to Ver0 for Custom only.
 			//-----
 			int Create::ResolveProjectVersion(ECpuType cpuType, int selectedIndex)
 			{
@@ -107,8 +105,8 @@ namespace AL_Comm
 				}
 				// Changed: 17.09.2026 — CM3 with unset version defaults to Ver0 (Shell parity).
 				// Changed: 22.09.2026 — Custom same default when Shell omits -project_version.
-				// Changed: 02.12.2026 — Custom is the only type that defaults an unset version to Ver0.
-				if (cpuType == ECpuType::Custom && selectedIndex < 0)
+				if ((cpuType == ECpuType::CM3 || cpuType == ECpuType::Custom)
+					&& selectedIndex < 0)
 				{
 					return 0;
 				}

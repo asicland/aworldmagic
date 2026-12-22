@@ -24,8 +24,7 @@ namespace AL_ViewModel
 					//-----
 					// Function: ParseCpuTypeToken()
 					// Date: 17.09.2026
-					// Changed: 02.12.2026 — Accept Custom / custom only. cm0, cm3, and riscv
-					// are unknown and fail validation.
+					// Accept Dialog display names and lowercase shell tokens.
 					//-----
 					ECpuType ParseCpuTypeToken(QString const& token)
 					{
@@ -39,7 +38,20 @@ namespace AL_ViewModel
 						{
 							return fromDisplay;
 						}
-						if (t.compare(QStringLiteral("custom"), Qt::CaseInsensitive) == 0)
+						QString const lower = t.toLower();
+						if (lower == QStringLiteral("cm0"))
+						{
+							return ECpuType::CM0;
+						}
+						if (lower == QStringLiteral("cm3"))
+						{
+							return ECpuType::CM3;
+						}
+						if (lower == QStringLiteral("riscv") || lower == QStringLiteral("risc-v"))
+						{
+							return ECpuType::RISC_V;
+						}
+						if (lower == QStringLiteral("custom"))
 						{
 							return ECpuType::Custom;
 						}
@@ -182,7 +194,6 @@ namespace AL_ViewModel
 				// Changed: 17.09.2026 — Document -key=value New Project create (Dialog parity).
 				// Changed: 17.09.2026 — Keys -prjname -cputype -soc -prjver; drop -library.
 				// Changed: 17.09.2026 — Linux-style Usage/Options help (no "Help | ..." banner).
-				// Changed: 02.12.2026 — -cputype accepts custom only.
 				//-----
 				QString ProjectCreate::Help()
 				{
@@ -200,10 +211,11 @@ namespace AL_ViewModel
 						"  -prjname=NAME     Project folder name (required with options)\n"
 						"  -vendor=VENDOR    Design vendor (required with options)\n"
 						"  -version=VER      Design version (required with options)\n"
-						"  -cputype=CPU      custom\n"
-						"                    (also Custom)\n"
+						"  -cputype=CPU      cm0|cm3|riscv|custom\n"
+						"                    (also CM0|CM3|RISC-V|Custom)\n"
 						"  -soc=SOC          SOC name (required when project version is Ver1)\n"
 						"  -prjver=N         Project version: 0|1|ver0|ver1\n"
+						"                    (forced for some CPU types)\n"
 						"  -parent=DIR       Parent directory (default: AMagic/project)\n"
 						"\n"
 						"Notes:\n"
@@ -212,7 +224,7 @@ namespace AL_ViewModel
 						"Examples:\n"
 						"  project create\n"
 						"  project create -prjname=MyPrj -vendor=asicland -version=1.0 \\\n"
-						"                 -cputype=custom -prjver=1 -soc=soc");
+						"                 -cputype=cm3 -prjver=1 -soc=soc");
 				}
 
 				//-----

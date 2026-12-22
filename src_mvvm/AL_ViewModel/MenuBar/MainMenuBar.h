@@ -90,6 +90,7 @@ namespace AL_ViewModel
         void slotSynthesis_make_syn();
         void slotSynthesis_generate_syn_list_f();
         void slotSynthesis_GenerateSdc();
+        void slotSynthesis_GenerateTopSdc();
         void slotSynthesisFileSync();
 
 

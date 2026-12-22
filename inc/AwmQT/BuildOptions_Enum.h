@@ -81,6 +81,8 @@ enum class EMainMenu
 	// Added: 13.09.2026 — Synthesis menu Generate SDC (append after Break to keep prior IDs).
 	// Changed: 22.09.2026 — Match UI "Generate SDC".
 	Synthesis_Generate_SDC,
+	// Added: 10.12.2026 — Synthesis / SDC / Generate TOP SDC. Appended to keep prior IDs.
+	Synthesis_SDC_Generate_Top,
 
 	Synthesis_MenuEnd,
 		
@@ -157,10 +159,12 @@ Q_DECLARE_METATYPE(EDrawMode)
 enum class ECpuType
 {
 	Unknown = 0,
+	CM0,
+	CM3,
+	RISC_V,
 	// Custom SoC: template_custom_v0 / template_custom_v1 (seed vendor token template_empty).
 	// Added: 25.08.2026
 	// Changed: 22.09.2026 — Ver0+Ver1 folders; was template_empty Ver1-only.
-	// Changed: 02.12.2026 — CM0, CM3, and RISC_V removed. Custom is the only supported CPU type.
 	Custom
 };
 Q_DECLARE_METATYPE(ECpuType)

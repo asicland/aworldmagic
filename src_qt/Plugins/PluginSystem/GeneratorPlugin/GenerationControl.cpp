@@ -12,8 +12,6 @@
 
 #include "GenerationControl.h"
 
-#include <AL_Comm/Utils/DesignVerilogModuleName.h>
-
 
 
 
@@ -31,18 +29,18 @@ namespace AL_Plugins
 
 namespace
 {
-//-----
-// Function: IsNestedSubplatDesignFile()
-// Date: 23.10.2026
-// True when this hierarchy output is a subplat0 or subplat1 design other than
-// the component the user asked to generate. That .v is written only by
-// generating the leaf itself.
-//-----
-bool IsNestedSubplatDesignFile(
-    QSharedPointer<GenerationOutput> const& output,
-    VLNV const& topVlnv)
+namespace Local
 {
-    if (!output || !output->metaDesign_)
+//-----
+// Function: TopInstanceVlnv()
+// Date: 09.12.2026
+// Reads the VLNV of the hierarchy document's top instance.
+//-----
+bool TopInstanceVlnv(
+    QSharedPointer<GenerationOutput> const& output,
+    VLNV* vlnv)
+{
+    if (!vlnv || !output || !output->metaDesign_)
     {
         return false;
     }
@@ -53,16 +51,65 @@ bool IsNestedSubplatDesignFile(
         return false;
     }
 
-    VLNV const outputVlnv = topInstance->getComponent()->getVlnv();
-    if (outputVlnv == topVlnv)
+    *vlnv = topInstance->getComponent()->getVlnv();
+    return true;
+}
+
+//-----
+// Function: IsNestedDesignFile()
+// Changed: 09.12.2026 — Skip every nested design, not only subplat0 and subplat1.
+// The child .v is written only when that child is the component being generated.
+// Date: 23.10.2026
+// True when this hierarchy output is a subplat0 or subplat1 design other than
+// the component the user asked to generate. That .v is written only by
+// generating the leaf itself.
+//-----
+bool IsNestedDesignFile(
+    QSharedPointer<GenerationOutput> const& output,
+    VLNV const& topVlnv)
+{
+    VLNV outputVlnv;
+    if (!TopInstanceVlnv(output, &outputVlnv))
     {
         return false;
     }
 
-    QString const subplatModuleName = AL_Comm::Utils::DesignVerilogModuleName::ForLibrary(
-        outputVlnv.getLibrary(),
-        outputVlnv.getName());
-    return !subplatModuleName.isEmpty();
+    return outputVlnv != topVlnv;
+}
+
+//-----
+// Function: IsRequestedComponentDesignFile()
+// Date: 09.12.2026
+// True when this hierarchy document is the component passed to this generation.
+//-----
+bool IsRequestedComponentDesignFile(
+    QSharedPointer<GenerationOutput> const& output,
+    VLNV const& topVlnv)
+{
+    VLNV outputVlnv;
+    if (!TopInstanceVlnv(output, &outputVlnv))
+    {
+        return false;
+    }
+
+    return outputVlnv == topVlnv;
+}
+
+//-----
+// Function: RemoveLeftoverNestedVerilog()
+// Date: 09.12.2026
+// Deletes one previously generated child module file from this component folder.
+// Returns false when the file exists and cannot be removed.
+//-----
+bool RemoveLeftoverNestedVerilog(QString const& absFilePath)
+{
+    if (absFilePath.isEmpty() || !QFile::exists(absFilePath))
+    {
+        return true;
+    }
+
+    return QFile::remove(absFilePath);
+}
 }
 }
 
@@ -250,6 +297,8 @@ void GenerationControl::parseDocuments()
 
 //-----------------------------------------------------------------------------
 // Function: GenerationControl::initializeDocuments()
+// Changed: 09.12.2026 — Write only the requested component .v into this folder.
+// Remove leftover child module files. Error when that component is missing.
 // Changed: 23.10.2026 — Skip nested subplat0 and subplat1 design files.
 //-----------------------------------------------------------------------------
 void GenerationControl::initializeDocuments()
@@ -282,6 +331,8 @@ void GenerationControl::initializeDocuments()
         QList<QSharedPointer<GenerationOutput> > documents = factory_->prepareDesign(designs);
 
         // Go through the parsed designs.
+        // Requested component module found in this hierarchy. Added: 09.12.2026
+        bool foundRequestedComponent = false;
         foreach(QSharedPointer<GenerationOutput> output, documents)
         {
             if (!output)
@@ -289,10 +340,21 @@ void GenerationControl::initializeDocuments()
                 continue;
             }
 
+            // Changed: 09.12.2026 — Write only the requested component module.
+            // A child .v is created only when that child is generated into its own folder.
             // Changed: 23.10.2026 — A nested subplat .v is created only from that leaf.
             if (input_.component &&
-                IsNestedSubplatDesignFile(output, input_.component->getVlnv()))
+                Local::IsNestedDesignFile(output, input_.component->getVlnv()))
             {
+                if (!output->fileName_.isEmpty())
+                {
+                    QString const absFilePath = outputControl_->getOutputPath() + "/" + output->fileName_;
+                    if (!Local::RemoveLeftoverNestedVerilog(absFilePath))
+                    {
+                        input_.messages->showError(QObject::tr(
+                            "Could not remove leftover Verilog file: %1").arg(absFilePath));
+                    }
+                }
                 continue;
             }
 
@@ -301,6 +363,21 @@ void GenerationControl::initializeDocuments()
 
             // Append to the list of proposed outputs.
             outputControl_->getOutputs()->append(output);
+
+            if (input_.component &&
+                Local::IsRequestedComponentDesignFile(output, input_.component->getVlnv()))
+            {
+                foundRequestedComponent = true;
+            }
+        }
+
+        // Changed: 09.12.2026 — Do not keep files when the requested component is absent.
+        if (input_.component && !foundRequestedComponent)
+        {
+            outputControl_->getOutputs()->clear();
+            input_.messages->showError(QObject::tr(
+                "No Verilog document for component %1.").arg(input_.component->getVlnv().toString()));
+            return;
         }
     }
     else
@@ -334,6 +411,8 @@ void GenerationControl::initializeDocuments()
 
 //-----------------------------------------------------------------------------
 // Function: GenerationControl::reInitializeDocuments()
+// Changed: 09.12.2026 — Write only the requested component .v into this folder.
+// Remove leftover child module files. Error when that component is missing.
 // Changed: 23.10.2026 — Skip nested subplat0 and subplat1 design files.
 //-----------------------------------------------------------------------------
 void GenerationControl::reInitializeDocuments(
@@ -350,6 +429,8 @@ void GenerationControl::reInitializeDocuments(
             MetaDesign::parseHierarchy(designInterface_, libraryInterface_, input_, viewSelection_->getView());
 
         QList<QSharedPointer<GenerationOutput> > documents = factory_->prepareDesign(designs);
+        // Requested component module found in this hierarchy. Added: 09.12.2026
+        bool foundRequestedComponent = false;
         for (auto output : documents)
         {
             if (!output)
@@ -357,11 +438,28 @@ void GenerationControl::reInitializeDocuments(
                 continue;
             }
 
+            // Changed: 09.12.2026 — Write only the requested component module.
+            // A child .v is created only when that child is generated into its own folder.
             // Changed: 23.10.2026 — A nested subplat .v is created only from that leaf.
             if (input_.component &&
-                IsNestedSubplatDesignFile(output, input_.component->getVlnv()))
+                Local::IsNestedDesignFile(output, input_.component->getVlnv()))
             {
+                if (!output->fileName_.isEmpty())
+                {
+                    QString const absFilePath = outputControl_->getOutputPath() + "/" + output->fileName_;
+                    if (!Local::RemoveLeftoverNestedVerilog(absFilePath))
+                    {
+                        input_.messages->showError(QObject::tr(
+                            "Could not remove leftover Verilog file: %1").arg(absFilePath));
+                    }
+                }
                 continue;
+            }
+
+            if (input_.component &&
+                Local::IsRequestedComponentDesignFile(output, input_.component->getVlnv()))
+            {
+                foundRequestedComponent = true;
             }
 
             QSharedPointer<GenerationOutput> matchingMetaOutput = getMatchingMetaDesignOutput(output);
@@ -375,6 +473,14 @@ void GenerationControl::reInitializeDocuments(
                 output->write(outputControl_->getOutputPath());
                 newGenerations.append(output);
             }
+        }
+
+        // Changed: 09.12.2026 — Do not keep files when the requested component is absent.
+        if (input_.component && !foundRequestedComponent)
+        {
+            newGenerations.clear();
+            input_.messages->showError(QObject::tr(
+                "No Verilog document for component %1.").arg(input_.component->getVlnv().toString()));
         }
     }
     else

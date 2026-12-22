@@ -82,9 +82,8 @@ namespace AL_Comm
 					QString const& parentDir,
 					QString const& projectName);
 
-				// Changed: 02.12.2026 — Always false. No CPU type locks Project Version to Ver0.
 				/*!
-				 * No CPU type locks Project Version to Ver0.
+				 * CM0 / RISC_V lock Project Version to Ver0.
 				 * Added: 17.09.2026
 				 */
 				static bool RequiresVer0(ECpuType cpuType);
@@ -96,7 +95,6 @@ namespace AL_Comm
 				 */
 				static bool RequiresVer1(ECpuType cpuType);
 
-				// Changed: 02.12.2026 — Unset version defaults to Ver0 for Custom only.
 				/*!
 				 * Force Ver index when Requires*; else return selectedIndex.
 				 * Added: 17.09.2026

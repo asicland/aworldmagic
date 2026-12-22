@@ -72,15 +72,15 @@ QString AWorldMagic_Ini_Path()
 		appDataUserPath = "D:/Asicland/github/AWorldMagicData/ini";  //hthwang,PC1
 	}
 	else if (strcmp(computerName, PC_NAME_HTHWNAG0) == 0) {
-		appDataUserPath = "C:/AsicLand/github/AWorldMagicData/ini"; //hthwang,PC0
+		appDataUserPath = "C:/AsicLand/gitlab/al_sw_tools/AWorldMagicData/ini"; //hthwang,PC0
 	}
 	else {
-		appDataUserPath = "C:/AWorldMagicGitHub/ini";
+		appDataUserPath = "C:/AWorldMagicWin/ini";
 	}
 
 #else
 	
-	appDataUserPath = "C:/AWorldMagicGitHub/ini";
+	appDataUserPath = "C:/AWorldMagicWin/ini";
 
 #endif
 	
@@ -105,15 +105,15 @@ QString AWorldMagic_Python2_Path()
 		path = "D:/Asicland/github/AWorldMagicData/bin/win/Python27/python.exe";  //hthwang,PC1
 	}
 	else if (strcmp(computerName, PC_NAME_HTHWNAG0) == 0) {
-		path = "C:/AsicLand/github/AWorldMagicData/bin/win/Python27/python.exe"; //hthwang,PC0
+		path = "C:/AsicLand/gitlab/al_sw_tools/AWorldMagicData/bin/win/Python27/python.exe"; //hthwang,PC0
 	}
 	else {
-		path = "C:/AWorldMagicGitHub/Python27/python.exe";
+		path = "C:/AWorldMagicWin/Python27/python.exe";
 	}
 
 #else
 
-	path = "C:/AWorldMagicGitHub/Python27/python.exe";
+	path = "C:/AWorldMagicWin/Python27/python.exe";
 
 #endif
 
@@ -138,15 +138,15 @@ QString AWorldMagic_Python3_Path()
 		path = "D:/Asicland/github/AWorldMagicData/bin/win/Python313/python.exe";  //hthwang,PC1
 	}
 	else if (strcmp(computerName, PC_NAME_HTHWNAG0) == 0) {
-		path = "C:/AsicLand/github/AWorldMagicData/bin/win/Python313/python.exe"; //hthwang,PC0
+		path = "C:/AsicLand/gitlab/al_sw_tools/AWorldMagicData/bin/win/Python313/python.exe"; //hthwang,PC0
 	}
 	else {
-		path = "C:/AWorldMagicGitHub/Python313/python.exe";
+		path = "C:/AWorldMagicWin/Python313/python.exe";
 	}
 
 #else
 
-	path = "C:/AWorldMagicGitHub/Python313/python.exe";
+	path = "C:/AWorldMagicWin/Python313/python.exe";
 
 #endif
 
@@ -171,15 +171,15 @@ QString AWorldMagic_CSH_Path()
 		path = "D:/Asicland/github/AWorldMagicData/bin/win/al_csh/al_csh.exe"; //hthwang,PC1
 	}
 	else if (strcmp(computerName, PC_NAME_HTHWNAG0) == 0) {
-		path = "C:/AsicLand/github/AWorldMagicData/bin/win/al_csh/al_csh.exe"; //hthwang,PC0
+		path = "C:/AsicLand/gitlab/al_sw_tools/AWorldMagicData/bin/win/al_csh/al_csh.exe"; //hthwang,PC0
 	}
 	else {
-		path = "C:/AWorldMagicGitHub/bin/al_csh/al_csh.exe";
+		path = "C:/AWorldMagicWin/bin/al_csh/al_csh.exe";
 	}
 
 #else
 
-	path = "C:/AWorldMagicGitHub/bin/al_csh/al_csh.exe";
+	path = "C:/AWorldMagicWin/bin/al_csh/al_csh.exe";
 
 #endif
 
@@ -205,15 +205,15 @@ QString AWorldMagic_CopyApp_Path()
 		path = "D:/Asicland/github/AWorldMagicData/bin/win/al_cp/al_cp.exe"; //hthwang,PC1
 	}
 	else if (strcmp(computerName, PC_NAME_HTHWNAG0) == 0) {
-		path = "C:/AsicLand/github/AWorldMagicData/bin/win/al_cp/al_cp.exe"; //hthwang,PC0
+		path = "C:/AsicLand/gitlab/al_sw_tools/AWorldMagicData/bin/win/al_cp/al_cp.exe"; //hthwang,PC0
 	}
 	else {
-		path = "C:/AWorldMagicGitHub/bin/al_cp/al_cp.exe";
+		path = "C:/AWorldMagicWin/bin/al_cp/al_cp.exe";
 	}
 
 #else
 
-	path = "C:/AWorldMagicGitHub/bin/al_cp/al_cp.exe";
+	path = "C:/AWorldMagicWin/bin/al_cp/al_cp.exe";
 
 #endif
 
@@ -238,15 +238,15 @@ QString AWorldMagic_Global_Awsh_Path()
 		path = "D:/Asicland/github/AWorldMagicData/AMagic/core/global/bin/awsh.bat"; //hthwang,PC1
 	}
 	else if (strcmp(computerName, PC_NAME_HTHWNAG0) == 0) {
-		path = "C:/AsicLand/github/AWorldMagicData/bin/win/al_cp/al_cp.exe"; //hthwang,PC0
+		path = "C:/AsicLand/gitlab/al_sw_tools/AWorldMagicData/bin/win/al_cp/al_cp.exe"; //hthwang,PC0
 	}
 	else {
-		path = "C:/AWorldMagicGitHub/bin/al_cp/al_cp.exe";
+		path = "C:/AWorldMagicWin/bin/al_cp/al_cp.exe";
 	}
 
 #else
 
-	path = "C:/AWorldMagicGitHub/bin/al_cp/al_cp.exe";
+	path = "C:/AWorldMagicWin/bin/al_cp/al_cp.exe";
 
 #endif
 

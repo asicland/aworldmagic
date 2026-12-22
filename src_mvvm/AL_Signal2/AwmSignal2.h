@@ -3,6 +3,12 @@
 #include <AL_Signal2/BuildOptionsH.h>
 #include <AL_Comm/AwmSignal.h>
 
+namespace AL_IPXACTModels
+{
+class ComponentInstance;
+class Design;
+}
+
 class AL_SIGNAL2_EXPORT AwmSignal2 : public QObject {
 
 	Q_OBJECT
@@ -372,6 +378,17 @@ signals:
 	void signalWindowDialogSimulationMakeTestBenchSelectVlnvAndView(bool isOnlyGenSystemF);
 	//! Open the Make TestBench option card. Added: 20.11.2026
 	void signalWindowDialogSimulationMakeTestBenchOption();
+	//! Open the SDC port-map card for one Interface Editor row. Added: 10.12.2026
+	//! componentInstance is the design ipxact:componentInstance, or null for a hierarchical endpoint.
+	//! logicalPort and physicalPort are the Port maps cell strings, including [left..right].
+	//! Changed: 10.12.2026 — design is the diagram design that owns the clicked endpoint.
+	void signalWindowDialogSdcPortMap(
+		AL_IPXACTModels::ComponentInstance* componentInstance,
+		QString const& logicalPort,
+		QString const& physicalPort,
+		QSharedPointer<AL_IPXACTModels::Design> const& design);
+	//! Open the chip design-view card and write the top CLK_IN_INFO SDC. Added: 10.12.2026
+	void signalWindowDialogSdcGenerateTop();
 	//! Open the test-bench select card to delete remote benches. Added: 20.11.2026
 	void signalWindowDialogSimulationDeleteTestBench();
 	//! Queue changed files in one simulation repository. Added: 20.11.2026

@@ -112,7 +112,6 @@ namespace AL_Behavior
             }
         } // namespace
 
-        // Changed: 02.12.2026 — Drop template_cm3_awm exclude paths. Custom is the only seed.
         //-----------------------------------------------------------------------------
         // Function: CreateV1::CreateV1()
         // Changed: 25.08.2026 — Take socName and pass it to Base for V1 folder rename.
@@ -127,6 +126,9 @@ namespace AL_Behavior
                     // Project-root-relative paths skipped when copying template, e.g. QStringLiteral("a/b/aa"),
                     ".cursor",
                     "doc",
+                    "template_cm3_awm/filesync",
+                    "template_cm3_awm/simulation/output",
+                    "template_cm3_awm/synthesis/output",
                 }, 
                 
                 /* const QStringList& copyExcludeRelativeFileList*/
@@ -184,7 +186,12 @@ namespace AL_Behavior
                     const QString dstPathName = QStringLiteral("%1_%2").arg(socName, suffix);
 
                     if (!prjRoot.exists(srcPathName)) {
-                        // Changed: 02.12.2026 — Custom requires every V1 suffix, including testcase.
+                        // CM3 V1 seed has no testcase folder; Custom requires all suffixes.
+                        if (suffix == QStringLiteral(PROJECT_V1_SUBDIR_TESTCASE)
+                            && this->CpuType() != ECpuType::Custom) {
+                            continue;
+                        }
+
                         emit AwmSignal::GetInst()->signalLogWork(_eWorkType, ELogType::Error,
                             QStringLiteral("Missing template folder: %1").arg(srcPathName));
                         this->ErrorCountInc();

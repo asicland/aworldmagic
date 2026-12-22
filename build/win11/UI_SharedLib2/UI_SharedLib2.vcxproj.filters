@@ -42,6 +42,9 @@
     <Filter Include="UI\Dialogs\MakeTestBenchOptionDialog">
       <UniqueIdentifier>{a6c13e94-8d50-4b27-b142-0e5f7c9a3d66}</UniqueIdentifier>
     </Filter>
+    <Filter Include="UI\Dialogs\SdcPortMapDialog">
+      <UniqueIdentifier>{c3e8a1d4-7b62-4f90-8a15-6d2e9b0c4f77}</UniqueIdentifier>
+    </Filter>
     <Filter Include="UI\Dialogs\SelectTestBenchDialog">
       <UniqueIdentifier>{b7d24fa5-9e61-4c38-c253-1f6a8d0b4e77}</UniqueIdentifier>
     </Filter>
@@ -53,6 +56,9 @@
     </Filter>
     <Filter Include="UI\Dialogs\SelectDesignView">
       <UniqueIdentifier>{e1b5a493-7d36-4f12-b081-4e3f0d6c9a23}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Dialogs\GenerateTopSdc">
+      <UniqueIdentifier>{a7c2e841-5b19-4d63-9f20-8c4e1d7a6b55}</UniqueIdentifier>
     </Filter>
     <Filter Include="UI\__Root">
       <UniqueIdentifier>{5ae83f8a-9463-4560-9b19-5133f413d331}</UniqueIdentifier>
@@ -154,6 +160,9 @@
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\MakeTestBenchOptionDialog\MetroMakeTestBenchOptionDialog.cpp">
       <Filter>UI\Dialogs\MakeTestBenchOptionDialog</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SdcPortMapDialog\MetroSdcPortMapDialog.cpp">
+      <Filter>UI\Dialogs\SdcPortMapDialog</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SelectTestBenchDialog\MetroSelectTestBenchDialog.cpp">
       <Filter>UI\Dialogs\SelectTestBenchDialog</Filter>
     </ClCompile>
@@ -165,6 +174,9 @@
     </ClCompile>
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignViewDialog.cpp">
       <Filter>UI\Dialogs\SelectDesignView</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\GenerateTopSdc\MetroGenerateTopSdcDialog.cpp">
+      <Filter>UI\Dialogs\GenerateTopSdc</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\CopyGLibToPrjLibForm.cpp">
       <Filter>UI\Dialogs\CopyGLibToPrjLib</Filter>
@@ -336,6 +348,9 @@
     <QtMoc Include="..\..\..\src_qt\UI\Dialogs\MakeTestBenchOptionDialog\MetroMakeTestBenchOptionDialog.h">
       <Filter>UI\Dialogs\MakeTestBenchOptionDialog</Filter>
     </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\SdcPortMapDialog\MetroSdcPortMapDialog.h">
+      <Filter>UI\Dialogs\SdcPortMapDialog</Filter>
+    </QtMoc>
     <ClInclude Include="..\..\..\src_qt\UI\Dialogs\SelectTestBenchDialog\MetroSelectTestBenchDialog.h">
       <Filter>UI\Dialogs\SelectTestBenchDialog</Filter>
     </ClInclude>
@@ -347,6 +362,9 @@
     </ClInclude>
     <QtMoc Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignViewDialog.h">
       <Filter>UI\Dialogs\SelectDesignView</Filter>
+    </QtMoc>
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\GenerateTopSdc\MetroGenerateTopSdcDialog.h">
+      <Filter>UI\Dialogs\GenerateTopSdc</Filter>
     </QtMoc>
     <ClInclude Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\CopyGLibToPrjLibForm.h">
       <Filter>UI\Dialogs\CopyGLibToPrjLib</Filter>

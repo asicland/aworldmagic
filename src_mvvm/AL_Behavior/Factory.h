@@ -72,6 +72,7 @@ namespace AL_Behavior
 			 */
 			// Changed: 30.11.2026 — Take the tool server stored at project load.
 			static QSharedPointer<AL_Interface::BehaviorClient> FileUpload(const QString& srvAddr, int srvPortNum, const QList<QSharedPointer<AL_Sim::FileSync::Item>>& fileSyncItemList, QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServer);
+			// Changed: 09.12.2026 — Selects KillAllChildProcess::Base::WSL, LocalWin, LocalLinux, or Remote from tool_server.type.
 			// Changed: 30.11.2026 — Take the tool server stored at project load.
 			static QSharedPointer<AL_Interface::BehaviorClient> KillAllChildProcess(const QString& srvAddr, int srvPortNum, EWorkType eWorkType, qint32 parentPID, QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServer);
 			// Changed: 30.11.2026 — Take the tool server stored at project load.
@@ -228,9 +229,23 @@ namespace AL_Behavior
 
 	namespace IPXActModels
 	{
+		class Sdc;
+
 		class AL_BEHAVIOR_EXPORT Factory
 		{
 		public:
+			/*!
+			 * Create the in-memory SDC port-map writer.
+			 * Added: 10.12.2026
+			 *
+			 * The returned object does not write the design file.
+			 *
+			 * @param [in] projectDesignHandler Handler that owns the open design models.
+			 * @return SDC behavior. The caller owns it.
+			 */
+			static QSharedPointer<Sdc> Sdc(
+				QSharedPointer<AL_KactusAPI::ProjectDesignHandler> projectDesignHandler);
+
 			static QSharedPointer<AL_Interface::BehaviorIPXactModels_Design> Design(
 				QSharedPointer<AL_AwmApi::ProjectLibraryHandler> projectLibraryHandler,
 				QSharedPointer<AL_KactusAPI::ProjectDesignHandler> projectDesignHandler,

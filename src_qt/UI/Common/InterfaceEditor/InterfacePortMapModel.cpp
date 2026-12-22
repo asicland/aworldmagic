@@ -14,6 +14,7 @@
 #include <UI/BuildOptions.h>
 
 #include "InterfacePortMapModel.h"
+#include <UI/Common/DesignDiagram.h>
 
 #include "InterfacePortMapColumns.h"
 
@@ -41,6 +42,7 @@ namespace AL_UI
 {
     //-----------------------------------------------------------------------------
     // Function: InterfacePortMapModel::InterfacePortMapModel()
+    // Changed: 10.12.2026 — Initialize _InstanceName for the Port maps sdc button log.
     //-----------------------------------------------------------------------------
     InterfacePortMapModel::InterfacePortMapModel(AL_KactusAPI::LibraryInterface* library, QObject* parent) :
         QAbstractTableModel(parent),
@@ -50,7 +52,9 @@ namespace AL_UI
         parser_(new AL_KactusAPI::IPXactSystemVerilogParser(componentFinder_)),
         activeInterfaces_(),
         endPoint_(),
-        locked_(true)
+        locked_(true),
+        _InstanceName(),
+        _ComponentInstance(nullptr)
     {
 
     }
@@ -70,6 +74,37 @@ namespace AL_UI
         locked_ = locked;
     }
 
+    //-----
+    // Function: InterfacePortMapModel::DesignComponentInstance()
+    // Date: 10.12.2026
+    // Returns the design component instance stored for the sdc dialog signal.
+    //-----
+    AL_IPXACTModels::ComponentInstance* InterfacePortMapModel::DesignComponentInstance() const
+    {
+        return _ComponentInstance;
+    }
+
+    //-----
+    // Function: InterfacePortMapModel::Design()
+    // Date: 10.12.2026
+    // Returns the diagram design that owns this endpoint. Does not copy it.
+    //-----
+    QSharedPointer<AL_IPXACTModels::Design> InterfacePortMapModel::Design() const
+    {
+        if (endPoint_ == nullptr)
+        {
+            return QSharedPointer<AL_IPXACTModels::Design>();
+        }
+
+        auto* diagram = dynamic_cast<DesignDiagram*>(endPoint_->scene());
+        if (diagram == nullptr)
+        {
+            return QSharedPointer<AL_IPXACTModels::Design>();
+        }
+
+        return diagram->getDesign();
+    }
+
     //-----------------------------------------------------------------------------
     // Function: InterfacePortMapModel::setData()
     //-----------------------------------------------------------------------------
@@ -81,6 +116,18 @@ namespace AL_UI
         endPoint_ = busItem;
         mappingItems_.clear();
         activeInterfaces_.clear();
+
+        // Changed: 10.12.2026 — Also store the design ComponentInstance pointer for
+        // signalWindowDialogSdcPortMap. The design list keeps ownership.
+        // Changed: 10.12.2026 — Remember the component instance name so the Port maps
+        // sdc button can log it. Hierarchical endpoints have no encompassing component.
+        _InstanceName.clear();
+        _ComponentInstance = nullptr;
+        if (busItem != nullptr && busItem->encompassingComp() != nullptr)
+        {
+            _InstanceName = busItem->encompassingComp()->name();
+            _ComponentInstance = busItem->encompassingComp()->getComponentInstance().data();
+        }
 
         if (busItem->isBus() && !busItem->isHierarchical())
         {
@@ -288,6 +335,12 @@ namespace AL_UI
                 return QString("");
             }
         }
+        // Changed: 10.12.2026 — Property column exposes the component instance name
+        // for the sdc button click log.
+        else if (role == Qt::UserRole && index.column() == InterfacePortMapColumns::INTERFACE_PROPERTY)
+        {
+            return _InstanceName;
+        }
 
         return QVariant();
     }
@@ -306,6 +359,11 @@ namespace AL_UI
             else if (section == InterfacePortMapColumns::INTERFACE_PHYSICAL_NAME)
             {
                 return tr("Physical name");
+            }
+            // Changed: 10.12.2026 — Header for the sdc button column.
+            else if (section == InterfacePortMapColumns::INTERFACE_PROPERTY)
+            {
+                return tr("Property");
             }
             else if (section == InterfacePortMapColumns::INTERFACE_EXCLUDE)
             {
@@ -363,7 +421,13 @@ namespace AL_UI
 
         Qt::ItemFlags itemFlags = Qt::NoItemFlags;
 
-        if (index.column() == InterfacePortMapColumns::INTERFACE_EXCLUDE)
+        // Changed: 10.12.2026 — Property column stays enabled while locked because the
+        // sdc button only logs and does not edit the port map.
+        if (index.column() == InterfacePortMapColumns::INTERFACE_PROPERTY)
+        {
+            itemFlags |= Qt::ItemIsEnabled;
+        }
+        else if (index.column() == InterfacePortMapColumns::INTERFACE_EXCLUDE)
         {
             if (endPoint_->isHierarchical() || activeInterfaces_.isEmpty())
             {

@@ -39,27 +39,33 @@ namespace AL_UI2
             return combo;
         }
 
-        // Combo item: 0=Custom.
+        // Combo items: 0=CM0, 1=CM3, 2=RISC-V, 3=Custom.
         // Changed: 22.09.2026 — Drop CA53 from New Project CPU Type combo.
         // Added: 31.08.2026
-        // Changed: 02.12.2026 — Index 0 is Custom. Any other index is Unknown.
         ECpuType CpuTypeFromComboIndex(int index)
         {
             switch (index)
             {
-                case 0: return ECpuType::Custom;
+                case 0: return ECpuType::CM0;
+                case 1: return ECpuType::CM3;
+                case 2: return ECpuType::RISC_V;
+                case 3: return ECpuType::Custom;
                 default: return ECpuType::Unknown;
             }
         }
 
-        // Inverse of CpuTypeFromComboIndex. Unknown and removed types fall back to Custom.
-        // Added: 09.09.2026
+        // Inverse of CpuTypeFromComboIndex; Unknown → CM3 (legacy default). Added: 09.09.2026
         // Changed: 22.09.2026 — Drop CA53 mapping.
-        // Changed: 02.12.2026 — Custom is index 0. Saved CM0/CM3/RISC-V fall back to Custom.
         int ComboIndexFromCpuType(ECpuType cpuType)
         {
-            Q_UNUSED(cpuType);
-            return 0;
+            switch (cpuType)
+            {
+                case ECpuType::CM0: return 0;
+                case ECpuType::CM3: return 1;
+                case ECpuType::RISC_V: return 2;
+                case ECpuType::Custom: return 3;
+                default: return 1;
+            }
         }
 
         // QSettings key for last New Project CPU Type (AwmConst string). Added: 09.09.2026
@@ -69,14 +75,13 @@ namespace AL_UI2
             return key;
         }
 
-        // Restore combo index from last Create; default Custom (0). Added: 09.09.2026
-        // Changed: 02.12.2026 — Empty or removed CPU types select Custom.
+        // Restore combo index from last Create; default CM3 (1). Added: 09.09.2026
         int LoadLastCpuTypeComboIndex()
         {
             QString const saved = QSettings().value(IniKeyLastCpuType()).toString();
             if (saved.isEmpty())
             {
-                return 0;
+                return 1;
             }
             ECpuType const cpuType = AwmConst::Inst()->GetECpuTypeFromString(saved);
             return ComboIndexFromCpuType(cpuType);
@@ -283,10 +288,9 @@ namespace AL_UI2
         // Changed: 31.08.2026 — Replace QLabel+QComboBox with MetroComboBox type 4.
         _CpuTypeCombo = CreateMetroCombo(host, tr("CPU Type"));
         // Changed: 22.09.2026 — Drop CA53; combo is CM0, CM3, RISC-V, Custom.
-        // Changed: 02.12.2026 — Combo lists Custom only.
-        _CpuTypeCombo->ComboBox()->addItems({ QStringLiteral("Custom") });
+        _CpuTypeCombo->ComboBox()->addItems({ QStringLiteral("CM0"), QStringLiteral("CM3"),
+            QStringLiteral("RISC-V"), QStringLiteral("Custom") });
         // Changed: 09.09.2026 — Restore last Create CPU Type (default CM3 when unset).
-        // Changed: 02.12.2026 — Restore last Create CPU Type (default Custom when unset).
         _CpuTypeCombo->ComboBox()->setCurrentIndex(LoadLastCpuTypeComboIndex());
         fieldGrid->addWidget(_CpuTypeCombo, 3, 0);
 

@@ -210,6 +210,8 @@
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\Regression.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\TestBench.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\TestCase.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\Base.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\FileList.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\System.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\SystemInfo.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\SystemUserID.h" />
@@ -312,6 +314,8 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\Regression_designcmd_sim.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\TestBench_designcmd_sim.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\TestCase_designcmd_sim.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\Base_designcmd_sdc.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\FileList_designcmd_sdc.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\System.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\SystemInfo.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\SystemUserID.cpp" />

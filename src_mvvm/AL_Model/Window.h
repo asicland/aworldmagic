@@ -6,6 +6,12 @@
 #include <UI/ProjectImporter.h>
 #include <UI/ProjectExporter.h>
 
+namespace AL_IPXACTModels
+{
+class ComponentInstance;
+class Design;
+}
+
 namespace AL_Model
 {
 	class AL_MODEL_EXPORT Window : public AL_Interface::ModelWindow
@@ -221,6 +227,34 @@ namespace AL_Model
 		 * OK stores the four Windows file-sync flags. Cancel leaves them unchanged.
 		 */
 		void slotWindowDialogSimulationMakeTestBenchOption();
+
+		// Changed: 10.12.2026 — Take the diagram design. Do not search the handler.
+		/*!
+		 * Open the SDC port-map card for the clicked Interface Editor row.
+		 * Added: 10.12.2026
+		 *
+		 * componentInstance is the design ipxact:componentInstance, or null.
+		 * The card logs enabled fields on OK. This slot does not write XML.
+		 *
+		 * @param [in] componentInstance Design component instance, or null.
+		 * @param [in] logicalPort Logical name cell text, including a range.
+		 * @param [in] physicalPort Physical name cell text, including a range.
+		 * @param [in] design Diagram design that owns the clicked endpoint.
+		 */
+		void slotWindowDialogSdcPortMap(
+			AL_IPXACTModels::ComponentInstance* componentInstance,
+			QString const& logicalPort,
+			QString const& physicalPort,
+			QSharedPointer<AL_IPXACTModels::Design> const& design);
+
+		/*!
+		 * Open the chip design-view card and write the top CLK_IN_INFO SDC.
+		 * Added: 10.12.2026
+		 *
+		 * Cancel returns without writing. The design XML and the Design tab
+		 * asterisk are left unchanged.
+		 */
+		void slotWindowDialogSdcGenerateTop();
 
 		/*!
 		 * Open the test-bench select card and emit the delete signal.

@@ -253,6 +253,11 @@ copy C:\QT\Win-Package\tcltk90-9.1a0.0.Win10.nightly.20250712\bin\*.dll  %AWM_PA
     <None Include="..\..\..\.cursorignore" />
     <None Include="..\..\..\.gitignore" />
     <None Include="..\..\..\AWorldMagic.code-workspace" />
+    <None Include="..\..\..\doc\SDC\ROA\IO_top_261210.v" />
+    <None Include="..\..\..\doc\SDC\ROA\ROA_TOP.sdc" />
+    <None Include="..\..\..\doc\SDC\ROA\ROA_TOP.sdc.md" />
+    <None Include="..\..\..\doc\SDC\ROA\ROA_TOP_261210.sdc" />
+    <None Include="..\..\..\doc\SDC\ROA\ROA_TOP_261210.v" />
     <None Include="..\..\linux\centos7\debug\awm_common.pri" />
     <None Include="..\..\linux\centos7\debug\awm_qmake_defaults.pri" />
     <None Include="..\..\linux\centos7\debug\AWorldMagic.pro" />

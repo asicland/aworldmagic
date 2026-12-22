@@ -529,15 +529,14 @@ namespace AL_Behavior
         //-----------------------------------------------------------------------------
         // Function: Base::V1SeedLayoutPrefix()
         // Date: 25.08.2026
-        // Changed: 02.12.2026 — Custom returns "soc". Any other CPU type returns empty
-        // so create does not look up removed CM0, CM3, or RISC-V template names.
+        // Template seed folder prefix: "soc" for Custom, else template vendor name.
         //-----------------------------------------------------------------------------
         QString Base::V1SeedLayoutPrefix() const
         {
             if (_CpuType == ECpuType::Custom) {
                 return QStringLiteral("soc");
             }
-            return QString();
+            return AwmConst::Inst()->ConvertECpuTypeToTemplateVendor(_CpuType);
         }
 
         //-----------------------------------------------------------------------------

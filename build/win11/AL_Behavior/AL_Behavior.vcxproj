@@ -138,7 +138,11 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\FileDownload.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUpload.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUploadMulti.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\Base_killallchildprocess.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\WSL_killallchildprocess.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\LocalWin_killallchildprocess.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\LocalLinux_killallchildprocess.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\RemoteLinuxServer_killallchildprocess.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\Base_make.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\impl\Base_impl.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\impl\make_syn.cpp" />
@@ -170,6 +174,7 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_Project.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Factory_TextParser.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Design.cpp" />
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Sdc.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\Connection.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ComponentExcelExporter.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXact\GlobalLibrary.cpp" />
@@ -226,7 +231,11 @@
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\FileDownload.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUpload.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUploadMulti.h" />
-    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\Base.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\WSL.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\LocalWin.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\LocalLinux.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\RemoteLinuxServer.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\Base_make.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\impl\Base_impl.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Make\impl\make_syn.h" />
@@ -254,6 +263,7 @@
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Archive\TarZip.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Archive\ZipCryptoWriter.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Design.h" />
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Sdc.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\Connection.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\ComponentExcelExporter.h" />
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXact\GlobalLibrary.h" />

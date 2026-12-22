@@ -1,4 +1,9 @@
 #include <AL_Model/BuildOptions.h>
+#include <AL_Sim/Header.h>
+#include <AL_Behavior/Factory.h>
+#include <AL_Behavior/IPXActModels/Sdc.h>
+#include <UI/Common/DesignDiagram.h>
+#include <UI/Common/DesignWidget.h>
 #include <AL_Comm/Props/AwmProperties.h>
 #include <AL_Comm/AwmSignal.h>
 #include <AL_Signal2/AwmSignal2.h>
@@ -20,6 +25,8 @@
 #include <UI/Dialogs/SimRegressionSelectDialog/MetroSimRegressionSelectDialog.h>
 #include <UI/Dialogs/SelectDesignView/SelectDesignView.h>
 #include <UI/Dialogs/MakeTestBenchOptionDialog/MetroMakeTestBenchOptionDialog.h>
+#include <UI/Dialogs/SdcPortMapDialog/MetroSdcPortMapDialog.h>
+#include <UI/Dialogs/GenerateTopSdc/MetroGenerateTopSdcDialog.h>
 #include <UI/Dialogs/SelectTestBenchDialog/MetroSelectTestBenchDialog.h>
 
 namespace AL_Model
@@ -238,6 +245,48 @@ namespace AL_Model
 
             return boards;
         }
+
+        namespace Local
+        {
+        //-----
+        // Function: Local::OpenDesignWidget()
+        // Date: 10.12.2026
+        // Finds the open design tab whose diagram holds this design object.
+        //-----
+        AL_UI::DesignWidget* OpenDesignWidget(
+            AL_UI::DrawingBoard* primaryBoard,
+            QSharedPointer<AL_IPXACTModels::Design> const& design)
+        {
+            if (design.isNull())
+            {
+                return nullptr;
+            }
+
+            for (AL_UI::DrawingBoard* board : AllOpenDrawingBoards(primaryBoard))
+            {
+                if (board == nullptr)
+                {
+                    continue;
+                }
+
+                for (int index = 0; index < board->count(); ++index)
+                {
+                    auto* designWidget = dynamic_cast<AL_UI::DesignWidget*>(board->widget(index));
+                    if (designWidget == nullptr || designWidget->getDiagram() == nullptr)
+                    {
+                        continue;
+                    }
+
+                    if (designWidget->getDiagram()->getDesign() == design)
+                    {
+                        return designWidget;
+                    }
+                }
+            }
+
+            return nullptr;
+        }
+        }
     }
 
     Window::Window(QMainWindow* pMainWindow,
@@ -296,6 +345,10 @@ namespace AL_Model
         // Added: 17.11.2026 — Select Design View runs before system_rtl.f and Make TestBench.
         connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSimulationMakeTestBenchSelectVlnvAndView, this, &Window::slotWindowDialogSimulationMakeTestBenchSelectVlnvAndView);
         connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSimulationMakeTestBenchOption, this, &Window::slotWindowDialogSimulationMakeTestBenchOption);
+        // Added: 10.12.2026 — Port maps sdc button opens the SDC card.
+        connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSdcPortMap, this, &Window::slotWindowDialogSdcPortMap);
+        // Added: 10.12.2026 — Synthesis / SDC / Generate TOP SDC.
+        connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSdcGenerateTop, this, &Window::slotWindowDialogSdcGenerateTop);
         // Added: 20.11.2026 — Delete TestBench opens the select card.
         connect(AwmSignal2::GetInst(), &AwmSignal2::signalWindowDialogSimulationDeleteTestBench, this, &Window::slotWindowDialogSimulationDeleteTestBench);
         
@@ -364,7 +417,7 @@ namespace AL_Model
             projectLocation = "Project is not selected";
         }
         //this->GetMainWindow()->setWindowTitle("AWorld Magic " + _VersionStr + "    Project=[" + projectLocation + "]");
-        return QString("AWorldMagic \u2122 ") + _VersionStr + " (GitHub)   Project=[" + projectLocation + "]";
+        return QString("AWorld Magic \u2122 ") + _VersionStr + "    Project=[" + projectLocation + "]";
     }
 
     void Window::slotWindowDialogGlobalLibraryNewBus()
@@ -590,6 +643,116 @@ namespace AL_Model
     void Window::slotWindowDialogSimulationMakeTestBenchOption()
     {
         AL_UI2::MetroMakeTestBenchOptionDialog::Exec(_pMainWindow);
+    }
+
+    //-----
+    // Function: Window::slotWindowDialogSdcPortMap()
+    // Changed: 10.12.2026 — Use the diagram design from the click. Do not call FindDesign.
+    // Changed: 10.12.2026 — Load the stored facade before the card. The same instance is not saved.
+    // Changed: 10.12.2026 — Apply the Facade to the open design and mark that tab modified.
+    // Changed: 10.12.2026 — After OK, ALOGD the Facade through DebugPrint.
+    // Changed: 10.12.2026 — Keep the Facade returned by the SDC card. Cancel yields null.
+    // Date: 10.12.2026
+    // Opens the SDC port-map card. OK logs enabled fields inside the dialog.
+    //-----
+    void Window::slotWindowDialogSdcPortMap(
+        AL_IPXACTModels::ComponentInstance* componentInstance,
+        QString const& logicalPort,
+        QString const& physicalPort,
+        QSharedPointer<AL_IPXACTModels::Design> const& design)
+    {
+        // Changed: 10.12.2026 — A click with no diagram design does not open the card.
+        if (design.isNull())
+        {
+            ALOGD(QStringLiteral("SDC design was not found."));
+            return;
+        }
+
+        Q_ASSERT(!_ModelProject.isNull());
+
+        QSharedPointer<AL_KactusAPI::ProjectDesignHandler> designHandler = _ModelProject->GetProjectDesignHandler();
+        
+        Q_ASSERT(!designHandler.isNull());
+
+        QSharedPointer<AL_Behavior::IPXActModels::Sdc> const sdcBehavior = AL_Behavior::IPXActModels::Factory::Sdc(designHandler);
+        Q_ASSERT(!sdcBehavior.isNull());
+
+        QSharedPointer<AL_Sim::SDC::Property_in_DesignXml::FacadeOnePhysicalPin> const current = sdcBehavior->ReadPortMap(design, componentInstance, logicalPort, physicalPort);
+
+        // Changed: 11.12.2026 — The card shows FacadeOnePhysicalPin. Cancel is null. An unchanged OK returns current.
+        // Changed: 10.12.2026 — The card shows current. Cancel is null. An unchanged OK returns current.
+        QSharedPointer<AL_Sim::SDC::Property_in_DesignXml::FacadeOnePhysicalPin> const sdcProperty =
+            AL_UI2::MetroSdcPortMapDialog::Exec(
+                _pMainWindow, componentInstance, logicalPort, physicalPort, current);
+        if (sdcProperty.isNull() || sdcProperty == current)
+        {
+            return;
+        }
+
+        // Changed: 10.12.2026 — Print the Facade. Each stored row prints itself.
+        sdcProperty->DebugPrint();
+
+        // Changed: 10.12.2026 — Update awm:sdc in memory and mark the design tab. Do not write the file.
+        AL_UI::DesignWidget* designWidget = Local::OpenDesignWidget(_ActiveDesignTab, design);
+        if (designWidget == nullptr)
+        {
+            ALOGD(QStringLiteral("SDC design tab is not open."));
+            return;
+        }
+
+        if (sdcBehavior->ApplyPortMap(design, componentInstance, sdcProperty))
+        {
+            designWidget->slotSetModified(true);
+        }
+    }
+
+    //-----
+    // Function: Window::slotWindowDialogSdcGenerateTop()
+    // Date: 10.12.2026
+    // Chip design-view card, then write [name].sdc. Cancel writes nothing.
+    //-----
+    void Window::slotWindowDialogSdcGenerateTop()
+    {
+        VLNV selectedVlnv;
+        QString selectedView;
+        if (!AL_UI2::MetroGenerateTopSdcDialog::Exec(_pMainWindow, &selectedVlnv, &selectedView))
+        {
+            return;
+        }
+
+        if (_ModelProject.isNull())
+        {
+            emit AwmSignal2::GetInst()->signalWindowsMessageBoxPopUpError(
+                QStringLiteral("Generate TOP SDC"),
+                QStringLiteral("No project is open."));
+            return;
+        }
+
+        QSharedPointer<AL_KactusAPI::ProjectDesignHandler> designHandler =
+            _ModelProject->GetProjectDesignHandler();
+        if (designHandler.isNull())
+        {
+            emit AwmSignal2::GetInst()->signalWindowsMessageBoxPopUpError(
+                QStringLiteral("Generate TOP SDC"),
+                QStringLiteral("Project design handler is not available."));
+            return;
+        }
+
+        QSharedPointer<AL_Behavior::IPXActModels::Sdc> const sdcBehavior =
+            AL_Behavior::IPXActModels::Factory::Sdc(designHandler);
+        QString errorMessage;
+        if (!sdcBehavior->GenerateTopSdc(
+                _ModelProject->GetProjectLibraryHandler(),
+                selectedVlnv,
+                selectedView,
+                &errorMessage))
+        {
+            emit AwmSignal2::GetInst()->signalWindowsMessageBoxPopUpError(
+                QStringLiteral("Generate TOP SDC"),
+                errorMessage.isEmpty()
+                    ? QStringLiteral("Could not write the SDC file.")
+                    : errorMessage);
+        }
     }
 
     //-----

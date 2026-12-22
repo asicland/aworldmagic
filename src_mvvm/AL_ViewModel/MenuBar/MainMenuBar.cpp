@@ -193,6 +193,9 @@ namespace AL_ViewModel
 			case EMainMenu::Synthesis_Generate_SDC:
 				QObject::connect(action, &QAction::triggered, this, &MainMenuBar::slotSynthesis_GenerateSdc);
 				break;
+			case EMainMenu::Synthesis_SDC_Generate_Top:
+				QObject::connect(action, &QAction::triggered, this, &MainMenuBar::slotSynthesis_GenerateTopSdc);
+				break;
 			case EMainMenu::Synthesis_FileSync_Impl:
 			case EMainMenu::Synthesis_FileSyncForce_Impl:
 				QObject::connect(action, &QAction::triggered, this, &MainMenuBar::slotSynthesisFileSyncMenu);
@@ -624,6 +627,16 @@ namespace AL_ViewModel
 	void MainMenuBar::slotSynthesis_GenerateSdc()
 	{
 		emit AwmSignal2::GetInst()->signalProjectDesignSynthesis_GenerateSdc();
+	}
+
+	//-----
+	// Function: MainMenuBar::slotSynthesis_GenerateTopSdc()
+	// Date: 10.12.2026
+	// Ask Window to open the chip design-view card and write the top SDC.
+	//-----
+	void MainMenuBar::slotSynthesis_GenerateTopSdc()
+	{
+		emit AwmSignal2::GetInst()->signalWindowDialogSdcGenerateTop();
 	}
 
 	//-----

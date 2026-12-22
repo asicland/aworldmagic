@@ -118,6 +118,7 @@ namespace AL_Model
             Q_PROPERTY(int Synthesis_Run_Synthesis READ getSynthesis_Run_Synthesis CONSTANT)
             Q_PROPERTY(int Synthesis_Generate_Verilog_List READ getSynthesis_Generate_Verilog_List CONSTANT)
             Q_PROPERTY(int Synthesis_Generate_SDC READ getSynthesis_Generate_SDC CONSTANT)
+            Q_PROPERTY(int Synthesis_SDC_Generate_Top READ getSynthesis_SDC_Generate_Top CONSTANT)
             int getSynthesis_Analyze() const { return static_cast<int>(EMainMenu::Synthesis_Analyze); }
             int getSynthesis_Elaborate() const { return static_cast<int>(EMainMenu::Synthesis_Elaborate); }
             int getSynthesis_Compile() const { return static_cast<int>(EMainMenu::Synthesis_Compile); }
@@ -125,6 +126,8 @@ namespace AL_Model
             int getSynthesis_Run_Synthesis() const { return static_cast<int>(EMainMenu::Synthesis_Run_Synthesis); }
             int getSynthesis_Generate_Verilog_List() const { return static_cast<int>(EMainMenu::Synthesis_Generate_Verilog_List); }
             int getSynthesis_Generate_SDC() const { return static_cast<int>(EMainMenu::Synthesis_Generate_SDC); }
+            //! Synthesis / SDC / Generate TOP SDC. Added: 10.12.2026
+            int getSynthesis_SDC_Generate_Top() const { return static_cast<int>(EMainMenu::Synthesis_SDC_Generate_Top); }
             //! Synthesis / Sync Files / Synthesis files. Added: 23.11.2026
             int getSynthesis_FileSync_Impl() const { return static_cast<int>(EMainMenu::Synthesis_FileSync_Impl); }
             //! Synthesis / Force Sync Files / Synthesis files. Added: 23.11.2026

@@ -21,6 +21,12 @@
 
 
 #include <UI/Common/graphicsItems/ConnectionEndpoint.h>
+#include <IPXACTModels/Design/Design.h>
+
+namespace AL_IPXACTModels
+{
+class ComponentInstance;
+}
 
 
 class AbstractionDefinition;
@@ -70,6 +76,28 @@ namespace AL_UI
             QList<QSharedPointer<AL_IPXACTModels::ActiveInterface> > activeInterfaces);
 
         /*!
+         * Design component instance for the selected endpoint.
+         * Added: 10.12.2026
+         *
+         * Null when the endpoint has no encompassing component. The design list
+         * owns the object. The sdc button passes this pointer to Window.
+         *
+         * @return The design ipxact:componentInstance, or null.
+         */
+        AL_IPXACTModels::ComponentInstance* DesignComponentInstance() const;
+
+        /*!
+         * Design document that contains the selected endpoint.
+         * Added: 10.12.2026
+         *
+         * The pointer is the diagram's design, not a copy. A hierarchical
+         * endpoint has no component instance and still belongs to this design.
+         *
+         * @return The open design, or null when the endpoint has no diagram.
+         */
+        QSharedPointer<AL_IPXACTModels::Design> Design() const;
+
+        /*!
          *  Returns the number of rows in the model.
          *
          *    @param [in] parent Model index of the parent of the item. Must be invalid because this is not a
@@ -79,13 +107,14 @@ namespace AL_UI
          */
         virtual int rowCount(QModelIndex const& parent = QModelIndex()) const;
 
+        // Changed: 10.12.2026 — Column count includes the Property sdc-button column.
         /*!
          *  Returns the number of columns in the model.
          *
          *    @param [in] parent Model index of the parent of the item. Must be invalid because this is not a
          *                  hierarchical model.
          *
-         *    @return Always returns 3.
+         *    @return Number of columns in the port map table, including Property.
          */
         virtual int columnCount(QModelIndex const& parent = QModelIndex()) const;
 
@@ -196,6 +225,12 @@ namespace AL_UI
         ConnectionEndpoint* endPoint_;
 
         bool locked_;
+
+        //! Component instance name of the selected endpoint. Empty when the endpoint has no component. Added: 10.12.2026
+        QString _InstanceName;
+
+        //! Design ipxact:componentInstance for the selected endpoint. Null when there is no component. Added: 10.12.2026
+        AL_IPXACTModels::ComponentInstance* _ComponentInstance;
     };
 };
 

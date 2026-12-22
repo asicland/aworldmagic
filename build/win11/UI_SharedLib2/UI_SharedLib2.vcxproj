@@ -114,10 +114,12 @@
     <QtMoc Include="..\..\..\src_qt\UI\Dialogs\TestCaseSelectDialog\MetroTestCaseSelectDialog.h" />
     <QtMoc Include="..\..\..\src_qt\UI\Dialogs\SimRegressionSelectDialog\MetroSimRegressionSelectDialog.h" />
     <QtMoc Include="..\..\..\src_qt\UI\Dialogs\MakeTestBenchOptionDialog\MetroMakeTestBenchOptionDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\SdcPortMapDialog\MetroSdcPortMapDialog.h" />
     <ClInclude Include="..\..\..\src_qt\UI\Dialogs\SelectTestBenchDialog\MetroSelectTestBenchDialog.h" />
     <QtMoc Include="..\..\..\src_qt\UI\Dialogs\CopyPrjDesign\MetroCopyPrjDesignDialog.h" />
     <ClInclude Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignView.h" />
     <QtMoc Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignViewDialog.h" />
+    <QtMoc Include="..\..\..\src_qt\UI\Dialogs\GenerateTopSdc\MetroGenerateTopSdcDialog.h" />
     <ClInclude Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\CopyGLibToPrjLibForm.h" />
     <QtMoc Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\MetroCopyGLibComponentToPrjLib.h" />
     <QtMoc Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\MetroCopyGLibBusToPrjLib.h" />
@@ -184,10 +186,12 @@
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\TestCaseSelectDialog\MetroTestCaseSelectDialog.cpp" />
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SimRegressionSelectDialog\MetroSimRegressionSelectDialog.cpp" />
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\MakeTestBenchOptionDialog\MetroMakeTestBenchOptionDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SdcPortMapDialog\MetroSdcPortMapDialog.cpp" />
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SelectTestBenchDialog\MetroSelectTestBenchDialog.cpp" />
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyPrjDesign\MetroCopyPrjDesignDialog.cpp" />
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignView.cpp" />
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\SelectDesignView\SelectDesignViewDialog.cpp" />
+    <ClCompile Include="..\..\..\src_qt\UI\Dialogs\GenerateTopSdc\MetroGenerateTopSdcDialog.cpp" />
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\CopyGLibToPrjLibForm.cpp" />
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\MetroCopyGLibComponentToPrjLib.cpp" />
     <ClCompile Include="..\..\..\src_qt\UI\Dialogs\CopyGLibToPrjLib\MetroCopyGLibBusToPrjLib.cpp" />
@@ -252,6 +256,9 @@
     </ProjectReference>
     <ProjectReference Include="..\AL_Signal2\AL_Signal2.vcxproj">
       <Project>{a29f44a2-d769-46b9-a160-49decf51146d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AL_Sim\AL_Sim.vcxproj">
+      <Project>{ed9692d4-37c0-4226-842f-fe3bf66d3f79}</Project>
     </ProjectReference>
     <ProjectReference Include="..\AL_Theme\AL_Theme.vcxproj">
       <Project>{eff0b987-8f60-4f7e-97c6-7cdf58bd9211}</Project>

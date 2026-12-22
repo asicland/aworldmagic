@@ -7,7 +7,10 @@
 #include <AL_Behavior/Client/FileDownload.h>
 #include <AL_Behavior/Client/FileUpload.h>
 #include <AL_Behavior/Client/FileUploadMulti.h>
-#include <AL_Behavior/Client/KillAllChildProcess.h>
+#include <AL_Behavior/Client/KillAllChildProcess/WSL.h>
+#include <AL_Behavior/Client/KillAllChildProcess/LocalWin.h>
+#include <AL_Behavior/Client/KillAllChildProcess/LocalLinux.h>
+#include <AL_Behavior/Client/KillAllChildProcess/RemoteLinuxServer.h>
 
 
 #include <AL_Behavior/Client/Simulation/Cadence_irun/MakeTestBench.h>
@@ -112,6 +115,9 @@ namespace AL_Behavior
 
 		//-----
 		// Function: Factory::KillAllChildProcess()
+		// Changed: 09.12.2026 — Construct RemoteLinuxServer instead of Remote. A null item still selects it.
+		// Changed: 09.12.2026 — Construct Base::WSL, LocalWin, LocalLinux, or Remote
+		// from tool_server.type. A null item stays Remote.
 		// Changed: 30.11.2026 — Forward the loaded tool-server item.
 		//-----
 		QSharedPointer<AL_Interface::BehaviorClient> Factory::KillAllChildProcess(const QString& srvAddr, int srvPortNum, EWorkType eWorkType, qint32 parentPID, QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServer)
@@ -119,8 +125,31 @@ namespace AL_Behavior
 			QMutexLocker locker(&_SimpleCommandClientListMutex);
 			SimpleCommandClientList_ClearFinishObject_QT6();
 
-			QSharedPointer<AL_Interface::BehaviorClient> obj(new AL_Behavior::Client::KillAllChildProcess(srvAddr, srvPortNum, eWorkType, parentPID, toolServer));
-			
+			using ToolServerType = AL_Sim::Config::Item::ToolServer::EType;
+			ToolServerType toolType = ToolServerType::Remote;
+			if (!toolServer.isNull())
+			{
+				toolType = toolServer->GetType();
+			}
+
+			QSharedPointer<AL_Interface::BehaviorClient> obj;
+			if (toolType == ToolServerType::WSL)
+			{
+				obj.reset(new AL_Behavior::Client::KillAllChildProcess::Base::WSL(srvAddr, srvPortNum, eWorkType, parentPID, toolServer));
+			}
+			else if (toolType == ToolServerType::Local_Win)
+			{
+				obj.reset(new AL_Behavior::Client::KillAllChildProcess::Base::LocalWin(srvAddr, srvPortNum, eWorkType, parentPID, toolServer));
+			}
+			else if (toolType == ToolServerType::Local_Linux)
+			{
+				obj.reset(new AL_Behavior::Client::KillAllChildProcess::Base::LocalLinux(srvAddr, srvPortNum, eWorkType, parentPID, toolServer));
+			}
+			else
+			{
+				obj.reset(new AL_Behavior::Client::KillAllChildProcess::Base::RemoteLinuxServer(srvAddr, srvPortNum, eWorkType, parentPID, toolServer));
+			}
+
 			_SimpleCommandClientList.append(obj);
 
 			return obj;

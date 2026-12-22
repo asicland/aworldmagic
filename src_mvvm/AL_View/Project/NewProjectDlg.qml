@@ -30,9 +30,11 @@ Rectangle {
         return str.replace(/^\s+|\s+$/g, '')
     }
 
-    // Custom is the only CPU Type. Index 0 does not lock Project Version to Ver0.
+    // CM0=0, CM3=1, RISC-V=2, Custom=3 — use index; currentText can lag onCurrentIndexChanged
+    // Changed: 22.09.2026 — Drop CA53 from combo.
     function isCpuTypeRequiringVer0() {
-        return false
+        var idx = cpuTypeComboBox.currentIndex
+        return idx === 0 || idx === 2
     }
 
     // Changed: 22.09.2026 — No CPU type locks Ver1 (CA53 removed).
@@ -209,8 +211,9 @@ Rectangle {
                 id: cpuTypeComboBox
                 Layout.fillWidth: true
                 Layout.preferredWidth: 300
-                model: ["Custom"]
-                currentIndex: 0
+                // Changed: 22.09.2026 — Drop CA53; combo is CM0, CM3, RISC-V, Custom.
+                model: ["CM0", "CM3", "RISC-V", "Custom"]
+                currentIndex: 1
                 onActivated: root.applyProjectVersionForCpuType()
                 onCurrentIndexChanged: root.applyProjectVersionForCpuType()
             }

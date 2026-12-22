@@ -11,3 +11,6 @@
 #include <AL_Sim/TestCase/Item/Item.h>
 #include <AL_Sim/TestCase/Item/ItemList.h>
 #include <AL_Sim/FileSync/Item/Item.h>
+#include <AL_Sim/SDC/Property_in_DesignXml/ClockPin.h>
+#include <AL_Sim/SDC/Property_in_DesignXml/ClockPins.h>
+#include <AL_Sim/SDC/Property_in_DesignXml/FacadeOnePhysicalPin.h>

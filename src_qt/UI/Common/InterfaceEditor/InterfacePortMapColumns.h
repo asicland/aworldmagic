@@ -22,6 +22,8 @@ namespace AL_UI
         {
             INTERFACE_LOGICAL_NAME = 0,     //!< Column for the logical port name.
             INTERFACE_PHYSICAL_NAME,        //!< Column for the physical port name.
+            //! sdc button column between the physical name and exclude. Added: 10.12.2026
+            INTERFACE_PROPERTY,
             INTERFACE_EXCLUDE,              //!< Column for toggling port exclusion.
             INTERFACE_COLUMN_COUNT
         };

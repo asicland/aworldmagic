@@ -17,7 +17,7 @@ static QString s_GetAwmDataRootPath()
 #ifdef _DEBUG
 
 #ifdef AWM_TEST_RELEASE_MODE_ON_DEBUG
-	path = "C:/AWorldMagicGitHub";
+	path = "C:/AWorldMagicWin";
 #else
 	// Get Windows computer name
 	char computerName[MAX_COMPUTERNAME_LENGTH + 1];
@@ -33,7 +33,7 @@ static QString s_GetAwmDataRootPath()
 	}
 
 	if (strcmp(computerName, PC_NAME_HTHWNAG0) == 0) {
-		path = "C:/AsicLand/github/AWorldMagicData"; //hthwang
+		path = "C:/AsicLand/gitlab/al_sw_tools/AWorldMagicData"; //hthwang
 	}
 	else if (strcmp(computerName, PC_NAME_MATTWOO) == 0) {
 		path = "C:/AWorldMagic/GitLab/AWorldMagicData"; //mattwoo
@@ -42,13 +42,13 @@ static QString s_GetAwmDataRootPath()
 		path = "D:/Asicland/github/AWorldMagicData"; 
 	}
 	else {
-		path = "C:/AWorldMagicGitHub";
+		path = "C:/AWorldMagicWin";
 	}
 #endif
 
 #else
 
-	path = "C:/AWorldMagicGitHub";
+	path = "C:/AWorldMagicWin";
 
 #endif
 

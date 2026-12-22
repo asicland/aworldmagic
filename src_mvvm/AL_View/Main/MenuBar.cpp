@@ -31,9 +31,7 @@ namespace AL_View
             Setup_SubMenu_GlobalLibrary(menuBar, wnd);
             Setup_SubMenu_Prject(menuBar, wnd);
             Setup_SubMenu_Simulation(menuBar, wnd);
-            // Changed: 01.12.2026 — Hide the Synthesis top-level menu. The submenu
-            // builder stays in place so the menu can be restored by uncommenting.
-            //Setup_SubMenu_Synthesis(menuBar, wnd);
+            Setup_SubMenu_Synthesis(menuBar, wnd);
             // Changed: 11.09.2026 — Replace System with View (Appearance) + Help.
             Setup_SubMenu_View(menuBar, wnd);
             Setup_SubMenu_Help(menuBar, wnd);
@@ -225,8 +223,6 @@ namespace AL_View
 
         //-----
         // Function: MenuBar::Setup_SubMenu_Simulation()
-        // Changed: 08.12.2026 — Hide Build Current TestCase (Ctrl+F7). The menu item stays in source.
-        // Changed: 08.12.2026 — Hide Sync Files and Force Sync Files. The builders stay in source.
         // Changed: 20.11.2026 — Make Tb Option is a submenu: FileSync Option and Delete TestBench.
         // Changed: 20.11.2026 — Windows draws a separator under Make Tb Option, before Build All TestCase.
         // Changed: 20.11.2026 — Windows places Sync Files and Force Sync Files under Verilog List,
@@ -289,17 +285,15 @@ namespace AL_View
                     QObject::tr("Select/Build TestCase"),
                     QStringLiteral(":/icon/Resource/main_menubar_simulation_build_select.svg"),
                     QKeySequence(Qt::ShiftModifier | Qt::Key_F7),
-                    // Changed: 08.12.2026 — Separator follows Select/Build now that Build Current is hidden.
+                    false
+                },
+                {
+                    EMainMenu::Simulation_Build_Current_TestCase,
+                    QObject::tr("Build Current TestCase"),
+                    QStringLiteral(":/icon/Resource/main_menubar_simulation_build_current.svg"),
+                    QKeySequence(Qt::ControlModifier | Qt::Key_F7),
                     true
                 },
-                // Changed: 08.12.2026 — Hide Build Current TestCase (Ctrl+F7). The menu item stays in source.
-                //{
-                //    EMainMenu::Simulation_Build_Current_TestCase,
-                //    QObject::tr("Build Current TestCase"),
-                //    QStringLiteral(":/icon/Resource/main_menubar_simulation_build_current.svg"),
-                //    QKeySequence(Qt::ControlModifier | Qt::Key_F7),
-                //    true
-                //},
                 // Changed: 19.11.2026 — Hide Regression All TestCase (F9). The menu item stays in source.
                 //{
                 //    EMainMenu::Simulation_Regression_All_TestCase,
@@ -363,51 +357,50 @@ namespace AL_View
             };
 
 #if (AWM_OS == AWM_OS_WIN)
-            // Changed: 08.12.2026 — Sync Files and Force Sync Files stay in source and are not added to the menu.
             // Changed: 20.11.2026 — Inserted under Verilog List, with a separator after Force Sync Files.
             // Windows Sync Files and Force Sync Files follow Make Tb Option. Added: 20.11.2026
-            //auto addSyncSubMenu = [this, menu, wnd](const QString& title, bool force)
-            //{
-            //    QMenu* subMenu = menu->addMenu(title);
-            //    subMenu->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_simulation_make_testbench.svg")));
-            //
-            //    struct SyncMenuRow
-            //    {
-            //        EMainMenu Id;
-            //        QString Text;
-            //    };
-            //    const SyncMenuRow rows[] = {
-            //        {
-            //            force ? EMainMenu::Simulation_FileSyncForce_All : EMainMenu::Simulation_FileSync_All,
-            //            QObject::tr("All repositories")
-            //        },
-            //        {
-            //            force ? EMainMenu::Simulation_FileSyncForce_Awm : EMainMenu::Simulation_FileSync_Awm,
-            //            QObject::tr("AWM files")
-            //        },
-            //        {
-            //            force ? EMainMenu::Simulation_FileSyncForce_Design : EMainMenu::Simulation_FileSync_Design,
-            //            QObject::tr("Design files")
-            //        },
-            //        {
-            //            force ? EMainMenu::Simulation_FileSyncForce_Sim : EMainMenu::Simulation_FileSync_Sim,
-            //            QObject::tr("Simulation files")
-            //        },
-            //        {
-            //            force ? EMainMenu::Simulation_FileSyncForce_Tool : EMainMenu::Simulation_FileSync_Tool,
-            //            QObject::tr("Tool files")
-            //        },
-            //    };
-            //    for (const SyncMenuRow& row : rows)
-            //    {
-            //        QAction* syncAction = new QAction(row.Text, wnd);
-            //        syncAction->setData(QVariant::fromValue(row.Id));
-            //        syncAction->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_simulation_make_testbench.svg")));
-            //        _SimulationActionsByMenuId.insert(row.Id, syncAction);
-            //        _ViewModel->SetupSignal(syncAction);
-            //        subMenu->addAction(syncAction);
-            //    }
-            //};
+            auto addSyncSubMenu = [this, menu, wnd](const QString& title, bool force)
+            {
+                QMenu* subMenu = menu->addMenu(title);
+                subMenu->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_simulation_make_testbench.svg")));
+
+                struct SyncMenuRow
+                {
+                    EMainMenu Id;
+                    QString Text;
+                };
+                const SyncMenuRow rows[] = {
+                    {
+                        force ? EMainMenu::Simulation_FileSyncForce_All : EMainMenu::Simulation_FileSync_All,
+                        QObject::tr("All repositories")
+                    },
+                    {
+                        force ? EMainMenu::Simulation_FileSyncForce_Awm : EMainMenu::Simulation_FileSync_Awm,
+                        QObject::tr("AWM files")
+                    },
+                    {
+                        force ? EMainMenu::Simulation_FileSyncForce_Design : EMainMenu::Simulation_FileSync_Design,
+                        QObject::tr("Design files")
+                    },
+                    {
+                        force ? EMainMenu::Simulation_FileSyncForce_Sim : EMainMenu::Simulation_FileSync_Sim,
+                        QObject::tr("Simulation files")
+                    },
+                    {
+                        force ? EMainMenu::Simulation_FileSyncForce_Tool : EMainMenu::Simulation_FileSync_Tool,
+                        QObject::tr("Tool files")
+                    },
+                };
+                for (const SyncMenuRow& row : rows)
+                {
+                    QAction* syncAction = new QAction(row.Text, wnd);
+                    syncAction->setData(QVariant::fromValue(row.Id));
+                    syncAction->setIcon(QIcon(QStringLiteral(":/icon/Resource/main_menubar_simulation_make_testbench.svg")));
+                    _SimulationActionsByMenuId.insert(row.Id, syncAction);
+                    _ViewModel->SetupSignal(syncAction);
+                    subMenu->addAction(syncAction);
+                }
+            };
 #endif
 
             for (const SimulationMenuItem& item : items)
@@ -445,10 +438,9 @@ namespace AL_View
                     _ViewModel->SetupSignal(openExternallyAction);
                     verilogListMenu->addAction(openExternallyAction);
 #if (AWM_OS == AWM_OS_WIN)
-                    // Changed: 08.12.2026 — Hide Sync Files and Force Sync Files. Keep the separator before Break All.
                     // Changed: 20.11.2026 — Sync Files and Force Sync Files follow Verilog List.
-                    //addSyncSubMenu(QObject::tr("Sync Files"), false);
-                    //addSyncSubMenu(QObject::tr("Force Sync Files"), true);
+                    addSyncSubMenu(QObject::tr("Sync Files"), false);
+                    addSyncSubMenu(QObject::tr("Force Sync Files"), true);
                     menu->addSeparator();
 #endif
                 }
@@ -510,8 +502,8 @@ namespace AL_View
                     false
                 },
                 {
-                    EMainMenu::Synthesis_Generate_SDC,
-                    QObject::tr("Generate SDC"),
+                    EMainMenu::Synthesis_SDC_Generate_Top,
+                    QObject::tr("Generate TOP SDC"),
                     QStringLiteral(":/icon/Resource/main_menubar_synthesis_generate_sdc.svg"),
                     QKeySequence(Qt::ShiftModifier | Qt::Key_F6),
                     true
@@ -553,6 +545,25 @@ namespace AL_View
 
             for (const SynthesisMenuItem& item : items)
             {
+                // Changed: 10.12.2026 — Generate TOP SDC sits under the SDC submenu.
+                // The parent menu has no shortcut. Shift+F6 stays on the child.
+                if (item.MenuId == EMainMenu::Synthesis_SDC_Generate_Top)
+                {
+                    QMenu* sdcMenu = menu->addMenu(QObject::tr("SDC"));
+                    sdcMenu->setIcon(QIcon(item.IconPath));
+                    QAction* topAction = new QAction(item.Text, wnd);
+                    topAction->setData(QVariant::fromValue(item.MenuId));
+                    topAction->setIcon(QIcon(item.IconPath));
+                    topAction->setShortcut(item.Shortcut);
+                    _ViewModel->SetupSignal(topAction);
+                    sdcMenu->addAction(topAction);
+                    if (item.AddSeparatorAfter)
+                    {
+                        menu->addSeparator();
+                    }
+                    continue;
+                }
+
                 QAction* action = new QAction(item.Text, wnd);
                 action->setData(QVariant::fromValue(item.MenuId));
                 action->setIcon(QIcon(item.IconPath));

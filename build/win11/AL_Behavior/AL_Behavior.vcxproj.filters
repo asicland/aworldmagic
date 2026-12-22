@@ -111,6 +111,9 @@
     <Filter Include="src_mvvm\AL_Behavior\Client\Utils">
       <UniqueIdentifier>{e4007d14-9882-4a5b-9c8e-7b4c5ec0c622}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src_mvvm\AL_Behavior\Client\KillAllChildProcess">
+      <UniqueIdentifier>{c4e8a1b2-6d3f-4a91-9e27-1b8f0c5d7a64}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Python\Base_py.h">
@@ -263,9 +266,6 @@
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\FileUploader.h">
       <Filter>src_mvvm\AL_Behavior\Client\Protocol</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess.h">
-      <Filter>src_mvvm\AL_Behavior\Client</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUploadMulti.h">
       <Filter>src_mvvm\AL_Behavior\Client</Filter>
     </ClInclude>
@@ -347,6 +347,9 @@
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Design.h">
       <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Sdc.h">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\VirSocket.h">
       <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
     </ClInclude>
@@ -367,6 +370,21 @@
     </ClInclude>
     <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\Utils\TestBench.h">
       <Filter>src_mvvm\AL_Behavior\Client\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\Base.h">
+      <Filter>src_mvvm\AL_Behavior\Client\KillAllChildProcess</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\LocalLinux.h">
+      <Filter>src_mvvm\AL_Behavior\Client\KillAllChildProcess</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\LocalWin.h">
+      <Filter>src_mvvm\AL_Behavior\Client\KillAllChildProcess</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\RemoteLinuxServer.h">
+      <Filter>src_mvvm\AL_Behavior\Client\KillAllChildProcess</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\WSL.h">
+      <Filter>src_mvvm\AL_Behavior\Client\KillAllChildProcess</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -538,9 +556,6 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Protocol\FileDownloader.cpp">
       <Filter>src_mvvm\AL_Behavior\Client\Protocol</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess.cpp">
-      <Filter>src_mvvm\AL_Behavior\Client</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\FileUploadMulti.cpp">
       <Filter>src_mvvm\AL_Behavior\Client</Filter>
     </ClCompile>
@@ -625,6 +640,9 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Design.cpp">
       <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\IPXActModels\Sdc.cpp">
+      <Filter>src_mvvm\AL_Behavior\IPXActModels</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\AwmSocket\Base_awmsock.cpp">
       <Filter>src_mvvm\AL_Behavior\Client\AwmSocket</Filter>
     </ClCompile>
@@ -645,6 +663,21 @@
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\Utils\TestBench.cpp">
       <Filter>src_mvvm\AL_Behavior\Client\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\Base_killallchildprocess.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\KillAllChildProcess</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\LocalLinux_killallchildprocess.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\KillAllChildProcess</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\LocalWin_killallchildprocess.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\KillAllChildProcess</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\RemoteLinuxServer_killallchildprocess.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\KillAllChildProcess</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Behavior\Client\KillAllChildProcess\WSL_killallchildprocess.cpp">
+      <Filter>src_mvvm\AL_Behavior\Client\KillAllChildProcess</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

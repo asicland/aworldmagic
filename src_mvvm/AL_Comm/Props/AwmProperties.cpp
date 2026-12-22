@@ -241,30 +241,62 @@ QString AwmProperties::getDir_AMagic_core_project()
 }
 
 // Changed: 31.08.2026 — Unknown CPU / invalid Ver return empty path (no Q_ASSERT abort).
-// Changed: 02.12.2026 — Only Custom resolves a seed. Ver0 is template_custom_v0 and
-// Ver1 is template_custom_v1. Any other CPU type returns an empty path.
 QString AwmProperties::getDir_AMagic_core_project(ECpuType cpuType, EProjectVersionType eProjectVersionType)
 {
-	if (cpuType != ECpuType::Custom)
-	{
-		// Changed: 31.08.2026 — Return empty path; caller logs and fails without abort.
-		return QString();
-	}
-
-	// Changed: 25.08.2026 — Custom uses empty SoC seed project (Ver1 only).
-	// Changed: 22.09.2026 — Custom Ver0/Ver1 folders; seed vendor token stays template_empty.
 	QString prjName;
-	switch (eProjectVersionType)
-	{
-		case EProjectVersionType::Ver_0:
-			prjName = QStringLiteral("template_custom_v0");
+
+	switch (cpuType) {
+
+		case ECpuType::CM3:
+		{
+			switch (eProjectVersionType)
+			{
+				case EProjectVersionType::Ver_0:
+					prjName = QStringLiteral("template_cm3");
+					break;
+
+				case EProjectVersionType::Ver_1:
+					prjName = QStringLiteral("template_cm3_v1_1");
+					break;
+
+				default:
+					// Changed: 31.08.2026 — Invalid Ver for CM3; empty path, no abort.
+					return QString();
+			}
+			break;
+		}
+
+		case ECpuType::CM0:
+			prjName = QStringLiteral("template_cm0");
 			break;
 
-		case EProjectVersionType::Ver_1:
-			prjName = QStringLiteral("template_custom_v1");
+		case ECpuType::RISC_V:
+			prjName = QStringLiteral("template_riscv");
 			break;
 
+		// Changed: 25.08.2026 — Custom uses empty SoC seed project (Ver1 only).
+		// Changed: 22.09.2026 — Custom Ver0/Ver1 folders; seed vendor token stays template_empty.
+		case ECpuType::Custom:
+		{
+			switch (eProjectVersionType)
+			{
+				case EProjectVersionType::Ver_0:
+					prjName = QStringLiteral("template_custom_v0");
+					break;
+
+				case EProjectVersionType::Ver_1:
+					prjName = QStringLiteral("template_custom_v1");
+					break;
+
+				default:
+					return QString();
+			}
+			break;
+		}
+
+		case ECpuType::Unknown:
 		default:
+			// Changed: 31.08.2026 — Return empty path; caller logs and fails without abort.
 			return QString();
 	}
 	return this->getDir_AMagic_core_project() + "/" + prjName;

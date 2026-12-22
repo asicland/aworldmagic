@@ -66,6 +66,12 @@
     <Filter Include="src_mvvm\AL_Sim\FileSync\Item">
       <UniqueIdentifier>{c9d27f15-3a84-4e62-b1c8-0f6a4e2d9b73}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src_mvvm\AL_Sim\SDC">
+      <UniqueIdentifier>{e7c4a91b-2d58-4f63-9a10-8b6c3e1d4f72}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src_mvvm\AL_Sim\SDC\Property_in_DesignXml">
+      <UniqueIdentifier>{f3d8b216-5a47-4c91-b0e2-7d9a1c6e4b83}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="al_sim_global.h">
@@ -131,6 +137,36 @@
     <ClInclude Include="..\..\..\src_mvvm\AL_Sim\TestBench\LoaderSh\Sh.h">
       <Filter>src_mvvm\AL_Sim\TestBench\LoaderSh</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\ClockPin.h">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\ClockPins.h">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\FacadeOnePhysicalPin.h">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\ClkInInfo.h">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\CmuDivInfo.h">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\CmuDivSrcInfo.h">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\CmuOutInfo.h">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\CmuOutSrcInfo.h">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\RstSyncFfObj.h">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\IdealNetObj.h">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\..\src_mvvm\AL_Sim\BuildOptions.cpp">
@@ -183,6 +219,36 @@
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Sim\Config\Item\ToolServer.cpp">
       <Filter>src_mvvm\AL_Sim\Config\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\ClockPin.cpp">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\ClockPins.cpp">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\FacadeOnePhysicalPin.cpp">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\ClkInInfo.cpp">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\CmuDivInfo.cpp">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\CmuDivSrcInfo.cpp">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\CmuOutInfo.cpp">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\CmuOutSrcInfo.cpp">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\RstSyncFfObj.cpp">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_Sim\SDC\Property_in_DesignXml\IdealNetObj.cpp">
+      <Filter>src_mvvm\AL_Sim\SDC\Property_in_DesignXml</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

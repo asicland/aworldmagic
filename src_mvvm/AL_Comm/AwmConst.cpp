@@ -195,7 +195,6 @@ EMainMenu AwmConst::GetEMainMenuDesignFromIdx(int idx) const
 
 
 //ECpuType
-// Changed: 02.12.2026 — Span is Unknown through Custom after CM0, CM3, and RISC-V removal.
 int AwmConst::GetECpuTypeCount() const
 {
 	int first = (int)ECpuType::Unknown;
@@ -206,40 +205,54 @@ int AwmConst::GetECpuTypeCount() const
 	return last - first + 1;
 }
 
-// Changed: 02.12.2026 — Display names are Unknown and Custom only.
 QString AwmConst::GetECpuTypeToString(ECpuType cpuType) const
 {
 	QString s;
 	switch (cpuType)
 	{
 		case ECpuType::Unknown: s = "Unknown"; break;
+		case ECpuType::CM0: s = "CM0"; break;
+		case ECpuType::CM3: s = "CM3"; break;
+		case ECpuType::RISC_V: s = "RISC-V"; break;
 		// Added: 25.08.2026 — Display name for Custom CPU type.
 		case ECpuType::Custom: s = "Custom"; break;
 	}
 	return s;
 }
 
-// Changed: 02.12.2026 — Python tokens are Unknown and custom only.
 QString AwmConst::GetECpuTypeToPyArgString(ECpuType cpuType) const
 {
 	QString s;
 	switch (cpuType)
 	{
 	case ECpuType::Unknown: s = "Unknown"; break;
+	case ECpuType::CM0: s = "cm0"; break;
+	case ECpuType::CM3: s = "cm3"; break;
+	case ECpuType::RISC_V: s = "riscv"; break;
 	// Added: 25.08.2026 — Python arg token for Custom.
 	case ECpuType::Custom: s = "custom"; break;
 	}
 	return s;
 }
 
-// Changed: 02.12.2026 — Only "Custom" maps to ECpuType::Custom. Former CM0, CM3,
-// and RISC-V strings load as Unknown.
 ECpuType AwmConst::GetECpuTypeFromString(const QString& cpuTypeString) const
 {
 	ECpuType cpuType;
 
+	if (cpuTypeString == "CM0")
+	{
+		cpuType = ECpuType::CM0;
+	}
+	else if (cpuTypeString == "CM3")
+	{
+		cpuType = ECpuType::CM3;
+	}
+	else if (cpuTypeString == "RISC-V")
+	{
+		cpuType = ECpuType::RISC_V;
+	}
 	// Added: 25.08.2026 — Map New Project combo "Custom" to ECpuType::Custom.
-	if (cpuTypeString == "Custom")
+	else if (cpuTypeString == "Custom")
 	{
 		cpuType = ECpuType::Custom;
 	}
@@ -250,14 +263,15 @@ ECpuType AwmConst::GetECpuTypeFromString(const QString& cpuTypeString) const
 	return cpuType;
 }
 
-// Changed: 02.12.2026 — Custom seed vendor token only. Removed template_cm0,
-// template_cm3, and template_riscv.
 QString AwmConst::ConvertECpuTypeToTemplateVendor(ECpuType cpuType) const
 {
 	QString s;
 	switch (cpuType)
 	{
 		case ECpuType::Unknown: s = "Unknown"; break;
+		case ECpuType::CM0: s = "template_cm0"; break;
+		case ECpuType::CM3: s = "template_cm3"; break;
+		case ECpuType::RISC_V: s = "template_riscv"; break;
 		// Added: 25.08.2026 — IP-XACT vendor seed name inside template_empty designs.
 		// Changed: 22.09.2026 — Folders are template_custom_v*; seed token stays template_empty.
 		case ECpuType::Custom: s = "template_empty"; break;
@@ -267,13 +281,15 @@ QString AwmConst::ConvertECpuTypeToTemplateVendor(ECpuType cpuType) const
 	return s;
 }
 
-// Changed: 02.12.2026 — Default design version remains 1.0 for Unknown and Custom.
 QString AwmConst::ConvertECpuTypeToVersion(ECpuType cpuType) const
 {
 	QString s;
 	switch (cpuType)
 	{
 		case ECpuType::Unknown: s = "1.0"; break;
+		case ECpuType::CM0: s = "1.0"; break;
+		case ECpuType::CM3: s = "1.0"; break;
+		case ECpuType::RISC_V: s = "1.0"; break;
 		// Added: 25.08.2026 — Default design version for Custom template.
 		case ECpuType::Custom: s = "1.0"; break;
 		default:

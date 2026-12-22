@@ -52,9 +52,12 @@ namespace AL_Behavior
 
             /*!
              * Kill a shell and its descendants when the socket goes away first.
+             * Changed: 08.12.2026 — VirSocket release cleanup only. Break All uses
+             * KillAllChildProcess instead.
              * Added: 02.12.2026
              *
-             * A process that has already exited is left untouched.
+             * A process that has already exited is left untouched. Kills the host
+             * QProcess PID (taskkill on Windows, bash walk on Linux).
              *
              * @param [in] process Shell started by StartCmdRequest.
              */

@@ -13,35 +13,6 @@
 
 namespace AL_ViewModel
 {
-	namespace
-	{
-		namespace Local
-		{
-			//-----
-			// Function: VendorRequiresLicense()
-			// Date: 08.12.2026
-			// arm.com and andes are licensed vendors. Match is exact and case-insensitive.
-			//-----
-			bool VendorRequiresLicense(QString const& vendor)
-			{
-				return vendor.compare(QStringLiteral("arm.com"), Qt::CaseInsensitive) == 0
-					|| vendor.compare(QStringLiteral("andes"), Qt::CaseInsensitive) == 0;
-			}
-
-			//-----
-			// Function: ShowLicenseRequiredMessage()
-			// Date: 08.12.2026
-			// Metro error for a licensed vendor. Copy dialogs must not open after this.
-			//-----
-			void ShowLicenseRequiredMessage(QString const& vendor)
-			{
-				emit AwmSignal2::GetInst()->signalWindowsMessageBoxPopUpError(
-					QStringLiteral("Licensing"),
-					QStringLiteral("Copying vendor %1 requires a license.\nPlease contact hthwang@asicland.com.").arg(vendor));
-			}
-		}
-	}
-
     GlobalLibraryTree::GlobalLibraryTree(QSharedPointer<AL_Interface::ModelMain> modelMain, QObject *parent)
 		: Base(modelMain, parent)
 		, _QmlObject(nullptr)
@@ -262,7 +233,6 @@ namespace AL_ViewModel
 
 	//-----
 	// Function: GlobalLibraryTree::slotExportComponentToExcel()
-	// Changed: 08.12.2026 — Stop arm.com and andes before the Excel export request.
 	// Date: 09.09.2026
 	// Emit G-Lib bulk Export.xlsx request for the selected Component VLNV.
 	//-----
@@ -275,12 +245,6 @@ namespace AL_ViewModel
 			AL_KactusAPI::LibraryItem* item = static_cast<AL_KactusAPI::LibraryItem*>(index.internalPointer());
 			VLNV vlnv = item->getVLNV();
 			if (vlnv.isValid() && vlnv.getType() == VLNV::COMPONENT) {
-				// Changed: 08.12.2026 — Licensed vendors show the contact error and do not export.
-				if (Local::VendorRequiresLicense(vlnv.getVendor()))
-				{
-					Local::ShowLicenseRequiredMessage(vlnv.getVendor());
-					return;
-				}
 				emit AwmSignal2::GetInst()->signalGlobalLibraryRequestExportComponentToExcel(vlnv);
 			}
 		}
@@ -288,7 +252,6 @@ namespace AL_ViewModel
 
 	//-----
 	// Function: GlobalLibraryTree::slotImportComponentFromExcel()
-	// Changed: 08.12.2026 — Stop arm.com and andes before the Excel import request.
 	// Date: 09.09.2026
 	// Emit G-Lib bulk Import from Export.xlsx request for the selected Component VLNV.
 	//-----
@@ -301,12 +264,6 @@ namespace AL_ViewModel
 			AL_KactusAPI::LibraryItem* item = static_cast<AL_KactusAPI::LibraryItem*>(index.internalPointer());
 			VLNV vlnv = item->getVLNV();
 			if (vlnv.isValid() && vlnv.getType() == VLNV::COMPONENT) {
-				// Changed: 08.12.2026 — Licensed vendors show the contact error and do not import.
-				if (Local::VendorRequiresLicense(vlnv.getVendor()))
-				{
-					Local::ShowLicenseRequiredMessage(vlnv.getVendor());
-					return;
-				}
 				emit AwmSignal2::GetInst()->signalGlobalLibraryRequestImportComponentFromExcel(vlnv);
 			}
 		}
@@ -314,7 +271,6 @@ namespace AL_ViewModel
 
 	//-----
 	// Function: GlobalLibraryTree::slotExportComponentToZip()
-	// Changed: 08.12.2026 — Stop arm.com and andes before the ZIP export request.
 	// Date: 13.09.2026
 	// Emit G-Lib Component ZIP export request for the selected Component VLNV.
 	//-----
@@ -327,12 +283,6 @@ namespace AL_ViewModel
 			AL_KactusAPI::LibraryItem* item = static_cast<AL_KactusAPI::LibraryItem*>(index.internalPointer());
 			VLNV vlnv = item->getVLNV();
 			if (vlnv.isValid() && vlnv.getType() == VLNV::COMPONENT) {
-				// Changed: 08.12.2026 — Licensed vendors show the contact error and do not export.
-				if (Local::VendorRequiresLicense(vlnv.getVendor()))
-				{
-					Local::ShowLicenseRequiredMessage(vlnv.getVendor());
-					return;
-				}
 				emit AwmSignal2::GetInst()->signalGlobalLibraryRequestExportComponentToZip(vlnv);
 			}
 		}
@@ -350,7 +300,6 @@ namespace AL_ViewModel
 
 	//-----
 	// Function: GlobalLibraryTree::slotCopyComponentToProjectLibrary()
-	// Changed: 08.12.2026 — Stop arm.com and andes before the copy-confirm dialog.
 	// Date: 01.09.2026
 	// Open Component copy-confirm dialog (not copy yet).
 	//-----
@@ -363,12 +312,6 @@ namespace AL_ViewModel
 			AL_KactusAPI::LibraryItem* item = static_cast<AL_KactusAPI::LibraryItem*>(index.internalPointer());
 			VLNV vlnv = item->getVLNV();
 			if (vlnv.isValid() && vlnv.getType() == VLNV::COMPONENT) {
-				// Changed: 08.12.2026 — Licensed vendors show the contact error and do not copy.
-				if (Local::VendorRequiresLicense(vlnv.getVendor()))
-				{
-					Local::ShowLicenseRequiredMessage(vlnv.getVendor());
-					return;
-				}
 				emit AwmSignal2::GetInst()->signalWindowDialogCopyGLibComponentToPrjLib(vlnv);
 			}
 		}
@@ -376,7 +319,6 @@ namespace AL_ViewModel
 
 	//-----
 	// Function: GlobalLibraryTree::slotCopyBusToProjectLibrary()
-	// Changed: 08.12.2026 — Stop arm.com and andes before the copy-confirm dialog.
 	// Date: 01.09.2026
 	// Open Bus copy-confirm dialog (not copy yet).
 	//-----
@@ -389,12 +331,6 @@ namespace AL_ViewModel
 			AL_KactusAPI::LibraryItem* item = static_cast<AL_KactusAPI::LibraryItem*>(index.internalPointer());
 			VLNV vlnv = item->getVLNV();
 			if (vlnv.isValid() && vlnv.getType() == VLNV::BUSDEFINITION) {
-				// Changed: 08.12.2026 — Licensed vendors show the contact error and do not copy.
-				if (Local::VendorRequiresLicense(vlnv.getVendor()))
-				{
-					Local::ShowLicenseRequiredMessage(vlnv.getVendor());
-					return;
-				}
 				emit AwmSignal2::GetInst()->signalWindowDialogCopyGLibBusToPrjLib(vlnv);
 			}
 		}
@@ -402,7 +338,6 @@ namespace AL_ViewModel
 
 	//-----
 	// Function: GlobalLibraryTree::slotCopyComponentToGlobalLibrary()
-	// Changed: 08.12.2026 — Stop arm.com and andes before the copy-confirm dialog.
 	// Date: 13.09.2026
 	// Request Model copy-confirm for the selected Global Component.
 	//-----
@@ -415,12 +350,6 @@ namespace AL_ViewModel
 			AL_KactusAPI::LibraryItem* item = static_cast<AL_KactusAPI::LibraryItem*>(index.internalPointer());
 			VLNV vlnv = item->getVLNV();
 			if (vlnv.isValid() && vlnv.getType() == VLNV::COMPONENT) {
-				// Changed: 08.12.2026 — Licensed vendors show the contact error and do not copy.
-				if (Local::VendorRequiresLicense(vlnv.getVendor()))
-				{
-					Local::ShowLicenseRequiredMessage(vlnv.getVendor());
-					return;
-				}
 				emit AwmSignal2::GetInst()->signalGlobalLibraryRequestCopyComponentToGlobalLibrary(vlnv);
 			}
 		}
@@ -428,7 +357,6 @@ namespace AL_ViewModel
 
 	//-----
 	// Function: GlobalLibraryTree::slotCopyBusToGlobalLibrary()
-	// Changed: 08.12.2026 — Stop arm.com and andes before the copy-confirm dialog.
 	// Date: 13.09.2026
 	// Request Model copy-confirm for the selected Global Bus.
 	//-----
@@ -441,12 +369,6 @@ namespace AL_ViewModel
 			AL_KactusAPI::LibraryItem* item = static_cast<AL_KactusAPI::LibraryItem*>(index.internalPointer());
 			VLNV vlnv = item->getVLNV();
 			if (vlnv.isValid() && vlnv.getType() == VLNV::BUSDEFINITION) {
-				// Changed: 08.12.2026 — Licensed vendors show the contact error and do not copy.
-				if (Local::VendorRequiresLicense(vlnv.getVendor()))
-				{
-					Local::ShowLicenseRequiredMessage(vlnv.getVendor());
-					return;
-				}
 				emit AwmSignal2::GetInst()->signalGlobalLibraryRequestCopyBusToGlobalLibrary(vlnv);
 			}
 		}
@@ -454,7 +376,6 @@ namespace AL_ViewModel
 
 	//-----
 	// Function: GlobalLibraryTree::slotCopyVendorToProjectLibrary()
-	// Changed: 08.12.2026 — Stop arm.com and andes before the vendor copy request.
 	// Date: 14.09.2026
 	// Request Model vendor copy only when the folder node is LibraryItem::VENDOR.
 	//-----
@@ -475,12 +396,6 @@ namespace AL_ViewModel
 		QString const vendor = item->name();
 		if (vendor.isEmpty())
 		{
-			return;
-		}
-		// Changed: 08.12.2026 — Licensed vendors show the contact error and do not copy.
-		if (Local::VendorRequiresLicense(vendor))
-		{
-			Local::ShowLicenseRequiredMessage(vendor);
 			return;
 		}
 		emit AwmSignal2::GetInst()->signalGlobalLibraryRequestCopyVendorToProjectLibrary(vendor);

@@ -90,6 +90,9 @@
     <Filter Include="src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim">
       <UniqueIdentifier>{c4a91e27-6b58-4d0f-9e13-7a2c5d8f01b6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc">
+      <UniqueIdentifier>{d5e2a8c1-4b67-4f19-8a30-6c1d9e2b7f45}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System">
       <UniqueIdentifier>{f81fd95f-1968-41f3-b351-23631512c6a1}</UniqueIdentifier>
     </Filter>
@@ -280,6 +283,12 @@
     </ClInclude>
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\TestCase.h">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\Base.h">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\FileList.h">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\System.h">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System</Filter>
@@ -567,6 +576,12 @@
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim\TestCase_designcmd_sim.cpp">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sim</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\Base_designcmd_sdc.cpp">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc\FileList_designcmd_sdc.cpp">
+      <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\Sdc</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System\System.cpp">
       <Filter>src_mvvm\AL_ViewModel\TextArea\DesignerCommand\SubClass\System</Filter>

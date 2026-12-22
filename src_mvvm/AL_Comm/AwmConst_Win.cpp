@@ -10,6 +10,8 @@
 #define PC_NAME_V42K018 "DESKTOP-V42K018"
 #endif
 
+// Changed: 22.12.2026 — GitHub Release data root is C:/AWorldMagicGitHub so Open Project
+// does not start under the missing Commercial path C:/AWorldMagicWin.
 static QString s_GetAwmDataRootPath()
 {
 	QString path;
@@ -48,7 +50,7 @@ static QString s_GetAwmDataRootPath()
 
 #else
 
-	path = "C:/AWorldMagicWin";
+	path = "C:/AWorldMagicGitHub";
 
 #endif
 

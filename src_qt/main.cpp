@@ -27,6 +27,14 @@ int main(int argc, char* argv[])
     // while Accent menu SaveSettings wrote to the app ini — so Linux never restored Accent.
     AL_Factory::Singletone::Create(&a);
 
+    // Changed: 22.12.2026 — Leave the ClickOnce Apps\2.0 cwd when the data root exists
+    // so file dialogs do not default to the launcher cache folder.
+    QString const awmDataRootPath = AwmConst::Inst()->GetAwmDataRootPath();
+    if (!awmDataRootPath.isEmpty() && QDir(awmDataRootPath).exists())
+    {
+        QDir::setCurrent(awmDataRootPath);
+    }
+
     // Changed: 31.08.2026 — Load Theme/Accent from QSettings (default Accent=Purple, Theme=Light).
     AwmThemeManager::Inst()->LoadSettings();
     AwmThemeManager::Inst()->Apply(&a);

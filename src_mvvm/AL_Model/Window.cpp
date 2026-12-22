@@ -5,6 +5,7 @@
 #include <UI/Common/DesignDiagram.h>
 #include <UI/Common/DesignWidget.h>
 #include <AL_Comm/Props/AwmProperties.h>
+#include <AL_Comm/AwmConst.h>
 #include <AL_Comm/AwmSignal.h>
 #include <AL_Signal2/AwmSignal2.h>
 #include <AL_Behavior/Client/Utils/TestBench.h>
@@ -391,6 +392,45 @@ namespace AL_Model
             }
 
             return nullptr;
+        }
+
+        //-----
+        // Function: Local::ProjectBrowseStartDir()
+        // Date: 22.12.2026
+        // Return an existing Open/Remove Project start folder. Create AMagic/project
+        // when missing so the native dialog does not fall back to the ClickOnce cwd.
+        //-----
+        QString ProjectBrowseStartDir()
+        {
+            QString const location = AwmProperties::Inst()->getDir_AMagic_project();
+            if (!location.isEmpty() && QDir(location).exists())
+            {
+                return location;
+            }
+
+            if (!location.isEmpty())
+            {
+                QDir().mkpath(location);
+            }
+            if (!location.isEmpty() && QDir(location).exists())
+            {
+                return location;
+            }
+
+            QString const dataRoot = AwmConst::Inst()->GetAwmDataRootPath();
+            if (!dataRoot.isEmpty() && QDir(dataRoot).exists())
+            {
+                return dataRoot;
+            }
+
+            QString const documentsPath =
+                QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
+            if (!documentsPath.isEmpty() && QDir(documentsPath).exists())
+            {
+                return documentsPath;
+            }
+
+            return QDir::homePath();
         }
         }
     }
@@ -1123,7 +1163,9 @@ namespace AL_Model
 
     void Window::slotWindowDialogProjectRemove()
     {
-        QString location = AwmProperties::Inst()->getDir_AMagic_project();
+        // Changed: 22.12.2026 — Use an existing start folder so a missing AMagic/project
+        // does not open the ClickOnce current directory.
+        QString location = Local::ProjectBrowseStartDir();
         QFileDialog browseDialog(_pMainWindow, tr("Select proejct folder to remove"), location);
         browseDialog.setFileMode(QFileDialog::Directory);
         // Changed: 13.09.2026 — Windows native file dialog; Linux Qt dialog with nav icons.
@@ -1142,7 +1184,9 @@ namespace AL_Model
 
     void Window::slotWindowDialogProjectOpen()
     {
-        QString location = AwmProperties::Inst()->getDir_AMagic_project();
+        // Changed: 22.12.2026 — Use an existing start folder so a missing AMagic/project
+        // does not open the ClickOnce current directory.
+        QString location = Local::ProjectBrowseStartDir();
         QFileDialog browseDialog(_pMainWindow, tr("Select proejct folder to open"), location);
         browseDialog.setFileMode(QFileDialog::Directory);
         // Changed: 13.09.2026 — Windows native file dialog; Linux Qt dialog with nav icons.

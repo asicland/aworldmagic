@@ -79,8 +79,8 @@ QString AWorldMagic_Ini_Path()
 	}
 
 #else
-	
-	appDataUserPath = "C:/AWorldMagicWin/ini";
+
+	appDataUserPath = "C:/AWorldMagicGitHub/ini";
 
 #endif
 	
@@ -113,7 +113,7 @@ QString AWorldMagic_Python2_Path()
 
 #else
 
-	path = "C:/AWorldMagicWin/Python27/python.exe";
+	path = "C:/AWorldMagicGitHub/Python27/python.exe";
 
 #endif
 
@@ -146,7 +146,7 @@ QString AWorldMagic_Python3_Path()
 
 #else
 
-	path = "C:/AWorldMagicWin/Python313/python.exe";
+	path = "C:/AWorldMagicGitHub/Python313/python.exe";
 
 #endif
 
@@ -179,7 +179,7 @@ QString AWorldMagic_CSH_Path()
 
 #else
 
-	path = "C:/AWorldMagicWin/bin/al_csh/al_csh.exe";
+	path = "C:/AWorldMagicGitHub/bin/al_csh/al_csh.exe";
 
 #endif
 
@@ -213,7 +213,7 @@ QString AWorldMagic_CopyApp_Path()
 
 #else
 
-	path = "C:/AWorldMagicWin/bin/al_cp/al_cp.exe";
+	path = "C:/AWorldMagicGitHub/bin/al_cp/al_cp.exe";
 
 #endif
 
@@ -246,7 +246,7 @@ QString AWorldMagic_Global_Awsh_Path()
 
 #else
 
-	path = "C:/AWorldMagicWin/bin/al_cp/al_cp.exe";
+	path = "C:/AWorldMagicGitHub/bin/al_cp/al_cp.exe";
 
 #endif
 

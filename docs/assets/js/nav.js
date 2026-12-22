@@ -507,13 +507,6 @@
                     },
                     {
                       "title": {
-                        "ko": "Open Schematic Editor (TEST)",
-                        "en": "Open Schematic Editor (TEST)"
-                      },
-                      "href": "trees/project-design/open-schematic.html"
-                    },
-                    {
-                      "title": {
                         "ko": "Open XML",
                         "en": "Open XML"
                       },

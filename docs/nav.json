@@ -140,7 +140,6 @@
               "children": [
                 { "title": { "ko": "Open Component", "en": "Open Component" }, "href": "trees/project-design/open-component.html" },
                 { "title": { "ko": "Open HW Design", "en": "Open HW Design" }, "href": "trees/project-design/open-hw-design.html" },
-                { "title": { "ko": "Open Schematic Editor (TEST)", "en": "Open Schematic Editor (TEST)" }, "href": "trees/project-design/open-schematic.html" },
                 { "title": { "ko": "Open XML", "en": "Open XML" }, "href": "trees/project-design/open-xml.html" },
                 { "title": { "ko": "Open Containing Folder", "en": "Open Containing Folder" }, "href": "trees/project-design/open-folder.html" }
               ]

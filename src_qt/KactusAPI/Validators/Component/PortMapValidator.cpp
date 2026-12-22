@@ -196,12 +196,14 @@ namespace AL_KactusAPI
                     QSharedPointer<AL_IPXACTModels::PortAbstraction> logicalPort = findLogicalPort(logical->name_);
                     QSharedPointer<AL_IPXACTModels::Port> physicalPort = findPhysicalPort(physical->name_);
 
+                    // Changed: 22.12.2026 — Size check uses resolved bounds, including
+                    // the default logical span when the port map omits a range.
                     return connectedPortsHaveValidPortTypes(logicalPort, physicalPort) &&
                         connectedPortsHaveValidDirections(logicalPort, physicalPort) &&
                         connectedPortsHaveValidInitiatives(logicalPort, physicalPort) &&
                         logicalPortHasValidRange(logical->range_, logicalPort) &&
                         physicalPortHasValidPartSelect(physical->partSelect_, physicalPort) &&
-                        connectedPortsHaveSameRange(logical->range_, physical->partSelect_);
+                        connectedPortsHaveSameRange(logical, physical);
                 }
 
                 return true;
@@ -329,27 +331,48 @@ namespace AL_KactusAPI
 
         //-----------------------------------------------------------------------------
         // Function: PortMapValidator::getLogicalPortWidth()
+        // Changed: 22.12.2026 — Parse the width expression. An empty width is one bit.
         //-----------------------------------------------------------------------------
         quint64 PortMapValidator::getLogicalPortWidth(QSharedPointer<AL_IPXACTModels::PortAbstraction> const& logicalPort) const
         {
+            QString widthText;
             if (logicalPort->hasWire())
             {
-                return logicalPort->getWire()->getWidth(interfaceMode_, systemGroup_).toULongLong();
+                widthText = logicalPort->getWire()->getWidth(interfaceMode_, systemGroup_);
             }
             else if (logicalPort->hasTransactional())
             {
-                return logicalPort->getTransactional()->getWidth(interfaceMode_, systemGroup_).toULongLong();
+                widthText = logicalPort->getTransactional()->getWidth(interfaceMode_, systemGroup_);
             }
 
-            return 0;
+            if (widthText.isEmpty())
+            {
+                return 1;
+            }
+
+            bool widthValid = false;
+            quint64 widthValue = 0;
+            std::tie(widthValid, widthValue) = checkAndParseExpression(widthText);
+            if (!widthValid)
+            {
+                return 0;
+            }
+
+            return widthValue;
         }
 
         //-----------------------------------------------------------------------------
         // Function: PortMapValidator::rangeIsWithinWidth()
+        // Changed: 22.12.2026 — A width of 0 means the width expression did not parse.
         //-----------------------------------------------------------------------------
         bool PortMapValidator::rangeIsWithinWidth(quint64 const& rangeLeft, quint64 const& rangeRight,
             quint64 const& width) const
         {
+            if (width == 0)
+            {
+                return false;
+            }
+
             if (rangeLeft < 0 || rangeRight < 0 || rangeLeft > width - 1 || rangeRight > width - 1)
             {
                 return false;
@@ -731,73 +754,207 @@ namespace AL_KactusAPI
             }
         }
 
-        //-----------------------------------------------------------------------------
-        // Function: PortMapValidator::connectedPortsHaveSameRange()
-        //-----------------------------------------------------------------------------
-        bool PortMapValidator::connectedPortsHaveSameRange(QSharedPointer<AL_IPXACTModels::Range> const& logicalRange,
-            QSharedPointer<AL_IPXACTModels::PartSelect> const& physicalPart) const
+        //-----
+        // Function: PortMapValidator::ResolveMappedLogicalBounds()
+        // Date: 22.12.2026
+        // Resolves the mapped logical span. An omitted range uses the abstraction
+        // width for the current mode, with left = width-1 and right = 0.
+        //-----
+        bool PortMapValidator::ResolveMappedLogicalBounds(
+            QSharedPointer<AL_IPXACTModels::PortMap::LogicalPort> const& logical,
+            quint64& left,
+            quint64& right) const
         {
-            quint64 physicalLeft = 0;
-            quint64 physicalRight = 0;
+            left = 0;
+            right = 0;
 
-            if (physicalPart && (!physicalPart->getLeftRange().isEmpty() || !physicalPart->getRightRange().isEmpty()))
+            if (logical.isNull() || logical->name_.isEmpty())
             {
-                bool leftValid = false;
-                std::tie(leftValid, physicalLeft) = checkAndParseExpression(physicalPart->getLeftRange());
-                if (leftValid == false)
-                {
-                    LogPortMapError(
-                        QObject::tr("Physical part select left range could not be parsed in connectedPortsHaveSameRange."));
-                    return false;
-                }
-
-                bool rightValid = false;
-                std::tie(rightValid, physicalRight) = checkAndParseExpression(physicalPart->getRightRange());
-                if (rightValid == false)
-                {
-                    LogPortMapError(
-                        QObject::tr("Physical part select right range could not be parsed in connectedPortsHaveSameRange."));
-                    return false;
-                }
-            }
-
-            quint64 logicalLeft = 0;
-            quint64 logicalRight = 0;
-            if (logicalRange && (!logicalRange->getLeft().isEmpty() || !logicalRange->getRight().isEmpty()))
-            {
-                bool leftValid = false;
-                std::tie(leftValid, logicalLeft) = checkAndParseExpression(logicalRange->getLeft());
-                if (leftValid == false)
-                {
-                    LogPortMapError(
-                        QObject::tr("Logical range left could not be parsed in connectedPortsHaveSameRange."));
-                    return false;
-                }
-
-                bool rightValid = false;
-                std::tie(rightValid, logicalRight) = checkAndParseExpression(logicalRange->getRight());
-                if (rightValid == false)
-                {
-                    LogPortMapError(
-                        QObject::tr("Logical range right could not be parsed in connectedPortsHaveSameRange."));
-                    return false;
-                }
-            }
-
-            quint64 physicalMax = qMax(physicalLeft, physicalRight);
-            quint64 physicalMin = qMin(physicalLeft, physicalRight);
-            quint64 logicalMax = qMax(logicalLeft, logicalRight);
-            quint64 logicalMin = qMin(logicalLeft, logicalRight);
-
-            quint64 logicalSize = logicalMax - logicalMin + 1;
-            quint64 physicalSize = physicalMax - physicalMin + 1;
-
-            if (logicalSize != physicalSize)
-            {
-                LogPortMapError(
-                    QObject::tr("Logical and physical port ranges have different sizes."));
                 return false;
             }
+
+            QSharedPointer<AL_IPXACTModels::PortAbstraction> referencedPort = findLogicalPort(logical->name_);
+            if (referencedPort.isNull() || !referencedPort->hasMode(interfaceMode_, systemGroup_))
+            {
+                return false;
+            }
+
+            if (logical->range_ &&
+                (!logical->range_->getLeft().isEmpty() || !logical->range_->getRight().isEmpty()))
+            {
+                if (!bothRangeValuesExist(logical->range_->getLeft(), logical->range_->getRight()))
+                {
+                    return false;
+                }
+
+                bool leftValid = false;
+                std::tie(leftValid, left) = checkAndParseExpression(logical->range_->getLeft());
+                if (!leftValid)
+                {
+                    return false;
+                }
+
+                bool rightValid = false;
+                std::tie(rightValid, right) = checkAndParseExpression(logical->range_->getRight());
+                if (!rightValid)
+                {
+                    return false;
+                }
+
+                return true;
+            }
+
+            quint64 const width = getLogicalPortWidth(referencedPort);
+            if (width == 0)
+            {
+                return false;
+            }
+
+            left = width - 1;
+            right = 0;
+            return true;
+        }
+
+        //-----
+        // Function: PortMapValidator::ResolveMappedPhysicalBounds()
+        // Date: 22.12.2026
+        // Resolves the mapped physical span. An omitted part select uses the
+        // component port left and right bounds.
+        //-----
+        bool PortMapValidator::ResolveMappedPhysicalBounds(
+            QSharedPointer<AL_IPXACTModels::PortMap::PhysicalPort> const& physical,
+            quint64& left,
+            quint64& right) const
+        {
+            left = 0;
+            right = 0;
+
+            if (physical.isNull() || physical->name_.isEmpty())
+            {
+                return false;
+            }
+
+            QSharedPointer<AL_IPXACTModels::Port> referencedPort = findPhysicalPort(physical->name_);
+            if (referencedPort.isNull())
+            {
+                return false;
+            }
+
+            if (physical->partSelect_ &&
+                (!physical->partSelect_->getLeftRange().isEmpty() ||
+                    !physical->partSelect_->getRightRange().isEmpty()))
+            {
+                if (!bothRangeValuesExist(
+                    physical->partSelect_->getLeftRange(), physical->partSelect_->getRightRange()))
+                {
+                    return false;
+                }
+
+                bool leftValid = false;
+                std::tie(leftValid, left) = checkAndParseExpression(physical->partSelect_->getLeftRange());
+                if (!leftValid)
+                {
+                    return false;
+                }
+
+                bool rightValid = false;
+                std::tie(rightValid, right) = checkAndParseExpression(physical->partSelect_->getRightRange());
+                if (!rightValid)
+                {
+                    return false;
+                }
+
+                return true;
+            }
+
+            QString const leftBound = referencedPort->getLeftBound();
+            if (!leftBound.isEmpty())
+            {
+                bool leftValid = false;
+                std::tie(leftValid, left) = checkAndParseExpression(leftBound);
+                if (!leftValid)
+                {
+                    return false;
+                }
+            }
+
+            QString const rightBound = referencedPort->getRightBound();
+            if (!rightBound.isEmpty())
+            {
+                bool rightValid = false;
+                std::tie(rightValid, right) = checkAndParseExpression(rightBound);
+                if (!rightValid)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        //-----
+        // Function: PortMapValidator::MappedBoundsHaveSameSize()
+        // Date: 22.12.2026
+        // Compares the bit counts of two resolved bounds.
+        //-----
+        bool PortMapValidator::MappedBoundsHaveSameSize(
+            quint64 logicalLeft,
+            quint64 logicalRight,
+            quint64 physicalLeft,
+            quint64 physicalRight) const
+        {
+            quint64 const logicalMax = qMax(logicalLeft, logicalRight);
+            quint64 const logicalMin = qMin(logicalLeft, logicalRight);
+            quint64 const physicalMax = qMax(physicalLeft, physicalRight);
+            quint64 const physicalMin = qMin(physicalLeft, physicalRight);
+            quint64 const logicalSize = logicalMax - logicalMin + 1;
+            quint64 const physicalSize = physicalMax - physicalMin + 1;
+            return logicalSize == physicalSize;
+        }
+
+        //-----------------------------------------------------------------------------
+        // Function: PortMapValidator::connectedPortsHaveSameRange()
+        // Changed: 22.12.2026 — Resolve omitted logical range and physical part select
+        // before comparing bit counts.
+        //-----------------------------------------------------------------------------
+        bool PortMapValidator::connectedPortsHaveSameRange(
+            QSharedPointer<AL_IPXACTModels::PortMap::LogicalPort> const& logical,
+            QSharedPointer<AL_IPXACTModels::PortMap::PhysicalPort> const& physical) const
+        {
+            quint64 logicalLeft = 0;
+            quint64 logicalRight = 0;
+            if (!ResolveMappedLogicalBounds(logical, logicalLeft, logicalRight))
+            {
+                QString const logicalPortName =
+                    logical && !logical->name_.isEmpty() ? logical->name_ : QString();
+                LogPortMapError(
+                    QObject::tr("Logical range could not be resolved in connectedPortsHaveSameRange."),
+                    logicalPortName);
+                return false;
+            }
+
+            quint64 physicalLeft = 0;
+            quint64 physicalRight = 0;
+            if (!ResolveMappedPhysicalBounds(physical, physicalLeft, physicalRight))
+            {
+                QString const logicalPortName =
+                    logical && !logical->name_.isEmpty() ? logical->name_ : QString();
+                LogPortMapError(
+                    QObject::tr("Physical range could not be resolved in connectedPortsHaveSameRange."),
+                    logicalPortName);
+                return false;
+            }
+
+            if (!MappedBoundsHaveSameSize(logicalLeft, logicalRight, physicalLeft, physicalRight))
+            {
+                QString const logicalPortName =
+                    logical && !logical->name_.isEmpty() ? logical->name_ : QString();
+                LogPortMapError(
+                    QObject::tr("Logical and physical port ranges have different sizes."),
+                    logicalPortName);
+                return false;
+            }
+
             return true;
         }
 
@@ -1074,7 +1231,8 @@ namespace AL_KactusAPI
                         .arg(context));
                 }
 
-                if (!connectedPortsHaveSameRange(logical->range_, physical->partSelect_))
+                // Changed: 22.12.2026 — Size check uses resolved mapped bounds.
+                if (!connectedPortsHaveSameRange(logical, physical))
                 {
                     errors.append(QObject::tr("Connected logical port %1 and physical port %2 do not have the same range "
                         "size within %3").arg(logicalPort->name(), physicalPort->name(), context));

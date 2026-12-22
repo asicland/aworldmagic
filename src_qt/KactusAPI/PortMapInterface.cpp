@@ -1213,6 +1213,8 @@ namespace AL_KactusAPI
 
     //-----------------------------------------------------------------------------
     // Function: PortMapInterface::connectedPortsHaveSameRange()
+    // Changed: 22.12.2026 — Pass the mapped ports so omitted ranges use the
+    // abstraction width and the component port bounds.
     //-----------------------------------------------------------------------------
     bool PortMapInterface::connectedPortsHaveSameRange(int const& portMapIndex) const
     {
@@ -1220,7 +1222,7 @@ namespace AL_KactusAPI
         if (validatedPortMap)
         {
             return validator_->connectedPortsHaveSameRange(
-                validatedPortMap->getLogicalPort()->range_, validatedPortMap->getPhysicalPort()->partSelect_);
+                validatedPortMap->getLogicalPort(), validatedPortMap->getPhysicalPort());
         }
 
         return false;

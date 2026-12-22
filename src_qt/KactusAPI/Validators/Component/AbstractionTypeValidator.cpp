@@ -15,6 +15,42 @@
 
 #include "AbstractionTypeValidator.h"
 
+namespace
+{
+    namespace Local
+    {
+        //-----
+        // Function: Local::LogicalMappedArea()
+        // Date: 22.12.2026
+        // Fills the mapped logical span from PortMapValidator. An omitted range
+        // uses the abstraction width, so overlap checks see 0..(width-1).
+        //-----
+        void LogicalMappedArea(
+            QSharedPointer<AL_KactusAPI::Validator::PortMapValidator> const& portMapValidator,
+            QSharedPointer<AL_IPXACTModels::PortMap::LogicalPort> const& logicalPort,
+            qint64& areaBegin,
+            qint64& areaEnd)
+        {
+            areaBegin = 0;
+            areaEnd = 0;
+            if (portMapValidator.isNull() || logicalPort.isNull())
+            {
+                return;
+            }
+
+            quint64 resolvedLeft = 0;
+            quint64 resolvedRight = 0;
+            if (!portMapValidator->ResolveMappedLogicalBounds(logicalPort, resolvedLeft, resolvedRight))
+            {
+                return;
+            }
+
+            areaBegin = static_cast<qint64>(qMin(resolvedLeft, resolvedRight));
+            areaEnd = static_cast<qint64>(qMax(resolvedLeft, resolvedRight));
+        }
+    }
+}
+
 namespace AL_KactusAPI
 {
 namespace Validator
@@ -341,23 +377,12 @@ namespace Validator
                         return false;
                     }
 
+                    // Changed: 22.12.2026 — Overlap uses the resolved logical span,
+                    // including the default width when the port map omits a range.
                     qint64 logicalAreaBegin = 0;
                     qint64 LogicalAreaEnd = 0;
-
-                    if (logicalPort->range_)
-                    {
-                        logicalAreaBegin = expressionParser_->parseExpression(
-                            logicalPort->range_->getLeft()).toLongLong();
-                        LogicalAreaEnd = expressionParser_->parseExpression(
-                            logicalPort->range_->getRight()).toLongLong();
-                    }
-
-                    if (LogicalAreaEnd < logicalAreaBegin)
-                    {
-                        int temporary = logicalAreaBegin;
-                        logicalAreaBegin = LogicalAreaEnd;
-                        LogicalAreaEnd = temporary;
-                    }
+                    Local::LogicalMappedArea(
+                        portMapValidator_, logicalPort, logicalAreaBegin, LogicalAreaEnd);
 
                     reservedArea.addArea(logicalPort->name_, logicalAreaBegin, LogicalAreaEnd);
                 }
@@ -408,23 +433,12 @@ namespace Validator
                         return false;
                     }
 
+                    // Changed: 22.12.2026 — Overlap uses the resolved logical span,
+                    // including the default width when the port map omits a range.
                     qint64 logicalAreaBegin = 0;
                     qint64 LogicalAreaEnd = 0;
-
-                    if (logicalPort->range_)
-                    {
-                        logicalAreaBegin = expressionParser_->parseExpression(
-                            logicalPort->range_->getLeft()).toLongLong();
-                        LogicalAreaEnd = expressionParser_->parseExpression(
-                            logicalPort->range_->getRight()).toLongLong();
-                    }
-
-                    if (LogicalAreaEnd < logicalAreaBegin)
-                    {
-                        int temporary = logicalAreaBegin;
-                        logicalAreaBegin = LogicalAreaEnd;
-                        LogicalAreaEnd = temporary;
-                    }
+                    Local::LogicalMappedArea(
+                        portMapValidator_, logicalPort, logicalAreaBegin, LogicalAreaEnd);
 
                     reservedArea.addArea(logicalPort->name_, logicalAreaBegin, LogicalAreaEnd);
                 }
@@ -689,22 +703,12 @@ namespace Validator
 
                     if (logicalPort)
                     {
+                        // Changed: 22.12.2026 — Overlap uses the resolved logical span,
+                        // including the default width when the port map omits a range.
                         qint64 logicalAreaBegin = 0;
                         qint64 LogicalAreaEnd = 0;
-
-                        if (logicalPort->range_)
-                        {
-                            logicalAreaBegin = expressionParser_->parseExpression(
-                                logicalPort->range_->getLeft()).toLongLong();
-                            LogicalAreaEnd = expressionParser_->parseExpression(
-                                logicalPort->range_->getRight()).toLongLong();
-                        }
-                        if (LogicalAreaEnd < logicalAreaBegin)
-                        {
-                            int temporary = logicalAreaBegin;
-                            logicalAreaBegin = LogicalAreaEnd;
-                            LogicalAreaEnd = temporary;
-                        }
+                        Local::LogicalMappedArea(
+                            portMapValidator_, logicalPort, logicalAreaBegin, LogicalAreaEnd);
 
                         logicalReservedArea.addArea(logicalPort->name_, logicalAreaBegin, LogicalAreaEnd);
                     }

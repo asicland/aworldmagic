@@ -106,7 +106,9 @@ namespace AL_UI
     }
 
     //-----------------------------------------------------------------------------
-    // Function: InterfacePortMapModel::setData()
+    // Function: InterfacePortMapModel::setInterfaceData()
+    // Changed: 22.12.2026 — Display and color use PortMapValidator resolved bounds.
+    // An omitted logical range uses the abstraction width.
     //-----------------------------------------------------------------------------
     void InterfacePortMapModel::setInterfaceData(ConnectionEndpoint* busItem, QString const& activeView,
         QList<QSharedPointer<AL_IPXACTModels::ActiveInterface> > activeInterfaces)
@@ -157,6 +159,24 @@ namespace AL_UI
             QSharedPointer<AL_IPXACTModels::Component> component = busItem->getOwnerComponent();
             componentFinder_->setComponent(component);
 
+            // Changed: 22.12.2026 — Port map bounds and size come from PortMapValidator.
+            // An omitted logical range uses the abstraction width.
+            QSharedPointer<AL_KactusAPI::Validator::PortMapValidator> portMapValidator(
+                new AL_KactusAPI::Validator::PortMapValidator(parser_, component->getPorts(), libraryHandler_));
+            if (abstraction && abstraction->getAbstractionRef())
+            {
+                portMapValidator->busInterfaceChanged(
+                    abstraction->getAbstractionRef(),
+                    busInterface->getInterfaceMode(),
+                    busInterface->getSystem());
+            }
+            else if (absDef)
+            {
+                portMapValidator->abstractionDefinitionChanged(absDef, busInterface->getInterfaceMode());
+            }
+            portMapValidator->componentChanged(component, component->getPorts());
+            portMapValidator->ContainingBusNameChanged(busInterface->name());
+
             foreach(QSharedPointer<AL_IPXACTModels::PortMap> portMap, portMaps)
             {
                 if (portMap->getLogicalPort() && portMap->getPhysicalPort())
@@ -164,54 +184,32 @@ namespace AL_UI
                     MappingItem newItem;
 
                     QString logicalPortName = portMap->getLogicalPort()->name_;
-
-                    newItem.logicalIsOk_ = absDef && absDef->hasPort(logicalPortName, busInterface->getInterfaceMode());
-
-                    int logicalSize = 1;
-                    // if the logical port is vectored
-                    if (portMap->getLogicalPort()->range_)
+                    quint64 logicalLeft = 0;
+                    quint64 logicalRight = 0;
+                    bool const logicalResolved = portMapValidator->ResolveMappedLogicalBounds(
+                        portMap->getLogicalPort(), logicalLeft, logicalRight);
+                    newItem.logicalIsOk_ = logicalResolved;
+                    if (logicalResolved)
                     {
-                        QString logicalLeft = parser_->parseExpression(portMap->getLogicalPort()->range_->getLeft());
-                        QString logicalRight = parser_->parseExpression(portMap->getLogicalPort()->range_->getRight());
-
-                        logicalSize = abs(logicalLeft.toInt() - logicalRight.toInt()) + 1;
-
-                        logicalPortName += "[" + logicalLeft + ".." + logicalRight + "]";
+                        logicalPortName += "[" + QString::number(logicalLeft) + ".." +
+                            QString::number(logicalRight) + "]";
                     }
 
                     newItem.logicalPort_ = logicalPortName;
 
-                    // display at least the name of physical port
                     QString physicalPortName = portMap->getPhysicalPort()->name_;
                     newItem.physicalPortName_ = physicalPortName;
-                    newItem.physicalIsOk_ = (component && component->hasPort(physicalPortName));
+                    quint64 physicalLeft = 0;
+                    quint64 physicalRight = 0;
+                    bool const physicalResolved = portMapValidator->ResolveMappedPhysicalBounds(
+                        portMap->getPhysicalPort(), physicalLeft, physicalRight);
+                    newItem.physicalIsOk_ = physicalResolved;
+                    physicalPortName += "[" + QString::number(physicalLeft) + ".." +
+                        QString::number(physicalRight) + "]";
 
-                    int physicalSize = 1;
-
-                    int physicalLeft = 0;
-                    int physicalRight = 0;
-                    QSharedPointer<AL_IPXACTModels::PortMap::PhysicalPort> physicalPort = portMap->getPhysicalPort();
-                    if (portMap->getPhysicalPort()->partSelect_)
-                    {
-                        physicalLeft = parser_->parseExpression(physicalPort->partSelect_->getLeftRange()).toInt();
-                        physicalRight = parser_->parseExpression(physicalPort->partSelect_->getRightRange()).toInt();
-
-                        physicalSize = abs(physicalLeft - physicalRight) + 1;
-                    }
-                    // if port map does not contain physical vector but port is found on the component
-                    else if (component->hasPort(physicalPortName))
-                    {
-                        QSharedPointer<AL_IPXACTModels::Port> componentPort = component->getPort(physicalPortName);
-
-                        physicalLeft = parser_->parseExpression(componentPort->getLeftBound()).toInt();
-                        physicalRight = parser_->parseExpression(componentPort->getRightBound()).toInt();
-
-                        physicalSize = abs(physicalLeft - physicalRight) + 1;
-                    }
-
-                    physicalPortName += "[" + QString::number(physicalLeft) + ".." + QString::number(physicalRight) + "]";
-
-                    if (logicalSize != physicalSize)
+                    if (logicalResolved && physicalResolved &&
+                        !portMapValidator->MappedBoundsHaveSameSize(
+                            logicalLeft, logicalRight, physicalLeft, physicalRight))
                     {
                         newItem.logicalIsOk_ = false;
                         newItem.physicalIsOk_ = false;

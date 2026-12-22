@@ -28,10 +28,18 @@ namespace AL_MainWindow
 					this, &InterfaceEditor::slotWindowsDesignTabDocumentChanged, Qt::UniqueConnection);
 			}
 
+			//-----
+			// Function: InterfaceEditor::CreateWidget()
+			// Changed: 22.12.2026 — Pass ProjectLibraryHandler. Design absDefs such as
+			// asicland:if_ahb:ahb3lite:a0 live in the project library, which is the same
+			// library the HW design widget uses. Global Library does not contain those VLNVs.
+			//-----
 			QSharedPointer<QWidget> InterfaceEditor::CreateWidget(QWidget *parent)
 			{
-				QSharedPointer<AL_KactusAPI::LibraryInterface> globalLibraryHandler = this->GetModelMain()->ModelGlobalLibrary()->GetGlobalLibraryHandler();
-				AL_UI::InterfaceEditor* interfaceEditor = new AL_UI::InterfaceEditor(parent, globalLibraryHandler.get());
+				// Changed: 22.12.2026 — Read absDef and port-map documents from the project library.
+				QSharedPointer<AL_AwmApi::ProjectLibraryHandler> projectLibraryHandler =
+					this->GetModelMain()->ModelProject()->GetProjectLibraryHandler();
+				AL_UI::InterfaceEditor* interfaceEditor = new AL_UI::InterfaceEditor(parent, projectLibraryHandler.get());
 				
 				_Widget.reset(interfaceEditor);
 				return _Widget;

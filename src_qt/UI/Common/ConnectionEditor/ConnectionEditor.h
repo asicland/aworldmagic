@@ -111,9 +111,12 @@ namespace AL_UI
 	     *      @param [in]     component2      The component that contains the port map2.
 	     *
 	     */
+	    // Changed: 22.12.2026 — Mapped bounds come from PortMapValidator for each side.
 	    void addMap(QSharedPointer<AL_IPXACTModels::PortMap> portMap1, QSharedPointer<AL_IPXACTModels::Component> component1,
             QSharedPointer<AL_IPXACTModels::PortMap> portMap2, QSharedPointer<AL_IPXACTModels::Component> component2, 
-            QSharedPointer<AL_KactusAPI::ExpressionParser> expressionParser, bool validAbstraction);
+            QSharedPointer<AL_KactusAPI::Validator::PortMapValidator> validator1,
+            QSharedPointer<AL_KactusAPI::Validator::PortMapValidator> validator2,
+            bool validAbstraction);
 
         /*!
          *  Creates an item for the port connectivity table.
@@ -127,17 +130,18 @@ namespace AL_UI
          */
         QTableWidgetItem* createPortItem(QString const& portName, int left, int right, bool isValid);
 
+        // Changed: 22.12.2026 — Physical bounds come from PortMapValidator.
         /*!
          *  Calculate mapped physical port bounds.
          *
-         *      @param [in] parser                  The used expression parser.
+         *      @param [in] validator               Port map validator for the containing component.
          *      @param [in] containingPortMap       The port map containing the mapped physical port.
-         *      @param [in] containingComponent     The component containing the physical port.
          *
          *      @return Integer pair, where the first is the left bound, and the second is the right bound.
          */
-        QPair<int, int> calculateMappedPhysicalPortBounds(QSharedPointer<AL_KactusAPI::ExpressionParser> parser,
-            QSharedPointer<AL_IPXACTModels::PortMap> containingPortMap, QSharedPointer<AL_IPXACTModels::Component> containingComponent);
+        QPair<int, int> calculateMappedPhysicalPortBounds(
+            QSharedPointer<AL_KactusAPI::Validator::PortMapValidator> validator,
+            QSharedPointer<AL_IPXACTModels::PortMap> containingPortMap);
 
         /*!
          *  Check if the mapped physical port is not valid.
@@ -151,15 +155,18 @@ namespace AL_UI
         bool isValidPhysicalPort (QSharedPointer<AL_IPXACTModels::PortMap> containingPortMap,
             QSharedPointer<AL_IPXACTModels::Component> containingComponent);
 
+        // Changed: 22.12.2026 — Logical bounds come from PortMapValidator. An omitted
+        // range uses the abstraction width.
         /*!
          *  Calculate the mapped logical port bounds.
          *
-         *      @param [in] parser              The used expression parser.
+         *      @param [in] validator           Port map validator for the containing interface.
          *      @param [in] containingPortMap   The port map containing the logical port.
          *
          *      @return Integer pair, where the first value is the higher bound and the second value is the lower bound.
          */
-        QPair<int, int> calculateMappedLogicalPortBounds(QSharedPointer<AL_KactusAPI::ExpressionParser> parser,
+        QPair<int, int> calculateMappedLogicalPortBounds(
+            QSharedPointer<AL_KactusAPI::Validator::PortMapValidator> validator,
             QSharedPointer<AL_IPXACTModels::PortMap> containingPortMap);
     
         /*!

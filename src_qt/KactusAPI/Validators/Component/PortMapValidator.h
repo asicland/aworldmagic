@@ -230,15 +230,75 @@ namespace Validator
             QSharedPointer<AL_IPXACTModels::Port> const& referencedPort) const;
 
         /*!
+         *  Resolve the mapped logical bit bounds.
+         *  Added: 22.12.2026
+         *
+         *  When the port map has a logical range, those left and right values are used.
+         *  When the range is omitted, the abstraction width for the current interface
+         *  mode is the mapped span: left is width-1 and right is 0. An empty width
+         *  means one bit. The port must exist on the abstraction, including ports
+         *  inherited through extends, and it must define the current interface mode.
+         *
+         *      @param [in]  logical    The mapped logical port.
+         *      @param [out] left       Resolved left bound.
+         *      @param [out] right      Resolved right bound.
+         *
+         *      @return True when the bounds were resolved, otherwise false.
+         */
+        bool ResolveMappedLogicalBounds(
+            QSharedPointer<AL_IPXACTModels::PortMap::LogicalPort> const& logical,
+            quint64& left,
+            quint64& right) const;
+
+        /*!
+         *  Resolve the mapped physical bit bounds.
+         *  Added: 22.12.2026
+         *
+         *  When the port map has a part select with range values, those left and
+         *  right values are used. When the part select is omitted, the component
+         *  port left and right bounds are used. An empty bound means bit 0.
+         *
+         *      @param [in]  physical   The mapped physical port.
+         *      @param [out] left       Resolved left bound.
+         *      @param [out] right      Resolved right bound.
+         *
+         *      @return True when the bounds were resolved, otherwise false.
+         */
+        bool ResolveMappedPhysicalBounds(
+            QSharedPointer<AL_IPXACTModels::PortMap::PhysicalPort> const& physical,
+            quint64& left,
+            quint64& right) const;
+
+        /*!
+         *  Check whether two resolved bounds cover the same number of bits.
+         *  Added: 22.12.2026
+         *
+         *      @param [in] logicalLeft     Resolved logical left bound.
+         *      @param [in] logicalRight    Resolved logical right bound.
+         *      @param [in] physicalLeft    Resolved physical left bound.
+         *      @param [in] physicalRight   Resolved physical right bound.
+         *
+         *      @return True when both spans have the same bit count.
+         */
+        bool MappedBoundsHaveSameSize(
+            quint64 logicalLeft,
+            quint64 logicalRight,
+            quint64 physicalLeft,
+            quint64 physicalRight) const;
+
+        // Changed: 22.12.2026 — Compare resolved logical and physical bounds so an
+        // omitted range uses the abstraction width or the component port bounds.
+        /*!
          *  Check if the connected ports have the same range.
          *
-         *      @param [in] logicalRange    The logical range of the port map.
-         *      @param [in] physicalPart    The physical part selected of the port map.
+         *      @param [in] logical     The mapped logical port.
+         *      @param [in] physical    The mapped physical port.
          *
          *      @return True, if the connected ports have the same range, otherwise false.
          */
-        bool connectedPortsHaveSameRange(QSharedPointer<AL_IPXACTModels::Range> const& logicalRange,
-            QSharedPointer<AL_IPXACTModels::PartSelect> const& physicalPart) const;
+        bool connectedPortsHaveSameRange(
+            QSharedPointer<AL_IPXACTModels::PortMap::LogicalPort> const& logical,
+            QSharedPointer<AL_IPXACTModels::PortMap::PhysicalPort> const& physical) const;
 
         /*!
          *  Locate errors within a port map.
@@ -296,6 +356,7 @@ namespace Validator
          */
         bool bothRangeValuesExist(QString const& leftRange, QString const& rightRange) const;
 
+        // Changed: 22.12.2026 — Parse the width expression. An empty width is one bit.
         /*!
          *  Get the bus width of a logical signal.
          *

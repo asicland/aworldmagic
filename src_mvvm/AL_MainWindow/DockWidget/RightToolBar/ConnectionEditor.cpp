@@ -32,10 +32,17 @@ namespace AL_MainWindow
 					this, &ConnectionEditor::slotWindowsDesignTabDocumentChanged, Qt::UniqueConnection);
 			}
 
+			//-----
+			// Function: ConnectionEditor::CreateWidget()
+			// Changed: 22.12.2026 — Pass ProjectLibraryHandler. Mapped-bound evaluation
+			// loads the abstraction definition from the same project library as the design.
+			//-----
 			QSharedPointer<QWidget> ConnectionEditor::CreateWidget(QWidget *parent)
 			{
-				QSharedPointer<AL_KactusAPI::LibraryInterface> globalLibraryHandler = this->GetModelMain()->ModelGlobalLibrary()->GetGlobalLibraryHandler();
-				AL_UI::ConnectionEditor* connectionEditor = new AL_UI::ConnectionEditor(globalLibraryHandler.get(), parent);
+				// Changed: 22.12.2026 — Read absDef documents from the project library.
+				QSharedPointer<AL_AwmApi::ProjectLibraryHandler> projectLibraryHandler =
+					this->GetModelMain()->ModelProject()->GetProjectLibraryHandler();
+				AL_UI::ConnectionEditor* connectionEditor = new AL_UI::ConnectionEditor(projectLibraryHandler.get(), parent);
 
 				_Widget.reset(connectionEditor);
 				return _Widget;

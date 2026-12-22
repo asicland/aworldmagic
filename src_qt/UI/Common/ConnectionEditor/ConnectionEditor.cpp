@@ -320,6 +320,7 @@ namespace AL_UI
 
     //-----------------------------------------------------------------------------
     // Function: ConnectionEditor::setPortMaps()
+    // Changed: 22.12.2026 — Each side resolves mapped bounds through PortMapValidator.
     //-----------------------------------------------------------------------------
     void ConnectionEditor::setPortMaps()
     {
@@ -373,6 +374,32 @@ namespace AL_UI
         General::InterfaceMode mode1 = busIf1->getInterfaceMode();
         General::InterfaceMode mode2 = busIf2->getInterfaceMode();
 
+        // Changed: 22.12.2026 — Each side resolves mapped bounds through PortMapValidator.
+        QSharedPointer<AL_KactusAPI::Validator::PortMapValidator> validator1(
+            new AL_KactusAPI::Validator::PortMapValidator(expressionParser, component1->getPorts(), library_));
+        QSharedPointer<AL_KactusAPI::Validator::PortMapValidator> validator2(
+            new AL_KactusAPI::Validator::PortMapValidator(expressionParser, component2->getPorts(), library_));
+        QString activeView1 = getActiveViewForEndPoint(endPoint1);
+        QString activeView2 = getActiveViewForEndPoint(endPoint2);
+        QSharedPointer<AL_IPXACTModels::AbstractionType> abstraction1 =
+            busIf1->getAbstractionContainingView(activeView1);
+        QSharedPointer<AL_IPXACTModels::AbstractionType> abstraction2 =
+            busIf2->getAbstractionContainingView(activeView2);
+        if (abstraction1 && abstraction1->getAbstractionRef())
+        {
+            validator1->busInterfaceChanged(
+                abstraction1->getAbstractionRef(), mode1, busIf1->getSystem());
+        }
+        if (abstraction2 && abstraction2->getAbstractionRef())
+        {
+            validator2->busInterfaceChanged(
+                abstraction2->getAbstractionRef(), mode2, busIf2->getSystem());
+        }
+        validator1->componentChanged(component1, component1->getPorts());
+        validator2->componentChanged(component2, component2->getPorts());
+        validator1->ContainingBusNameChanged(busIf1->name());
+        validator2->ContainingBusNameChanged(busIf2->name());
+
 	    // find the physical ports mapped to given logical port
 	    for (QString const& logicalPort : getAllLogicalPorts(portMaps1, portMaps2))
         {
@@ -390,7 +417,7 @@ namespace AL_UI
                             if (map1->getLogicalPort() && map1->getPhysicalPort() &&
                                 map2->getLogicalPort() && map2->getPhysicalPort())
                             {
-                                addMap(map1, component1, map2, component2, expressionParser, validAbstraction);
+                                addMap(map1, component1, map2, component2, validator1, validator2, validAbstraction);
                             }
 					    }
 				    }
@@ -494,26 +521,38 @@ namespace AL_UI
 
     //-----------------------------------------------------------------------------
     // Function: ConnectionEditor::addMap()
+    // Changed: 22.12.2026 — Mapped bounds come from PortMapValidator. Logical overlap
+    // uses the resolved span even when a port map omits its range.
     //-----------------------------------------------------------------------------
     void ConnectionEditor::addMap(QSharedPointer<AL_IPXACTModels::PortMap> portMap1,
         QSharedPointer<AL_IPXACTModels::Component> component1, QSharedPointer<AL_IPXACTModels::PortMap> portMap2, QSharedPointer<AL_IPXACTModels::Component> component2, 
-        QSharedPointer<AL_KactusAPI::ExpressionParser> expressionParser, bool validAbstraction)
+        QSharedPointer<AL_KactusAPI::Validator::PortMapValidator> validator1,
+        QSharedPointer<AL_KactusAPI::Validator::PortMapValidator> validator2,
+        bool validAbstraction)
     {
-        QPair<int, int> firstMappedBounds = calculateMappedPhysicalPortBounds(expressionParser, portMap1, component1);
+        QPair<int, int> firstMappedBounds = calculateMappedPhysicalPortBounds(validator1, portMap1);
         int left1 = qMax(firstMappedBounds.first, firstMappedBounds.second);
         int right1 = qMin(firstMappedBounds.first, firstMappedBounds.second);
 
-        QPair<int, int> secondMappedBounds = calculateMappedPhysicalPortBounds(expressionParser, portMap2, component2);
+        QPair<int, int> secondMappedBounds = calculateMappedPhysicalPortBounds(validator2, portMap2);
         int left2 = qMax(secondMappedBounds.first, secondMappedBounds.second);
         int right2 = qMin(secondMappedBounds.first, secondMappedBounds.second);
     
-        if (portMap1->getLogicalPort()->range_ && portMap2->getLogicalPort()->range_)
+        // Changed: 22.12.2026 — Resolve both logical spans, including the default
+        // width when a port map omits its range, before slicing the physical bits.
+        QPair<int, int> firstLogicalBounds = calculateMappedLogicalPortBounds(validator1, portMap1);
+        QPair<int, int> secondLogicalBounds = calculateMappedLogicalPortBounds(validator2, portMap2);
+        quint64 unusedLeft = 0;
+        quint64 unusedRight = 0;
+        bool const firstLogicalResolved = validator1 &&
+            validator1->ResolveMappedLogicalBounds(portMap1->getLogicalPort(), unusedLeft, unusedRight);
+        bool const secondLogicalResolved = validator2 &&
+            validator2->ResolveMappedLogicalBounds(portMap2->getLogicalPort(), unusedLeft, unusedRight);
+        if (firstLogicalResolved && secondLogicalResolved)
         {
-            QPair<int, int> firstLogicalBounds = calculateMappedLogicalPortBounds(expressionParser, portMap1);
             int firstLogicalHigh = firstLogicalBounds.first;
             int firstLogicalLow = firstLogicalBounds.second;
 
-            QPair<int, int> secondLogicalBounds = calculateMappedLogicalPortBounds(expressionParser, portMap2);
             int secondLogicalHigh = secondLogicalBounds.first;
             int secondLogicalLow = secondLogicalBounds.second;
 
@@ -581,24 +620,25 @@ namespace AL_UI
 
     //-----------------------------------------------------------------------------
     // Function: connectioneditor::calculateMappedPortBounds()
+    // Changed: 22.12.2026 — Physical bounds come from PortMapValidator.
     //-----------------------------------------------------------------------------
-    QPair<int, int> ConnectionEditor::calculateMappedPhysicalPortBounds(QSharedPointer<AL_KactusAPI::ExpressionParser> parser,
-        QSharedPointer<AL_IPXACTModels::PortMap> containingPortMap, QSharedPointer<AL_IPXACTModels::Component> containingComponent)
+    QPair<int, int> ConnectionEditor::calculateMappedPhysicalPortBounds(
+        QSharedPointer<AL_KactusAPI::Validator::PortMapValidator> validator,
+        QSharedPointer<AL_IPXACTModels::PortMap> containingPortMap)
     {
         int physicalLeft = 0;
         int physicalRight = 0;
 
-        QSharedPointer<AL_IPXACTModels::PortMap::PhysicalPort> physicalPort = containingPortMap->getPhysicalPort();
-        if (physicalPort && physicalPort->partSelect_)
+        if (validator && containingPortMap && containingPortMap->getPhysicalPort())
         {
-            physicalLeft = parser->parseExpression(physicalPort->partSelect_->getLeftRange()).toInt();
-            physicalRight = parser->parseExpression(physicalPort->partSelect_->getRightRange()).toInt();
-        }
-        else if (containingComponent->hasPort(physicalPort->name_))
-        {
-            QSharedPointer<AL_IPXACTModels::Port> componentPort = containingComponent->getPort(physicalPort->name_);
-            physicalLeft =  parser->parseExpression(componentPort->getLeftBound()).toInt();
-            physicalRight = parser->parseExpression(componentPort->getRightBound()).toInt();
+            quint64 resolvedLeft = 0;
+            quint64 resolvedRight = 0;
+            if (validator->ResolveMappedPhysicalBounds(
+                containingPortMap->getPhysicalPort(), resolvedLeft, resolvedRight))
+            {
+                physicalLeft = static_cast<int>(resolvedLeft);
+                physicalRight = static_cast<int>(resolvedRight);
+            }
         }
 
         QPair<int, int> portBounds(physicalLeft, physicalRight);
@@ -616,20 +656,26 @@ namespace AL_UI
 
     //-----------------------------------------------------------------------------
     // Function: connectioneditor::calculateMappedLogicalPortBounds()
+    // Changed: 22.12.2026 — Logical bounds come from PortMapValidator. An omitted
+    // range uses the abstraction width.
     //-----------------------------------------------------------------------------
-    QPair<int, int> ConnectionEditor::calculateMappedLogicalPortBounds(QSharedPointer<AL_KactusAPI::ExpressionParser> parser,
+    QPair<int, int> ConnectionEditor::calculateMappedLogicalPortBounds(
+        QSharedPointer<AL_KactusAPI::Validator::PortMapValidator> validator,
         QSharedPointer<AL_IPXACTModels::PortMap> containingPortMap)
     {
         int logicalHigh = 0;
         int logicalLow = 0;
 
-        if (containingPortMap->getLogicalPort()->range_)
+        if (validator && containingPortMap && containingPortMap->getLogicalPort())
         {
-            int logicalLeft = parser->parseExpression(containingPortMap->getLogicalPort()->range_->getLeft()).toInt();
-            int logicalRight = parser->parseExpression(containingPortMap->getLogicalPort()->range_->getRight()).toInt();
-
-            logicalHigh = qMax(logicalLeft, logicalRight);
-            logicalLow = qMin(logicalLeft, logicalRight);
+            quint64 resolvedLeft = 0;
+            quint64 resolvedRight = 0;
+            if (validator->ResolveMappedLogicalBounds(
+                containingPortMap->getLogicalPort(), resolvedLeft, resolvedRight))
+            {
+                logicalHigh = static_cast<int>(qMax(resolvedLeft, resolvedRight));
+                logicalLow = static_cast<int>(qMin(resolvedLeft, resolvedRight));
+            }
         }
 
         QPair<int, int> logicalBounds(logicalHigh, logicalLow);

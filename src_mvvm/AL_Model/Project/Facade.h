@@ -5,7 +5,6 @@
 
 #include <functional>
 
-#include <AL_Model/Project/Model/RemoteFileSync.h>
 #include <AL_Model/Project/Model/Simulation/TestCaseList.h>
 #include <AL_Model/Project/Model/Simulation/TestBench.h>
 
@@ -18,7 +17,6 @@
 #include <AL_Model/Project/Provider/Simulation/TestCaseBuild.h>
 #include <AL_Model/Project/Provider/Simulation/MakeTestBench.h>
 #include <AL_Model/Project/Provider/Simulation/TestCaseRegression.h>
-#include <AL_Model/Project/Provider/Simulation/FileSync.h>
 
 #include <AL_Model/Project/Provider/Synthesis/Analyze.h>
 #include <AL_Model/Project/Provider/Synthesis/Elaborate.h>
@@ -46,9 +44,6 @@ namespace AL_Model
 			QScopedPointer<Provider::Simulation::TestCaseBuild> _ProviderSimulationTestCaseBuild;
 			QScopedPointer<Provider::Simulation::MakeTestBench> _ProviderSimulationMakeTestBench;
 			QScopedPointer<Provider::Simulation::TestCaseRegression> _ProviderSimulationTestCaseRegression;
-			// Changed: 14.12.2026 — Also handles Synthesis Sync Files and Force Sync Files.
-			//! Manual Simulation file sync. Added: 20.11.2026
-			QScopedPointer<Provider::Simulation::FileSync> _ProviderSimulationFileSync;
 
 			//QScopedPointer<Provider::Synthesis::Analyze> _ProviderSynthesisAnalyze;
 			//QScopedPointer<Provider::Synthesis::Elaborate> _ProviderSynthesisElaborate;

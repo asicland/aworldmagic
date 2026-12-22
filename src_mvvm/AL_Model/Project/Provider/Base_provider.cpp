@@ -65,14 +65,11 @@ namespace AL_Model
 
 			//-----
 			// Function: Base::Sync_AwmFiles()
+			// Changed: 22.12.2026 — GitHub Release saves dirty awm editors and does not queue an upload.
 			// Changed: 20.11.2026 — Return the number of AWM files queued for upload.
 			//-----
 			int Base::Sync_AwmFiles()
 			{
-				QSharedPointer<Model::RemoteFileSync> remoteFileSyncModel = this->GetModelSet()->RemoteFileSyncModel();
-
-				//Sync ImplFiles
-				QSharedPointer<Model::ProjectV1::AwmFiles> awmFiles = this->GetModelSet()->AwmFilesModel();
 				QString simPath = AwmProperties::Inst()->Project_Default_awm()->Dir();
 				for (AL_UI::DrawingBoard* designTab : this->GetModelSet()->AllDesignTabs())
 				{
@@ -104,18 +101,18 @@ namespace AL_Model
 									if (document->isModified())
 									{
 										document->save();
-										awmFiles->SavedThisFile(vFilePathName);
 									}
 								}
 							}
 						}
 					}
 				}
-				return awmFiles->Sync();
+				return 0;
 			}
 
 			//-----
 			// Function: Base::Sync_AwmFiles(const QString&)
+			// Changed: 22.12.2026 — GitHub Release saves matching dirty awm editors and does not queue an upload.
 			// Date: 19.11.2026
 			// Saves dirty awm editors whose file names match extFilter, then queues only
 			// those awm files. An empty filter queues nothing.
@@ -124,7 +121,6 @@ namespace AL_Model
 			{
 				const QStringList nameFilters = Local::NameFiltersFromExtFilter(extFilter);
 
-				QSharedPointer<Model::ProjectV1::AwmFiles> awmFiles = this->GetModelSet()->AwmFilesModel();
 				QString awmPath = AwmProperties::Inst()->Project_Default_awm()->Dir();
 				for (AL_UI::DrawingBoard* designTab : this->GetModelSet()->AllDesignTabs())
 				{
@@ -161,22 +157,17 @@ namespace AL_Model
 						}
 
 						document->save();
-						awmFiles->SavedThisFile(filePathName);
 					}
 				}
-				awmFiles->Sync(nameFilters);
 			}
 			
 			//-----
 			// Function: Base::Sync_ToolFiles()
+			// Changed: 22.12.2026 — GitHub Release saves dirty tool editors and does not queue an upload.
 			// Changed: 20.11.2026 — Return the number of tool files queued for upload.
 			//-----
 			int Base::Sync_ToolFiles()
 			{
-				QSharedPointer<Model::RemoteFileSync> remoteFileSyncModel = _ModelSet->RemoteFileSyncModel();
-
-				//Sync ToolFiles
-				QSharedPointer<Model::ProjectV1::ToolFiles> toolFiles = _ModelSet->ToolFilesModel();
 				QString toolPath = AwmProperties::Inst()->Project_Default_tool()->Dir();
 				for (AL_UI::DrawingBoard* designTab : _ModelSet->AllDesignTabs())
 				{
@@ -212,27 +203,22 @@ namespace AL_Model
 								if (document->isModified())
 								{
 									document->save();
-									toolFiles->SavedThisFile(vFilePathName);
 								}
 							}
 						}
 					}
 				}
 				}
-				return toolFiles->Sync();
+				return 0;
 			}
 
 			//-----
 			// Function: Base::Sync_DesignFiles()
+			// Changed: 22.12.2026 — GitHub Release saves dirty design editors and does not queue an upload.
 			// Changed: 20.11.2026 — Return the number of design files queued for upload.
 			//-----
 			int Base::Sync_DesignFiles()
 			{
-				QSharedPointer<Model::RemoteFileSync> remoteFileSyncModel = _ModelSet->RemoteFileSyncModel();
-
-
-				//Sync DesignFiles
-				QSharedPointer<Model::ProjectV1::DesignFiles> designFiles = _ModelSet->DesignFilesModel();
 				QString designPath = AwmProperties::Inst()->Project_Default_design()->Dir();
 				for (AL_UI::DrawingBoard* designTab : _ModelSet->AllDesignTabs())
 				{
@@ -281,29 +267,24 @@ namespace AL_Model
 								if (document->isModified())
 								{
 									document->save();
-									designFiles->SavedThisFile(vFilePathName);
 								}
 							}
 						}
 					}
 				}
 				}
-				return designFiles->Sync();
+				return 0;
 			}
 
 			//-----
 			// Function: Base::Sync_ImplFiles()
+			// Changed: 22.12.2026 — GitHub Release saves dirty impl editors and does not queue an upload.
 			// Changed: 14.12.2026 — Moved from Synthesis::Base so Simulation FileSync can queue impl files.
 			// Changed: 23.11.2026 — Return the number of implementation files queued for upload.
 			//-----
 			int Base::Sync_ImplFiles()
 			{
 				AL_UI::DrawingBoard* designTab = this->GetModelSet()->DesignTab();
-				QSharedPointer<Model::RemoteFileSync> remoteFileSyncModel = this->GetModelSet()->RemoteFileSyncModel();
-
-
-				//Sync ImplFiles
-				QSharedPointer<Model::ProjectV1::ImplFiles> implFiles = this->GetModelSet()->ImplFilesModel();
 				QString implPath = AwmProperties::Inst()->Project_Default_impl()->Dir();
 				for (int i = 0; i < designTab->count(); i++)
 				{
@@ -343,24 +324,23 @@ namespace AL_Model
 								if (document->isModified())
 								{
 									document->save();
-									implFiles->SavedThisFile(vFilePathName);
 								}
 							}
 						}
 					}
 				}
-				return implFiles->Sync();
+				return 0;
 			}
 
 			//-----
 			// Function: Base::Sync_FlowFiles()
+			// Changed: 22.12.2026 — GitHub Release saves dirty flow editors and does not queue an upload.
 			// Changed: 14.12.2026 — Moved from Synthesis::Base so Simulation FileSync can queue flow files.
 			// Date: 14.12.2026
 			// Saves modified editors under the flow directory, then queues flow files that need sync.
 			//-----
 			int Base::Sync_FlowFiles()
 			{
-				QSharedPointer<Model::ProjectV1::FlowFiles> flowFiles = this->GetModelSet()->FlowFilesModel();
 				QString flowPath = AwmProperties::Inst()->Project_Default_flow()->Dir();
 				QString basePath = QFileInfo(flowPath).canonicalFilePath();
 
@@ -393,11 +373,10 @@ namespace AL_Model
 						if (bIsFlow && document->isModified())
 						{
 							document->save();
-							flowFiles->SavedThisFile(vFilePathName);
 						}
 					}
 				}
-				return flowFiles->Sync();
+				return 0;
 			}
 
 			QSharedPointer<ModelSet> Base::GetModelSet()

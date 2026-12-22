@@ -49,7 +49,6 @@ namespace AL_Model
 					this->Sync_SimFiles();
 #if (AWM_OS == AWM_OS_WIN)
 					this->Sync_ToolFiles();
-					this->GetModelSet()->RemoteFileSyncModel()->Run();
 #endif
 
 					VLNV simulVlnv = this->GetModelSet()->GetSimulationDesignSystemVlnvFromSystemVlnv(systemVlnv);
@@ -81,15 +80,6 @@ namespace AL_Model
 							bool bRet;
 
 #if (AWM_OS == AWM_OS_WIN)
-							while (!this->GetModelSet()->SimFilesModel()->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
-
-							while (!this->GetModelSet()->ToolFilesModel()->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
 #endif
 
 							while (tcNameList.count() > 0) {
@@ -152,7 +142,6 @@ namespace AL_Model
 				{
 					AL_UI::DrawingBoard* designTab = this->GetModelSet()->DesignTab();
 					QSharedPointer<Model::Simulation::TestCaseList> simuationTestCaseModel = this->GetModelSet()->SimuationTestCaseModel();
-					QSharedPointer<Model::RemoteFileSync> remoteFileSyncModel = this->GetModelSet()->RemoteFileSyncModel();
 
 					AL_UI::TextEditorSyntaxHighlighter* document = dynamic_cast<AL_UI::TextEditorSyntaxHighlighter*>(designTab->currentWidget());
 					if (document != nullptr)

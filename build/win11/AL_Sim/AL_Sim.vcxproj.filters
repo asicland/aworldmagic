@@ -60,9 +60,6 @@
     <Filter Include="src_mvvm\AL_Sim\TestBench\Item">
       <UniqueIdentifier>{d8a951ec-bcfb-49da-870d-e6fed8953bb8}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src_mvvm\AL_Sim\FileSync">
-      <UniqueIdentifier>{a4c1e8b2-6f37-4d91-9c20-7e5b1a3d8f64}</UniqueIdentifier>
-    </Filter>
     <Filter Include="src_mvvm\AL_Sim\FileSync\Item">
       <UniqueIdentifier>{c9d27f15-3a84-4e62-b1c8-0f6a4e2d9b73}</UniqueIdentifier>
     </Filter>

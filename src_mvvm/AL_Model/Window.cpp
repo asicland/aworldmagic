@@ -754,12 +754,12 @@ namespace AL_Model
 
     //-----
     // Function: Window::slotWindowDialogSimulationMakeTestBenchOption()
+    // Changed: 22.12.2026 — GitHub Release does not open the FileSync option card.
     // Date: 20.11.2026
     // Opens the Make TestBench option card. OK stores the four file-sync flags.
     //-----
     void Window::slotWindowDialogSimulationMakeTestBenchOption()
     {
-        AL_UI2::MetroMakeTestBenchOptionDialog::Exec(_pMainWindow);
     }
 
     //-----

@@ -134,81 +134,11 @@ namespace AL_Model
 					// Changed: 17.11.2026 — system_rtl.f is written before this signal, after
 					// Select Design View. Cancel no longer reaches this slot.
 
-					// Changed: 28.11.2026 — File sync runs only when tool_server.type is Remote.
-					if (!toolServer.isNull() && toolServer->IsRemote())
-					{
-						// Changed: 18.11.2026 — A path under REPO_SIM is marked on SimFiles.
-						// AwmFiles::SavedThisFile only finds files under REPO_AWM.
-						// Changed: 18.11.2026 — Queue the resolved sim_rtl_flist path instead of system_rtl.f.
-						// Changed: 11.09.2026 — Ensure adapted/generated system_rtl.f is in the sync queue
-						//   (watcher may miss same-process QFile overwrite; new files need UpdateData).
-						// Changed: 22.09.2026 — Drop CA53 AdaptSystemRtlCm3FToSystemRtlF before sync.
-						{
-							const QString rtlF = rtlListPath;
-							const QString awmRoot = AwmProperties::Inst()->Project_Default_awm()->Dir();
-							const QString simRoot = AwmProperties::Inst()->Project_Default_sim()->Dir();
-							const bool underSim = Local::PathIsUnderRoot(rtlF, simRoot);
-							const bool underAwm = Local::PathIsUnderRoot(rtlF, awmRoot);
-							// Nested roots use the longer match. Added: 18.11.2026
-							const bool useSim = underSim
-								&& (!underAwm || QDir::cleanPath(simRoot).size() >= QDir::cleanPath(awmRoot).size());
-							if (useSim)
-							{
-								QSharedPointer<Model::ProjectV1::SimFiles> simFiles =
-									this->GetModelSet()->SimFilesModel();
-								if (simFiles)
-								{
-									if (!simFiles->IsThisFile(rtlF))
-									{
-										simFiles->UpdateData();
-									}
-									simFiles->SavedThisFile(rtlF);
-								}
-							}
-							else if (underAwm)
-							{
-								QSharedPointer<Model::ProjectV1::AwmFiles> awmFiles =
-									this->GetModelSet()->AwmFilesModel();
-								if (awmFiles)
-								{
-									if (!awmFiles->IsThisFile(rtlF))
-									{
-										awmFiles->UpdateData();
-									}
-									awmFiles->SavedThisFile(rtlF);
-								}
-							}
-						}
-
-						// Changed: 20.11.2026 — Each repo sync runs only when its Make TestBench
-						// option is on. Run starts only when at least one sync ran.
-						// True when at least one repo sync was queued. Added: 20.11.2026
-						bool anySync = false;
-						if (AL_Comm::Props::Project::Default_sim::Get_MakeTbOption_SyncAwmFile())
-						{
-							this->Sync_AwmFiles();
-							anySync = true;
-						}
-						if (AL_Comm::Props::Project::Default_sim::Get_MakeTbOption_SyncDesignFile())
-						{
-							this->Sync_DesignFiles();
-							anySync = true;
-						}
-						if (AL_Comm::Props::Project::Default_sim::Get_MakeTbOption_SyncSimFile())
-						{
-							this->Sync_SimFiles();
-							anySync = true;
-						}
-						if (AL_Comm::Props::Project::Default_sim::Get_MakeTbOption_SyncToolFile())
-						{
-							this->Sync_ToolFiles();
-							anySync = true;
-						}
-						if (anySync)
-						{
-							this->GetModelSet()->RemoteFileSyncModel()->Run();
-						}
-					}
+					// Changed: 22.12.2026 — GitHub Release saves dirty editors and does not upload files.
+					this->Sync_AwmFiles();
+					this->Sync_DesignFiles();
+					this->Sync_SimFiles();
+					this->Sync_ToolFiles();
 
 					// Changed: 18.11.2026 — GetTBRemotePathName takes the simulation design name.
 					// Changed: 18.11.2026 — Require sh_path_file, awm_log_path_file, and the joined
@@ -237,25 +167,6 @@ namespace AL_Model
 							bool bRet;
 
 #if (AWM_OS == AWM_OS_WIN)
-							while (!this->GetModelSet()->AwmFilesModel()->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
-
-							while (!this->GetModelSet()->DesignFilesModel()->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
-
-							while (!this->GetModelSet()->SimFilesModel()->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
-
-							while (!this->GetModelSet()->ToolFilesModel()->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
 #endif
 
 							while (true) {

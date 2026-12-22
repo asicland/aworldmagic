@@ -56,7 +56,6 @@ namespace AL_Model
 					this->Sync_SimFiles(QStringLiteral("Makefile;*.sh;*.py;*.f"));
 					this->Sync_ToolFiles();
 
-					this->GetModelSet()->RemoteFileSyncModel()->Run();
 #endif
 
 					VLNV simulVlnv = this->GetModelSet()->GetSimulationDesignSystemVlnvFromSystemVlnv(systemVlnv);
@@ -87,22 +86,6 @@ namespace AL_Model
 							bool bRet;
 
 #if (AWM_OS == AWM_OS_WIN)
-							while (!this->GetModelSet()->AwmFilesModel()->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::Simulation_TestCaseRegression, ELogType::Warning, "Waiting for file sync [awm]");
-								QThread::msleep(1000);
-							}
-
-							// Changed: 19.11.2026 — Do not wait on design files. Regression does not queue ${REPO_DESIGN}.
-
-							while (!this->GetModelSet()->SimFilesModel()->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::Simulation_TestCaseRegression, ELogType::Warning, "Waiting for file sync [sim]");
-								QThread::msleep(1000);
-							}
-
-							while (!this->GetModelSet()->ToolFilesModel()->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::Simulation_TestCaseRegression, ELogType::Warning, "Waiting for file sync [tool] ");
-								QThread::msleep(1000);
-							}
 #endif
 
 							while (tcNameList.count() > 0) {

@@ -50,25 +50,6 @@ namespace
 			return wrote;
 		}
 
-		//-----
-		// Function: Local::QueueAwmFile()
-		// Date: 14.12.2026
-		// Marks one generated list for the AWM file sync. An empty path is skipped.
-		//-----
-		void QueueAwmFile(
-			QSharedPointer<AL_Model::Project::Model::ProjectV1::AwmFiles> const& awmFiles,
-			const QString& pathFileName)
-		{
-			if (awmFiles.isNull() || pathFileName.isEmpty())
-			{
-				return;
-			}
-			if (!awmFiles->IsThisFile(pathFileName))
-			{
-				awmFiles->UpdateData();
-			}
-			awmFiles->SavedThisFile(pathFileName);
-		}
 	}
 }
 
@@ -341,23 +322,14 @@ namespace AL_Model
 					}
 
 #if (AWM_OS == AWM_OS_WIN)
-					// Changed: 14.12.2026 — Queue the generated SDC and Verilog lists instead of system_rtl.f.
-					// Changed: 11.09.2026 — Ensure adapted/generated synthesis system_rtl.f is queued.
-					// Changed: 22.09.2026 — Drop CA53 AdaptSynthesisSystemRtlCm3FToSystemRtlF.
-					{
-						QSharedPointer<Model::ProjectV1::AwmFiles> awmFiles =
-							this->GetModelSet()->AwmFilesModel();
-						Local::QueueAwmFile(awmFiles, sdcListPath);
-						Local::QueueAwmFile(awmFiles, verilogListPath);
-					}
 
+					// Changed: 22.12.2026 — GitHub Release still saves dirty editors through Sync_*.
 					this->Sync_AwmFiles();
 					this->Sync_DesignFiles();
 					this->Sync_ImplFiles();
 					this->Sync_ToolFiles();
 					//this->Sync_DesignFiles();
 
-					this->GetModelSet()->RemoteFileSyncModel()->Run();
 #endif
 
 					VLNV synVlnv = this->GetModelSet()->GetSimulationDesignSystemVlnvFromSystemVlnv(VLNV());
@@ -377,28 +349,7 @@ namespace AL_Model
 
 							bool bRet;
 
-#if (AWM_OS == AWM_OS_WIN)							
-							while (!this->GetModelSet()->AwmFilesModel()->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
-
-
-							while (!this->GetModelSet()->DesignFilesModel()->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
-
-
-							while (!this->GetModelSet()->ImplFilesModel()->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
-
-							while (!this->GetModelSet()->ToolFilesModel()->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
+#if (AWM_OS == AWM_OS_WIN)
 #endif
 
 #if 0

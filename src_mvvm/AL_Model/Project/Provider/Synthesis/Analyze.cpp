@@ -30,10 +30,7 @@ namespace AL_Model
 				void Analyze::slotAnalyze()
 				{
 					AL_UI::DrawingBoard* designTab = _ModelSet->DesignTab();
-					QSharedPointer<Model::Simulation::TestBenchFiles> simuationTestBenchFilesModel = _ModelSet->SimuationTestBenchFilesModel();
-
-					QSharedPointer<Model::RemoteFileSync> remoteFileSyncModel = _ModelSet->RemoteFileSyncModel();
-
+					// Changed: 22.12.2026 — GitHub Release saves dirty Verilog editors and does not queue a file-sync upload.
 					for (int i = 0; i < designTab->count(); i++)
 					{
 						AL_UI::TextEditorSyntaxHighlighter* document = dynamic_cast<AL_UI::TextEditorSyntaxHighlighter*>(designTab->widget(i));
@@ -46,23 +43,13 @@ namespace AL_Model
 								if (document->isModified())
 								{
 									document->save();
-									simuationTestBenchFilesModel->SavedThisFile(vFilePathName);
 								}
 							}
 						}
 					}
-					simuationTestBenchFilesModel->Sync();
-					
 
-					QFuture<void> future = QtConcurrent::run([this](QSharedPointer<Model::Simulation::TestBenchFiles> simuationTestBenchFilesModel
-						) {
-
+					QFuture<void> future = QtConcurrent::run([this]() {
 							bool bRet;
-
-							while (!simuationTestBenchFilesModel->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
 
 							while (true) {
 
@@ -102,7 +89,7 @@ namespace AL_Model
 								}
 							}
 
-						}, simuationTestBenchFilesModel);
+						});
 					_FutrueWatcher->setFuture(future);
 				}
 				

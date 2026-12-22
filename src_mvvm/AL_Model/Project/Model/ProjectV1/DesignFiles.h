@@ -8,6 +8,8 @@
 
 #include "Base_prjv1.h"
 
+// Changed: 22.12.2026 — GitHub Release compiles the design file inventory out of this header.
+
 namespace AL_Model
 {
 	namespace Project
@@ -16,44 +18,14 @@ namespace AL_Model
 		{
 			namespace ProjectV1
 			{
-				class DesignFiles : public Base
+				//! GitHub Release moc stub. The real design file inventory is compiled out. Added: 22.12.2026
+				class DesignFiles : public QObject
 				{
 					Q_OBJECT
-
-				private:
-					QList<QSharedPointer<AL_Sim::FileSync::Item>> _FileSyncItemListRtlList;
-					QList<QSharedPointer<AL_Sim::FileSync::Item>> _FileSyncItemListVerilog;
-					QList<QSharedPointer<AL_Sim::FileSync::Item>> _FileSyncItemListCmd;
-				
-				public:
-					DesignFiles(QSharedPointer<Model::RemoteFileSync> remoteFileSyncModel, QObject* parent = nullptr);
-					~DesignFiles();
-				
-				public:
-					void UpdateData() override final;
-					// Changed: 20.11.2026 — Returns the number of design files queued for upload.
-					int Sync() override final;
-
-					/*!
-					 * Mark every inventoried design file as needing upload.
-					 * Added: 20.11.2026
-					 *
-					 * Covers the RTL list, Verilog, and command inventories.
-					 * Does not rescan the disk.
-					 */
-					void MarkAllNeedSync();
-					
-				private:
-					void UpdateData_RtlList();
-					void UpdateData_Verilog();
-					void UpdateData_Cmd();
-
-					QSharedPointer<AL_Sim::FileSync::Item> GetFileSyncItem(const QString& pathFileName);
 				};
-
-			} // end of 'namespace Simualtion'
-		} // end of 'namespace Model'
-	} // end of 'namespace Project'
-} // end of 'namespace AL_Model'
+			}
+		}
+	}
+}
 
 

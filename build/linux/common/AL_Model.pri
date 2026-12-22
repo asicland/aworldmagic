@@ -24,13 +24,6 @@ SOURCES += \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/FileFilter.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/FileModel.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectList.cpp \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectV1/AwmFiles.cpp \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectV1/Base_prjv1.cpp \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectV1/DesignFiles.cpp \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectV1/ImplFiles.cpp \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectV1/SimFiles.cpp \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/ProjectV1/ToolFiles.cpp \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/RemoteFileSync.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/Simulation/Regression.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/Simulation/Synthesis.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Model/Simulation/ToolServer.cpp \
@@ -43,7 +36,6 @@ SOURCES += \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Loader.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Simulation/Base_simul.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Simulation/MakeTestBench.cpp \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Simulation/FileSync_prj_provider_sim.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Simulation/TestCaseBuild.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Simulation/TestCaseRegression.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/Base_syn.cpp \
@@ -53,7 +45,7 @@ SOURCES += \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/make_syn.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/TextArea/Log.cpp \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/TextArea/LogData.cpp \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Window.cpp \
+    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Window.cpp
 
 HEADERS += \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/BuildOptions.h \
@@ -100,7 +92,7 @@ HEADERS += \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/Project/Provider/Synthesis/make_syn.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/TextArea/Log.h \
     $$AWM_REPO_ROOT/src_mvvm/AL_Model/TextArea/LogData.h \
-    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Window.h \
+    $$AWM_REPO_ROOT/src_mvvm/AL_Model/Window.h
 
 
 

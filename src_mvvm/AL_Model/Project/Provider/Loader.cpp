@@ -176,13 +176,6 @@ namespace AL_Model
 
                 if (AwmProperties::Inst()->Project_Default()->eProjectVersionType() == EProjectVersionType::Ver_1) {
                     
-                    _ModelSet->AwmFilesModel()->UpdateData();
-                    _ModelSet->SimFilesModel()->UpdateData();
-                    _ModelSet->ImplFilesModel()->UpdateData();
-                    _ModelSet->ToolFilesModel()->UpdateData();
-                    _ModelSet->DesignFilesModel()->UpdateData();
-                    // Added: 14.12.2026 — Inventory files under the project flow directory.
-                    _ModelSet->FlowFilesModel()->UpdateData();
 
                 }
 

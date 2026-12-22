@@ -6,11 +6,11 @@ namespace AL_Model
 {
 	namespace Project
 	{
+		// Changed: 22.12.2026 — GitHub Release skips RemoteFileSync and the ProjectV1 file inventories.
 		ModelSet::ModelSet(QSharedPointer<MessageMediator> mediator, 
 			QSharedPointer<AL_KactusAPI::GlobalLibraryHandler> globalLibraryHandler,
 			QObject* parent)
-			: _RemoteFileSyncModel(new Model::RemoteFileSync(parent))
-			, _GlobalLibraryHandler(globalLibraryHandler)
+			: _GlobalLibraryHandler(globalLibraryHandler)
 			
 			, _SimuationTestCaseModel(new Model::Simulation::TestCaseList(parent))
 			, _SimulationTestBenchModel(new Model::Simulation::TestBench(parent))
@@ -23,16 +23,7 @@ namespace AL_Model
 			, _FileFilter(new Model::FileFilter(parent))
 			, _ProjectListModel(new Model::ProjectList(parent))
 
-			, _AwmFiles(new Model::ProjectV1::AwmFiles(_RemoteFileSyncModel, parent))
-			, _SimFiles(new Model::ProjectV1::SimFiles(_RemoteFileSyncModel, parent))
-			, _ImplFiles(new Model::ProjectV1::ImplFiles(_RemoteFileSyncModel, parent))
-			, _ToolFiles(new Model::ProjectV1::ToolFiles(_RemoteFileSyncModel, parent))
-			, _DesignFiles(new Model::ProjectV1::DesignFiles(_RemoteFileSyncModel, parent))
-			// Added: 14.12.2026 — Inventory of files under the project flow directory.
-			, _FlowFiles(new Model::ProjectV1::FlowFiles(_RemoteFileSyncModel, parent))
 		{
-			// Changed: 27.11.2026 — File upload reads the tool-server address after both models exist.
-			_RemoteFileSyncModel->SetToolServerModel(_SimulationToolServerModel);
 
 			AL_AwmApi::ProjectLibraryHandler::initialize(mediator.data());
 			QSharedPointer<AL_AwmApi::ProjectLibraryHandler> projectLibrary(AL_AwmApi::ProjectLibraryHandler::getInstance());
@@ -81,11 +72,6 @@ namespace AL_Model
 			return simulVlnv;
 		}
 
-		QSharedPointer<Model::RemoteFileSync> ModelSet::RemoteFileSyncModel()
-		{
-			Q_ASSERT(_RemoteFileSyncModel);
-			return _RemoteFileSyncModel;
-		}
 
 		QSharedPointer<AL_KactusAPI::ProjectDesignHandler> ModelSet::ProjectDesignHandler()
 		{
@@ -214,46 +200,6 @@ namespace AL_Model
 			return _FileFilter;
 		}
 
-		QSharedPointer<Model::ProjectV1::AwmFiles> ModelSet::AwmFilesModel()
-		{
-			Q_ASSERT(_AwmFiles);
-			return _AwmFiles;
-		}
-
-		QSharedPointer<Model::ProjectV1::SimFiles> ModelSet::SimFilesModel()
-		{
-			Q_ASSERT(_SimFiles);
-			return _SimFiles;
-		}
-
-		QSharedPointer<Model::ProjectV1::ImplFiles> ModelSet::ImplFilesModel()
-		{
-			Q_ASSERT(_ImplFiles);
-			return _ImplFiles;
-		}
-
-		QSharedPointer<Model::ProjectV1::ToolFiles> ModelSet::ToolFilesModel()
-		{
-			Q_ASSERT(_ToolFiles);
-			return _ToolFiles;
-		}
-
-		QSharedPointer<Model::ProjectV1::DesignFiles> ModelSet::DesignFilesModel()
-		{
-			Q_ASSERT(_DesignFiles);
-			return _DesignFiles;
-		}
-
-		//-----
-		// Function: ModelSet::FlowFilesModel()
-		// Date: 14.12.2026
-		// Returns the flow file inventory created in the constructor.
-		//-----
-		QSharedPointer<Model::ProjectV1::FlowFiles> ModelSet::FlowFilesModel()
-		{
-			Q_ASSERT(_FlowFiles);
-			return _FlowFiles;
-		}
 
 	} //end of 'namespace Project'
 }//end of 'namespace AL_Model'

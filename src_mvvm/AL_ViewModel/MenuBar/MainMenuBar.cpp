@@ -464,12 +464,12 @@ namespace AL_ViewModel
 
 	//-----
 	// Function: MainMenuBar::slotSimulationMakeTestBenchOption()
+	// Changed: 22.12.2026 — GitHub Release does not open the FileSync option card.
 	// Date: 20.11.2026
 	// Opens the Make TestBench option card. OK stores the four file-sync flags.
 	//-----
 	void MainMenuBar::slotSimulationMakeTestBenchOption()
 	{
-		emit AwmSignal2::GetInst()->signalWindowDialogSimulationMakeTestBenchOption();
 	}
 
 	//-----
@@ -484,73 +484,13 @@ namespace AL_ViewModel
 
 	//-----
 	// Function: MainMenuBar::slotSimulationFileSyncMenu()
+	// Changed: 22.12.2026 — GitHub Release does not emit Simulation file-sync signals.
 	// Date: 20.11.2026
 	// Maps a Sync Files or Force Sync Files item onto the matching signal.
 	//-----
 	void MainMenuBar::slotSimulationFileSyncMenu()
 	{
-		// Menu item that emitted this slot. Added: 20.11.2026
-		QAction* action = qobject_cast<QAction*>(sender());
-		if (action == nullptr)
-		{
-			return;
-		}
-
-		// Sync Files or Force Sync Files id stored on the action. Added: 20.11.2026
-		const EMainMenu menuId = action->data().value<EMainMenu>();
-		// Repository named by that menu item. Added: 20.11.2026
-		ESimulationFileSyncRepo repo = ESimulationFileSyncRepo::All;
-		// True when the item is under Force Sync Files. Added: 20.11.2026
-		bool force = false;
-		switch (menuId)
-		{
-		case EMainMenu::Simulation_FileSync_All:
-			repo = ESimulationFileSyncRepo::All;
-			break;
-		case EMainMenu::Simulation_FileSync_Awm:
-			repo = ESimulationFileSyncRepo::Awm;
-			break;
-		case EMainMenu::Simulation_FileSync_Design:
-			repo = ESimulationFileSyncRepo::Design;
-			break;
-		case EMainMenu::Simulation_FileSync_Sim:
-			repo = ESimulationFileSyncRepo::Sim;
-			break;
-		case EMainMenu::Simulation_FileSync_Tool:
-			repo = ESimulationFileSyncRepo::Tool;
-			break;
-		case EMainMenu::Simulation_FileSyncForce_All:
-			repo = ESimulationFileSyncRepo::All;
-			force = true;
-			break;
-		case EMainMenu::Simulation_FileSyncForce_Awm:
-			repo = ESimulationFileSyncRepo::Awm;
-			force = true;
-			break;
-		case EMainMenu::Simulation_FileSyncForce_Design:
-			repo = ESimulationFileSyncRepo::Design;
-			force = true;
-			break;
-		case EMainMenu::Simulation_FileSyncForce_Sim:
-			repo = ESimulationFileSyncRepo::Sim;
-			force = true;
-			break;
-		case EMainMenu::Simulation_FileSyncForce_Tool:
-			repo = ESimulationFileSyncRepo::Tool;
-			force = true;
-			break;
-		default:
-			return;
-		}
-
-		if (force)
-		{
-			emit AwmSignal2::GetInst()->signalSimulationFileSyncForce(repo);
-		}
-		else
-		{
-			emit AwmSignal2::GetInst()->signalSimulationFileSync(repo);
-		}
+		return;
 	}
 
 	void MainMenuBar::slotSimulationTestCaseBuildAll()
@@ -765,6 +705,7 @@ namespace AL_ViewModel
 
 	//-----
 	// Function: MainMenuBar::slotSynthesisFileSyncMenu()
+	// Changed: 22.12.2026 — GitHub Release does not emit Synthesis file-sync signals.
 	// Changed: 14.12.2026 — All repositories, AWM files, Design files, and Tool files
 	// emit the same Simulation file-sync signals.
 	// Changed: 14.12.2026 — Flow Files emits signalSynthesisFileSyncFlow or
@@ -774,70 +715,12 @@ namespace AL_ViewModel
 	//-----
 	void MainMenuBar::slotSynthesisFileSyncMenu()
 	{
-		// Menu item that emitted this slot. Added: 23.11.2026
-		QAction* action = qobject_cast<QAction*>(sender());
-		if (action == nullptr)
-		{
-			return;
-		}
-
-		// Sync Files or Force Sync Files id stored on the action. Added: 23.11.2026
-		const EMainMenu menuId = action->data().value<EMainMenu>();
-		if (menuId == EMainMenu::Synthesis_FileSync_Impl)
-		{
-			emit AwmSignal2::GetInst()->signalSynthesisFileSync();
-		}
-		else if (menuId == EMainMenu::Synthesis_FileSyncForce_Impl)
-		{
-			emit AwmSignal2::GetInst()->signalSynthesisFileSyncForce();
-		}
-		// Changed: 14.12.2026 — Flow Files uses its own signals so impl files stay untouched.
-		else if (menuId == EMainMenu::Synthesis_FileSync_Flow)
-		{
-			emit AwmSignal2::GetInst()->signalSynthesisFileSyncFlow();
-		}
-		else if (menuId == EMainMenu::Synthesis_FileSyncForce_Flow)
-		{
-			emit AwmSignal2::GetInst()->signalSynthesisFileSyncForceFlow();
-		}
-		// Changed: 14.12.2026 — Shared repository items use the Simulation signals.
-		else if (menuId == EMainMenu::Synthesis_FileSync_All)
-		{
-			emit AwmSignal2::GetInst()->signalSimulationFileSync(ESimulationFileSyncRepo::All);
-		}
-		else if (menuId == EMainMenu::Synthesis_FileSync_Awm)
-		{
-			emit AwmSignal2::GetInst()->signalSimulationFileSync(ESimulationFileSyncRepo::Awm);
-		}
-		else if (menuId == EMainMenu::Synthesis_FileSync_Design)
-		{
-			emit AwmSignal2::GetInst()->signalSimulationFileSync(ESimulationFileSyncRepo::Design);
-		}
-		else if (menuId == EMainMenu::Synthesis_FileSync_Tool)
-		{
-			emit AwmSignal2::GetInst()->signalSimulationFileSync(ESimulationFileSyncRepo::Tool);
-		}
-		else if (menuId == EMainMenu::Synthesis_FileSyncForce_All)
-		{
-			emit AwmSignal2::GetInst()->signalSimulationFileSyncForce(ESimulationFileSyncRepo::All);
-		}
-		else if (menuId == EMainMenu::Synthesis_FileSyncForce_Awm)
-		{
-			emit AwmSignal2::GetInst()->signalSimulationFileSyncForce(ESimulationFileSyncRepo::Awm);
-		}
-		else if (menuId == EMainMenu::Synthesis_FileSyncForce_Design)
-		{
-			emit AwmSignal2::GetInst()->signalSimulationFileSyncForce(ESimulationFileSyncRepo::Design);
-		}
-		else if (menuId == EMainMenu::Synthesis_FileSyncForce_Tool)
-		{
-			emit AwmSignal2::GetInst()->signalSimulationFileSyncForce(ESimulationFileSyncRepo::Tool);
-		}
+		return;
 	}
 
+	// Changed: 22.12.2026 — GitHub Release does not emit the Synthesis file-sync signal.
 	void MainMenuBar::slotSynthesisFileSync()
 	{
-		emit AwmSignal2::GetInst()->signalProjectDesignSynthesisFileSync();
 	}
 
 	//-----

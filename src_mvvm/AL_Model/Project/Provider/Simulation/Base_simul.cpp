@@ -139,15 +139,12 @@ namespace AL_Model
 
 				//-----
 				// Function: Base::Sync_SimFiles()
+				// Changed: 22.12.2026 — GitHub Release saves dirty sim editors and does not queue an upload.
 				// Changed: 20.11.2026 — Return the number of simulation files queued for upload.
 				//-----
 				int Base::Sync_SimFiles()
 				{
 					AL_UI::DrawingBoard* designTab = this->GetModelSet()->DesignTab();
-					QSharedPointer<Model::RemoteFileSync> remoteFileSyncModel = this->GetModelSet()->RemoteFileSyncModel();
-
-					//Sync ImplFiles
-					QSharedPointer<Model::ProjectV1::SimFiles> simFiles = this->GetModelSet()->SimFilesModel();
 					QString simPath = AwmProperties::Inst()->Project_Default_sim()->Dir();
 					for (int i = 0; i < designTab->count(); i++)
 					{
@@ -179,16 +176,16 @@ namespace AL_Model
 								if (document->isModified())
 								{
 									document->save();
-									simFiles->SavedThisFile(vFilePathName);
 								}
 							}
 						}
 					}
-					return simFiles->Sync();
+					return 0;
 				}
 
 				//-----
 				// Function: Base::Sync_SimFiles(const QString&)
+				// Changed: 22.12.2026 — GitHub Release saves matching dirty sim editors and does not queue an upload.
 				// Date: 19.11.2026
 				// Saves dirty sim editors whose file names match extFilter, then queues only
 				// those sim files. An empty filter queues nothing.
@@ -198,7 +195,6 @@ namespace AL_Model
 					const QStringList nameFilters = Local::NameFiltersFromExtFilter(extFilter);
 
 					AL_UI::DrawingBoard* designTab = this->GetModelSet()->DesignTab();
-					QSharedPointer<Model::ProjectV1::SimFiles> simFiles = this->GetModelSet()->SimFilesModel();
 					QString simPath = AwmProperties::Inst()->Project_Default_sim()->Dir();
 					for (int i = 0; i < designTab->count(); i++)
 					{
@@ -233,9 +229,7 @@ namespace AL_Model
 						}
 
 						document->save();
-						simFiles->SavedThisFile(filePathName);
 					}
-					simFiles->Sync(nameFilters);
 				}
 
 				//-----

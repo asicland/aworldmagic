@@ -193,14 +193,6 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\FileFilter.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\FileModel.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectList.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\AwmFiles.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\Base_prjv1.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\DesignFiles.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ImplFiles.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\SimFiles.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ToolFiles.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\FlowFiles.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\RemoteFileSync.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\Regression.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\Synthesis.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\ToolServer.cpp" />
@@ -212,7 +204,6 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Library.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\Base_simul.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\MakeTestBench.cpp" />
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\FileSync_prj_provider_sim.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseBuild.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseRegression.cpp" />
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Analyze.cpp">

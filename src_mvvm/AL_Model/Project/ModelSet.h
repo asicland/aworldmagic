@@ -5,7 +5,7 @@
 
 #include <functional>
 
-#include <AL_Model/Project/Model/RemoteFileSync.h>
+// Changed: 22.12.2026 — GitHub Release does not own RemoteFileSync or ProjectV1 file inventories.
 #include <AL_Model/Project/Model/Simulation/TestCaseList.h>
 #include <AL_Model/Project/Model/Simulation/TestBench.h>
 #include <AL_Model/Project/Model/Simulation/Regression.h>
@@ -14,12 +14,6 @@
 #include <AL_Model/Project/Model/ProjectList.h>
 #include <AL_Model/Project/Model/FileFilter.h>
 
-#include <AL_Model/Project/Model/ProjectV1/AwmFiles.h>
-#include <AL_Model/Project/Model/ProjectV1/SimFiles.h>
-#include <AL_Model/Project/Model/ProjectV1/ImplFiles.h>
-#include <AL_Model/Project/Model/ProjectV1/ToolFiles.h>
-#include <AL_Model/Project/Model/ProjectV1/DesignFiles.h>
-#include <AL_Model/Project/Model/ProjectV1/FlowFiles.h>
 
 namespace AL_Model
 {
@@ -28,7 +22,6 @@ namespace AL_Model
 		class ModelSet 
 		{
 		private:
-			QSharedPointer<Model::RemoteFileSync> _RemoteFileSyncModel;
 			QSharedPointer<AL_KactusAPI::ProjectDesignHandler> _ProjectDesignHandler;
 			QSharedPointer<AL_AwmApi::ProjectLibraryHandler> _ProjectLibraryHandler;
 			QSharedPointer<AL_KactusAPI::GlobalLibraryHandler> _GlobalLibraryHandler;
@@ -57,13 +50,6 @@ namespace AL_Model
 			QSharedPointer<Model::ProjectList> _ProjectListModel;
 			QSharedPointer<Model::FileFilter> _FileFilter;
 
-			QSharedPointer<Model::ProjectV1::AwmFiles> _AwmFiles;
-			QSharedPointer<Model::ProjectV1::SimFiles> _SimFiles;
-			QSharedPointer<Model::ProjectV1::ImplFiles> _ImplFiles;
-			QSharedPointer<Model::ProjectV1::ToolFiles> _ToolFiles;
-			QSharedPointer<Model::ProjectV1::DesignFiles> _DesignFiles;
-			//! Flow directory inventory. Added: 14.12.2026
-			QSharedPointer<Model::ProjectV1::FlowFiles> _FlowFiles;
 
 		public:
 			ModelSet(QSharedPointer<MessageMediator> mediator, 
@@ -75,7 +61,6 @@ namespace AL_Model
 			);
 
 		public:
-			QSharedPointer<Model::RemoteFileSync> RemoteFileSyncModel();
 			QSharedPointer<AL_KactusAPI::ProjectDesignHandler> ProjectDesignHandler();
 			QSharedPointer<AL_AwmApi::ProjectLibraryHandler> ProjectLibraryHandler();
 			QSharedPointer<AL_KactusAPI::GlobalLibraryHandler> GlobalLibraryHandler();
@@ -130,19 +115,6 @@ namespace AL_Model
 			QSharedPointer<Model::ProjectList> ProjectListModel();
 			QSharedPointer<Model::FileFilter> FileFilter();
 
-			QSharedPointer<Model::ProjectV1::AwmFiles> AwmFilesModel();
-			QSharedPointer<Model::ProjectV1::SimFiles> SimFilesModel();
-			QSharedPointer<Model::ProjectV1::ImplFiles> ImplFilesModel();
-			QSharedPointer<Model::ProjectV1::ToolFiles> ToolFilesModel();
-			QSharedPointer<Model::ProjectV1::DesignFiles> DesignFilesModel();
-
-			/*!
-			 * Flow file inventory created with this set.
-			 * Added: 14.12.2026
-			 *
-			 * @return The model. Never null after construction.
-			 */
-			QSharedPointer<Model::ProjectV1::FlowFiles> FlowFilesModel();
 
 			VLNV GetSimulationDesignSystemVlnvFromSystemVlnv(const VLNV& systemVlnv);
 		};

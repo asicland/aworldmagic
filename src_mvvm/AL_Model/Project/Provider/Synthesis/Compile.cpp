@@ -30,10 +30,7 @@ namespace AL_Model
 				void Compile::slotCompile_func_V0()
 				{
 					AL_UI::DrawingBoard* designTab = _ModelSet->DesignTab();
-					QSharedPointer<Model::Simulation::TestBenchFiles> simuationTestBenchFilesModel = _ModelSet->SimuationTestBenchFilesModel();
-
-					QSharedPointer<Model::RemoteFileSync> remoteFileSyncModel = _ModelSet->RemoteFileSyncModel();
-
+					// Changed: 22.12.2026 — GitHub Release saves dirty Verilog editors and does not queue a file-sync upload.
 					for (int i = 0; i < designTab->count(); i++)
 					{
 						AL_UI::TextEditorSyntaxHighlighter* document = dynamic_cast<AL_UI::TextEditorSyntaxHighlighter*>(designTab->widget(i));
@@ -46,23 +43,13 @@ namespace AL_Model
 								if (document->isModified())
 								{
 									document->save();
-									simuationTestBenchFilesModel->SavedThisFile(vFilePathName);
 								}
 							}
 						}
 					}
-					simuationTestBenchFilesModel->Sync();
 
-
-					QFuture<void> future = QtConcurrent::run([this](QSharedPointer<Model::Simulation::TestBenchFiles> simuationTestBenchFilesModel
-						) {
-
+					QFuture<void> future = QtConcurrent::run([this]() {
 							bool bRet;
-
-							while (!simuationTestBenchFilesModel->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
 
 							while (true) {
 
@@ -102,20 +89,17 @@ namespace AL_Model
 								}
 							}
 
-						}, simuationTestBenchFilesModel);
+						});
 					_FutrueWatcher->setFuture(future);
 				}
 
 				void Compile::slotCompile_func_V1()
 				{
+					// Changed: 22.12.2026 — GitHub Release saves dirty editors and does not queue or wait for file sync.
 					// One clock for the synthesis exports and the monitored log path. Added: 24.11.2026
 					const QDateTime dateTime = QDateTime::currentDateTime();
 
 					AL_UI::DrawingBoard* designTab = _ModelSet->DesignTab();
-					QSharedPointer<Model::RemoteFileSync> remoteFileSyncModel = _ModelSet->RemoteFileSyncModel();
-
-					//Sync TestBench File
-					QSharedPointer<Model::Simulation::TestBenchFiles> simuationTestBenchFilesModel = _ModelSet->SimuationTestBenchFilesModel();
 					for (int i = 0; i < designTab->count(); i++)
 					{
 						AL_UI::TextEditorSyntaxHighlighter* document = dynamic_cast<AL_UI::TextEditorSyntaxHighlighter*>(designTab->widget(i));
@@ -128,15 +112,10 @@ namespace AL_Model
 								if (document->isModified())
 								{
 									document->save();
-									simuationTestBenchFilesModel->SavedThisFile(vFilePathName);
 								}
 							}
 						}
 					}
-					simuationTestBenchFilesModel->Sync();
-
-					//Sync ImplFiles
-					QSharedPointer<Model::ProjectV1::ImplFiles> implFiles = _ModelSet->ImplFilesModel();
 					QString implPath = AwmProperties::Inst()->Project_Default_impl()->Dir();
 					for (int i = 0; i < designTab->count(); i++)
 					{
@@ -172,17 +151,11 @@ namespace AL_Model
 									if (document->isModified())
 									{
 										document->save();
-										implFiles->SavedThisFile(vFilePathName);
 									}
 								}
 							}
 						}
 					}
-					implFiles->Sync();
-
-
-					//Sync ToolFiles
-					QSharedPointer<Model::ProjectV1::ToolFiles> toolFiles = _ModelSet->ToolFilesModel();
 					QString toolPath = AwmProperties::Inst()->Project_Default_tool()->Dir();
 					for (int i = 0; i < designTab->count(); i++)
 					{
@@ -212,13 +185,11 @@ namespace AL_Model
 									if (document->isModified())
 									{
 										document->save();
-										toolFiles->SavedThisFile(vFilePathName);
 									}
 								}
 							}
 						}
 					}
-					toolFiles->Sync();
 
 #if 0
 					//Sync DesignFiles
@@ -264,7 +235,6 @@ namespace AL_Model
 					designFiles->Sync();
 #endif
 
-					_ModelSet->RemoteFileSyncModel()->Run();
 
 					VLNV synVlnv = _ModelSet->GetSimulationDesignSystemVlnvFromSystemVlnv(VLNV());
 
@@ -275,9 +245,7 @@ namespace AL_Model
 					const QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServer =
 						_ModelSet->SimulationToolServerModel()->GetSimConfigToolServer();
 
-					QFuture<void> future = QtConcurrent::run([this](QSharedPointer<Model::Simulation::TestBenchFiles> simuationTestBenchFilesModel,
-						QSharedPointer<Model::ProjectV1::ImplFiles> implFiles,
-						QSharedPointer<Model::ProjectV1::ToolFiles> toolFiles,
+					QFuture<void> future = QtConcurrent::run([this](
 						const VLNV& synVlnv,
 						QSharedPointer<AL_Sim::Config::Item::Synthesis> synthesis,
 						QSharedPointer<AL_Sim::Config::Item::ToolServer> toolServer,
@@ -289,20 +257,6 @@ namespace AL_Model
 
 							bool bRet;
 
-							while (!simuationTestBenchFilesModel->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
-
-							while (!implFiles->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
-
-							while (!toolFiles->IsSyncDone()) {
-								emit AwmSignal::GetInst()->signalLogWork(EWorkType::App, ELogType::Warning, "Waiting for file sync");
-								QThread::msleep(1000);
-							}
 
 #if 0
 							while (!designFiles->IsSyncDone()) {
@@ -354,7 +308,8 @@ namespace AL_Model
 								}
 							}
 
-						}, simuationTestBenchFilesModel, implFiles, toolFiles, synVlnv, synthesis, toolServer, dateTime
+						},
+						synVlnv, synthesis, toolServer, dateTime
 #if 0
 						, designFiles
 #endif

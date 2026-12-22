@@ -166,16 +166,10 @@
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Facade.cpp">
       <Filter>src_mvvm\AL_Model\Project\_AAAAA</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\RemoteFileSync.cpp">
-      <Filter>src_mvvm\AL_Model\Project\Model\_RemoteFileSync</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\TestCaseBuild.cpp">
       <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\MakeTestBench.cpp">
-      <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Simulation\FileSync_prj_provider_sim.cpp">
       <Filter>src_mvvm\AL_Model\Project\Provider\Simulation</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\ModelSet.cpp">
@@ -192,21 +186,6 @@
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Compile.cpp">
       <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\Base_prjv1.cpp">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ImplFiles.cpp">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\ToolFiles.cpp">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\DesignFiles.cpp">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\FlowFiles.cpp">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Synthesis\Base_syn.cpp">
       <Filter>src_mvvm\AL_Model\Project\Provider\Synthesis</Filter>
@@ -234,12 +213,6 @@
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Provider\Loader.cpp">
       <Filter>src_mvvm\AL_Model\Project\Provider\__AAAAA</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\SimFiles.cpp">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\ProjectV1\AwmFiles.cpp">
-      <Filter>src_mvvm\AL_Model\Project\Model\ProjectV1</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src_mvvm\AL_Model\Project\Model\Simulation\Synthesis.cpp">
       <Filter>src_mvvm\AL_Model\Project\Model\Simulation</Filter>

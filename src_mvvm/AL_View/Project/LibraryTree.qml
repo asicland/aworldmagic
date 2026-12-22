@@ -489,6 +489,54 @@ TreeView {
         return true
     }
 
+    // Expand only the matching child at the next depth. Other rows stay as they are.
+    function revealChildByName(parentRow, expectedName) {
+        var parentDepth = parentRow < 0 ? -1 : depth(parentRow)
+        if (parentRow >= 0)
+            expand(parentRow)
+
+        var row = parentRow < 0 ? 0 : parentRow + 1
+        while (true) {
+            var modelIdx = index(row, 0)
+            if (!modelIdx || !modelIdx.valid)
+                return -1
+
+            var rowDepth = depth(row)
+            if (parentRow >= 0 && rowDepth <= parentDepth)
+                return -1
+
+            if (rowDepth === parentDepth + 1) {
+                var text = model.data(modelIdx, Qt.DisplayRole)
+                if (text == expectedName)
+                    return row
+            }
+            row++
+        }
+    }
+
+    // Focus the copied vendor/library/name/version leaf without collapsing other branches.
+    function revealItemWithVLNV(vendor, library, name, version) {
+        var vendorRow = revealChildByName(-1, vendor)
+        if (vendorRow < 0)
+            return false
+        var libraryRow = revealChildByName(vendorRow, library)
+        if (libraryRow < 0)
+            return false
+        var nameRow = revealChildByName(libraryRow, name)
+        if (nameRow < 0)
+            return false
+        var versionRow = revealChildByName(nameRow, version)
+        if (versionRow < 0)
+            return false
+
+        var modelIdx = index(versionRow, 0)
+        if (modelIdx && modelIdx.valid) {
+            applyCurrentIndex(modelIdx)
+            positionViewAtRow(versionRow, Qt.AlignVCenter)
+        }
+        return true
+    }
+
     // Context menu for leaf nodes
     Menu {
         id: contextMenu

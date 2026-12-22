@@ -183,6 +183,16 @@ signals:
 	void signalProjectDesignSynthesisMakeVcStatic(VLNV const& chipVlnv, QString const& selectedView);
 
 	void signalProjectLibraryRequestOpenVlnv(const VLNV& vlnv);
+	/*!
+	 * Expand and select a Project Library VLNV after a successful copy.
+	 * Added: 18.12.2026
+	 *
+	 * Already expanded branches stay expanded. The version leaf becomes the
+	 * current row.
+	 *
+	 * @param [in] vlnv Destination VLNV written by Copy this VLNV.
+	 */
+	void signalProjectLibraryRequestRevealVlnv(const VLNV& vlnv);
 	// Added: 08.10.2026 — Replaces Open XML and Open AbsDef. xmlKind 0 is the
 	// handler document. xmlKind 1 is name.absDef.version.xml, or name_rtl.xml
 	// when that file exists. openExternally false uses the internal editor.

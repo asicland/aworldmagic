@@ -146,6 +146,15 @@ namespace AL_ViewModel
              * @param [in] modelData QModelIndex of the leaf.
              */
             void slotNewDesignWrapper(int row, int column, QVariant modelData);
+            /*!
+             * Expand and select a Project Library VLNV after a successful copy.
+             * Added: 18.12.2026
+             *
+             * Calls QML revealItemWithVLNV. Other expanded branches stay expanded.
+             *
+             * @param [in] vlnv Destination VLNV to focus.
+             */
+            void slotRevealVlnv(const VLNV& vlnv);
         };
     }
 

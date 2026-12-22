@@ -34,6 +34,7 @@ namespace AL_Model
 			// Changed: 22.10.2026 — Create the Component Excel watcher and Project Library Excel Behavior.
 			// Changed: 05.11.2026 — Watch Project Library VLNV rename and connect the three rename signals.
 			// Changed: 05.11.2026 — Replace the single copy signal with three typed copy signals.
+			// Changed: 18.12.2026 — Initialize _CopyVlnvDest for the copy-success reveal.
 			//-----
 			Library::Library(QSharedPointer<ModelSet> modelSet, QObject* parent)
 				: QObject(parent)
@@ -51,6 +52,7 @@ namespace AL_Model
 				, _RenameVlnvInProgress(false)
 				, _CopyVlnvWatcher(new QFutureWatcher<bool>(this))
 				, _CopyVlnvInProgress(false)
+				, _CopyVlnvDest()
 			{
 				connect(AwmSignal2::GetInst(), &AwmSignal2::signalProjectLibraryRequestOpenVlnv, this, &Library::slotRequestOpenVlnv);
 				// Changed: 08.10.2026 — One Open XML signal for the document and bus abstraction.
@@ -671,6 +673,7 @@ namespace AL_Model
 			// Function: Library::StartCopyVlnv()
 			// Date: 05.11.2026
 			// Busy card on the GUI thread. XML writes run in QtConcurrent and must not touch widgets.
+			// Changed: 18.12.2026 — Remember destVlnv so success can focus that leaf and open its editor.
 			//-----
 			void Library::StartCopyVlnv(VLNV const& srcVlnv, VLNV const& destVlnv)
 			{
@@ -698,6 +701,8 @@ namespace AL_Model
 				}
 
 				_CopyVlnvInProgress = true;
+				// Changed: 18.12.2026 — Keep the typed destination for reveal and open after the worker.
+				_CopyVlnvDest = destVlnv;
 				emit AwmSignal2::GetInst()->signalWindowBusyDialogShow(title, QStringLiteral("Copying..."));
 
 				VLNV const srcCopy = srcVlnv;
@@ -749,24 +754,32 @@ namespace AL_Model
 			// Function: Library::slotCopyVlnvFinished()
 			// Date: 05.11.2026
 			// Hide Busy on the GUI thread and refresh library models only after a successful copy.
+			// Changed: 18.12.2026 — Do not reset the tree. slotAddVLNV already inserted the copy.
+			// Reveal that VLNV, then open Component, Bus, or AbsDef editor.
 			//-----
 			void Library::slotCopyVlnvFinished()
 			{
 				_CopyVlnvInProgress = false;
 				emit AwmSignal2::GetInst()->signalWindowBusyDialogHide();
+				// Destination is only valid for this finished copy. Added: 18.12.2026
+				VLNV const destVlnv = _CopyVlnvDest;
+				_CopyVlnvDest = VLNV();
 				if (_CopyVlnvWatcher.isNull() || !_CopyVlnvWatcher->isFinished())
 				{
 					return;
 				}
-				if (!_CopyVlnvWatcher->result())
+				if (!_CopyVlnvWatcher->result() || !destVlnv.isValid())
 				{
 					return;
 				}
 				QSharedPointer<AL_AwmApi::ProjectLibraryHandler> handler = _ModelSet->ProjectLibraryHandler();
-				if (!handler.isNull())
+				if (handler.isNull() || !handler->contains(destVlnv))
 				{
-					handler->refreshLibraryModels();
+					return;
 				}
+				// Changed: 18.12.2026 — Queued reveal runs after the editor tab is created.
+				emit AwmSignal2::GetInst()->signalProjectLibraryRequestRevealVlnv(destVlnv);
+				emit AwmSignal2::GetInst()->signalProjectLibraryRequestOpenVlnv(destVlnv);
 			}
 
 			//-----

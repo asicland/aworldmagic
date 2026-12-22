@@ -46,6 +46,8 @@ namespace AL_Model
 				QScopedPointer<QFutureWatcher<bool>> _CopyVlnvWatcher;
 				//! True while a Project Library VLNV copy worker is running. Added: 05.11.2026
 				bool _CopyVlnvInProgress;
+				//! Destination VLNV of the running Project Library copy. Added: 18.12.2026
+				VLNV _CopyVlnvDest;
 
 			public:
 				explicit Library(QSharedPointer<ModelSet> modelSet, QObject* parent);
@@ -98,6 +100,7 @@ namespace AL_Model
 					VLNV const& destVlnv,
 					bool updateProjectDesign,
 					bool updateProjectLibraryDesign);
+				// Changed: 18.12.2026 — Store destVlnv so a successful copy can reveal and open it.
 				/*!
 				 * Show the Busy card and run ProjectLibraryCopyVlnv on a worker.
 				 * Added: 05.11.2026
@@ -147,8 +150,10 @@ namespace AL_Model
 				 * @param [in] destVlnv New Abstraction Definition VLNV.
 				 */
 				void slotRequestCopyAbstractionDefinitionVLNV(const VLNV& srcVlnv, const VLNV& destVlnv);
+				// Changed: 18.12.2026 — On success, reveal and open the destination VLNV.
+				// The tree is not reset; writeModelToFile already inserted the new rows.
 				/*!
-				 * Hide the Busy card and refresh the Project Library after copy.
+				 * Hide the Busy card after copy. On success, focus and open the destination VLNV.
 				 * Added: 05.11.2026
 				 */
 				void slotCopyVlnvFinished();

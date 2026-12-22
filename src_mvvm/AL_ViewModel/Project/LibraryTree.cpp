@@ -97,7 +97,32 @@ namespace AL_ViewModel
 			// Changed: 09.09.2026 — Push projectOpen into QML; refresh after open/close/reload.
 			connect(AwmSignal2::GetInst(), &AwmSignal2::signalProjectManualReloadDone,
 				this, &LibraryTree::slotProjectManualReloadDone, Qt::UniqueConnection);
+			// Added: 18.12.2026 — Reveal the copied VLNV after slotAddVLNV has updated the view.
+			connect(AwmSignal2::GetInst(),
+				&AwmSignal2::signalProjectLibraryRequestRevealVlnv,
+				this,
+				&LibraryTree::slotRevealVlnv,
+				static_cast<Qt::ConnectionType>(Qt::QueuedConnection | Qt::UniqueConnection));
 			SyncProjectOpenToQml();
+		}
+
+		//-----
+		// Function: LibraryTree::slotRevealVlnv()
+		// Date: 18.12.2026
+		// Expand only the destination path and focus the version leaf.
+		//-----
+		void LibraryTree::slotRevealVlnv(const VLNV& vlnv)
+		{
+			if (!_QmlObject || !vlnv.isValid())
+			{
+				return;
+			}
+
+			QMetaObject::invokeMethod(_QmlObject, "revealItemWithVLNV",
+				Q_ARG(QVariant, vlnv.getVendor()),
+				Q_ARG(QVariant, vlnv.getLibrary()),
+				Q_ARG(QVariant, vlnv.getName()),
+				Q_ARG(QVariant, vlnv.getVersion()));
 		}
 
 		//-----
